@@ -6,19 +6,28 @@ export function useAuth() {
     queryKey: ["/api/auth/user"],
     queryFn: async () => {
       try {
-        const data = await apiRequest('GET', '/api/auth/user');
-        return data;
-      } catch (error: any) {
-        if (error?.status === 401) {
-          // Retry once on 401
-          await new Promise(resolve => setTimeout(resolve, 500));
-          return apiRequest('GET', '/api/auth/user');
+        const res = await fetch('/api/auth/user', {
+          credentials: 'include'
+        });
+        
+        // Return null on 401 instead of throwing (graceful handling)
+        if (res.status === 401) {
+          return null;
         }
-        throw error;
+        
+        if (!res.ok) {
+          throw new Error(`Auth failed: ${res.status}`);
+        }
+        
+        return await res.json();
+      } catch (error) {
+        console.error("Auth error:", error);
+        return null;
       }
     },
-    retry: 1,
-    retryDelay: 500,
+    retry: 0,
+    staleTime: 5 * 60 * 1000, // 5 minutes
+    gcTime: 10 * 60 * 1000, // 10 minutes
   });
 
   return {

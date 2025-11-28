@@ -39,6 +39,7 @@ function Router() {
     return (
       <Switch>
         <Route path="/" component={Landing} />
+        <Route path="/privacy" component={Privacy} />
         <Route component={NotFound} />
       </Switch>
     );
@@ -101,12 +102,7 @@ function Router() {
         </Layout>
       )} />
 
-      <Route path="/privacy" component={() => (
-        <Layout>
-          <Privacy />
-        </Layout>
-      )} />
-
+      <Route path="/privacy" component={Privacy} />
       <Route component={NotFound} />
     </Switch>
   );
