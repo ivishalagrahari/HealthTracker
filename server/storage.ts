@@ -30,6 +30,7 @@ export interface IStorage {
   upsertUser(user: any): Promise<User>;
   updateUserProfile(id: string, data: UpdateUserProfile): Promise<User | undefined>;
   getCurrentDay(userId: string): Promise<number>;
+  markDayComplete(userId: string, dayNumber: number): Promise<void>;
 
   // Assessment operations
   createAssessment(assessment: InsertAssessment): Promise<Assessment>;
@@ -104,6 +105,22 @@ export class DatabaseStorage implements IStorage {
     const diffTime = today.getTime() - subDate.getTime();
     const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24)) + 1;
     return Math.max(1, diffDays);
+  }
+
+  async markDayComplete(userId: string, dayNumber: number): Promise<void> {
+    const user = await this.getUser(userId);
+    if (!user) return;
+
+    const completedDays = (user.completedDays as number[]) || [];
+    if (!completedDays.includes(dayNumber)) {
+      completedDays.push(dayNumber);
+      completedDays.sort((a, b) => a - b);
+    }
+
+    await db
+      .update(users)
+      .set({ completedDays })
+      .where(eq(users.id, userId));
   }
 
   // Assessment operations

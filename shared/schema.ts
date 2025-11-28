@@ -22,6 +22,7 @@ export const users = pgTable("users", {
   condition: text("condition"), // 'ED' | 'PE' | null
   isSubscribed: boolean("is_subscribed").default(false).notNull(),
   subscriptionDate: timestamp("subscription_date"), // Day 1 starts from this date
+  completedDays: jsonb("completed_days").default(sql`'[]'::jsonb`).notNull(), // array of day numbers
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 

@@ -47,10 +47,29 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const userId = req.user.claims.sub;
       const currentDay = await storage.getCurrentDay(userId);
-      res.json({ currentDay });
+      const user = await storage.getUser(userId);
+      res.json({ currentDay, completedDays: user?.completedDays || [] });
     } catch (error) {
       console.error("Error fetching current day:", error);
       res.status(500).json({ message: "Failed to fetch current day" });
+    }
+  });
+
+  // Mark day complete
+  app.post('/api/day/complete', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { dayNumber } = req.body;
+      
+      if (!dayNumber || typeof dayNumber !== 'number') {
+        return res.status(400).json({ message: "Invalid day number" });
+      }
+
+      await storage.markDayComplete(userId, dayNumber);
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error marking day complete:", error);
+      res.status(500).json({ message: "Failed to mark day complete" });
     }
   });
 

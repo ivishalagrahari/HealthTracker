@@ -27,6 +27,7 @@ export function PlanDisplay({ currentDay }: PlanDisplayProps) {
   const [plan, setPlan] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [expandedDay, setExpandedDay] = useState<number | null>(currentDay);
+  const [completedDays, setCompletedDays] = useState<number[]>([]);
 
   useEffect(() => {
     const fetchPlan = async () => {
@@ -35,6 +36,12 @@ export function PlanDisplay({ currentDay }: PlanDisplayProps) {
         if (res.ok) {
           const data = await res.json();
           setPlan(data);
+        }
+        
+        const dayRes = await fetch('/api/user/current-day', { credentials: 'include' });
+        if (dayRes.ok) {
+          const dayData = await dayRes.json();
+          setCompletedDays(dayData?.completedDays || []);
         }
       } catch (error) {
         console.error("Error fetching plan:", error);
@@ -116,13 +123,13 @@ export function PlanDisplay({ currentDay }: PlanDisplayProps) {
                 <div className="p-4 flex items-center justify-between">
                   <div className="flex items-center gap-3">
                     <div className={`w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm ${
-                      day.dayNumber <= currentDay
-                        ? 'bg-emerald-500/30 text-emerald-300'
+                      completedDays.includes(day.dayNumber)
+                        ? 'bg-emerald-500/40 text-emerald-300'
                         : day.dayNumber === currentDay
                         ? 'bg-[#F2B43B]/30 text-[#F2B43B]'
                         : 'bg-white/10 text-[#B0C4DE]'
                     }`}>
-                      {day.dayNumber <= currentDay ? '✓' : day.dayNumber}
+                      {completedDays.includes(day.dayNumber) ? '✓' : day.dayNumber}
                     </div>
                     <div>
                       <h4 className="font-bold text-white">Day {day.dayNumber}</h4>

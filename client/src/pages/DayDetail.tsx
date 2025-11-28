@@ -3,6 +3,7 @@ import { useLocation } from 'wouter';
 import { ChevronLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { motion } from 'framer-motion';
+import { toast } from 'sonner';
 
 interface DayPlan {
   dayNumber: number;
@@ -34,6 +35,7 @@ export default function DayDetail() {
   
   const [plan, setPlan] = useState<any>(null);
   const [loading, setLoading] = useState(true);
+  const [completing, setCompleting] = useState(false);
 
   useEffect(() => {
     const fetchPlan = async () => {
@@ -52,6 +54,32 @@ export default function DayDetail() {
 
     fetchPlan();
   }, []);
+
+  const handleCompleteDay = async () => {
+    setCompleting(true);
+    try {
+      const res = await fetch('/api/day/complete', {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ dayNumber })
+      });
+
+      if (res.ok) {
+        toast.success('Day completed! 🎉');
+        setTimeout(() => {
+          setLocation('/plan');
+        }, 500);
+      } else {
+        toast.error('Failed to mark day complete');
+      }
+    } catch (error) {
+      console.error("Error:", error);
+      toast.error('Error completing day');
+    } finally {
+      setCompleting(false);
+    }
+  };
 
   if (loading) {
     return (
@@ -196,10 +224,12 @@ export default function DayDetail() {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.5 }}
-          className="w-full bg-gradient-to-r from-[#F2B43B] to-[#FFC857] hover:from-[#E5A82A] hover:to-[#FFB741] text-[#0A1A2F] font-bold py-3 rounded-xl transition-all"
+          onClick={handleCompleteDay}
+          disabled={completing}
+          className="w-full bg-gradient-to-r from-[#F2B43B] to-[#FFC857] hover:from-[#E5A82A] hover:to-[#FFB741] disabled:opacity-50 text-[#0A1A2F] font-bold py-3 rounded-xl transition-all"
           data-testid="button-complete-day"
         >
-          Mark Day Complete ✓
+          {completing ? 'Completing...' : 'Mark Day Complete ✓'}
         </motion.button>
       </div>
     </div>
