@@ -33,13 +33,18 @@ export default function Dashboard() {
         const dayRes = await fetch('/api/user/current-day', { credentials: 'include' });
         if (dayRes.ok) {
           const data = await dayRes.json();
-          setCurrentDay(data?.currentDay || 1);
+          setCurrentDay(Math.min(30, Math.max(1, data?.currentDay || 1)));
         }
       } catch (error) {
         console.error("Error fetching current day:", error);
       }
     };
+    
     fetchData();
+    
+    // Refresh every 60 seconds to update day automatically
+    const interval = setInterval(fetchData, 60000);
+    return () => clearInterval(interval);
   }, []);
 
   return (
