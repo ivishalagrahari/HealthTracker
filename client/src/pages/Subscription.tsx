@@ -10,10 +10,8 @@ export default function Subscription() {
   const [, setLocation] = useLocation();
   const [isLoading, setIsLoading] = useState(false);
 
-  const handleSubscribe = async () => {
-    setIsLoading(true);
-    await updateSubscription(true);
-    setLocation('/dashboard');
+  const handleSubscribe = () => {
+    setLocation('/payment');
   };
 
   return (

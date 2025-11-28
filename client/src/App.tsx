@@ -13,11 +13,14 @@ import ConditionSelection from "@/pages/ConditionSelection";
 import Questionnaire from "@/pages/Questionnaire";
 import Analysis from "@/pages/Analysis";
 import Subscription from "@/pages/Subscription";
+import Payment from "@/pages/Payment";
 import Dashboard from "@/pages/Dashboard";
 import Exercises from "@/pages/Exercises";
 import Videos from "@/pages/Videos";
 import Articles from "@/pages/Articles";
 import Settings from "@/pages/Settings";
+import HelpCenter from "@/pages/HelpCenter";
+import Privacy from "@/pages/Privacy";
 
 function Router() {
   const { isAuthenticated, isLoading } = useAuth();
@@ -41,6 +44,7 @@ function Router() {
           <Route path="/questionnaire" component={Questionnaire} />
           <Route path="/analysis" component={Analysis} />
           <Route path="/subscription" component={Subscription} />
+          <Route path="/payment" component={Payment} />
           
           <Route path="/dashboard">
             <Layout showNav={true}>
@@ -69,6 +73,18 @@ function Router() {
           <Route path="/settings">
             <Layout showNav={true}>
               <Settings />
+            </Layout>
+          </Route>
+
+          <Route path="/help">
+            <Layout showNav={true}>
+              <HelpCenter />
+            </Layout>
+          </Route>
+
+          <Route path="/privacy">
+            <Layout showNav={true}>
+              <Privacy />
             </Layout>
           </Route>
         </>

@@ -1,7 +1,8 @@
 import { useAuth } from '@/hooks/useAuth';
 import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
-import { Bell, Shield, LogOut, HelpCircle, ChevronRight } from 'lucide-react';
+import { Bell, Shield, LogOut, HelpCircle, ChevronRight, User } from 'lucide-react';
+import { Link } from 'wouter';
 
 export default function Settings() {
   const { user } = useAuth();
@@ -17,7 +18,7 @@ export default function Settings() {
       <h1 className="text-2xl font-bold text-white mb-6">Settings</h1>
 
       <div className="bg-card border border-border rounded-2xl p-4 flex items-center gap-4 mb-8">
-        <div className="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center text-primary text-xl font-bold">
+        <div className="w-16 h-16 rounded-full bg-gradient-to-br from-primary to-yellow-500 flex items-center justify-center text-primary-foreground text-xl font-bold shadow-lg">
           {userName.charAt(0)}
         </div>
         <div className="flex-1">
@@ -26,9 +27,7 @@ export default function Settings() {
             {isSubscribed ? 'Premium Member' : 'Free Plan'}
           </p>
         </div>
-        <Button variant="ghost" size="icon">
-          <ChevronRight className="text-muted-foreground" />
-        </Button>
+        <ChevronRight className="text-muted-foreground" />
       </div>
 
       <div className="space-y-6">
@@ -38,8 +37,12 @@ export default function Settings() {
         </SettingsGroup>
 
         <SettingsGroup title="Support">
-          <SettingsItem icon={HelpCircle} label="Help Center" />
-          <SettingsItem icon={Shield} label="Terms & Privacy" />
+          <Link href="/help">
+            <SettingsItem icon={HelpCircle} label="Help Center" />
+          </Link>
+          <Link href="/privacy">
+            <SettingsItem icon={Shield} label="Terms & Privacy" />
+          </Link>
         </SettingsGroup>
 
         <Button variant="destructive" className="w-full mt-8 gap-2" onClick={handleLogout}>
