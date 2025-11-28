@@ -49,9 +49,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
       });
 
       await apiRequest('PATCH', '/api/user/profile', { condition });
-
-      // Refresh user data
-      window.location.reload();
     } catch (error: any) {
       if (isUnauthorizedError(error)) {
         toast({
@@ -69,9 +66,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const updateSubscription = async (subscribed: boolean) => {
     try {
       await apiRequest('PATCH', '/api/user/profile', { isSubscribed: subscribed });
-
-      // Refresh user data
-      window.location.reload();
     } catch (error: any) {
       if (isUnauthorizedError(error)) {
         toast({
