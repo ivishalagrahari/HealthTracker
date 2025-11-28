@@ -3,7 +3,6 @@ import { motion } from 'framer-motion';
 import { useLocation } from 'wouter';
 import { Apple, Utensils, Flame, ChevronRight } from 'lucide-react';
 import { Card } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
 
 const MEAL_PLANS = [
   {
@@ -80,7 +79,7 @@ export default function MealPlan() {
   const totalCalories = selectedMealData?.meals.reduce((sum, m) => sum + m.calories, 0) || 0;
 
   return (
-    <motion.div className="w-full min-h-screen bg-gradient-to-b from-[#0A1A2F] via-[#0D2847] to-[#0A1A2F] pb-24">
+    <div className="w-full min-h-screen bg-gradient-to-b from-[#0A1A2F] via-[#0D2847] to-[#0A1A2F] pb-24">
       <div className="sticky top-0 z-10 bg-background/95 backdrop-blur-sm border-b border-border p-6">
         <h1 className="text-2xl font-bold text-white">Nutrition Plans</h1>
         <p className="text-muted-foreground text-sm">Optimized for your health goals</p>
@@ -113,11 +112,10 @@ export default function MealPlan() {
           {MEAL_PLANS.map((mealPlan, idx) => {
             const isSelected = selectedMeal === mealPlan.id;
             return (
-              <motion.button
+              <div
                 key={mealPlan.id}
                 onClick={() => setSelectedMeal(isSelected ? null : mealPlan.id)}
-                whileHover={{ scale: 1.02 }}
-                className="w-full text-left"
+                className="w-full text-left cursor-pointer"
               >
                 <Card className={`bg-gradient-to-br border rounded-xl p-4 transition-all ${
                   isSelected
@@ -133,11 +131,7 @@ export default function MealPlan() {
                   </div>
 
                   {isSelected && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: 'auto', opacity: 1 }}
-                      className="space-y-3 mt-4 pt-4 border-t border-white/10"
-                    >
+                    <div className="space-y-3 mt-4 pt-4 border-t border-white/10">
                       {mealPlan.meals.map((meal, idx) => (
                         <div key={idx} className="flex items-center justify-between bg-white/5 rounded-lg p-3">
                           <div className="flex items-center gap-3">
@@ -159,18 +153,21 @@ export default function MealPlan() {
                         <p className="text-sm text-green-400 font-semibold">✓ {mealPlan.benefits}</p>
                       </div>
 
-                      <Button className="w-full bg-gradient-to-r from-[#F2B43B] to-[#FFC857] hover:from-[#E5A82A] hover:to-[#FFB741] text-[#0A1A2F] font-bold rounded-lg py-2">
-                        <Utensils size={18} className="mr-2" />
+                      <div
+                        onClick={(e) => e.stopPropagation()}
+                        className="w-full bg-gradient-to-r from-[#F2B43B] to-[#FFC857] hover:from-[#E5A82A] hover:to-[#FFB741] text-[#0A1A2F] font-bold rounded-lg py-2 px-4 flex items-center justify-center gap-2 cursor-pointer transition-all"
+                      >
+                        <Utensils size={18} />
                         View Recipe
-                      </Button>
-                    </motion.div>
+                      </div>
+                    </div>
                   )}
                 </Card>
-              </motion.button>
+              </div>
             );
           })}
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 }
