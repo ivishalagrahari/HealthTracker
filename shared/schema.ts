@@ -107,6 +107,17 @@ export const weeklyProgress = pgTable("weekly_progress", {
   improvement: text("improvement"), // 'high' | 'moderate' | 'low'
 });
 
+// Personalized 30-Day Plans
+export const personalizedPlans = pgTable("personalized_plans", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  assessmentId: varchar("assessment_id").notNull().references(() => assessments.id, { onDelete: "cascade" }),
+  condition: text("condition").notNull(), // 'ED' or 'PE'
+  phase: text("phase").notNull(), // 'foundation' | 'strengthening' | 'performance' | 'stabilization'
+  dayPlan: jsonb("day_plan").notNull(), // { dayNumber, morning, exercises, breathing, lifestyle, nutrition, evening, affirmation, reason }
+  generatedAt: timestamp("generated_at").defaultNow().notNull(),
+});
+
 // Insert Schemas
 export const insertUserSchema = createInsertSchema(users).pick({
   username: true,
@@ -156,6 +167,11 @@ export const insertWeeklyProgressSchema = createInsertSchema(weeklyProgress).omi
   id: true,
 });
 
+export const insertPersonalizedPlanSchema = createInsertSchema(personalizedPlans).omit({
+  id: true,
+  generatedAt: true,
+});
+
 // Select Types
 export type User = typeof users.$inferSelect;
 export type InsertUser = z.infer<typeof insertUserSchema>;
@@ -184,3 +200,6 @@ export type InsertDailyMood = z.infer<typeof insertDailyMoodSchema>;
 
 export type WeeklyProgress = typeof weeklyProgress.$inferSelect;
 export type InsertWeeklyProgress = z.infer<typeof insertWeeklyProgressSchema>;
+
+export type PersonalizedPlan = typeof personalizedPlans.$inferSelect;
+export type InsertPersonalizedPlan = z.infer<typeof insertPersonalizedPlanSchema>;

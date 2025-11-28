@@ -2,8 +2,9 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { setupAuth, isAuthenticated } from "./replitAuth";
-import { insertAssessmentSchema, insertUserProgressSchema, insertDailyPlanSchema, insertDailyMoodSchema, updateUserProfileSchema } from "@shared/schema";
+import { insertAssessmentSchema, insertUserProgressSchema, insertDailyPlanSchema, insertDailyMoodSchema, updateUserProfileSchema, insertPersonalizedPlanSchema } from "@shared/schema";
 import { fromError } from "zod-validation-error";
+import { generatePersonalizedPlan } from "./planEngine";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Auth middleware
@@ -275,6 +276,45 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error fetching today's mood:", error);
       res.status(500).json({ message: "Failed to fetch mood" });
+    }
+  });
+
+  // Personalized plan routes
+  app.post('/api/plan/generate', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const assessment = await storage.getLatestAssessment(userId);
+      
+      if (!assessment) {
+        return res.status(400).json({ message: "No assessment found" });
+      }
+
+      const { plans } = generatePersonalizedPlan(assessment.condition, assessment.answers as any);
+      
+      // Save first plan as sample
+      const plan = await storage.createPersonalizedPlan({
+        userId,
+        assessmentId: assessment.id,
+        condition: assessment.condition,
+        phase: 'full-30-day',
+        dayPlan: plans as any,
+      });
+
+      res.json(plan);
+    } catch (error) {
+      console.error("Error generating plan:", error);
+      res.status(500).json({ message: "Failed to generate plan" });
+    }
+  });
+
+  app.get('/api/plan', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const plan = await storage.getPersonalizedPlan(userId);
+      res.json(plan || null);
+    } catch (error) {
+      console.error("Error fetching plan:", error);
+      res.status(500).json({ message: "Failed to fetch plan" });
     }
   });
 

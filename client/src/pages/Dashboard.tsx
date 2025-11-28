@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { useAuth } from '@/hooks/useAuth';
 import { motion } from 'framer-motion';
+import { PlanDisplay } from '@/components/PlanDisplay';
 
 export default function Dashboard() {
   const { user } = useAuth();
@@ -230,6 +231,18 @@ export default function Dashboard() {
             </Button>
           </div>
         </div>
+
+        {/* PERSONALIZED 30-DAY PLAN */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.4 }}
+        >
+          <h2 className="text-2xl font-bold text-white mb-6 flex items-center gap-2">
+            <span className="text-2xl">📋</span> Your Personalized Plan
+          </h2>
+          <PlanDisplay currentDay={currentDay} />
+        </motion.div>
 
         {/* QUICK GRID */}
         <div className="grid grid-cols-2 gap-4">

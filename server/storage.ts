@@ -7,6 +7,7 @@ import {
   userProgress,
   dailyPlans,
   dailyMood,
+  personalizedPlans,
   type User,
   type Assessment,
   type InsertAssessment,
@@ -19,6 +20,8 @@ import {
   type DailyMood,
   type InsertDailyMood,
   type UpdateUserProfile,
+  type PersonalizedPlan,
+  type InsertPersonalizedPlan,
 } from "@shared/schema";
 
 export interface IStorage {
@@ -50,6 +53,10 @@ export interface IStorage {
   // Daily mood operations
   submitDailyMood(mood: InsertDailyMood): Promise<DailyMood>;
   getTodayMood(userId: string): Promise<DailyMood | undefined>;
+
+  // Personalized plan operations
+  createPersonalizedPlan(plan: InsertPersonalizedPlan): Promise<PersonalizedPlan>;
+  getPersonalizedPlan(userId: string): Promise<PersonalizedPlan | undefined>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -191,6 +198,22 @@ export class DatabaseStorage implements IStorage {
       .orderBy(desc(dailyMood.date))
       .limit(1);
     return mood;
+  }
+
+  // Personalized plan operations
+  async createPersonalizedPlan(plan: InsertPersonalizedPlan): Promise<PersonalizedPlan> {
+    const [created] = await db.insert(personalizedPlans).values(plan).returning();
+    return created;
+  }
+
+  async getPersonalizedPlan(userId: string): Promise<PersonalizedPlan | undefined> {
+    const [plan] = await db
+      .select()
+      .from(personalizedPlans)
+      .where(eq(personalizedPlans.userId, userId))
+      .orderBy(desc(personalizedPlans.generatedAt))
+      .limit(1);
+    return plan;
   }
 }
 
