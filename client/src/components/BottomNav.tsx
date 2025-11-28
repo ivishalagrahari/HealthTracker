@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'wouter';
-import { Home, PlayCircle, BookOpen, User, Activity, Apple } from 'lucide-react';
+import { Home, PlayCircle, BookOpen, Activity, Apple } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 export function BottomNav() {
@@ -11,7 +11,6 @@ export function BottomNav() {
     { href: '/meal-plan', icon: Apple, label: 'Nutrition' },
     { href: '/videos', icon: PlayCircle, label: 'Videos' },
     { href: '/articles', icon: BookOpen, label: 'Learn' },
-    { href: '/settings', icon: User, label: 'Profile' },
   ];
 
   return (
