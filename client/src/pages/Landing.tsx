@@ -1,11 +1,20 @@
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
+import { useLocation } from 'wouter';
+import { useAuth } from '@/hooks/useAuth';
 import welcomeBg from '@assets/generated_images/welcome_background.png';
 import logo from '@assets/generated_images/app_logo.png';
 
 export default function Landing() {
-  const handleLogin = () => {
-    window.location.href = "/api/login";
+  const [, setLocation] = useLocation();
+  const { isAuthenticated } = useAuth();
+
+  const handleGetStarted = () => {
+    if (isAuthenticated) {
+      setLocation('/condition');
+    } else {
+      window.location.href = "/api/login";
+    }
   };
 
   return (
@@ -45,7 +54,7 @@ export default function Landing() {
           <Button 
             size="lg" 
             className="w-full h-14 text-lg font-semibold bg-primary text-primary-foreground hover:bg-primary/90 shadow-[0_0_20px_rgba(242,180,59,0.3)] rounded-xl transition-all active:scale-95"
-            onClick={handleLogin}
+            onClick={handleGetStarted}
           >
             Get Started
           </Button>
