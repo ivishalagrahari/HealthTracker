@@ -65,7 +65,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const updateSubscription = async (subscribed: boolean) => {
     try {
-      await apiRequest('PATCH', '/api/user/profile', { isSubscribed: subscribed });
+      const data: any = { isSubscribed: subscribed };
+      if (subscribed) {
+        data.subscriptionDate = new Date().toISOString();
+      }
+      await apiRequest('PATCH', '/api/user/profile', data);
     } catch (error: any) {
       if (isUnauthorizedError(error)) {
         toast({
