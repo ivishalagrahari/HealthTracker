@@ -16,6 +16,7 @@ import Subscription from "@/pages/Subscription";
 import Payment from "@/pages/Payment";
 import Dashboard from "@/pages/Dashboard";
 import PlanPage from "@/pages/PlanPage";
+import DayDetail from "@/pages/DayDetail";
 import Progress from "@/pages/Progress";
 import Exercises from "@/pages/Exercises";
 import MealPlan from "@/pages/MealPlan";
@@ -70,6 +71,12 @@ function Router() {
       <Route path="/plan" component={() => (
         <Layout showNav={true}>
           <PlanPage />
+        </Layout>
+      )} />
+
+      <Route path="/day" component={() => (
+        <Layout showNav={false}>
+          <DayDetail />
         </Layout>
       )} />
 

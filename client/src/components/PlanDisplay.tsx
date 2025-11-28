@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { useLocation } from 'wouter';
 import { motion } from 'framer-motion';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 
@@ -22,6 +23,7 @@ interface PlanDisplayProps {
 }
 
 export function PlanDisplay({ currentDay }: PlanDisplayProps) {
+  const [, setLocation] = useLocation();
   const [plan, setPlan] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [expandedDay, setExpandedDay] = useState<number | null>(currentDay);
@@ -103,7 +105,7 @@ export function PlanDisplay({ currentDay }: PlanDisplayProps) {
                 key={day.dayNumber}
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                onClick={() => setExpandedDay(expandedDay === day.dayNumber ? null : day.dayNumber)}
+                onClick={() => setLocation(`/day?day=${day.dayNumber}`)}
                 className={`rounded-2xl border cursor-pointer transition-all ${
                   expandedDay === day.dayNumber
                     ? 'bg-gradient-to-br from-[#F2B43B]/20 to-[#1A66FF]/10 border-[#F2B43B]/60'
@@ -127,46 +129,13 @@ export function PlanDisplay({ currentDay }: PlanDisplayProps) {
                       <p className="text-xs text-[#88A0BB]">{day.affirmation.substring(0, 40)}...</p>
                     </div>
                   </div>
-                  {expandedDay === day.dayNumber ? (
-                    <ChevronUp className="text-[#F2B43B]" />
-                  ) : (
-                    <ChevronDown className="text-[#B0C4DE]" />
-                  )}
+                  <ChevronDown className="text-[#B0C4DE]" />
                 </div>
 
-                {/* Expanded Content */}
+                {/* Preview Hint */}
                 {expandedDay === day.dayNumber && (
-                  <div className="px-4 pb-4 border-t border-white/10 pt-4 space-y-4">
-                    {/* Exercise */}
-                    <div>
-                      <h5 className="text-sm font-bold text-[#F2B43B] mb-2">⚡ EXERCISE</h5>
-                      <p className="text-[#B0C4DE] text-sm">{day.mainExercise}</p>
-                      <p className="text-xs text-[#88A0BB] mt-2 italic">{day.pelvicFloorTraining}</p>
-                    </div>
-
-                    {/* Eating */}
-                    <div>
-                      <h5 className="text-sm font-bold text-[#1A66FF] mb-2">🥗 EATING</h5>
-                      <p className="text-[#B0C4DE] text-sm">{day.nutrition}</p>
-                      <p className="text-xs text-red-400 mt-1">❌ Avoid: {day.foodToAvoid}</p>
-                    </div>
-
-                    {/* Yoga/Breathing */}
-                    <div>
-                      <h5 className="text-sm font-bold text-purple-300 mb-2">🧘 YOGA & BREATHING</h5>
-                      <p className="text-[#B0C4DE] text-sm">{day.breathing}</p>
-                      <p className="text-xs text-[#88A0BB] mt-2">{day.morning}</p>
-                    </div>
-
-                    {/* Why This Helps */}
-                    <div className="bg-white/5 rounded-lg p-3 border border-white/10">
-                      <p className="text-xs text-[#B0C4DE]">📖 <span className="font-semibold text-white">{day.progressReason}</span></p>
-                    </div>
-
-                    {/* Full Affirmation */}
-                    <div className="bg-gradient-to-r from-[#F2B43B]/10 to-[#1A66FF]/10 rounded-lg p-3 border border-[#F2B43B]/20">
-                      <p className="text-sm font-semibold text-[#F2B43B]">✨ {day.affirmation}</p>
-                    </div>
+                  <div className="px-4 pb-4 border-t border-white/10 pt-4">
+                    <p className="text-xs text-[#88A0BB] italic">Click to view full day detail →</p>
                   </div>
                 )}
               </motion.div>
