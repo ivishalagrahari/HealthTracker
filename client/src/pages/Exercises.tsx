@@ -1,12 +1,10 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Play, Clock, CheckCircle, Pause, RotateCcw, ChevronLeft, Volume2, Zap } from 'lucide-react';
+import { useLocation } from 'wouter';
+import { Play, Clock, CheckCircle, Pause, RotateCcw, ChevronLeft, Zap } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
-import { useAuth } from '@/hooks/useAuth';
-
-type DifficultyLevel = 1 | 2 | 3;
 
 interface Instructor {
   name: string;
@@ -21,8 +19,8 @@ interface ExerciseData {
   type: string;
   instructions: string;
   level: number;
+  image: string;
   instructor?: Instructor;
-  day?: number;
 }
 
 const INSTRUCTORS: Record<string, Instructor> = {
@@ -31,35 +29,24 @@ const INSTRUCTORS: Record<string, Instructor> = {
   sarah: { name: 'Sarah Chen', title: 'Wellness Expert', icon: '✨' },
 };
 
-const EXERCISES_BY_LEVEL: Record<DifficultyLevel, ExerciseData[]> = {
-  1: [
-    { id: '1', title: "Deep Breathing", duration: 300, type: "Mindfulness", instructions: "Breathe deeply through nose for 4 counts, hold for 4, exhale for 6. Repeat 10 times.", level: 1, instructor: INSTRUCTORS.sarah, day: 1 },
-    { id: '2', title: "Basic Kegel Holds", duration: 240, type: "Strength", instructions: "Contract pelvic floor muscles for 3 seconds, then relax for 3 seconds. Repeat 10 times.", level: 1, instructor: INSTRUCTORS.zio, day: 2 },
-    { id: '3', title: "Low Lunge Pose", duration: 180, type: "Flexibility", instructions: "Step forward into a lunge position. Hold for 30 seconds each side.", level: 1, instructor: INSTRUCTORS.zio, day: 3 },
-  ],
-  2: [
-    { id: '4', title: "Triangle Pose (Trikonasana)", duration: 240, type: "Yoga", instructions: "Perform triangle pose. Breathe deeply, hold for 1 minute each side. Voice guide included.", level: 2, instructor: INSTRUCTORS.zio, day: 1 },
-    { id: '5', title: "Extended Kegel Protocol", duration: 360, type: "Strength", instructions: "Progressively longer holds: 5s on, 5s off. Repeat 15 times.", level: 2, instructor: INSTRUCTORS.mike, day: 4 },
-    { id: '6', title: "Wind-Relieving Pose", duration: 300, type: "Flexibility", instructions: "Lie on back, hug knees to chest. Hold for 1 minute. Breathe steadily.", level: 2, instructor: INSTRUCTORS.zio, day: 5 },
-  ],
-  3: [
-    { id: '7', title: "Headstand with Breathing", duration: 420, type: "Advanced Yoga", instructions: "Hold headstand for 2-3 minutes. Focus on controlled breathing.", level: 3, instructor: INSTRUCTORS.zio, day: 1 },
-    { id: '8', title: "Marathon Kegel Training", duration: 480, type: "Strength", instructions: "30 second holds, 10 second rest. Complete 10 sets.", level: 3, instructor: INSTRUCTORS.mike, day: 6 },
-    { id: '9', title: "Advanced Breathing + Movement", duration: 600, type: "Integration", instructions: "Combine breathing techniques with dynamic movements. Full body engagement.", level: 3, instructor: INSTRUCTORS.sarah, day: 7 },
-  ],
-};
+const EXERCISES: ExerciseData[] = [
+  { id: '1', title: "Deep Breathing", duration: 300, type: "Mindfulness", instructions: "Breathe deeply through nose for 4 counts, hold for 4, exhale for 6. Repeat 10 times.", level: 1, image: '🫁', instructor: INSTRUCTORS.sarah },
+  { id: '2', title: "Basic Kegel Holds", duration: 240, type: "Strength", instructions: "Contract pelvic floor muscles for 3 seconds, then relax for 3 seconds. Repeat 10 times.", level: 1, image: '💪', instructor: INSTRUCTORS.zio },
+  { id: '3', title: "Low Lunge Pose", duration: 180, type: "Flexibility", instructions: "Step forward into a lunge position. Hold for 30 seconds each side.", level: 1, image: '🧘', instructor: INSTRUCTORS.zio },
+  { id: '4', title: "Triangle Pose", duration: 240, type: "Yoga", instructions: "Perform triangle pose. Breathe deeply, hold for 1 minute each side.", level: 2, image: '🔺', instructor: INSTRUCTORS.zio },
+  { id: '5', title: "Extended Kegel Protocol", duration: 360, type: "Strength", instructions: "Progressively longer holds: 5s on, 5s off. Repeat 15 times.", level: 2, image: '⚡', instructor: INSTRUCTORS.mike },
+  { id: '6', title: "Wind-Relieving Pose", duration: 300, type: "Flexibility", instructions: "Lie on back, hug knees to chest. Hold for 1 minute. Breathe steadily.", level: 2, image: '💨', instructor: INSTRUCTORS.zio },
+];
 
 export default function Exercises() {
-  const { user } = useAuth();
-  const [selectedLevel, setSelectedLevel] = useState<DifficultyLevel>(1);
+  const [, setLocation] = useLocation();
   const [completedExercises, setCompletedExercises] = useState<string[]>([]);
   const [activeExercise, setActiveExercise] = useState<ExerciseData | null>(null);
   const [timerSeconds, setTimerSeconds] = useState(0);
   const [isRunning, setIsRunning] = useState(false);
 
-  const exercises = EXERCISES_BY_LEVEL[selectedLevel];
   const completedCount = completedExercises.length;
-  const progressPercent = (completedCount / exercises.length) * 100;
+  const progressPercent = (completedCount / EXERCISES.length) * 100;
 
   useEffect(() => {
     let interval: NodeJS.Timeout;
@@ -83,229 +70,182 @@ export default function Exercises() {
   const formatTime = (seconds: number) => {
     const mins = Math.floor(seconds / 60);
     const secs = seconds % 60;
-    return `${mins}:${secs.toString().padStart(2, '0')}`;
+    return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
   };
 
-  const handleStartExercise = (exercise: ExerciseData) => {
-    setActiveExercise(exercise);
-    setTimerSeconds(0);
-    setIsRunning(true);
-  };
-
-  const handlePauseResume = () => {
-    setIsRunning(!isRunning);
-  };
-
-  const handleReset = () => {
-    setTimerSeconds(0);
-    setIsRunning(false);
-  };
-
-  const handleComplete = () => {
-    if (activeExercise && !completedExercises.includes(activeExercise.id)) {
-      setCompletedExercises(prev => [...prev, activeExercise.id]);
-    }
-    setActiveExercise(null);
-    setIsRunning(false);
-    setTimerSeconds(0);
-  };
-
-  // Active Exercise View with Voice & Video Guide
   if (activeExercise) {
-    const progress = (timerSeconds / activeExercise.duration) * 100;
-    const isComplete = timerSeconds >= activeExercise.duration;
-
     return (
-      <div className="min-h-screen bg-background flex flex-col">
-        <div className="p-6 pt-12 flex items-center justify-between">
-          <Button variant="ghost" size="icon" onClick={() => setActiveExercise(null)} className="text-muted-foreground">
-            <ChevronLeft />
-          </Button>
-          <span className="text-sm font-medium text-primary">Level {selectedLevel}</span>
-          <div className="w-10" />
-        </div>
+      <motion.div className="w-full min-h-screen bg-gradient-to-b from-[#0A1A2F] via-[#0D2847] to-[#0A1A2F] pb-24 p-6">
+        <Button
+          variant="ghost"
+          onClick={() => {
+            setActiveExercise(null);
+            setTimerSeconds(0);
+            setIsRunning(false);
+          }}
+          className="mb-4 text-white hover:bg-white/10"
+        >
+          <ChevronLeft size={20} className="mr-2" />
+          Back to Exercises
+        </Button>
 
-        <div className="flex-1 flex flex-col items-center justify-center px-6 pb-24">
-          {/* Instructor Card */}
-          {activeExercise.instructor && (
-            <motion.div
-              initial={{ scale: 0.8, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              className="mb-8 text-center"
-            >
-              <div className="text-5xl mb-3">{activeExercise.instructor.icon}</div>
-              <h3 className="text-white font-bold">{activeExercise.instructor.name}</h3>
-              <p className="text-muted-foreground text-sm">{activeExercise.instructor.title}</p>
-            </motion.div>
-          )}
-
-          {/* Exercise Title */}
+        <Card className="bg-gradient-to-br from-[#0D2847] to-[#0A1A2F] border border-[#F2B43B]/30 p-8 rounded-2xl">
+          {/* Large Exercise Image */}
           <motion.div
-            initial={{ scale: 0.8, opacity: 0 }}
+            className="w-full h-48 bg-gradient-to-br from-[#1A66FF]/30 to-[#F2B43B]/30 rounded-2xl flex items-center justify-center mb-8 text-8xl border border-[#1A66FF]/20"
+            initial={{ scale: 0.9, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
-            className="text-center mb-8"
           >
-            <h2 className="text-3xl font-bold text-white mb-3">{activeExercise.title}</h2>
-            <div className="flex gap-2 items-center justify-center flex-wrap">
-              <span className="px-3 py-1 rounded-full bg-primary/20 text-primary text-xs font-medium">
-                {activeExercise.type}
-              </span>
-              {activeExercise.voiceGuide && (
-                <span className="px-3 py-1 rounded-full bg-blue-500/20 text-blue-400 text-xs font-medium flex items-center gap-1">
-                  <Volume2 size={12} /> Voice Guide
-                </span>
-              )}
-            </div>
+            {activeExercise.image}
           </motion.div>
 
-          {/* Timer Circle */}
-          <div className="relative w-64 h-64 mb-8">
-            <svg className="w-full h-full transform -rotate-90">
-              <circle cx="128" cy="128" r="120" stroke="currentColor" strokeWidth="8" fill="none" className="text-muted" />
-              <circle
-                cx="128"
-                cy="128"
-                r="120"
-                stroke="currentColor"
-                strokeWidth="8"
-                fill="none"
-                strokeDasharray={2 * Math.PI * 120}
-                strokeDashoffset={2 * Math.PI * 120 * (1 - progress / 100)}
-                className="text-primary transition-all duration-300"
-              />
-            </svg>
-            <div className="absolute inset-0 flex items-center justify-center flex-col">
-              <span className="text-5xl font-bold text-white">{formatTime(timerSeconds)}</span>
-              <span className="text-muted-foreground text-sm">/ {formatTime(activeExercise.duration)}</span>
+          <h2 className="text-3xl font-bold text-white mb-4">{activeExercise.title}</h2>
+
+          <div className="grid grid-cols-2 gap-4 mb-6">
+            <div className="bg-white/5 rounded-lg p-4">
+              <p className="text-[#B0C4DE] text-sm mb-2">Duration</p>
+              <p className="text-2xl font-bold text-[#F2B43B]">{Math.floor(activeExercise.duration / 60)}:00</p>
+            </div>
+            <div className="bg-white/5 rounded-lg p-4">
+              <p className="text-[#B0C4DE] text-sm mb-2">Type</p>
+              <p className="text-2xl font-bold text-[#1A66FF]">{activeExercise.type}</p>
             </div>
           </div>
 
-          {/* Instructions */}
-          <Card className="bg-card/50 border-border p-4 mb-8 max-w-sm">
-            <p className="text-muted-foreground text-sm text-center">{activeExercise.instructions}</p>
-          </Card>
+          <div className="bg-white/5 rounded-lg p-4 mb-6">
+            <p className="text-[#B0C4DE] text-sm font-semibold mb-2">Instructions</p>
+            <p className="text-white text-lg">{activeExercise.instructions}</p>
+          </div>
+
+          {activeExercise.instructor && (
+            <div className="bg-gradient-to-r from-[#F2B43B]/20 to-[#1A66FF]/20 rounded-lg p-4 mb-6 border border-[#F2B43B]/20">
+              <p className="text-[#B0C4DE] text-sm mb-2">Instructor</p>
+              <p className="text-2xl mb-2">{activeExercise.instructor.icon}</p>
+              <p className="text-white font-bold">{activeExercise.instructor.name}</p>
+              <p className="text-[#B0C4DE] text-sm">{activeExercise.instructor.title}</p>
+            </div>
+          )}
+
+          {/* Timer */}
+          <div className="text-center mb-6">
+            <p className="text-[#B0C4DE] text-sm mb-4">Time Elapsed</p>
+            <p className="text-6xl font-bold text-[#F2B43B] font-mono mb-4">{formatTime(timerSeconds)}</p>
+            <Progress value={(timerSeconds / activeExercise.duration) * 100} className="h-3 mb-6" />
+          </div>
 
           {/* Controls */}
-          <div className="flex gap-4">
+          <div className="flex gap-4 justify-center">
             <Button
-              variant="outline"
-              size="lg"
-              onClick={handleReset}
-              className="border-border hover:border-primary"
+              onClick={() => setIsRunning(!isRunning)}
+              className={`px-8 py-3 rounded-full font-bold flex items-center gap-2 ${
+                isRunning
+                  ? 'bg-red-600 hover:bg-red-700 text-white'
+                  : 'bg-gradient-to-r from-[#F2B43B] to-[#FFC857] hover:from-[#E5A82A] hover:to-[#FFB741] text-[#0A1A2F]'
+              }`}
+            >
+              {isRunning ? (
+                <>
+                  <Pause size={20} />
+                  Pause
+                </>
+              ) : (
+                <>
+                  <Play size={20} />
+                  {timerSeconds === 0 ? 'Start' : 'Resume'}
+                </>
+              )}
+            </Button>
+
+            <Button
+              onClick={() => {
+                setTimerSeconds(0);
+                setIsRunning(false);
+              }}
+              className="px-8 py-3 rounded-full font-bold bg-white/10 hover:bg-white/20 text-white flex items-center gap-2"
             >
               <RotateCcw size={20} />
+              Reset
             </Button>
+
             <Button
-              size="lg"
-              onClick={handlePauseResume}
-              className="bg-primary hover:bg-primary/90 text-primary-foreground"
-            >
-              {isRunning ? <Pause size={20} /> : <Play size={20} />}
-            </Button>
-            <Button
-              size="lg"
-              onClick={handleComplete}
-              disabled={!isComplete}
-              className="bg-green-600 hover:bg-green-700 text-white disabled:opacity-50"
+              onClick={() => {
+                if (timerSeconds > 0 && !completedExercises.includes(activeExercise.id)) {
+                  setCompletedExercises(prev => [...prev, activeExercise.id]);
+                }
+                setActiveExercise(null);
+                setTimerSeconds(0);
+                setIsRunning(false);
+              }}
+              className="px-8 py-3 rounded-full font-bold bg-green-600 hover:bg-green-700 text-white flex items-center gap-2"
             >
               <CheckCircle size={20} />
+              Complete
             </Button>
           </div>
-        </div>
-      </div>
+        </Card>
+      </motion.div>
     );
   }
 
-  // Difficulty Level Selection & Exercise List
   return (
-    <div className="min-h-screen bg-background">
-      <div className="sticky top-0 z-10 bg-background/95 backdrop-blur-sm border-b border-border p-6 pt-12">
-        <h1 className="text-2xl font-bold text-white mb-4">Training Programs</h1>
-        <div className="flex gap-3 overflow-x-auto no-scrollbar">
-          {([
-            { level: 1, label: 'BEGINNER' },
-            { level: 2, label: 'INTERMEDIATE' },
-            { level: 3, label: 'ADVANCED' }
-          ] as const).map(({ level, label }) => (
-            <Button
-              key={level}
-              onClick={() => setSelectedLevel(level)}
-              variant={selectedLevel === level ? 'default' : 'outline'}
-              className={selectedLevel === level ? 'bg-primary text-primary-foreground' : 'border-border'}
-            >
-              {label}
-            </Button>
-          ))}
-        </div>
+    <motion.div className="w-full min-h-screen bg-gradient-to-b from-[#0A1A2F] via-[#0D2847] to-[#0A1A2F] pb-24">
+      <div className="sticky top-0 z-10 bg-background/95 backdrop-blur-sm border-b border-border p-6">
+        <h1 className="text-2xl font-bold text-white">Exercise Library</h1>
+        <p className="text-muted-foreground text-sm">Complete your daily routines</p>
       </div>
 
-      <div className="p-6 pb-24">
+      <div className="p-6 space-y-6">
         {/* Progress */}
-        <div className="mb-8">
-          <div className="flex justify-between mb-2">
-            <span className="text-sm text-muted-foreground">Progress</span>
-            <span className="text-sm font-bold text-primary">{completedCount}/{exercises.length}</span>
+        <Card className="bg-gradient-to-r from-[#F2B43B]/20 to-[#1A66FF]/20 border border-[#F2B43B]/30 p-4">
+          <div className="flex items-center justify-between mb-2">
+            <p className="text-white font-semibold">Progress</p>
+            <p className="text-[#F2B43B] font-bold">{completedCount}/{EXERCISES.length}</p>
           </div>
-          <Progress value={progressPercent} className="h-2" />
-        </div>
+          <Progress value={progressPercent} className="h-3" />
+        </Card>
 
-        {/* Exercises */}
+        {/* Exercises Grid */}
         <div className="space-y-4">
-          {exercises.map((exercise, index) => {
+          {EXERCISES.map((exercise) => {
             const isCompleted = completedExercises.includes(exercise.id);
             return (
-              <motion.div
+              <motion.button
                 key={exercise.id}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.1 }}
+                whileHover={{ scale: 1.02 }}
+                onClick={() => setActiveExercise(exercise)}
+                className="w-full text-left"
               >
-                <Card
-                  onClick={() => handleStartExercise(exercise)}
-                  className="bg-card border-border hover:border-primary/50 cursor-pointer transition-all overflow-hidden hover:shadow-lg hover:shadow-primary/10"
-                >
-                  <div className="p-4">
-                    <div className="flex items-start justify-between mb-3">
-                      <div className="flex-1">
-                        <div className="flex items-center gap-2 mb-2">
-                          {exercise.instructor && <span className="text-2xl">{exercise.instructor.icon}</span>}
-                          <h3 className="text-white font-bold">{exercise.title}</h3>
-                          {isCompleted && <CheckCircle size={18} className="text-green-400" />}
-                        </div>
-                        <p className="text-xs text-muted-foreground mb-2">{exercise.instructor?.name} • {exercise.type}</p>
-                        <p className="text-sm text-muted-foreground">{exercise.instructions.substring(0, 60)}...</p>
+                <Card className={`bg-gradient-to-br from-[#0D2847] to-[#0A1A2F] border p-4 rounded-2xl transition-all ${
+                  isCompleted
+                    ? 'border-green-400/50 bg-green-400/5'
+                    : 'border-[#F2B43B]/30 hover:border-[#F2B43B]/60'
+                }`}>
+                  <div className="flex items-center gap-4">
+                    <div className="text-5xl">{exercise.image}</div>
+                    <div className="flex-1">
+                      <div className="flex items-center gap-2 mb-1">
+                        <h3 className="text-lg font-bold text-white">{exercise.title}</h3>
+                        {isCompleted && <CheckCircle size={20} className="text-green-400" />}
+                      </div>
+                      <p className="text-[#B0C4DE] text-sm mb-2">{exercise.type}</p>
+                      <div className="flex items-center gap-4 text-sm text-[#B0C4DE]">
+                        <span className="flex items-center gap-1">
+                          <Clock size={16} />
+                          {Math.floor(exercise.duration / 60)} min
+                        </span>
+                        {exercise.instructor && (
+                          <span>{exercise.instructor.icon} {exercise.instructor.name}</span>
+                        )}
                       </div>
                     </div>
-                    <div className="flex items-center gap-4 mt-3 pt-3 border-t border-border/50">
-                      <div className="flex items-center gap-1 text-muted-foreground text-xs">
-                        <Clock size={14} />
-                        {formatTime(exercise.duration)}
-                      </div>
-                      {exercise.instructor && (
-                        <div className="flex items-center gap-1 text-blue-400 text-xs">
-                          <Volume2 size={14} />
-                          Voice Guide
-                        </div>
-                      )}
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        className="ml-auto text-primary hover:bg-primary/10"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          handleStartExercise(exercise);
-                        }}
-                      >
-                        <Play size={16} />
-                      </Button>
-                    </div>
+                    <Play size={24} className="text-[#F2B43B]" />
                   </div>
                 </Card>
-              </motion.div>
+              </motion.button>
             );
           })}
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 }

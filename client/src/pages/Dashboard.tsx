@@ -1,12 +1,31 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Activity, Brain, TrendingUp, Zap, Play, BookOpen, BarChart3, Clock, ChevronRight, Sparkles, Wind } from 'lucide-react';
+import { useLocation } from 'wouter';
+import { Activity, Brain, TrendingUp, Zap, Play, BookOpen, BarChart3, Clock, ChevronRight, Sparkles, Wind, Apple } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
+import { useAuth } from '@/hooks/useAuth';
 
 export default function Dashboard() {
+  const { user } = useAuth();
+  const [, setLocation] = useLocation();
   const [currentDay, setCurrentDay] = useState(1);
   const [dailyScore, setDailyScore] = useState(78);
+  const [userName, setUserName] = useState('Champion');
+  const [currentDate, setCurrentDate] = useState('');
+
+  useEffect(() => {
+    if (user) {
+      const name = (user as any).name?.split(' ')[0] || 'Champion';
+      setUserName(name);
+    }
+  }, [user]);
+
+  useEffect(() => {
+    const today = new Date();
+    const options: Intl.DateTimeFormatOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+    setCurrentDate(today.toLocaleDateString('en-US', options));
+  }, []);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -66,15 +85,23 @@ export default function Dashboard() {
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6 }}
           >
-            Hello, Champion
+            Hello, {userName}
           </motion.h1>
           <motion.p
-            className="text-lg text-[#B0C4DE] mb-4"
+            className="text-lg text-[#B0C4DE] mb-1"
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
           >
             Your Personalized Improvement Dashboard
+          </motion.p>
+          <motion.p
+            className="text-sm text-[#88A0BB] mb-4"
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6, delay: 0.15 }}
+          >
+            {currentDate} • Day {currentDay}
           </motion.p>
 
           {/* TODAY'S SCORE CAPSULE */}
@@ -152,7 +179,10 @@ export default function Dashboard() {
             >
               <p className="text-[#B0C4DE] text-sm font-medium mb-2">Daily Routine</p>
               <h3 className="text-4xl font-bold text-white mb-4">8 min</h3>
-              <Button className="bg-gradient-to-r from-[#F2B43B] to-[#FFC857] hover:from-[#E5A82A] hover:to-[#FFB741] text-[#0A1A2F] font-bold px-8 py-3 rounded-full shadow-lg hover:shadow-[#F2B43B]/50">
+              <Button 
+                onClick={() => setLocation('/exercises')}
+                className="bg-gradient-to-r from-[#F2B43B] to-[#FFC857] hover:from-[#E5A82A] hover:to-[#FFB741] text-[#0A1A2F] font-bold px-8 py-3 rounded-full shadow-lg hover:shadow-[#F2B43B]/50"
+              >
                 <Play size={18} className="mr-2" />
                 Start Today's Plan
               </Button>
@@ -226,7 +256,7 @@ export default function Dashboard() {
         </motion.div>
 
         {/* TODAY'S EXERCISES */}
-        <motion.div variants={itemVariants} className="relative group">
+        <motion.div variants={itemVariants} className="relative group cursor-pointer" onClick={() => setLocation('/exercises')}>
           <div className="absolute -inset-0.5 bg-gradient-to-r from-[#F2B43B] to-[#FFC857] rounded-2xl blur opacity-40 group-hover:opacity-60 transition duration-1000" />
           <Card className="relative bg-gradient-to-br from-[#0D2847] to-[#0A1A2F] border border-[#F2B43B]/30 p-6 rounded-2xl">
             <div className="flex items-center justify-between mb-4">
@@ -273,7 +303,7 @@ export default function Dashboard() {
                   <p className="text-sm text-[#B0C4DE]">5 minutes • Proven technique</p>
                 </div>
               </div>
-              <Button className="bg-[#1A66FF] hover:bg-[#0E4B91] text-white font-bold px-6 py-2 rounded-full">
+              <Button onClick={() => setLocation('/exercises')} className="bg-[#1A66FF] hover:bg-[#0E4B91] text-white font-bold px-6 py-2 rounded-full">
                 Start
               </Button>
             </div>
@@ -281,7 +311,7 @@ export default function Dashboard() {
         </motion.div>
 
         {/* AI INTELLIGENCE HUB */}
-        <motion.div variants={itemVariants} className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#1A1A2E] to-[#0F0F1E] border border-[#F2B43B]/20 p-6">
+        <motion.div variants={itemVariants} className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#1A1A2E] to-[#0F0F1E] border border-[#F2B43B]/20 p-6 cursor-pointer" onClick={() => setLocation('/progress')}>
           <div className="absolute -top-20 -right-20 w-40 h-40 bg-[#F2B43B]/10 rounded-full blur-3xl" />
           <div className="absolute -bottom-20 -left-20 w-40 h-40 bg-[#1A66FF]/10 rounded-full blur-3xl" />
           
@@ -297,7 +327,7 @@ export default function Dashboard() {
               <h3 className="text-lg font-bold text-white mb-1">PrimeMen AI Coach</h3>
               <p className="text-sm text-[#B0C4DE]">Analyzing your progress & optimizing your plan</p>
             </div>
-            <Button className="bg-gradient-to-r from-[#F2B43B] to-[#FFC857] hover:from-[#E5A82A] hover:to-[#FFB741] text-[#0A1A2F] font-bold px-6 py-2 rounded-full flex-shrink-0">
+            <Button onClick={() => setLocation('/progress')} className="bg-gradient-to-r from-[#F2B43B] to-[#FFC857] hover:from-[#E5A82A] hover:to-[#FFB741] text-[#0A1A2F] font-bold px-6 py-2 rounded-full flex-shrink-0">
               View Report
             </Button>
           </div>
@@ -306,13 +336,14 @@ export default function Dashboard() {
         {/* QUICK GRID */}
         <motion.div variants={itemVariants} className="grid grid-cols-2 gap-4">
           {[
-            { icon: Play, label: 'Exercise Videos', color: 'from-[#F2B43B]', border: 'border-[#F2B43B]/30' },
-            { icon: BookOpen, label: 'Articles', color: 'from-[#1A66FF]', border: 'border-[#1A66FF]/30' },
-            { icon: BarChart3, label: 'Reports', color: 'from-green-400', border: 'border-green-400/30' },
-            { icon: Clock, label: 'History', color: 'from-[#0E4B91]', border: 'border-[#0E4B91]/30' }
+            { icon: Play, label: 'Exercise Videos', color: 'from-[#F2B43B]', border: 'border-[#F2B43B]/30', route: '/exercises' },
+            { icon: BookOpen, label: 'Articles', color: 'from-[#1A66FF]', border: 'border-[#1A66FF]/30', route: '/articles' },
+            { icon: BarChart3, label: 'Reports', color: 'from-green-400', border: 'border-green-400/30', route: '/progress' },
+            { icon: Apple, label: 'Meal Plans', color: 'from-[#0E4B91]', border: 'border-[#0E4B91]/30', route: '/meal-plan' }
           ].map((item, idx) => (
             <motion.button
               key={idx}
+              onClick={() => setLocation(item.route)}
               whileHover={{ scale: 1.05, y: -5 }}
               className={`group relative backdrop-blur-xl bg-gradient-to-br from-white/10 to-white/5 border ${item.border} rounded-2xl p-6 text-center hover:from-white/20 hover:to-white/10 transition-all`}
             >
