@@ -15,6 +15,7 @@ import Analysis from "@/pages/Analysis";
 import Subscription from "@/pages/Subscription";
 import Payment from "@/pages/Payment";
 import Dashboard from "@/pages/Dashboard";
+import PlanPage from "@/pages/PlanPage";
 import Progress from "@/pages/Progress";
 import Exercises from "@/pages/Exercises";
 import MealPlan from "@/pages/MealPlan";
@@ -63,6 +64,12 @@ function Router() {
       <Route path="/dashboard" component={() => (
         <Layout showNav={true}>
           <Dashboard />
+        </Layout>
+      )} />
+
+      <Route path="/plan" component={() => (
+        <Layout showNav={true}>
+          <PlanPage />
         </Layout>
       )} />
 

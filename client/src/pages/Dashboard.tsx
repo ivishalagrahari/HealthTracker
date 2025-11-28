@@ -5,7 +5,6 @@ import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { useAuth } from '@/hooks/useAuth';
 import { motion } from 'framer-motion';
-import { PlanDisplay } from '@/components/PlanDisplay';
 
 export default function Dashboard() {
   const { user } = useAuth();
@@ -89,14 +88,15 @@ export default function Dashboard() {
           </div>
 
           <div className="relative z-10 text-center">
-            <p className="text-[#B0C4DE] text-sm font-medium mb-2">Daily Routine</p>
-            <h3 className="text-4xl font-bold text-white mb-4">8 min</h3>
+            <p className="text-[#B0C4DE] text-sm font-medium mb-2">30-Day Personalized Plan</p>
+            <h3 className="text-4xl font-bold text-white mb-4">Day {currentDay}</h3>
             <Button 
-              onClick={() => setLocation('/exercises')}
+              onClick={() => setLocation('/plan')}
               className="bg-gradient-to-r from-[#F2B43B] to-[#FFC857] hover:from-[#E5A82A] hover:to-[#FFB741] text-[#0A1A2F] font-bold px-8 py-3 rounded-full z-20 relative"
+              data-testid="button-your-30-days-plan"
             >
               <Play size={18} className="mr-2" />
-              Start Today's Plan
+              Your 30 Days Plan
             </Button>
           </div>
         </div>
@@ -232,17 +232,6 @@ export default function Dashboard() {
           </div>
         </div>
 
-        {/* PERSONALIZED 30-DAY PLAN */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4 }}
-        >
-          <h2 className="text-2xl font-bold text-white mb-6 flex items-center gap-2">
-            <span className="text-2xl">📋</span> Your Personalized Plan
-          </h2>
-          <PlanDisplay currentDay={currentDay} />
-        </motion.div>
 
         {/* QUICK GRID */}
         <div className="grid grid-cols-2 gap-4">
