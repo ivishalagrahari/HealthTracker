@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useApp } from '@/lib/app-context';
 import { useLocation } from 'wouter';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -43,20 +43,32 @@ export default function Questionnaire() {
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const questions = condition === 'PE' ? PE_QUESTIONS : ED_QUESTIONS;
+  const isLastQuestion = currentIndex === questions.length - 1;
   const currentQuestion = questions[currentIndex];
   const progress = ((currentIndex + 1) / questions.length) * 100;
 
-  const handleOptionSelect = async (option: string) => {
+  const handleOptionSelect = (option: string) => {
     setAnswer(currentQuestion.id, option);
     
-    if (currentIndex < questions.length - 1) {
-      setCurrentIndex(prev => prev + 1);
-    } else {
+    if (isLastQuestion) {
+      // Submit on last question
       setIsSubmitting(true);
-      await submitAssessment();
-      setLocation('/analysis');
+    } else {
+      // Move to next question
+      setCurrentIndex(prev => prev + 1);
     }
   };
+
+  // Handle submission after last question is answered
+  useEffect(() => {
+    if (isSubmitting && isLastQuestion) {
+      const submitAndNavigate = async () => {
+        await submitAssessment();
+        setLocation('/analysis');
+      };
+      submitAndNavigate();
+    }
+  }, [isSubmitting, isLastQuestion]);
 
   const handleBack = () => {
     if (currentIndex > 0) {
