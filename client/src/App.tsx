@@ -19,6 +19,7 @@ import Progress from "@/pages/Progress";
 import Exercises from "@/pages/Exercises";
 import MealPlan from "@/pages/MealPlan";
 import Videos from "@/pages/Videos";
+import Meditation from "@/pages/Meditation";
 import Articles from "@/pages/Articles";
 import Settings from "@/pages/Settings";
 import HelpCenter from "@/pages/HelpCenter";
@@ -81,6 +82,12 @@ function Router() {
       <Route path="/videos" component={() => (
         <Layout showNav={true}>
           <Videos />
+        </Layout>
+      )} />
+
+      <Route path="/meditation" component={() => (
+        <Layout showNav={true}>
+          <Meditation />
         </Layout>
       )} />
 

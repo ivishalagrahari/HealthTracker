@@ -1,9 +1,10 @@
 import { useState, useEffect } from 'react';
 import { useLocation } from 'wouter';
-import { Activity, Brain, Play, BookOpen, BarChart3, ChevronRight, Sparkles, Wind, Apple, TrendingUp } from 'lucide-react';
+import { Activity, Brain, Play, BookOpen, BarChart3, ChevronRight, Sparkles, Wind, Apple, TrendingUp, Zap } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { useAuth } from '@/hooks/useAuth';
+import { motion } from 'framer-motion';
 
 export default function Dashboard() {
   const { user } = useAuth();
@@ -185,6 +186,33 @@ export default function Dashboard() {
             </div>
           </Card>
         </div>
+
+        {/* GUIDED MEDITATION */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.3 }}
+          className="relative group cursor-pointer"
+          onClick={() => setLocation('/meditation')}
+        >
+          <div className="absolute -inset-0.5 bg-gradient-to-r from-violet-500 to-purple-600 rounded-2xl blur opacity-40 group-hover:opacity-60 transition pointer-events-none" />
+          <Card className="relative bg-gradient-to-br from-violet-900/30 to-purple-900/20 border border-violet-500/30 p-6 rounded-2xl">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-4 flex-1">
+                <div className="p-3 bg-violet-500/20 rounded-xl animate-pulse">
+                  <Sparkles size={24} className="text-violet-400" />
+                </div>
+                <div>
+                  <h3 className="text-lg font-bold text-white">🧘 Guided Meditation</h3>
+                  <p className="text-sm text-[#B0C4DE]">Stress relief & deep relaxation</p>
+                </div>
+              </div>
+              <Button onClick={() => setLocation('/meditation')} className="bg-violet-600 hover:bg-violet-700 text-white font-bold px-6 py-2 rounded-full z-20 relative">
+                Start
+              </Button>
+            </div>
+          </Card>
+        </motion.div>
 
         {/* AI INTELLIGENCE HUB */}
         <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#1A1A2E] to-[#0F0F1E] border border-[#F2B43B]/20 p-6 cursor-pointer" onClick={() => setLocation('/progress')}>
