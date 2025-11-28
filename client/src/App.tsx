@@ -53,55 +53,55 @@ function Router() {
       <Route path="/subscription" component={Subscription} />
       <Route path="/payment" component={Payment} />
       
-      <Route path="/dashboard" render={() => (
+      <Route path="/dashboard" component={() => (
         <Layout showNav={true}>
           <Dashboard />
         </Layout>
       )} />
 
-      <Route path="/progress" render={() => (
+      <Route path="/progress" component={() => (
         <Layout showNav={true}>
           <Progress />
         </Layout>
       )} />
       
-      <Route path="/exercises" render={() => (
+      <Route path="/exercises" component={() => (
         <Layout showNav={true}>
           <Exercises />
         </Layout>
       )} />
 
-      <Route path="/meal-plan" render={() => (
+      <Route path="/meal-plan" component={() => (
         <Layout showNav={true}>
           <MealPlan />
         </Layout>
       )} />
 
-      <Route path="/videos" render={() => (
+      <Route path="/videos" component={() => (
         <Layout showNav={true}>
           <Videos />
         </Layout>
       )} />
 
-      <Route path="/articles" render={() => (
+      <Route path="/articles" component={() => (
         <Layout showNav={true}>
           <Articles />
         </Layout>
       )} />
 
-      <Route path="/settings" render={() => (
+      <Route path="/settings" component={() => (
         <Layout showNav={true}>
           <Settings />
         </Layout>
       )} />
 
-      <Route path="/help" render={() => (
+      <Route path="/help" component={() => (
         <Layout showNav={true}>
           <HelpCenter />
         </Layout>
       )} />
 
-      <Route path="/privacy" render={() => (
+      <Route path="/privacy" component={() => (
         <Layout>
           <Privacy />
         </Layout>
