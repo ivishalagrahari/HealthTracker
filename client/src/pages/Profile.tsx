@@ -106,9 +106,12 @@ export default function Profile() {
         >
           <ChevronLeft className="w-6 h-6 text-[#F2B43B]" />
         </button>
-        <div className="flex-1 min-w-0">
-          <h1 className="text-xl font-bold text-white truncate">PrimeMen • Profile</h1>
-          <p className="text-xs text-[#88A0BB]">Edit your details</p>
+        <div className="flex items-center gap-2 flex-1 min-w-0">
+          <div className="text-2xl flex-shrink-0">🍌</div>
+          <div className="flex-1 min-w-0">
+            <h1 className="text-lg font-bold text-white truncate">Profile Settings</h1>
+            <p className="text-xs text-[#F2B43B] font-semibold">Edit your details</p>
+          </div>
         </div>
       </div>
 

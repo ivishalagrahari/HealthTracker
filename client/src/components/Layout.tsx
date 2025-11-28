@@ -36,8 +36,11 @@ export function Layout({ children, showNav = true, className = "" }: LayoutProps
       {shouldShowNav && (
         <div className="sticky top-0 z-40 bg-[#0A1A2F]/95 backdrop-blur-lg border-b border-[#F2B43B]/20 px-6 py-3 flex justify-between items-center">
           <div className="flex items-center gap-2">
-            <div className="text-2xl font-bold text-white">💙</div>
-            <span className="text-lg font-bold bg-gradient-to-r from-[#F2B43B] to-[#1A66FF] bg-clip-text text-transparent">PrimeMen</span>
+            <div className="text-3xl">🍌</div>
+            <div className="flex flex-col">
+              <span className="text-sm font-bold text-[#88A0BB]">PrimeMen</span>
+              <span className="text-xs text-[#F2B43B] font-semibold">Health</span>
+            </div>
           </div>
           
           {/* Profile Button - Top Right */}

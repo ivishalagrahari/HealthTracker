@@ -150,9 +150,12 @@ export default function DayDetail() {
         >
           <ChevronLeft className="w-6 h-6 text-[#F2B43B]" />
         </button>
-        <div className="flex-1 min-w-0">
-          <h1 className="text-xl font-bold text-white truncate">PrimeMen • Day {currentDay.dayNumber}</h1>
-          <p className="text-xs text-[#88A0BB]">{currentDay.phase.toUpperCase()}</p>
+        <div className="flex items-center gap-2 flex-1 min-w-0">
+          <div className="text-2xl flex-shrink-0">🍌</div>
+          <div className="flex-1 min-w-0">
+            <h1 className="text-lg font-bold text-white truncate">Day {currentDay.dayNumber}</h1>
+            <p className="text-xs text-[#F2B43B] font-semibold">{currentDay.phase.toUpperCase()}</p>
+          </div>
         </div>
       </div>
 
