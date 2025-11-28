@@ -40,6 +40,11 @@ function Router() {
     return (
       <Switch>
         <Route path="/" component={Landing} />
+        <Route path="/condition" component={ConditionSelection} />
+        <Route path="/questionnaire" component={Questionnaire} />
+        <Route path="/analysis" component={Analysis} />
+        <Route path="/subscription" component={Subscription} />
+        <Route path="/payment" component={Payment} />
         <Route path="/privacy" component={Privacy} />
         <Route component={NotFound} />
       </Switch>

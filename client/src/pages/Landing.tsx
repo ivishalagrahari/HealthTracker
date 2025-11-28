@@ -10,11 +10,7 @@ export default function Landing() {
   const { isAuthenticated } = useAuth();
 
   const handleGetStarted = () => {
-    if (isAuthenticated) {
-      setLocation('/condition');
-    } else {
-      window.location.href = "/api/login";
-    }
+    setLocation('/condition');
   };
 
   return (
