@@ -51,11 +51,44 @@ export function PlanDisplay({ currentDay }: PlanDisplayProps) {
   }, [currentDay]);
 
   if (loading) {
-    return <div className="text-[#B0C4DE]">Loading your personalized plan...</div>;
+    return <div className="text-[#B0C4DE] text-center py-12">🔄 Loading your personalized plan...</div>;
   }
 
   if (!plan) {
-    return <div className="text-[#B0C4DE]">Generate your personalized plan to see your daily routine.</div>;
+    const handleGeneratePlan = async () => {
+      try {
+        await fetch('/api/plan/generate', {
+          method: 'POST',
+          credentials: 'include',
+          headers: { 'Content-Type': 'application/json' }
+        });
+        // Reload page after generation
+        window.location.reload();
+      } catch (error) {
+        console.error("Error generating plan:", error);
+      }
+    };
+
+    return (
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="relative rounded-3xl bg-gradient-to-br from-[#F2B43B]/20 to-[#F2B43B]/5 border border-[#F2B43B]/40 p-8 text-center"
+      >
+        <div className="flex flex-col items-center gap-4">
+          <div className="text-5xl">✨</div>
+          <h3 className="text-2xl font-bold text-white">Ready to Transform Your Health?</h3>
+          <p className="text-[#B0C4DE] mb-6 max-w-md">Your personalized 30-day plan is waiting to be generated based on your assessment answers. Click below to create your customized routine.</p>
+          <button
+            onClick={handleGeneratePlan}
+            className="bg-gradient-to-r from-[#F2B43B] to-[#FFC857] hover:from-[#E5A82A] hover:to-[#FFB741] text-[#0A1A2F] font-bold px-8 py-3 rounded-full transition-all"
+            data-testid="button-generate-plan"
+          >
+            Generate My Personalized Plan
+          </button>
+        </div>
+      </motion.div>
+    );
   }
 
   const dayPlanData = plan.dayPlan as DayPlan[];

@@ -61,6 +61,18 @@ export default function Payment() {
       // Refetch user data to pick up subscription changes
       await queryClient.refetchQueries({ queryKey: ["/api/auth/user"] });
       
+      // Generate personalized plan for new subscriber
+      try {
+        await fetch('/api/plan/generate', {
+          method: 'POST',
+          credentials: 'include',
+          headers: { 'Content-Type': 'application/json' }
+        });
+      } catch (planError) {
+        console.warn("Plan generation initiated:", planError);
+        // Don't fail payment if plan generation has issue, it can be retried
+      }
+      
       // Brief delay to ensure state updates
       await new Promise(resolve => setTimeout(resolve, 300));
       
