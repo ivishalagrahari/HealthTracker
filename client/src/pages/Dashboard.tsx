@@ -42,7 +42,7 @@ export default function Dashboard() {
   }, []);
 
   return (
-    <div className="w-full min-h-screen bg-gradient-to-b from-[#0A1A2F] via-[#0D2847] to-[#0A1A2F] pb-24">
+    <div className="w-full bg-gradient-to-b from-[#0A1A2F] via-[#0D2847] to-[#0A1A2F] pb-24">
       {/* HERO HEADER */}
       <div className="pt-8 px-6 pb-12">
         <h1 className="text-4xl font-bold text-white mb-2">Hello, {userName}</h1>
@@ -63,7 +63,7 @@ export default function Dashboard() {
       <div className="px-6 space-y-6">
         {/* CENTERPIECE - PROGRESS RING */}
         <div className="relative h-56 flex items-center justify-center">
-          <div className="absolute inset-0 flex items-center justify-center">
+          <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
             <div className="absolute w-52 h-52 rounded-full bg-gradient-to-br from-[#F2B43B]/20 to-[#1A66FF]/20 blur-3xl" />
             <svg className="w-52 h-52 transform -rotate-90" viewBox="0 0 200 200">
               <circle cx="100" cy="100" r="90" fill="none" stroke="rgba(26, 102, 255, 0.1)" strokeWidth="3" />
@@ -91,7 +91,7 @@ export default function Dashboard() {
             <h3 className="text-4xl font-bold text-white mb-4">8 min</h3>
             <Button 
               onClick={() => setLocation('/exercises')}
-              className="bg-gradient-to-r from-[#F2B43B] to-[#FFC857] hover:from-[#E5A82A] hover:to-[#FFB741] text-[#0A1A2F] font-bold px-8 py-3 rounded-full"
+              className="bg-gradient-to-r from-[#F2B43B] to-[#FFC857] hover:from-[#E5A82A] hover:to-[#FFB741] text-[#0A1A2F] font-bold px-8 py-3 rounded-full z-20 relative"
             >
               <Play size={18} className="mr-2" />
               Start Today's Plan
@@ -102,7 +102,7 @@ export default function Dashboard() {
         {/* PERFORMANCE SNAPSHOTS */}
         <div className="grid grid-cols-1 gap-4">
           <div className="grid grid-cols-3 gap-3">
-            <div className="group backdrop-blur-xl bg-gradient-to-br from-white/10 to-white/5 border border-white/20 rounded-2xl p-4 hover:border-[#F2B43B]/40 transition-all">
+            <div className="group backdrop-blur-xl bg-gradient-to-br from-white/10 to-white/5 border border-white/20 rounded-2xl p-4 hover:border-[#F2B43B]/40 transition-all cursor-pointer">
               <p className="text-xs text-[#B0C4DE] font-semibold mb-3">Pelvic Floor</p>
               <div className="w-full bg-white/10 rounded-full h-2 mb-3 overflow-hidden">
                 <div className="h-full bg-gradient-to-r from-[#F2B43B] to-[#FFC857] rounded-full" style={{ width: '72%' }} />
@@ -110,7 +110,7 @@ export default function Dashboard() {
               <p className="text-lg font-bold text-white">72%</p>
             </div>
 
-            <div className="group backdrop-blur-xl bg-gradient-to-br from-white/10 to-white/5 border border-white/20 rounded-2xl p-4 hover:border-[#1A66FF]/40 transition-all">
+            <div className="group backdrop-blur-xl bg-gradient-to-br from-white/10 to-white/5 border border-white/20 rounded-2xl p-4 hover:border-[#1A66FF]/40 transition-all cursor-pointer">
               <p className="text-xs text-[#B0C4DE] font-semibold mb-3">Control</p>
               <div className="w-full bg-white/10 rounded-full h-2 mb-3 overflow-hidden">
                 <div className="h-full bg-gradient-to-r from-[#1A66FF] to-[#0E4B91] rounded-full" style={{ width: '58%' }} />
@@ -118,7 +118,7 @@ export default function Dashboard() {
               <p className="text-lg font-bold text-white">58%</p>
             </div>
 
-            <div className="group backdrop-blur-xl bg-gradient-to-br from-white/10 to-white/5 border border-white/20 rounded-2xl p-4 hover:border-green-400/40 transition-all">
+            <div className="group backdrop-blur-xl bg-gradient-to-br from-white/10 to-white/5 border border-white/20 rounded-2xl p-4 hover:border-green-400/40 transition-all cursor-pointer">
               <p className="text-xs text-[#B0C4DE] font-semibold mb-3">Confidence</p>
               <div className="w-full bg-white/10 rounded-full h-2 mb-3 overflow-hidden">
                 <div className="h-full bg-gradient-to-r from-green-400 to-green-500 rounded-full" style={{ width: '85%' }} />
@@ -129,8 +129,8 @@ export default function Dashboard() {
         </div>
 
         {/* TODAY'S EXERCISES */}
-        <div className="group cursor-pointer" onClick={() => setLocation('/exercises')}>
-          <div className="absolute -inset-0.5 bg-gradient-to-r from-[#F2B43B] to-[#FFC857] rounded-2xl blur opacity-40 group-hover:opacity-60 transition" />
+        <div className="relative group cursor-pointer" onClick={() => setLocation('/exercises')}>
+          <div className="absolute -inset-0.5 bg-gradient-to-r from-[#F2B43B] to-[#FFC857] rounded-2xl blur opacity-40 group-hover:opacity-60 transition pointer-events-none" />
           <Card className="relative bg-gradient-to-br from-[#0D2847] to-[#0A1A2F] border border-[#F2B43B]/30 p-6 rounded-2xl">
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-3">
@@ -150,6 +150,10 @@ export default function Dashboard() {
               ].map((exercise, idx) => (
                 <button
                   key={idx}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setLocation('/exercises');
+                  }}
                   className="bg-white/5 hover:bg-[#F2B43B]/10 border border-white/10 hover:border-[#F2B43B]/30 rounded-xl p-3 text-center transition-all group/exercise"
                 >
                   <div className="text-2xl mb-2">{exercise.icon}</div>
@@ -162,8 +166,8 @@ export default function Dashboard() {
         </div>
 
         {/* BREATHING ROUTINE */}
-        <div className="group">
-          <div className="absolute -inset-0.5 bg-gradient-to-r from-[#1A66FF] to-[#0E4B91] rounded-2xl blur opacity-40 group-hover:opacity-60 transition" />
+        <div className="relative group">
+          <div className="absolute -inset-0.5 bg-gradient-to-r from-[#1A66FF] to-[#0E4B91] rounded-2xl blur opacity-40 group-hover:opacity-60 transition pointer-events-none" />
           <Card className="relative bg-gradient-to-br from-[#0D2847] to-[#0A1A2F] border border-[#1A66FF]/30 p-6 rounded-2xl">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-4 flex-1">
@@ -175,7 +179,7 @@ export default function Dashboard() {
                   <p className="text-sm text-[#B0C4DE]">5 minutes • Proven technique</p>
                 </div>
               </div>
-              <Button onClick={() => setLocation('/exercises')} className="bg-[#1A66FF] hover:bg-[#0E4B91] text-white font-bold px-6 py-2 rounded-full">
+              <Button onClick={() => setLocation('/exercises')} className="bg-[#1A66FF] hover:bg-[#0E4B91] text-white font-bold px-6 py-2 rounded-full z-20 relative">
                 Start
               </Button>
             </div>
@@ -184,7 +188,7 @@ export default function Dashboard() {
 
         {/* AI INTELLIGENCE HUB */}
         <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#1A1A2E] to-[#0F0F1E] border border-[#F2B43B]/20 p-6 cursor-pointer" onClick={() => setLocation('/progress')}>
-          <div className="absolute -top-20 -right-20 w-40 h-40 bg-[#F2B43B]/10 rounded-full blur-3xl" />
+          <div className="absolute -top-20 -right-20 w-40 h-40 bg-[#F2B43B]/10 rounded-full blur-3xl pointer-events-none" />
           <div className="relative z-10 flex items-center gap-4">
             <div className="p-3 bg-gradient-to-br from-[#F2B43B] to-[#1A66FF] rounded-xl flex-shrink-0">
               <Brain size={28} className="text-white" />
@@ -193,7 +197,7 @@ export default function Dashboard() {
               <h3 className="text-lg font-bold text-white mb-1">PrimeMen AI Coach</h3>
               <p className="text-sm text-[#B0C4DE]">Analyzing your progress & optimizing your plan</p>
             </div>
-            <Button onClick={() => setLocation('/progress')} className="bg-gradient-to-r from-[#F2B43B] to-[#FFC857] hover:from-[#E5A82A] hover:to-[#FFB741] text-[#0A1A2F] font-bold px-6 py-2 rounded-full flex-shrink-0">
+            <Button onClick={() => setLocation('/progress')} className="bg-gradient-to-r from-[#F2B43B] to-[#FFC857] hover:from-[#E5A82A] hover:to-[#FFB741] text-[#0A1A2F] font-bold px-6 py-2 rounded-full flex-shrink-0 z-20 relative">
               View Report
             </Button>
           </div>
@@ -222,7 +226,7 @@ export default function Dashboard() {
 
         {/* TIP OF THE DAY */}
         <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#1A66FF]/20 to-[#0E4B91]/20 border border-[#1A66FF]/40 p-6 backdrop-blur-xl">
-          <div className="absolute -right-20 -top-20 w-40 h-40 bg-[#1A66FF]/20 rounded-full blur-3xl" />
+          <div className="absolute -right-20 -top-20 w-40 h-40 bg-[#1A66FF]/20 rounded-full blur-3xl pointer-events-none" />
           <div className="relative z-10 flex items-start gap-4">
             <div className="p-2 bg-[#1A66FF]/30 rounded-lg flex-shrink-0">
               <Sparkles size={24} className="text-[#1A66FF]" />
