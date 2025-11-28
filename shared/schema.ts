@@ -113,12 +113,12 @@ export const insertUserSchema = createInsertSchema(users).pick({
   password: true,
 });
 
-export const updateUserProfileSchema = createInsertSchema(users).pick({
-  name: true,
-  condition: true,
-  isSubscribed: true,
-  subscriptionDate: true,
-}).partial();
+export const updateUserProfileSchema = z.object({
+  name: z.string().optional(),
+  condition: z.string().optional(),
+  isSubscribed: z.boolean().optional(),
+  subscriptionDate: z.union([z.date(), z.string().transform(str => new Date(str))]).optional(),
+});
 
 export const insertAssessmentSchema = createInsertSchema(assessments).omit({
   id: true,

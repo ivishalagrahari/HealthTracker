@@ -67,7 +67,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     try {
       const data: any = { isSubscribed: subscribed };
       if (subscribed) {
-        data.subscriptionDate = new Date().toISOString();
+        data.subscriptionDate = new Date();
       }
       await apiRequest('PATCH', '/api/user/profile', data);
     } catch (error: any) {

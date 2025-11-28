@@ -7,6 +7,8 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { ChevronLeft, CreditCard, Lock, Check, Shield, Smartphone } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { queryClient } from '@/lib/queryClient';
+import { useToast } from '@/hooks/use-toast';
 
 type PaymentMethod = 'card' | 'googlepay' | 'phonepe' | 'paypal' | 'upi';
 
@@ -44,15 +46,33 @@ export default function Payment() {
     return v;
   };
 
+  const { toast } = useToast();
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsProcessing(true);
     
-    // Simulate payment processing
-    await new Promise(resolve => setTimeout(resolve, 2000));
-    
-    await updateSubscription(true);
-    setLocation('/dashboard');
+    try {
+      // Simulate payment processing
+      await new Promise(resolve => setTimeout(resolve, 2000));
+      
+      await updateSubscription(true);
+      
+      // Refetch user data to pick up subscription changes
+      await queryClient.refetchQueries({ queryKey: ["/api/auth/user"] });
+      
+      // Brief delay to ensure state updates
+      await new Promise(resolve => setTimeout(resolve, 500));
+      
+      setLocation('/dashboard');
+    } catch (error: any) {
+      toast({
+        title: "Payment Failed",
+        description: error?.message || "Failed to process payment. Please try again.",
+        variant: "destructive",
+      });
+      setIsProcessing(false);
+    }
   };
 
   return (
