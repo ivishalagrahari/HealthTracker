@@ -2,7 +2,6 @@ import { useState, useEffect } from 'react';
 import { Card } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
 import { TrendingUp, Zap, CheckCircle2 } from 'lucide-react';
-import { useAuth } from '@/hooks/useAuth';
 
 interface DayData {
   day: number;
@@ -13,9 +12,16 @@ interface DayData {
 }
 
 export default function Dashboard() {
-  const { user } = useAuth();
   const [currentDay, setCurrentDay] = useState(1);
-  const [weeklyData, setWeeklyData] = useState<DayData[]>([]);
+  const [weeklyData, setWeeklyData] = useState<DayData[]>([
+    {
+      day: 1,
+      mood: 'good',
+      energy: 8,
+      confidence: 7,
+      exercisesCompleted: 1,
+    }
+  ]);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -27,23 +33,17 @@ export default function Dashboard() {
           const data = await dayRes.json();
           const day = data?.currentDay || 1;
           setCurrentDay(day);
-        } else {
-          setCurrentDay(1);
         }
       } catch (error) {
         console.error("Error fetching current day:", error);
-        setCurrentDay(1);
       }
     };
 
-    if (user) {
-      fetchData();
-    } else {
-      setCurrentDay(1);
-    }
-  }, [user]);
+    // Fetch data immediately without waiting for user auth
+    fetchData();
+  }, []);
 
-  // Mock weekly data for visualization
+  // Generate weekly data based on current day
   useEffect(() => {
     const mockData = [];
     for (let i = Math.max(1, currentDay - 6); i <= currentDay; i++) {
@@ -73,13 +73,13 @@ export default function Dashboard() {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="w-full h-full bg-background">
       <div className="sticky top-0 z-10 bg-background/95 backdrop-blur-sm border-b border-border p-6">
         <h1 className="text-2xl font-bold text-white mb-2">Your Progress</h1>
         <p className="text-muted-foreground text-sm">Day {currentDay} of your journey</p>
       </div>
 
-      <div className="p-6 space-y-6">
+      <div className="p-6 space-y-6 pb-24">
         {/* Overall Stats */}
         <div className="grid grid-cols-3 gap-4">
           <Card className="bg-card border-border p-4 text-center">
@@ -103,7 +103,7 @@ export default function Dashboard() {
         <div>
           <h2 className="text-lg font-bold text-white mb-4">This Week's Progress</h2>
           <Card className="bg-card border-border p-6 space-y-4">
-            {weeklyData.length > 0 ? weeklyData.map((day) => (
+            {weeklyData.map((day) => (
               <div key={day.day} className="border-b border-border/50 pb-4 last:border-b-0 last:pb-0">
                 <div className="flex items-center justify-between mb-3">
                   <div className="flex items-center gap-3">
@@ -131,9 +131,7 @@ export default function Dashboard() {
                   </div>
                 </div>
               </div>
-            )) : (
-              <p className="text-muted-foreground text-sm">Loading your progress...</p>
-            )}
+            ))}
           </Card>
         </div>
 

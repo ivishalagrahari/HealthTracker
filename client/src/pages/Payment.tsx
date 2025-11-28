@@ -58,11 +58,20 @@ export default function Payment() {
       
       await updateSubscription(true);
       
-      // Refetch user data to pick up subscription changes
-      await queryClient.refetchQueries({ queryKey: ["/api/auth/user"] });
+      // Clear cache and refetch user data with retry
+      await queryClient.resetQueries({ queryKey: ["/api/auth/user"] });
+      const refetchResult = await queryClient.refetchQueries({ queryKey: ["/api/auth/user"], type: 'active' });
+      
+      if (!refetchResult || refetchResult.length === 0) {
+        // Force a direct fetch to ensure user is authenticated
+        const userRes = await fetch('/api/auth/user', { credentials: 'include' });
+        if (!userRes.ok) {
+          throw new Error('Failed to verify subscription. Please try again.');
+        }
+      }
       
       // Brief delay to ensure state updates
-      await new Promise(resolve => setTimeout(resolve, 500));
+      await new Promise(resolve => setTimeout(resolve, 300));
       
       setLocation('/dashboard');
     } catch (error: any) {
