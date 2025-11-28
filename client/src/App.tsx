@@ -16,6 +16,7 @@ import Subscription from "@/pages/Subscription";
 import Payment from "@/pages/Payment";
 import Dashboard from "@/pages/Dashboard";
 import Exercises from "@/pages/Exercises";
+import MealPlan from "@/pages/MealPlan";
 import Videos from "@/pages/Videos";
 import Articles from "@/pages/Articles";
 import Settings from "@/pages/Settings";
@@ -55,6 +56,12 @@ function Router() {
           <Route path="/exercises">
             <Layout showNav={true}>
               <Exercises />
+            </Layout>
+          </Route>
+
+          <Route path="/meal-plan">
+            <Layout showNav={true}>
+              <MealPlan />
             </Layout>
           </Route>
 

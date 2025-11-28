@@ -32,16 +32,34 @@ export const assessments = pgTable("assessments", {
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
+export const instructors = pgTable("instructors", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  name: text("name").notNull(),
+  title: text("title").notNull(),
+  imageUrl: text("image_url"),
+  bio: text("bio"),
+});
+
 export const exercises = pgTable("exercises", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   title: text("title").notNull(),
-  duration: text("duration").notNull(),
+  duration: integer("duration").notNull(), // in seconds
   type: text("type").notNull(),
   description: text("description").notNull(),
   instructions: text("instructions").notNull(),
   videoUrl: text("video_url"),
   condition: text("condition").notNull(), // 'ED' | 'PE' | 'BOTH'
-  level: integer("level").default(1).notNull(), // 1-5
+  level: integer("level").default(1).notNull(), // 1-5 for backwards compatibility
+});
+
+export const mealPlans = pgTable("meal_plans", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  category: text("category").notNull(), // 'VITAMINS' | 'MINERALS' | 'CALCIUM' | 'PROTEIN'
+  title: text("title").notNull(),
+  description: text("description").notNull(),
+  items: jsonb("items").notNull(), // string[]
+  imageUrl: text("image_url"),
+  condition: text("condition").notNull(), // 'ED' | 'PE' | 'BOTH'
 });
 
 export const userProgress = pgTable("user_progress", {
@@ -78,7 +96,15 @@ export const insertAssessmentSchema = createInsertSchema(assessments).omit({
   createdAt: true,
 });
 
+export const insertInstructorSchema = createInsertSchema(instructors).omit({
+  id: true,
+});
+
 export const insertExerciseSchema = createInsertSchema(exercises).omit({
+  id: true,
+});
+
+export const insertMealPlanSchema = createInsertSchema(mealPlans).omit({
   id: true,
 });
 
@@ -100,8 +126,14 @@ export type UpdateUserProfile = z.infer<typeof updateUserProfileSchema>;
 export type Assessment = typeof assessments.$inferSelect;
 export type InsertAssessment = z.infer<typeof insertAssessmentSchema>;
 
+export type Instructor = typeof instructors.$inferSelect;
+export type InsertInstructor = z.infer<typeof insertInstructorSchema>;
+
 export type Exercise = typeof exercises.$inferSelect;
 export type InsertExercise = z.infer<typeof insertExerciseSchema>;
+
+export type MealPlan = typeof mealPlans.$inferSelect;
+export type InsertMealPlan = z.infer<typeof insertMealPlanSchema>;
 
 export type UserProgress = typeof userProgress.$inferSelect;
 export type InsertUserProgress = z.infer<typeof insertUserProgressSchema>;

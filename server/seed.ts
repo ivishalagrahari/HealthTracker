@@ -5,7 +5,7 @@ const seedExercises = [
   // ED Exercises
   {
     title: "Kegel Holds",
-    duration: "2 min",
+    duration: 120,
     type: "Strength",
     description: "Build pelvic floor strength with controlled holds",
     instructions: "Contract pelvic floor muscles for 5 seconds, then relax for 5 seconds. Repeat 10 times.",
@@ -14,7 +14,7 @@ const seedExercises = [
   },
   {
     title: "Reverse Kegels",
-    duration: "3 min",
+    duration: 180,
     type: "Relaxation",
     description: "Release tension in pelvic muscles",
     instructions: "Gently push down as if trying to urinate. Hold for 3 seconds, relax. Repeat 10 times.",
@@ -23,7 +23,7 @@ const seedExercises = [
   },
   {
     title: "Deep Breathing",
-    duration: "5 min",
+    duration: 300,
     type: "Mindfulness",
     description: "Reduce stress and improve blood flow",
     instructions: "Breathe deeply through nose for 4 counts, hold for 4, exhale for 6. Repeat.",
@@ -32,7 +32,7 @@ const seedExercises = [
   },
   {
     title: "Pelvic Tilts",
-    duration: "4 min",
+    duration: 240,
     type: "Strength",
     description: "Strengthen core and pelvic connection",
     instructions: "Lie on back, tilt pelvis up and down gently. 15 reps.",
@@ -42,7 +42,7 @@ const seedExercises = [
   // PE Exercises
   {
     title: "Start-Stop Training",
-    duration: "10 min",
+    duration: 600,
     type: "Control",
     description: "Build ejaculatory control awareness",
     instructions: "Stimulate until 7/10 arousal, stop completely. Wait 30 seconds. Repeat 3 times.",
@@ -51,7 +51,7 @@ const seedExercises = [
   },
   {
     title: "Squeeze Technique",
-    duration: "8 min",
+    duration: 480,
     type: "Control",
     description: "Delay ejaculation using squeeze method",
     instructions: "When nearing climax, squeeze tip firmly for 5 seconds. Arousal should drop.",
@@ -60,7 +60,7 @@ const seedExercises = [
   },
   {
     title: "Edging Practice",
-    duration: "15 min",
+    duration: 900,
     type: "Control",
     description: "Advanced control training",
     instructions: "Bring yourself to 8/10 arousal, back off. Repeat for duration.",
@@ -69,7 +69,7 @@ const seedExercises = [
   },
   {
     title: "Sensate Focus",
-    duration: "5 min",
+    duration: 300,
     type: "Sensation",
     description: "Reduce performance anxiety",
     instructions: "Focus on sensations without goal. Explore touch mindfully.",
