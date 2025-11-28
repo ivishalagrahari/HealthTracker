@@ -168,9 +168,23 @@ export default function Exercises() {
             </Button>
 
             <Button
-              onClick={() => {
+              onClick={async () => {
                 if (timerSeconds > 0 && !completedExercises.includes(activeExercise.id)) {
                   setCompletedExercises(prev => [...prev, activeExercise.id]);
+                  // Track exercise completion
+                  try {
+                    await fetch('/api/progress', {
+                      method: 'POST',
+                      headers: { 'Content-Type': 'application/json' },
+                      credentials: 'include',
+                      body: JSON.stringify({
+                        exerciseId: activeExercise.id,
+                        completed: true,
+                      })
+                    });
+                  } catch (error) {
+                    console.error("Error tracking exercise:", error);
+                  }
                 }
                 setActiveExercise(null);
                 setTimerSeconds(0);

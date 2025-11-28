@@ -11,37 +11,47 @@ interface TrendData {
 
 export default function Progress() {
   const [currentDay, setCurrentDay] = useState(1);
-  const [trendData] = useState<TrendData[]>([
-    { day: 'Mon', erectControl: 62, ejacControl: 58 },
-    { day: 'Tue', erectControl: 68, ejacControl: 62 },
-    { day: 'Wed', erectControl: 72, ejacControl: 65 },
-    { day: 'Thu', erectControl: 75, ejacControl: 68 },
-    { day: 'Fri', erectControl: 78, ejacControl: 71 },
-    { day: 'Sat', erectControl: 82, ejacControl: 75 },
-    { day: 'Sun', erectControl: 85, ejacControl: 79 },
-  ]);
+  const [trendData, setTrendData] = useState<TrendData[]>([]);
+  const [metrics, setMetrics] = useState({
+    pelvicStrength: 76,
+    erectionQuality: 82,
+    ejaculationControl: 79,
+    confidence: 88,
+    weeklyCompletion: 82,
+    streak: 6,
+  });
 
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const dayRes = await fetch('/api/user/current-day', { credentials: 'include' });
+        const [dayRes, metricsRes] = await Promise.all([
+          fetch('/api/user/current-day', { credentials: 'include' }),
+          fetch('/api/progress/performance-metrics', { credentials: 'include' })
+        ]);
+        
         if (dayRes.ok) {
           const { currentDay } = await dayRes.json();
           setCurrentDay(currentDay);
         }
+        
+        if (metricsRes.ok) {
+          const data = await metricsRes.json();
+          setMetrics(data);
+          setTrendData(data.trendData || trendData);
+        }
       } catch (error) {
-        console.error('Error fetching current day:', error);
+        console.error('Error fetching data:', error);
       }
     };
     fetchData();
   }, []);
 
-  const pelvicStrength = 76;
-  const erectionQuality = 82;
-  const ejaculationControl = 79;
-  const confidence = 88;
-  const weeklyCompletion = 82;
-  const streak = 6;
+  const pelvicStrength = metrics.pelvicStrength;
+  const erectionQuality = metrics.erectionQuality;
+  const ejaculationControl = metrics.ejaculationControl;
+  const confidence = metrics.confidence;
+  const weeklyCompletion = metrics.weeklyCompletion;
+  const streak = metrics.streak;
 
   const circleGauge = (value: number, maxValue: number = 100) => {
     const circumference = 2 * Math.PI * 45;

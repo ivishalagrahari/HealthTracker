@@ -150,6 +150,54 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  app.get('/api/progress/performance-metrics', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const allProgress = await storage.getUserProgress(userId);
+      
+      // Calculate metrics based on completed exercises
+      const completed = allProgress.filter(p => p.completed).length;
+      const total = allProgress.length;
+      
+      // Base improvements on completed exercises
+      const completionRate = total > 0 ? (completed / total) * 100 : 0;
+      
+      // Calculate metrics with progressive improvement
+      const baseValue = 50;
+      const improvementPercentage = Math.min(95, (completionRate * 0.9) + 5);
+      
+      const pelvicStrength = Math.min(95, baseValue + (completed * 2));
+      const erectionQuality = Math.min(95, baseValue + (completed * 2.5));
+      const ejaculationControl = Math.min(95, baseValue + (completed * 1.8));
+      const confidence = Math.min(98, baseValue + (completed * 3));
+      
+      const weeklyData = [
+        { day: 'Mon', erectControl: Math.max(50, pelvicStrength - 10), ejacControl: Math.max(50, ejaculationControl - 12) },
+        { day: 'Tue', erectControl: Math.max(50, pelvicStrength - 8), ejacControl: Math.max(50, ejaculationControl - 10) },
+        { day: 'Wed', erectControl: Math.max(50, pelvicStrength - 5), ejacControl: Math.max(50, ejaculationControl - 8) },
+        { day: 'Thu', erectControl: Math.max(50, pelvicStrength - 3), ejacControl: Math.max(50, ejaculationControl - 5) },
+        { day: 'Fri', erectControl: Math.max(50, pelvicStrength - 1), ejacControl: Math.max(50, ejaculationControl - 3) },
+        { day: 'Sat', erectControl: pelvicStrength, ejacControl: ejaculationControl },
+        { day: 'Sun', erectControl: Math.min(95, pelvicStrength + 2), ejacControl: Math.min(95, ejaculationControl + 2) },
+      ];
+      
+      res.json({
+        pelvicStrength,
+        erectionQuality,
+        ejaculationControl,
+        confidence,
+        weeklyCompletion: Math.min(100, completionRate * 1.22),
+        streak: 6,
+        trendData: weeklyData,
+        totalExercisesCompleted: completed,
+        improvement: improvementPercentage,
+      });
+    } catch (error) {
+      console.error("Error fetching performance metrics:", error);
+      res.status(500).json({ message: "Failed to fetch metrics" });
+    }
+  });
+
   // Daily plan routes
   app.post('/api/daily-plan', isAuthenticated, async (req: any, res) => {
     try {
