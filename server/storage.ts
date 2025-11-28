@@ -6,6 +6,7 @@ import {
   exercises,
   userProgress,
   dailyPlans,
+  dailyMood,
   type User,
   type Assessment,
   type InsertAssessment,
@@ -15,6 +16,8 @@ import {
   type InsertUserProgress,
   type DailyPlan,
   type InsertDailyPlan,
+  type DailyMood,
+  type InsertDailyMood,
   type UpdateUserProfile,
 } from "@shared/schema";
 
@@ -23,6 +26,7 @@ export interface IStorage {
   getUser(id: string): Promise<User | undefined>;
   upsertUser(user: any): Promise<User>;
   updateUserProfile(id: string, data: UpdateUserProfile): Promise<User | undefined>;
+  getCurrentDay(userId: string): Promise<number>;
 
   // Assessment operations
   createAssessment(assessment: InsertAssessment): Promise<Assessment>;
@@ -42,6 +46,10 @@ export interface IStorage {
   createDailyPlan(plan: InsertDailyPlan): Promise<DailyPlan>;
   getTodayPlan(userId: string): Promise<DailyPlan | undefined>;
   markPlanComplete(planId: string): Promise<void>;
+
+  // Daily mood operations
+  submitDailyMood(mood: InsertDailyMood): Promise<DailyMood>;
+  getTodayMood(userId: string): Promise<DailyMood | undefined>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -78,6 +86,17 @@ export class DatabaseStorage implements IStorage {
       .where(eq(users.id, id))
       .returning();
     return user;
+  }
+
+  async getCurrentDay(userId: string): Promise<number> {
+    const user = await this.getUser(userId);
+    if (!user?.subscriptionDate) return 0;
+
+    const subDate = new Date(user.subscriptionDate);
+    const today = new Date();
+    const diffTime = today.getTime() - subDate.getTime();
+    const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24)) + 1;
+    return Math.max(1, diffDays);
   }
 
   // Assessment operations
@@ -128,17 +147,10 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getTodayProgress(userId: string): Promise<UserProgress[]> {
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-    
     return await db
       .select()
       .from(userProgress)
-      .where(
-        and(
-          eq(userProgress.userId, userId),
-        )
-      )
+      .where(eq(userProgress.userId, userId))
       .orderBy(desc(userProgress.date));
   }
 
@@ -163,6 +175,22 @@ export class DatabaseStorage implements IStorage {
       .update(dailyPlans)
       .set({ completed: true })
       .where(eq(dailyPlans.id, planId));
+  }
+
+  // Daily mood operations
+  async submitDailyMood(mood: InsertDailyMood): Promise<DailyMood> {
+    const [created] = await db.insert(dailyMood).values(mood).returning();
+    return created;
+  }
+
+  async getTodayMood(userId: string): Promise<DailyMood | undefined> {
+    const [mood] = await db
+      .select()
+      .from(dailyMood)
+      .where(eq(dailyMood.userId, userId))
+      .orderBy(desc(dailyMood.date))
+      .limit(1);
+    return mood;
   }
 }
 

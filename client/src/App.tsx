@@ -15,6 +15,7 @@ import Analysis from "@/pages/Analysis";
 import Subscription from "@/pages/Subscription";
 import Payment from "@/pages/Payment";
 import Dashboard from "@/pages/Dashboard";
+import Progress from "@/pages/Progress";
 import Exercises from "@/pages/Exercises";
 import MealPlan from "@/pages/MealPlan";
 import Videos from "@/pages/Videos";
@@ -50,6 +51,12 @@ function Router() {
           <Route path="/dashboard">
             <Layout showNav={true}>
               <Dashboard />
+            </Layout>
+          </Route>
+
+          <Route path="/progress">
+            <Layout showNav={true}>
+              <Progress />
             </Layout>
           </Route>
           
@@ -90,19 +97,19 @@ function Router() {
           </Route>
 
           <Route path="/privacy">
-            <Layout showNav={true}>
+            <Layout>
               <Privacy />
             </Layout>
           </Route>
+
+          <Route component={NotFound} />
         </>
       )}
-
-      <Route component={NotFound} />
     </Switch>
   );
 }
 
-function App() {
+export default function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <AppProvider>
@@ -112,5 +119,3 @@ function App() {
     </QueryClientProvider>
   );
 }
-
-export default App;

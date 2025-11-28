@@ -21,6 +21,7 @@ export const users = pgTable("users", {
   name: text("name").notNull().default('User'),
   condition: text("condition"), // 'ED' | 'PE' | null
   isSubscribed: boolean("is_subscribed").default(false).notNull(),
+  subscriptionDate: timestamp("subscription_date"), // Day 1 starts from this date
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
@@ -76,7 +77,34 @@ export const dailyPlans = pgTable("daily_plans", {
   userId: varchar("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
   date: timestamp("date").defaultNow().notNull(),
   exerciseIds: jsonb("exercise_ids").notNull(), // string[]
+  mealIds: jsonb("meal_ids").notNull(), // string[] - meal categories
   completed: boolean("completed").default(false).notNull(),
+});
+
+// Daily mood/questionnaire responses
+export const dailyMood = pgTable("daily_mood", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  date: timestamp("date").defaultNow().notNull(),
+  mood: text("mood").notNull(), // 'excellent' | 'good' | 'fair' | 'poor'
+  energy: integer("energy").notNull(), // 1-10
+  confidence: integer("confidence").notNull(), // 1-10
+  notes: text("notes"),
+  answered: boolean("answered").default(false).notNull(),
+});
+
+// Weekly progress summary
+export const weeklyProgress = pgTable("weekly_progress", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  weekStart: timestamp("week_start").notNull(),
+  weekEnd: timestamp("week_end").notNull(),
+  exercisesCompleted: integer("exercises_completed").default(0).notNull(),
+  moodsLogged: integer("moods_logged").default(0).notNull(),
+  avgMood: text("avg_mood"),
+  avgEnergy: integer("avg_energy"),
+  avgConfidence: integer("avg_confidence"),
+  improvement: text("improvement"), // 'high' | 'moderate' | 'low'
 });
 
 // Insert Schemas
@@ -89,6 +117,7 @@ export const updateUserProfileSchema = createInsertSchema(users).pick({
   name: true,
   condition: true,
   isSubscribed: true,
+  subscriptionDate: true,
 }).partial();
 
 export const insertAssessmentSchema = createInsertSchema(assessments).omit({
@@ -118,6 +147,15 @@ export const insertDailyPlanSchema = createInsertSchema(dailyPlans).omit({
   date: true,
 });
 
+export const insertDailyMoodSchema = createInsertSchema(dailyMood).omit({
+  id: true,
+  date: true,
+});
+
+export const insertWeeklyProgressSchema = createInsertSchema(weeklyProgress).omit({
+  id: true,
+});
+
 // Select Types
 export type User = typeof users.$inferSelect;
 export type InsertUser = z.infer<typeof insertUserSchema>;
@@ -140,3 +178,9 @@ export type InsertUserProgress = z.infer<typeof insertUserProgressSchema>;
 
 export type DailyPlan = typeof dailyPlans.$inferSelect;
 export type InsertDailyPlan = z.infer<typeof insertDailyPlanSchema>;
+
+export type DailyMood = typeof dailyMood.$inferSelect;
+export type InsertDailyMood = z.infer<typeof insertDailyMoodSchema>;
+
+export type WeeklyProgress = typeof weeklyProgress.$inferSelect;
+export type InsertWeeklyProgress = z.infer<typeof insertWeeklyProgressSchema>;

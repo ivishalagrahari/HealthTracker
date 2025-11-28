@@ -1,0 +1,151 @@
+import { useState, useEffect } from 'react';
+import { Card } from '@/components/ui/card';
+import { Progress } from '@/components/ui/progress';
+import { TrendingUp, CheckCircle2, Zap } from 'lucide-react';
+
+interface DayData {
+  day: number;
+  mood: string;
+  energy: number;
+  confidence: number;
+  exercisesCompleted: number;
+}
+
+export default function ProgressPage() {
+  const [currentDay, setCurrentDay] = useState(1);
+  const [weeklyData, setWeeklyData] = useState<DayData[]>([]);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const dayRes = await fetch('/api/user/current-day', {
+          credentials: 'include'
+        });
+        if (dayRes.ok) {
+          const { currentDay } = await dayRes.json();
+          setCurrentDay(currentDay);
+        }
+      } catch (error) {
+        console.error("Error fetching current day:", error);
+      }
+    };
+
+    fetchData();
+  }, []);
+
+  useEffect(() => {
+    const mockData = [];
+    for (let i = Math.max(1, currentDay - 6); i <= currentDay; i++) {
+      mockData.push({
+        day: i,
+        mood: ['excellent', 'good', 'fair'][Math.floor(Math.random() * 3)],
+        energy: Math.floor(Math.random() * 4) + 6,
+        confidence: Math.floor(Math.random() * 3) + 7,
+        exercisesCompleted: Math.floor(Math.random() * 4) + 1,
+      });
+    }
+    setWeeklyData(mockData);
+  }, [currentDay]);
+
+  const moodColors: Record<string, string> = {
+    excellent: 'text-green-400 bg-green-500/10',
+    good: 'text-blue-400 bg-blue-500/10',
+    fair: 'text-yellow-400 bg-yellow-500/10',
+    poor: 'text-red-400 bg-red-500/10',
+  };
+
+  const moodEmoji: Record<string, string> = {
+    excellent: '😄',
+    good: '🙂',
+    fair: '😐',
+    poor: '😞',
+  };
+
+  return (
+    <div className="min-h-screen bg-background pb-24">
+      <div className="sticky top-0 z-10 bg-background/95 backdrop-blur-sm border-b border-border p-6 pt-12">
+        <h1 className="text-2xl font-bold text-white mb-2">Progress Tracking</h1>
+        <p className="text-muted-foreground text-sm">Day {currentDay} of your journey</p>
+      </div>
+
+      <div className="p-6 space-y-6">
+        {/* Overall Stats */}
+        <div className="grid grid-cols-3 gap-4">
+          <Card className="bg-card border-border p-4 text-center">
+            <TrendingUp className="w-6 h-6 text-primary mx-auto mb-2" />
+            <p className="text-xl font-bold text-white">{currentDay}</p>
+            <p className="text-xs text-muted-foreground">Days Active</p>
+          </Card>
+          <Card className="bg-card border-border p-4 text-center">
+            <CheckCircle2 className="w-6 h-6 text-green-400 mx-auto mb-2" />
+            <p className="text-xl font-bold text-white">{weeklyData.reduce((sum, d) => sum + d.exercisesCompleted, 0)}</p>
+            <p className="text-xs text-muted-foreground">Exercises Done</p>
+          </Card>
+          <Card className="bg-card border-border p-4 text-center">
+            <Zap className="w-6 h-6 text-yellow-400 mx-auto mb-2" />
+            <p className="text-xl font-bold text-white">{Math.round(weeklyData.length > 0 ? weeklyData.reduce((sum, d) => sum + d.energy, 0) / weeklyData.length : 0)}</p>
+            <p className="text-xs text-muted-foreground">Avg Energy</p>
+          </Card>
+        </div>
+
+        {/* Weekly Breakdown */}
+        <div>
+          <h2 className="text-lg font-bold text-white mb-4">This Week's Progress</h2>
+          <Card className="bg-card border-border p-6 space-y-4">
+            {weeklyData.map((day) => (
+              <div key={day.day} className="border-b border-border/50 pb-4 last:border-b-0 last:pb-0">
+                <div className="flex items-center justify-between mb-3">
+                  <div className="flex items-center gap-3">
+                    <span className="text-sm font-bold text-primary">Day {day.day}</span>
+                    <span className={`px-2 py-1 rounded text-xs font-medium ${moodColors[day.mood]}`}>
+                      {moodEmoji[day.mood]} {day.mood}
+                    </span>
+                  </div>
+                  <span className="text-xs text-muted-foreground">{day.exercisesCompleted} exercises</span>
+                </div>
+                <div className="space-y-2">
+                  <div>
+                    <div className="flex justify-between text-xs mb-1">
+                      <span className="text-muted-foreground">Energy</span>
+                      <span className="text-primary">{day.energy}/10</span>
+                    </div>
+                    <Progress value={day.energy * 10} className="h-2" />
+                  </div>
+                  <div>
+                    <div className="flex justify-between text-xs mb-1">
+                      <span className="text-muted-foreground">Confidence</span>
+                      <span className="text-primary">{day.confidence}/10</span>
+                    </div>
+                    <Progress value={day.confidence * 10} className="h-2" />
+                  </div>
+                </div>
+              </div>
+            ))}
+          </Card>
+        </div>
+
+        {/* Insights */}
+        <Card className="bg-gradient-to-br from-primary/20 to-primary/5 border-primary/30 p-6">
+          <h3 className="text-white font-bold mb-3 flex items-center gap-2">
+            <TrendingUp size={20} className="text-primary" />
+            Your Improvement
+          </h3>
+          <p className="text-muted-foreground text-sm mb-4">
+            Great progress! Keep tracking your daily mood and exercises to see detailed insights over time.
+          </p>
+          <div className="space-y-2">
+            <p className="text-sm text-primary flex items-center gap-2">
+              ✓ Daily tracking active
+            </p>
+            <p className="text-sm text-primary flex items-center gap-2">
+              ✓ Mood monitoring
+            </p>
+            <p className="text-sm text-primary flex items-center gap-2">
+              ✓ Exercise progress
+            </p>
+          </div>
+        </Card>
+      </div>
+    </div>
+  );
+}

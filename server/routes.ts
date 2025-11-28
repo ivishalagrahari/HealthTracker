@@ -2,7 +2,7 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { setupAuth, isAuthenticated } from "./replitAuth";
-import { insertAssessmentSchema, insertUserProgressSchema, insertDailyPlanSchema, updateUserProfileSchema } from "@shared/schema";
+import { insertAssessmentSchema, insertUserProgressSchema, insertDailyPlanSchema, insertDailyMoodSchema, updateUserProfileSchema } from "@shared/schema";
 import { fromError } from "zod-validation-error";
 
 export async function registerRoutes(app: Express): Promise<Server> {
@@ -38,6 +38,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error updating profile:", error);
       res.status(500).json({ message: "Failed to update profile" });
+    }
+  });
+
+  // Day tracking
+  app.get('/api/user/current-day', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const currentDay = await storage.getCurrentDay(userId);
+      res.json({ currentDay });
+    } catch (error) {
+      console.error("Error fetching current day:", error);
+      res.status(500).json({ message: "Failed to fetch current day" });
     }
   });
 
@@ -180,6 +192,41 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error completing plan:", error);
       res.status(500).json({ message: "Failed to complete plan" });
+    }
+  });
+
+  // Daily mood/questionnaire routes
+  app.post('/api/daily-mood', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const validation = insertDailyMoodSchema.safeParse({
+        ...req.body,
+        userId,
+        answered: true,
+      });
+
+      if (!validation.success) {
+        return res.status(400).json({ 
+          message: fromError(validation.error).toString() 
+        });
+      }
+
+      const mood = await storage.submitDailyMood(validation.data);
+      res.json(mood);
+    } catch (error) {
+      console.error("Error submitting daily mood:", error);
+      res.status(500).json({ message: "Failed to submit mood" });
+    }
+  });
+
+  app.get('/api/daily-mood/today', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const mood = await storage.getTodayMood(userId);
+      res.json(mood || null);
+    } catch (error) {
+      console.error("Error fetching today's mood:", error);
+      res.status(500).json({ message: "Failed to fetch mood" });
     }
   });
 
