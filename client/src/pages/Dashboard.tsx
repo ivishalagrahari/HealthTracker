@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Card } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
-import { TrendingUp, Calendar, Zap, CheckCircle2, Heart } from 'lucide-react';
+import { TrendingUp, Zap, CheckCircle2 } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
 
 interface DayData {
@@ -63,7 +63,7 @@ export default function Dashboard() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-background flex items-center justify-center">
+      <div className="flex items-center justify-center py-20">
         <div className="w-12 h-12 border-4 border-primary border-t-transparent rounded-full animate-spin" />
       </div>
     );
