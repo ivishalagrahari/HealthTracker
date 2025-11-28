@@ -1,0 +1,309 @@
+You are a senior mobile app architect, sex-health domain expert, UX/UI designer, and full-stack product builder.
+
+Create a full, complete, production-ready app plan, UI, screens, flow, components, database, APIs, image prompts, video prompts, and exercise logic for an app named:
+
+***PrimeMen Health***
+
+This app helps men with Erectile Dysfunction (ED) and Premature Ejaculation (PE).
+
+------------------------------------------------------------
+SECTION 1 — APP PURPOSE & BRANDING
+------------------------------------------------------------
+
+App Name: PrimeMen Health  
+Tagline: “Your Personalized Male Performance Booster”  
+
+Primary Goals:
+- Help men improve ED or PE using guided exercises, routines, lifestyle tracking, and personalized plans.
+- Offer a private, stigma-free digital therapy environment.
+- Use 12-question personalized assessment to generate a custom plan.
+- Provide daily exercises, video tutorials, reports, articles, and lifestyle recommendations.
+
+Brand Style:
+- Masculine, premium, medical-clean, modern.
+- Colors:
+  - Dark Navy #0A1A2F  
+  - Royal Blue #0E4B91  
+  - Gold Accent #F2B43B  
+  - White #FFFFFF
+- UI Keywords: Premium, clean, futuristic, trustworthy.
+
+------------------------------------------------------------
+SECTION 2 — FULL APP FLOW
+------------------------------------------------------------
+
+### SCREEN 1 — WELCOME SCREEN
+Elements:
+- Big logo of PrimeMen Health
+- Title: “PrimeMen Health”
+- Subtitle: “Your Personalized Male Performance Booster”
+- Continue button.
+
+Create image prompts for generating this welcome page UI.
+
+------------------------------------------------------------
+
+### SCREEN 2 — CONDITION SELECTION
+Title: “What do you want to improve?”
+Two large selectable cards:
+
+1. Erectile Dysfunction (ED)
+2. Premature Ejaculation (PE)
+
+User chooses one → moves to questionnaire.
+
+Create UI description + image prompt for both cards.
+
+------------------------------------------------------------
+
+### SCREEN 3 — QUESTIONNAIRE (12 QUESTIONS)
+Conditions:
+- If user selects ED → show 12 ED-based questions.
+- If user selects PE → show 12 PE-based questions.
+
+Questions shown in 3 screens:
+- Page 1 → Questions 1 to 4  
+- Page 2 → Questions 5 to 8  
+- Page 3 → Questions 9 to 12  
+
+Include:
+- Multiple choice
+- Slider-type answers
+- Simple language
+
+### ED Questions (12)
+Include questions about:
+- erection hardness
+- morning erections
+- stress levels
+- porn habits
+- masturbation frequency
+- relationship health
+- sexual confidence
+- lifestyle habits
+- sleep patterns
+- physical activity
+- smoking/alcohol
+- health conditions
+
+### PE Questions (12)
+Include questions about:
+- ejaculation timing
+- control ability
+- penis sensitivity
+- sexual anxiety
+- relationship pressure
+- arousal speed
+- masturbation style
+- start–stop control
+- pelvic floor awareness
+- stress levels
+- lifestyle habits
+- frequency of PE episodes
+
+Create UI layout + prompts to generate screens.
+
+------------------------------------------------------------
+
+### SCREEN 4 — ANALYSIS SCREEN
+Text:
+“We are analyzing your answers and creating the best personalized exercise plan for you...”
+
+Include:
+- Animated loading ring
+- AI analysis style
+- Premium UX
+
+------------------------------------------------------------
+
+### SCREEN 5 — SUBSCRIPTION SCREEN
+Show subscription block:
+
+**PrimeMen Health Plan**  
+Price: **₹99 per month**
+
+Includes:
+- Custom personalized exercise program
+- Daily upgraded exercises
+- Video tutorials
+- Progress reports
+- Articles
+- Tracking dashboard
+- Unlimited updates
+- Private mode
+
+CTA button: **Subscribe & Continue**
+
+If user subscribes → unlock dashboard.
+
+------------------------------------------------------------
+
+### SCREEN 6 — MAIN DASHBOARD
+Dashboard sections:
+1. **Daily Exercises**
+2. **Video Tutorials**
+3. **Articles**
+4. **Improvement Reports**
+5. **Daily Progress Tracker**
+6. **Pelvic Floor Strength Level**
+7. **Reminders**
+8. **Settings Page**
+
+Add UX layout description + UI prompts.
+
+------------------------------------------------------------
+
+### SCREEN 7 — DAILY EXERCISES PAGE
+Daily exercises must update every day.
+
+Exercises include:
+- Kegel Levels 1 to 5
+- Reverse Kegels
+- Breathing routines
+- Sensate awareness tasks
+- ED strengthening routines
+- PE control techniques (Start–Stop, Squeeze, Edging)
+- Mind-relaxation exercises
+- Stretching + yoga (optional)
+
+Include:
+- Timer
+- Step-by-step instructions
+- Video thumbnails
+
+------------------------------------------------------------
+
+### SCREEN 8 — VIDEO EXERCISE PAGE
+Provide:
+- Video list
+- Exercise tutorials
+- Pelvic floor level workouts
+- Breathing exercises
+- App-exclusive guided routines
+
+------------------------------------------------------------
+
+### SCREEN 9 — PROGRESS REPORT PAGE
+Include:
+- Weekly growth chart
+- Performance improvement percentages
+- Streak tracker
+- Journal notes
+
+------------------------------------------------------------
+
+### SCREEN 10 — ARTICLE PAGE
+Categories:
+- ED recovery
+- PE control
+- Sexual confidence
+- Lifestyle improvements
+- Nutrition & food lists
+- Mind relaxation
+
+------------------------------------------------------------
+
+### SCREEN 11 — SETTINGS PAGE
+Include:
+- Profile
+- Subscription status
+- Notifications
+- Language
+- Privacy mode
+- Support
+
+------------------------------------------------------------
+SECTION 3 — PERSONALIZED PLAN ENGINE
+------------------------------------------------------------
+
+After answering 12 questions → generate a personalized plan:
+
+Plan must include:
+- Daily custom exercises
+- Weekly goals
+- Difficulty levels
+- Recommended videos
+- Recommended articles
+- Activity reminders
+- Improvement timeline
+
+Algorithm must use:
+- Condition type (ED or PE)
+- Stress level
+- Control ability
+- Lifestyle factors
+- Sensitivity/hardness level
+- Relationship emotional factors
+- History of episodes
+
+------------------------------------------------------------
+SECTION 4 — AI IMAGE PROMPTS (GENERATE UI)
+------------------------------------------------------------
+
+Create image prompts for:
+1. Welcome screen  
+2. Condition selection screen  
+3. Questionnaire screens  
+4. Analysis screen  
+5. Subscription screen  
+6. Dashboard  
+7. Exercise thumbnails  
+8. Video thumbnail styles  
+9. Article cover images  
+10. App logo  
+11. App icon (blue + gold)  
+
+Style:
+- Premium masculine health app UI
+- 3D soft shadows
+- Smooth gradients
+- Navy + gold theme
+
+------------------------------------------------------------
+SECTION 5 — AI VIDEO PROMPTS
+------------------------------------------------------------
+
+Generate:
+1. Daily Kegel exercise videos  
+2. Breathing exercise videos  
+3. Pelvic floor strengthening videos  
+4. Relaxation routines  
+5. PE control training videos  
+6. Motivational progress videos  
+
+Include:
+- Realistic male model (no explicit content)
+- Medical/fitness style animation
+
+------------------------------------------------------------
+SECTION 6 — TECHNOLOGY STACK
+------------------------------------------------------------
+
+Recommend full stack:
+- React Native or Flutter
+- Node.js or Firebase backend
+- Firestore or Supabase database
+- Razorpay or Paytm for subscription
+- JWT authentication
+- Secure user data handling
+
+------------------------------------------------------------
+SECTION 7 — DELIVERABLES REQUIRED FROM AI
+------------------------------------------------------------
+
+You must output:
+- Full screen-by-screen UI
+- Wireframes
+- Component list
+- Database structure
+- APIs needed
+- Logic flow charts
+- Detailed ED + PE question sets
+- Complete personalized plan logic
+- Exercise library
+- Video + image prompts
+- Subscription logic
+- Dashboard structure
+- Color theme + typography
+- App icon ideas
+- Launch strategy
