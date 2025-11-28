@@ -19,6 +19,9 @@ export const users = pgTable("users", {
   username: text("username").notNull().unique(),
   password: text("password").notNull(),
   name: text("name").notNull().default('User'),
+  email: text("email"),
+  bio: text("bio"),
+  profilePhoto: text("profile_photo"), // base64 or URL
   condition: text("condition"), // 'ED' | 'PE' | null
   isSubscribed: boolean("is_subscribed").default(false).notNull(),
   subscriptionDate: timestamp("subscription_date"), // Day 1 starts from this date

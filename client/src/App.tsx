@@ -24,6 +24,7 @@ import Videos from "@/pages/Videos";
 import Meditation from "@/pages/Meditation";
 import Articles from "@/pages/Articles";
 import Settings from "@/pages/Settings";
+import Profile from "@/pages/Profile";
 import HelpCenter from "@/pages/HelpCenter";
 import Privacy from "@/pages/Privacy";
 
@@ -119,6 +120,12 @@ function Router() {
       <Route path="/settings" component={() => (
         <Layout showNav={true}>
           <Settings />
+        </Layout>
+      )} />
+
+      <Route path="/profile" component={() => (
+        <Layout showNav={false}>
+          <Profile />
         </Layout>
       )} />
 

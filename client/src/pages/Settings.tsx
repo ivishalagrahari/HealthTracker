@@ -1,12 +1,15 @@
 import { useAuth } from '@/hooks/useAuth';
 import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
-import { Bell, Shield, LogOut, HelpCircle, ChevronRight, User } from 'lucide-react';
-import { Link } from 'wouter';
+import { Bell, Shield, LogOut, HelpCircle, ChevronRight, User, Edit } from 'lucide-react';
+import { Link, useLocation } from 'wouter';
 
 export default function Settings() {
   const { user } = useAuth();
+  const [, setLocation] = useLocation();
   const userName = (user as any)?.name || 'User';
+  const userBio = (user as any)?.bio || '';
+  const userPhoto = (user as any)?.profilePhoto || '';
   const isSubscribed = (user as any)?.isSubscribed || false;
 
   const handleLogout = () => {
@@ -17,18 +20,29 @@ export default function Settings() {
     <div className="min-h-screen bg-background pb-24 pt-6 px-6">
       <h1 className="text-2xl font-bold text-white mb-6">Settings</h1>
 
-      <div className="bg-card border border-border rounded-2xl p-4 flex items-center gap-4 mb-8">
-        <div className="w-16 h-16 rounded-full bg-gradient-to-br from-primary to-yellow-500 flex items-center justify-center text-primary-foreground text-xl font-bold shadow-lg">
-          {userName.charAt(0)}
+      <button
+        onClick={() => setLocation('/profile')}
+        className="w-full bg-gradient-to-br from-[#1A66FF]/20 to-[#0E4B91]/10 border border-[#1A66FF]/30 rounded-3xl p-4 flex items-center gap-4 mb-8 hover:border-[#1A66FF]/60 transition-all group"
+        data-testid="button-edit-profile"
+      >
+        <div className="w-16 h-16 rounded-full flex items-center justify-center text-xl font-bold shadow-lg flex-shrink-0 overflow-hidden bg-gradient-to-br from-[#F2B43B] to-[#1A66FF]">
+          {userPhoto ? (
+            <img src={userPhoto} alt={userName} className="w-full h-full object-cover" />
+          ) : (
+            <span className="text-white">{userName.charAt(0)}</span>
+          )}
         </div>
-        <div className="flex-1">
+        <div className="flex-1 text-left">
           <h2 className="text-lg font-bold text-white">{userName}</h2>
-          <p className={`text-xs font-medium ${isSubscribed ? 'text-primary' : 'text-muted-foreground'}`}>
+          <p className={`text-xs font-medium ${isSubscribed ? 'text-[#F2B43B]' : 'text-muted-foreground'}`}>
             {isSubscribed ? 'Premium Member' : 'Free Plan'}
           </p>
+          {userBio && <p className="text-xs text-[#88A0BB] mt-1">{userBio}</p>}
         </div>
-        <ChevronRight className="text-muted-foreground" />
-      </div>
+        <div className="group-hover:bg-[#1A66FF]/20 p-2 rounded-lg transition-colors">
+          <Edit className="text-[#1A66FF] group-hover:text-[#F2B43B]" size={20} />
+        </div>
+      </button>
 
       <div className="space-y-6">
         <SettingsGroup title="Preferences">
