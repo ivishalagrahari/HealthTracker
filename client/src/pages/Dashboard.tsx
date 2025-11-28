@@ -12,28 +12,39 @@ interface DayData {
   exercisesCompleted: number;
 }
 
-export default function ProgressPage() {
+export default function Dashboard() {
   const { user } = useAuth();
   const [currentDay, setCurrentDay] = useState(1);
   const [weeklyData, setWeeklyData] = useState<DayData[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     const fetchData = async () => {
       try {
+        setIsLoading(true);
         const dayRes = await fetch('/api/user/current-day', {
           credentials: 'include'
         });
         if (dayRes.ok) {
-          const { currentDay } = await dayRes.json();
-          setCurrentDay(currentDay);
+          const data = await dayRes.json();
+          const day = data?.currentDay || 1;
+          setCurrentDay(day);
+        } else {
+          // If fetch fails, use default day 1
+          setCurrentDay(1);
         }
       } catch (error) {
         console.error("Error fetching current day:", error);
+        setCurrentDay(1);
+      } finally {
+        setIsLoading(false);
       }
     };
 
-    fetchData();
-  }, []);
+    if (user) {
+      fetchData();
+    }
+  }, [user]);
 
   // Mock weekly data for visualization
   useEffect(() => {
@@ -50,6 +61,14 @@ export default function ProgressPage() {
     setWeeklyData(mockData);
   }, [currentDay]);
 
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="w-12 h-12 border-4 border-primary border-t-transparent rounded-full animate-spin" />
+      </div>
+    );
+  }
+
   const moodColors: Record<string, string> = {
     excellent: 'text-green-400 bg-green-500/10',
     good: 'text-blue-400 bg-blue-500/10',
@@ -65,7 +84,7 @@ export default function ProgressPage() {
   };
 
   return (
-    <div className="min-h-screen bg-background pb-24">
+    <div className="w-full bg-background pb-24">
       <div className="sticky top-0 z-10 bg-background/95 backdrop-blur-sm border-b border-border p-6 pt-12">
         <h1 className="text-2xl font-bold text-white mb-2">Progress Tracking</h1>
         <p className="text-muted-foreground text-sm">Day {currentDay} of your journey</p>

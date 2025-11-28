@@ -16,8 +16,8 @@ export function Layout({ children, showNav = true, className = "" }: LayoutProps
   const shouldShowNav = showNav && !isOnboarding;
 
   return (
-    <div className={`min-h-screen bg-background text-foreground font-sans flex flex-col overflow-hidden relative ${className}`}>
-      <div className="flex-1 overflow-y-auto no-scrollbar">
+    <div className={`h-screen bg-background text-foreground font-sans flex flex-col overflow-hidden relative ${className}`}>
+      <div className="flex-1 overflow-y-auto no-scrollbar w-full">
         {children}
       </div>
       {shouldShowNav && <BottomNav />}
