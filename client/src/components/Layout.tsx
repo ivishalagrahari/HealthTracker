@@ -17,7 +17,7 @@ export function Layout({ children, showNav = true, className = "" }: LayoutProps
 
   return (
     <div className={`min-h-screen bg-background text-foreground font-sans flex flex-col overflow-hidden relative ${className}`}>
-      <div className="flex-1 overflow-y-auto pb-20 no-scrollbar">
+      <div className="flex-1 overflow-y-auto no-scrollbar">
         {children}
       </div>
       {shouldShowNav && <BottomNav />}
