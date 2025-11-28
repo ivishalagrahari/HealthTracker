@@ -1,27 +1,12 @@
 import { useState, useEffect } from 'react';
+import { motion } from 'framer-motion';
+import { Activity, Brain, TrendingUp, Zap, Play, BookOpen, BarChart3, Clock, ChevronRight, Sparkles, Wind } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
-import { Progress } from '@/components/ui/progress';
-import { TrendingUp, Zap, CheckCircle2 } from 'lucide-react';
-
-interface DayData {
-  day: number;
-  mood: string;
-  energy: number;
-  confidence: number;
-  exercisesCompleted: number;
-}
 
 export default function Dashboard() {
   const [currentDay, setCurrentDay] = useState(1);
-  const [weeklyData, setWeeklyData] = useState<DayData[]>([
-    {
-      day: 1,
-      mood: 'good',
-      energy: 8,
-      confidence: 7,
-      exercisesCompleted: 1,
-    }
-  ]);
+  const [dailyScore, setDailyScore] = useState(78);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -31,132 +16,332 @@ export default function Dashboard() {
         });
         if (dayRes.ok) {
           const data = await dayRes.json();
-          const day = data?.currentDay || 1;
-          setCurrentDay(day);
+          setCurrentDay(data?.currentDay || 1);
         }
       } catch (error) {
         console.error("Error fetching current day:", error);
       }
     };
 
-    // Fetch data immediately without waiting for user auth
     fetchData();
   }, []);
 
-  // Generate weekly data based on current day
-  useEffect(() => {
-    const mockData = [];
-    for (let i = Math.max(1, currentDay - 6); i <= currentDay; i++) {
-      mockData.push({
-        day: i,
-        mood: ['excellent', 'good', 'fair'][Math.floor(Math.random() * 3)],
-        energy: Math.floor(Math.random() * 4) + 6,
-        confidence: Math.floor(Math.random() * 3) + 7,
-        exercisesCompleted: Math.floor(Math.random() * 4) + 1,
-      });
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: { staggerChildren: 0.1, delayChildren: 0.2 }
     }
-    setWeeklyData(mockData);
-  }, [currentDay]);
-
-  const moodColors: Record<string, string> = {
-    excellent: 'text-green-400 bg-green-500/10',
-    good: 'text-blue-400 bg-blue-500/10',
-    fair: 'text-yellow-400 bg-yellow-500/10',
-    poor: 'text-red-400 bg-red-500/10',
   };
 
-  const moodEmoji: Record<string, string> = {
-    excellent: '😄',
-    good: '🙂',
-    fair: '😐',
-    poor: '😞',
+  const itemVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.5 } }
   };
 
   return (
-    <div className="w-full h-full bg-background">
-      <div className="sticky top-0 z-10 bg-background/95 backdrop-blur-sm border-b border-border p-6">
-        <h1 className="text-2xl font-bold text-white mb-2">Your Progress</h1>
-        <p className="text-muted-foreground text-sm">Day {currentDay} of your journey</p>
-      </div>
-
-      <div className="p-6 space-y-6 pb-24">
-        {/* Overall Stats */}
-        <div className="grid grid-cols-3 gap-4">
-          <Card className="bg-card border-border p-4 text-center">
-            <TrendingUp className="w-6 h-6 text-primary mx-auto mb-2" />
-            <p className="text-xl font-bold text-white">{currentDay}</p>
-            <p className="text-xs text-muted-foreground">Days Active</p>
-          </Card>
-          <Card className="bg-card border-border p-4 text-center">
-            <CheckCircle2 className="w-6 h-6 text-green-400 mx-auto mb-2" />
-            <p className="text-xl font-bold text-white">{weeklyData.reduce((sum, d) => sum + d.exercisesCompleted, 0)}</p>
-            <p className="text-xs text-muted-foreground">Exercises Done</p>
-          </Card>
-          <Card className="bg-card border-border p-4 text-center">
-            <Zap className="w-6 h-6 text-yellow-400 mx-auto mb-2" />
-            <p className="text-xl font-bold text-white">{weeklyData.length > 0 ? Math.round(weeklyData.reduce((sum, d) => sum + d.energy, 0) / weeklyData.length) : 0}</p>
-            <p className="text-xs text-muted-foreground">Avg Energy</p>
-          </Card>
+    <motion.div
+      className="w-full min-h-screen bg-gradient-to-b from-[#0A1A2F] via-[#0D2847] to-[#0A1A2F] pb-24"
+      variants={containerVariants}
+      initial="hidden"
+      animate="visible"
+    >
+      {/* HERO HEADER */}
+      <motion.div variants={itemVariants} className="relative overflow-hidden pt-8 px-6 pb-12">
+        <div className="absolute inset-0 opacity-10">
+          <svg className="w-full h-full" viewBox="0 0 1000 200" preserveAspectRatio="none">
+            <defs>
+              <pattern id="mesh" x="0" y="0" width="100" height="100" patternUnits="userSpaceOnUse">
+                <path d="M0,0 L100,0 L100,100 L0,100 Z" fill="none" stroke="#F2B43B" strokeWidth="0.5" opacity="0.3"/>
+              </pattern>
+            </defs>
+            <rect width="1000" height="200" fill="url(#mesh)" />
+          </svg>
         </div>
 
-        {/* Weekly Breakdown */}
-        <div>
-          <h2 className="text-lg font-bold text-white mb-4">This Week's Progress</h2>
-          <Card className="bg-card border-border p-6 space-y-4">
-            {weeklyData.map((day) => (
-              <div key={day.day} className="border-b border-border/50 pb-4 last:border-b-0 last:pb-0">
-                <div className="flex items-center justify-between mb-3">
-                  <div className="flex items-center gap-3">
-                    <span className="text-sm font-bold text-primary">Day {day.day}</span>
-                    <span className={`px-2 py-1 rounded text-xs font-medium ${moodColors[day.mood]}`}>
-                      {moodEmoji[day.mood]} {day.mood}
-                    </span>
-                  </div>
-                  <span className="text-xs text-muted-foreground">{day.exercisesCompleted} exercises</span>
+        <div className="relative z-10">
+          <motion.h1
+            className="text-4xl font-bold text-white mb-2"
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6 }}
+          >
+            Hello, Champion
+          </motion.h1>
+          <motion.p
+            className="text-lg text-[#B0C4DE] mb-4"
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+          >
+            Your Personalized Improvement Dashboard
+          </motion.p>
+
+          {/* TODAY'S SCORE CAPSULE */}
+          <motion.div
+            className="inline-flex items-center gap-2 bg-gradient-to-r from-[#F2B43B]/20 to-[#1A66FF]/20 border border-[#F2B43B]/40 rounded-full px-4 py-2 backdrop-blur-md"
+            whileHover={{ scale: 1.05 }}
+          >
+            <div className="flex items-center gap-2">
+              <div className="w-3 h-3 rounded-full bg-[#F2B43B] animate-pulse" />
+              <span className="text-sm font-semibold text-[#F2B43B]">Today's Score</span>
+              <span className="text-lg font-bold text-white">{dailyScore}%</span>
+              <TrendingUp size={16} className="text-green-400" />
+            </div>
+          </motion.div>
+        </div>
+      </motion.div>
+
+      <div className="px-6 space-y-8">
+        {/* CENTERPIECE - 3D NEON PROGRESS RING */}
+        <motion.div variants={itemVariants} className="relative h-64 flex items-center justify-center">
+          <div className="absolute inset-0 flex items-center justify-center">
+            {/* Outer glow */}
+            <div className="absolute w-56 h-56 rounded-full bg-gradient-to-br from-[#F2B43B]/30 to-[#1A66FF]/30 blur-3xl animate-pulse" />
+            
+            {/* Ring container */}
+            <svg className="w-56 h-56 transform -rotate-90" viewBox="0 0 200 200">
+              {/* Background circle */}
+              <circle
+                cx="100"
+                cy="100"
+                r="90"
+                fill="none"
+                stroke="rgba(26, 102, 255, 0.1)"
+                strokeWidth="3"
+              />
+              {/* Progress circle with glow */}
+              <defs>
+                <filter id="glow">
+                  <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+                  <feMerge>
+                    <feMergeNode in="coloredBlur"/>
+                    <feMergeNode in="SourceGraphic"/>
+                  </feMerge>
+                </filter>
+              </defs>
+              <motion.circle
+                cx="100"
+                cy="100"
+                r="90"
+                fill="none"
+                stroke="url(#progressGradient)"
+                strokeWidth="4"
+                strokeDasharray={`${Math.PI * 180 * (currentDay / 90)} ${Math.PI * 180}`}
+                filter="url(#glow)"
+                initial={{ strokeDashoffset: Math.PI * 180 }}
+                animate={{ strokeDashoffset: 0 }}
+                transition={{ duration: 2, ease: "easeOut" }}
+                strokeLinecap="round"
+              />
+              <defs>
+                <linearGradient id="progressGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor="#F2B43B" />
+                  <stop offset="100%" stopColor="#1A66FF" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+
+          {/* Center content */}
+          <div className="relative z-10 text-center">
+            <motion.div
+              initial={{ scale: 0.9, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ duration: 0.8, delay: 0.3 }}
+            >
+              <p className="text-[#B0C4DE] text-sm font-medium mb-2">Daily Routine</p>
+              <h3 className="text-4xl font-bold text-white mb-4">8 min</h3>
+              <Button className="bg-gradient-to-r from-[#F2B43B] to-[#FFC857] hover:from-[#E5A82A] hover:to-[#FFB741] text-[#0A1A2F] font-bold px-8 py-3 rounded-full shadow-lg hover:shadow-[#F2B43B]/50">
+                <Play size={18} className="mr-2" />
+                Start Today's Plan
+              </Button>
+            </motion.div>
+          </div>
+        </motion.div>
+
+        {/* PERFORMANCE SNAPSHOTS */}
+        <motion.div variants={itemVariants} className="grid grid-cols-1 gap-4">
+          <div className="grid grid-cols-3 gap-3">
+            {/* Card 1: Pelvic Floor Strength */}
+            <motion.div
+              whileHover={{ y: -5 }}
+              className="group relative backdrop-blur-xl bg-gradient-to-br from-white/10 to-white/5 border border-white/20 rounded-2xl p-4 hover:border-[#F2B43B]/40 transition-all"
+            >
+              <div className="absolute inset-0 bg-gradient-to-br from-[#F2B43B]/0 to-[#1A66FF]/0 group-hover:from-[#F2B43B]/10 group-hover:to-[#1A66FF]/10 rounded-2xl transition-all" />
+              <div className="relative z-10">
+                <p className="text-xs text-[#B0C4DE] font-semibold mb-3">Pelvic Floor</p>
+                <div className="w-full bg-white/10 rounded-full h-2 mb-3 overflow-hidden">
+                  <motion.div
+                    className="h-full bg-gradient-to-r from-[#F2B43B] to-[#FFC857] rounded-full"
+                    initial={{ width: 0 }}
+                    animate={{ width: '72%' }}
+                    transition={{ duration: 1.5, delay: 0.5 }}
+                  />
                 </div>
-                <div className="space-y-2">
-                  <div>
-                    <div className="flex justify-between text-xs mb-1">
-                      <span className="text-muted-foreground">Energy</span>
-                      <span className="text-primary">{day.energy}/10</span>
-                    </div>
-                    <Progress value={day.energy * 10} className="h-2" />
-                  </div>
-                  <div>
-                    <div className="flex justify-between text-xs mb-1">
-                      <span className="text-muted-foreground">Confidence</span>
-                      <span className="text-primary">{day.confidence}/10</span>
-                    </div>
-                    <Progress value={day.confidence * 10} className="h-2" />
-                  </div>
+                <p className="text-lg font-bold text-white">72%</p>
+              </div>
+            </motion.div>
+
+            {/* Card 2: Control Level */}
+            <motion.div
+              whileHover={{ y: -5 }}
+              className="group relative backdrop-blur-xl bg-gradient-to-br from-white/10 to-white/5 border border-white/20 rounded-2xl p-4 hover:border-[#1A66FF]/40 transition-all"
+            >
+              <div className="absolute inset-0 bg-gradient-to-br from-[#1A66FF]/0 to-[#0E4B91]/0 group-hover:from-[#1A66FF]/10 group-hover:to-[#0E4B91]/10 rounded-2xl transition-all" />
+              <div className="relative z-10">
+                <p className="text-xs text-[#B0C4DE] font-semibold mb-3">Control</p>
+                <div className="w-full bg-white/10 rounded-full h-2 mb-3 overflow-hidden">
+                  <motion.div
+                    className="h-full bg-gradient-to-r from-[#1A66FF] to-[#0E4B91] rounded-full"
+                    initial={{ width: 0 }}
+                    animate={{ width: '58%' }}
+                    transition={{ duration: 1.5, delay: 0.7 }}
+                  />
+                </div>
+                <p className="text-lg font-bold text-white">58%</p>
+              </div>
+            </motion.div>
+
+            {/* Card 3: Confidence */}
+            <motion.div
+              whileHover={{ y: -5 }}
+              className="group relative backdrop-blur-xl bg-gradient-to-br from-white/10 to-white/5 border border-white/20 rounded-2xl p-4 hover:border-green-400/40 transition-all"
+            >
+              <div className="absolute inset-0 bg-gradient-to-br from-green-400/0 to-green-600/0 group-hover:from-green-400/10 group-hover:to-green-600/10 rounded-2xl transition-all" />
+              <div className="relative z-10">
+                <p className="text-xs text-[#B0C4DE] font-semibold mb-3">Confidence</p>
+                <div className="w-full bg-white/10 rounded-full h-2 mb-3 overflow-hidden">
+                  <motion.div
+                    className="h-full bg-gradient-to-r from-green-400 to-green-500 rounded-full"
+                    initial={{ width: 0 }}
+                    animate={{ width: '85%' }}
+                    transition={{ duration: 1.5, delay: 0.9 }}
+                  />
+                </div>
+                <p className="text-lg font-bold text-white">85%</p>
+              </div>
+            </motion.div>
+          </div>
+        </motion.div>
+
+        {/* TODAY'S EXERCISES */}
+        <motion.div variants={itemVariants} className="relative group">
+          <div className="absolute -inset-0.5 bg-gradient-to-r from-[#F2B43B] to-[#FFC857] rounded-2xl blur opacity-40 group-hover:opacity-60 transition duration-1000" />
+          <Card className="relative bg-gradient-to-br from-[#0D2847] to-[#0A1A2F] border border-[#F2B43B]/30 p-6 rounded-2xl">
+            <div className="flex items-center justify-between mb-4">
+              <div className="flex items-center gap-3">
+                <div className="p-2 bg-[#F2B43B]/20 rounded-lg">
+                  <Activity size={20} className="text-[#F2B43B]" />
+                </div>
+                <h3 className="text-lg font-bold text-white">Today's Exercises</h3>
+              </div>
+              <ChevronRight size={20} className="text-[#F2B43B]" />
+            </div>
+            
+            <div className="grid grid-cols-3 gap-3">
+              {[
+                { name: 'Kegel', duration: '5 min', icon: '💪' },
+                { name: 'Breathing', duration: '3 min', icon: '🫁' },
+                { name: 'Control', duration: '7 min', icon: '⚡' }
+              ].map((exercise, idx) => (
+                <motion.button
+                  key={idx}
+                  whileHover={{ scale: 1.05 }}
+                  className="bg-white/5 hover:bg-[#F2B43B]/10 border border-white/10 hover:border-[#F2B43B]/30 rounded-xl p-3 text-center transition-all group/exercise"
+                >
+                  <div className="text-2xl mb-2">{exercise.icon}</div>
+                  <p className="text-xs font-semibold text-white">{exercise.name}</p>
+                  <p className="text-xs text-[#B0C4DE]">{exercise.duration}</p>
+                </motion.button>
+              ))}
+            </div>
+          </Card>
+        </motion.div>
+
+        {/* BREATHING ROUTINE */}
+        <motion.div variants={itemVariants} className="relative group">
+          <div className="absolute -inset-0.5 bg-gradient-to-r from-[#1A66FF] to-[#0E4B91] rounded-2xl blur opacity-40 group-hover:opacity-60 transition duration-1000" />
+          <Card className="relative bg-gradient-to-br from-[#0D2847] to-[#0A1A2F] border border-[#1A66FF]/30 p-6 rounded-2xl">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-4 flex-1">
+                <div className="p-3 bg-[#1A66FF]/20 rounded-xl">
+                  <Wind size={24} className="text-[#1A66FF] animate-pulse" />
+                </div>
+                <div>
+                  <h3 className="text-lg font-bold text-white">Breathing Routine</h3>
+                  <p className="text-sm text-[#B0C4DE]">5 minutes • Proven technique</p>
                 </div>
               </div>
-            ))}
+              <Button className="bg-[#1A66FF] hover:bg-[#0E4B91] text-white font-bold px-6 py-2 rounded-full">
+                Start
+              </Button>
+            </div>
           </Card>
-        </div>
+        </motion.div>
 
-        {/* Insights */}
-        <Card className="bg-gradient-to-br from-primary/20 to-primary/5 border-primary/30 p-6">
-          <h3 className="text-white font-bold mb-3 flex items-center gap-2">
-            <TrendingUp size={20} className="text-primary" />
-            Your Improvement
-          </h3>
-          <p className="text-muted-foreground text-sm mb-4">
-            Great progress! Keep up with your daily routines to see improvements.
-          </p>
-          <div className="space-y-2">
-            <p className="text-sm text-primary flex items-center gap-2">
-              ✓ Track your daily mood and energy
-            </p>
-            <p className="text-sm text-primary flex items-center gap-2">
-              ✓ Complete exercises regularly
-            </p>
-            <p className="text-sm text-primary flex items-center gap-2">
-              ✓ Follow nutrition guidelines
-            </p>
+        {/* AI INTELLIGENCE HUB */}
+        <motion.div variants={itemVariants} className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#1A1A2E] to-[#0F0F1E] border border-[#F2B43B]/20 p-6">
+          <div className="absolute -top-20 -right-20 w-40 h-40 bg-[#F2B43B]/10 rounded-full blur-3xl" />
+          <div className="absolute -bottom-20 -left-20 w-40 h-40 bg-[#1A66FF]/10 rounded-full blur-3xl" />
+          
+          <div className="relative z-10 flex items-center gap-4">
+            <motion.div
+              animate={{ rotate: 360 }}
+              transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
+              className="p-3 bg-gradient-to-br from-[#F2B43B] to-[#1A66FF] rounded-xl flex-shrink-0"
+            >
+              <Brain size={28} className="text-white" />
+            </motion.div>
+            <div className="flex-1">
+              <h3 className="text-lg font-bold text-white mb-1">PrimeMen AI Coach</h3>
+              <p className="text-sm text-[#B0C4DE]">Analyzing your progress & optimizing your plan</p>
+            </div>
+            <Button className="bg-gradient-to-r from-[#F2B43B] to-[#FFC857] hover:from-[#E5A82A] hover:to-[#FFB741] text-[#0A1A2F] font-bold px-6 py-2 rounded-full flex-shrink-0">
+              View Report
+            </Button>
           </div>
-        </Card>
+        </motion.div>
+
+        {/* QUICK GRID */}
+        <motion.div variants={itemVariants} className="grid grid-cols-2 gap-4">
+          {[
+            { icon: Play, label: 'Exercise Videos', color: 'from-[#F2B43B]', border: 'border-[#F2B43B]/30' },
+            { icon: BookOpen, label: 'Articles', color: 'from-[#1A66FF]', border: 'border-[#1A66FF]/30' },
+            { icon: BarChart3, label: 'Reports', color: 'from-green-400', border: 'border-green-400/30' },
+            { icon: Clock, label: 'History', color: 'from-[#0E4B91]', border: 'border-[#0E4B91]/30' }
+          ].map((item, idx) => (
+            <motion.button
+              key={idx}
+              whileHover={{ scale: 1.05, y: -5 }}
+              className={`group relative backdrop-blur-xl bg-gradient-to-br from-white/10 to-white/5 border ${item.border} rounded-2xl p-6 text-center hover:from-white/20 hover:to-white/10 transition-all`}
+            >
+              <motion.div
+                animate={{ y: [0, -5, 0] }}
+                transition={{ duration: 3, repeat: Infinity, delay: idx * 0.2 }}
+                className={`w-12 h-12 rounded-xl bg-gradient-to-br ${item.color} to-transparent flex items-center justify-center mx-auto mb-3 shadow-lg group-hover:shadow-[${item.color}]/50`}
+              >
+                <item.icon size={24} className="text-white" />
+              </motion.div>
+              <p className="font-semibold text-white group-hover:text-white">{item.label}</p>
+            </motion.button>
+          ))}
+        </motion.div>
+
+        {/* TIP OF THE DAY */}
+        <motion.div variants={itemVariants} className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#1A66FF]/20 to-[#0E4B91]/20 border border-[#1A66FF]/40 p-6 backdrop-blur-xl">
+          <div className="absolute -right-20 -top-20 w-40 h-40 bg-[#1A66FF]/20 rounded-full blur-3xl" />
+          <div className="relative z-10 flex items-start gap-4">
+            <div className="p-2 bg-[#1A66FF]/30 rounded-lg flex-shrink-0">
+              <Sparkles size={24} className="text-[#1A66FF]" />
+            </div>
+            <div>
+              <p className="text-sm text-[#B0C4DE] font-semibold mb-1">Tip of the Day</p>
+              <p className="text-white font-medium">Consistency is key to progress. Complete your daily routine even when motivation is low.</p>
+            </div>
+          </div>
+        </motion.div>
       </div>
-    </div>
+    </motion.div>
   );
 }
