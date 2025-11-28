@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState, ReactNode, useEffect } from 'react';
 import { useAuth } from '@/hooks/useAuth';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMutation } from '@tanstack/react-query';
 import { apiRequest } from './queryClient';
 import { useToast } from '@/hooks/use-toast';
 import { isUnauthorizedError } from './authUtils';
@@ -24,7 +24,6 @@ const AppContext = createContext<AppState | undefined>(undefined);
 
 export function AppProvider({ children }: { children: ReactNode }) {
   const { user } = useAuth();
-  const queryClient = useQueryClient();
   const { toast } = useToast();
   
   const [condition, setCondition] = useState<Condition>(null);
@@ -51,7 +50,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
       await apiRequest('PATCH', '/api/user/profile', { condition });
 
-      queryClient.invalidateQueries({ queryKey: ['/api/auth/user'] });
+      // Refresh user data
+      window.location.reload();
     } catch (error: any) {
       if (isUnauthorizedError(error)) {
         toast({
@@ -70,7 +70,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
     try {
       await apiRequest('PATCH', '/api/user/profile', { isSubscribed: subscribed });
 
-      queryClient.invalidateQueries({ queryKey: ['/api/auth/user'] });
+      // Refresh user data
+      window.location.reload();
     } catch (error: any) {
       if (isUnauthorizedError(error)) {
         toast({
@@ -95,7 +96,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       answers, 
       setAnswer, 
       isSubscribed,
-      setSubscribed: (s: boolean) => {}, // Legacy - use updateSubscription instead
+      setSubscribed: (s: boolean) => {},
       userName,
       submitAssessment,
       updateSubscription,

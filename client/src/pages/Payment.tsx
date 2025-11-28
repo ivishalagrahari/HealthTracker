@@ -5,17 +5,25 @@ import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { ChevronLeft, CreditCard, Lock, Check, Shield } from 'lucide-react';
+import { ChevronLeft, CreditCard, Lock, Check, Shield, Smartphone } from 'lucide-react';
 import { motion } from 'framer-motion';
+
+type PaymentMethod = 'card' | 'googlepay' | 'phonepe' | 'paypal' | 'upi';
 
 export default function Payment() {
   const { updateSubscription } = useApp();
   const [, setLocation] = useLocation();
   const [isProcessing, setIsProcessing] = useState(false);
+  const [selectedMethod, setSelectedMethod] = useState<PaymentMethod>('card');
+  
+  // Card state
   const [cardNumber, setCardNumber] = useState('');
   const [expiry, setExpiry] = useState('');
   const [cvv, setCvv] = useState('');
   const [name, setName] = useState('');
+  
+  // UPI state
+  const [upiId, setUpiId] = useState('');
 
   const formatCardNumber = (value: string) => {
     const v = value.replace(/\s+/g, '').replace(/[^0-9]/gi, '');
@@ -72,80 +80,161 @@ export default function Payment() {
           </div>
         </Card>
 
-        {/* Payment Form */}
-        <form onSubmit={handleSubmit} className="space-y-5">
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-          >
-            <Label htmlFor="name" className="text-muted-foreground text-sm mb-2 block">Cardholder Name</Label>
-            <Input
-              id="name"
-              placeholder="John Doe"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              className="h-12 bg-card border-border text-white"
-              required
-            />
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
-          >
-            <Label htmlFor="card" className="text-muted-foreground text-sm mb-2 block">Card Number</Label>
-            <div className="relative">
-              <Input
-                id="card"
-                placeholder="1234 5678 9012 3456"
-                value={cardNumber}
-                onChange={(e) => setCardNumber(formatCardNumber(e.target.value))}
-                maxLength={19}
-                className="h-12 bg-card border-border text-white pr-12"
-                required
-              />
-              <CreditCard className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground" size={20} />
-            </div>
-          </motion.div>
-
-          <div className="grid grid-cols-2 gap-4">
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 }}
-            >
-              <Label htmlFor="expiry" className="text-muted-foreground text-sm mb-2 block">Expiry Date</Label>
-              <Input
-                id="expiry"
-                placeholder="MM/YY"
-                value={expiry}
-                onChange={(e) => setExpiry(formatExpiry(e.target.value))}
-                maxLength={5}
-                className="h-12 bg-card border-border text-white"
-                required
-              />
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4 }}
-            >
-              <Label htmlFor="cvv" className="text-muted-foreground text-sm mb-2 block">CVV</Label>
-              <Input
-                id="cvv"
-                placeholder="123"
-                type="password"
-                value={cvv}
-                onChange={(e) => setCvv(e.target.value.replace(/\D/g, '').slice(0, 3))}
-                maxLength={3}
-                className="h-12 bg-card border-border text-white"
-                required
-              />
-            </motion.div>
+        {/* Payment Method Selection */}
+        <div className="mb-8">
+          <h2 className="text-white font-bold mb-4 text-sm">Choose Payment Method</h2>
+          <div className="grid grid-cols-2 gap-3 mb-6">
+            {[
+              { id: 'card', label: 'Card', icon: '💳' },
+              { id: 'googlepay', label: 'Google Pay', icon: '🔵' },
+              { id: 'phonepe', label: 'PhonePe', icon: '🟣' },
+              { id: 'paypal', label: 'PayPal', icon: '🌐' },
+              { id: 'upi', label: 'UPI', icon: '₹' },
+            ].map((method) => (
+              <motion.button
+                key={method.id}
+                whileTap={{ scale: 0.95 }}
+                onClick={() => setSelectedMethod(method.id as PaymentMethod)}
+                className={`p-3 rounded-xl border-2 transition-all text-center font-medium text-sm ${
+                  selectedMethod === method.id
+                    ? 'border-primary bg-primary/10 text-primary'
+                    : 'border-border bg-card text-muted-foreground hover:border-primary/50'
+                }`}
+              >
+                <span className="text-xl block mb-1">{method.icon}</span>
+                {method.label}
+              </motion.button>
+            ))}
           </div>
+        </div>
+
+        {/* Forms based on selected method */}
+        <form onSubmit={handleSubmit} className="space-y-5">
+          {/* Card Payment */}
+          {selectedMethod === 'card' && (
+            <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-4">
+              <div>
+                <Label htmlFor="name" className="text-muted-foreground text-sm mb-2 block">Cardholder Name</Label>
+                <Input
+                  id="name"
+                  placeholder="John Doe"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  className="h-12 bg-card border-border text-white"
+                  required
+                />
+              </div>
+
+              <div>
+                <Label htmlFor="card" className="text-muted-foreground text-sm mb-2 block">Card Number</Label>
+                <div className="relative">
+                  <Input
+                    id="card"
+                    placeholder="1234 5678 9012 3456"
+                    value={cardNumber}
+                    onChange={(e) => setCardNumber(formatCardNumber(e.target.value))}
+                    maxLength={19}
+                    className="h-12 bg-card border-border text-white pr-12"
+                    required
+                  />
+                  <CreditCard className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground" size={20} />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <Label htmlFor="expiry" className="text-muted-foreground text-sm mb-2 block">Expiry Date</Label>
+                  <Input
+                    id="expiry"
+                    placeholder="MM/YY"
+                    value={expiry}
+                    onChange={(e) => setExpiry(formatExpiry(e.target.value))}
+                    maxLength={5}
+                    className="h-12 bg-card border-border text-white"
+                    required
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="cvv" className="text-muted-foreground text-sm mb-2 block">CVV</Label>
+                  <Input
+                    id="cvv"
+                    placeholder="123"
+                    type="password"
+                    value={cvv}
+                    onChange={(e) => setCvv(e.target.value.replace(/\D/g, '').slice(0, 3))}
+                    maxLength={3}
+                    className="h-12 bg-card border-border text-white"
+                    required
+                  />
+                </div>
+              </div>
+            </motion.div>
+          )}
+
+          {/* Google Pay */}
+          {selectedMethod === 'googlepay' && (
+            <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-4">
+              <div className="bg-card border-2 border-blue-500/20 rounded-xl p-6 text-center py-8">
+                <div className="text-4xl mb-4">🔵</div>
+                <h3 className="text-white font-bold mb-2">Google Pay</h3>
+                <p className="text-muted-foreground text-sm mb-4">You'll be redirected to Google Pay to complete payment</p>
+                <div className="inline-flex items-center gap-2 px-3 py-1 bg-blue-500/10 rounded-full text-blue-400 text-xs font-medium">
+                  <Shield size={12} />
+                  Secure & Fast
+                </div>
+              </div>
+            </motion.div>
+          )}
+
+          {/* PhonePe */}
+          {selectedMethod === 'phonepe' && (
+            <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-4">
+              <div className="bg-card border-2 border-purple-500/20 rounded-xl p-6 text-center py-8">
+                <div className="text-4xl mb-4">🟣</div>
+                <h3 className="text-white font-bold mb-2">PhonePe</h3>
+                <p className="text-muted-foreground text-sm mb-4">You'll be redirected to PhonePe to complete payment</p>
+                <div className="inline-flex items-center gap-2 px-3 py-1 bg-purple-500/10 rounded-full text-purple-400 text-xs font-medium">
+                  <Smartphone size={12} />
+                  Mobile Payment
+                </div>
+              </div>
+            </motion.div>
+          )}
+
+          {/* PayPal */}
+          {selectedMethod === 'paypal' && (
+            <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-4">
+              <div className="bg-card border-2 border-blue-600/20 rounded-xl p-6 text-center py-8">
+                <div className="text-4xl mb-4">🌐</div>
+                <h3 className="text-white font-bold mb-2">PayPal</h3>
+                <p className="text-muted-foreground text-sm mb-4">You'll be redirected to PayPal to complete payment</p>
+                <div className="inline-flex items-center gap-2 px-3 py-1 bg-blue-600/10 rounded-full text-blue-300 text-xs font-medium">
+                  <Shield size={12} />
+                  Buyer Protection
+                </div>
+              </div>
+            </motion.div>
+          )}
+
+          {/* UPI */}
+          {selectedMethod === 'upi' && (
+            <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-4">
+              <div>
+                <Label htmlFor="upi" className="text-muted-foreground text-sm mb-2 block">UPI ID</Label>
+                <Input
+                  id="upi"
+                  placeholder="yourname@upi"
+                  value={upiId}
+                  onChange={(e) => setUpiId(e.target.value)}
+                  className="h-12 bg-card border-border text-white"
+                  required
+                />
+              </div>
+              <div className="bg-card/50 border border-border/50 rounded-lg p-3 text-xs text-muted-foreground">
+                <p>UPI payment will open your default UPI app to complete the transaction</p>
+              </div>
+            </motion.div>
+          )}
 
           {/* Security Badge */}
           <div className="flex items-center justify-center gap-2 py-4 text-muted-foreground text-sm">
@@ -156,7 +245,7 @@ export default function Payment() {
           {/* Submit Button */}
           <Button
             type="submit"
-            disabled={isProcessing || !cardNumber || !expiry || !cvv || !name}
+            disabled={isProcessing || (selectedMethod === 'card' && (!cardNumber || !expiry || !cvv || !name)) || (selectedMethod === 'upi' && !upiId)}
             className="w-full h-14 text-lg font-bold bg-primary text-primary-foreground hover:bg-primary/90 rounded-xl shadow-lg"
           >
             {isProcessing ? (
