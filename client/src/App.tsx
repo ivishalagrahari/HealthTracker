@@ -35,76 +35,79 @@ function Router() {
     );
   }
 
+  if (!isAuthenticated) {
+    return (
+      <Switch>
+        <Route path="/" component={Landing} />
+        <Route component={NotFound} />
+      </Switch>
+    );
+  }
+
   return (
     <Switch>
-      {!isAuthenticated ? (
-        <Route path="/" component={Landing} />
-      ) : (
-        <>
-          <Route path="/" component={ConditionSelection} />
-          <Route path="/condition" component={ConditionSelection} />
-          <Route path="/questionnaire" component={Questionnaire} />
-          <Route path="/analysis" component={Analysis} />
-          <Route path="/subscription" component={Subscription} />
-          <Route path="/payment" component={Payment} />
-          
-          <Route path="/dashboard">
-            <Layout showNav={true}>
-              <Dashboard />
-            </Layout>
-          </Route>
+      <Route path="/" component={ConditionSelection} />
+      <Route path="/condition" component={ConditionSelection} />
+      <Route path="/questionnaire" component={Questionnaire} />
+      <Route path="/analysis" component={Analysis} />
+      <Route path="/subscription" component={Subscription} />
+      <Route path="/payment" component={Payment} />
+      
+      <Route path="/dashboard" render={() => (
+        <Layout showNav={true}>
+          <Dashboard />
+        </Layout>
+      )} />
 
-          <Route path="/progress">
-            <Layout showNav={true}>
-              <Progress />
-            </Layout>
-          </Route>
-          
-          <Route path="/exercises">
-            <Layout showNav={true}>
-              <Exercises />
-            </Layout>
-          </Route>
+      <Route path="/progress" render={() => (
+        <Layout showNav={true}>
+          <Progress />
+        </Layout>
+      )} />
+      
+      <Route path="/exercises" render={() => (
+        <Layout showNav={true}>
+          <Exercises />
+        </Layout>
+      )} />
 
-          <Route path="/meal-plan">
-            <Layout showNav={true}>
-              <MealPlan />
-            </Layout>
-          </Route>
+      <Route path="/meal-plan" render={() => (
+        <Layout showNav={true}>
+          <MealPlan />
+        </Layout>
+      )} />
 
-          <Route path="/videos">
-            <Layout showNav={true}>
-              <Videos />
-            </Layout>
-          </Route>
+      <Route path="/videos" render={() => (
+        <Layout showNav={true}>
+          <Videos />
+        </Layout>
+      )} />
 
-          <Route path="/articles">
-            <Layout showNav={true}>
-              <Articles />
-            </Layout>
-          </Route>
+      <Route path="/articles" render={() => (
+        <Layout showNav={true}>
+          <Articles />
+        </Layout>
+      )} />
 
-          <Route path="/settings">
-            <Layout showNav={true}>
-              <Settings />
-            </Layout>
-          </Route>
+      <Route path="/settings" render={() => (
+        <Layout showNav={true}>
+          <Settings />
+        </Layout>
+      )} />
 
-          <Route path="/help">
-            <Layout showNav={true}>
-              <HelpCenter />
-            </Layout>
-          </Route>
+      <Route path="/help" render={() => (
+        <Layout showNav={true}>
+          <HelpCenter />
+        </Layout>
+      )} />
 
-          <Route path="/privacy">
-            <Layout>
-              <Privacy />
-            </Layout>
-          </Route>
+      <Route path="/privacy" render={() => (
+        <Layout>
+          <Privacy />
+        </Layout>
+      )} />
 
-          <Route component={NotFound} />
-        </>
-      )}
+      <Route component={NotFound} />
     </Switch>
   );
 }
