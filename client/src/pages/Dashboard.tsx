@@ -16,12 +16,10 @@ export default function Dashboard() {
   const { user } = useAuth();
   const [currentDay, setCurrentDay] = useState(1);
   const [weeklyData, setWeeklyData] = useState<DayData[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     const fetchData = async () => {
       try {
-        setIsLoading(true);
         const dayRes = await fetch('/api/user/current-day', {
           credentials: 'include'
         });
@@ -30,19 +28,18 @@ export default function Dashboard() {
           const day = data?.currentDay || 1;
           setCurrentDay(day);
         } else {
-          // If fetch fails, use default day 1
           setCurrentDay(1);
         }
       } catch (error) {
         console.error("Error fetching current day:", error);
         setCurrentDay(1);
-      } finally {
-        setIsLoading(false);
       }
     };
 
     if (user) {
       fetchData();
+    } else {
+      setCurrentDay(1);
     }
   }, [user]);
 
@@ -61,14 +58,6 @@ export default function Dashboard() {
     setWeeklyData(mockData);
   }, [currentDay]);
 
-  if (isLoading) {
-    return (
-      <div className="flex items-center justify-center py-20">
-        <div className="w-12 h-12 border-4 border-primary border-t-transparent rounded-full animate-spin" />
-      </div>
-    );
-  }
-
   const moodColors: Record<string, string> = {
     excellent: 'text-green-400 bg-green-500/10',
     good: 'text-blue-400 bg-blue-500/10',
@@ -84,9 +73,9 @@ export default function Dashboard() {
   };
 
   return (
-    <div className="w-full bg-background pb-24">
-      <div className="sticky top-0 z-10 bg-background/95 backdrop-blur-sm border-b border-border p-6 pt-12">
-        <h1 className="text-2xl font-bold text-white mb-2">Progress Tracking</h1>
+    <div className="space-y-6">
+      <div className="sticky top-0 z-10 bg-background/95 backdrop-blur-sm border-b border-border p-6">
+        <h1 className="text-2xl font-bold text-white mb-2">Your Progress</h1>
         <p className="text-muted-foreground text-sm">Day {currentDay} of your journey</p>
       </div>
 
@@ -105,7 +94,7 @@ export default function Dashboard() {
           </Card>
           <Card className="bg-card border-border p-4 text-center">
             <Zap className="w-6 h-6 text-yellow-400 mx-auto mb-2" />
-            <p className="text-xl font-bold text-white">{Math.round(weeklyData.reduce((sum, d) => sum + d.energy, 0) / weeklyData.length)}</p>
+            <p className="text-xl font-bold text-white">{weeklyData.length > 0 ? Math.round(weeklyData.reduce((sum, d) => sum + d.energy, 0) / weeklyData.length) : 0}</p>
             <p className="text-xs text-muted-foreground">Avg Energy</p>
           </Card>
         </div>
@@ -114,7 +103,7 @@ export default function Dashboard() {
         <div>
           <h2 className="text-lg font-bold text-white mb-4">This Week's Progress</h2>
           <Card className="bg-card border-border p-6 space-y-4">
-            {weeklyData.map((day) => (
+            {weeklyData.length > 0 ? weeklyData.map((day) => (
               <div key={day.day} className="border-b border-border/50 pb-4 last:border-b-0 last:pb-0">
                 <div className="flex items-center justify-between mb-3">
                   <div className="flex items-center gap-3">
@@ -142,7 +131,9 @@ export default function Dashboard() {
                   </div>
                 </div>
               </div>
-            ))}
+            )) : (
+              <p className="text-muted-foreground text-sm">Loading your progress...</p>
+            )}
           </Card>
         </div>
 
@@ -153,17 +144,17 @@ export default function Dashboard() {
             Your Improvement
           </h3>
           <p className="text-muted-foreground text-sm mb-4">
-            Great progress! Your confidence has improved by 15% over the last week, and your energy levels are consistently high.
+            Great progress! Keep up with your daily routines to see improvements.
           </p>
           <div className="space-y-2">
             <p className="text-sm text-primary flex items-center gap-2">
-              ✓ Consistent exercise completion
+              ✓ Track your daily mood and energy
             </p>
             <p className="text-sm text-primary flex items-center gap-2">
-              ✓ Improved mood tracking
+              ✓ Complete exercises regularly
             </p>
             <p className="text-sm text-primary flex items-center gap-2">
-              ✓ Sustained energy levels
+              ✓ Follow nutrition guidelines
             </p>
           </div>
         </Card>
