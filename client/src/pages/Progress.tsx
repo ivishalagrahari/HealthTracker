@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Brain, TrendingUp, AlertCircle, Zap, Heart, Target, CheckCircle2, ChevronRight } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, BarChart, Bar } from 'recharts';
+import { useAuth } from '@/hooks/useAuth';
 
 interface TrendData {
   day: string;
@@ -10,6 +11,7 @@ interface TrendData {
 }
 
 export default function Progress() {
+  const { user } = useAuth();
   const [currentDay, setCurrentDay] = useState(1);
   const [trendData, setTrendData] = useState<TrendData[]>([]);
   const [metrics, setMetrics] = useState({
@@ -20,6 +22,8 @@ export default function Progress() {
     weeklyCompletion: 82,
     streak: 6,
   });
+
+  const condition = (user as any)?.condition || 'ED';
 
   useEffect(() => {
     const fetchData = async () => {
@@ -91,7 +95,12 @@ export default function Progress() {
             <h1 className="text-4xl font-bold text-white mb-1">Your Performance Report</h1>
             <div className="flex items-center gap-2 text-[#F2B43B]">
               <Brain size={16} />
-              <p className="text-sm font-semibold">Your erectile control improved by 12% this week</p>
+              <p className="text-sm font-semibold">
+                {condition === 'ED' 
+                  ? 'Your erectile control improved by 12% this week'
+                  : 'Your ejaculation control improved by 15% this week'
+                }
+              </p>
             </div>
           </div>
           <div className="text-right">
@@ -169,15 +178,17 @@ export default function Progress() {
           </div>
         </motion.div>
 
-        {/* METRICS GRID */}
+        {/* METRICS GRID - CONDITION SPECIFIC */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2 }}
           className="grid grid-cols-2 gap-4"
         >
-          {/* Pelvic Strength Score */}
-          <div className="relative group rounded-2xl bg-gradient-to-br from-[#F2B43B]/20 to-[#F2B43B]/5 border border-[#F2B43B]/40 p-6 overflow-hidden">
+          {condition === 'ED' ? (
+            <>
+              {/* ED: Pelvic Strength Score */}
+              <div className="relative group rounded-2xl bg-gradient-to-br from-[#F2B43B]/20 to-[#F2B43B]/5 border border-[#F2B43B]/40 p-6 overflow-hidden">
             <div className="absolute -top-10 -right-10 w-24 h-24 bg-[#F2B43B]/30 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
             <div className="relative z-10">
               <p className="text-xs text-[#B0C4DE] font-semibold mb-4">PELVIC STRENGTH</p>
@@ -204,7 +215,7 @@ export default function Progress() {
             </div>
           </div>
 
-          {/* Erection Quality Index */}
+          {/* ED: Erection Quality Index */}
           <div className="relative group rounded-2xl bg-gradient-to-br from-[#1A66FF]/20 to-[#1A66FF]/5 border border-[#1A66FF]/40 p-6 overflow-hidden">
             <div className="absolute -top-10 -right-10 w-24 h-24 bg-[#1A66FF]/30 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
             <div className="relative z-10">
@@ -227,8 +238,58 @@ export default function Progress() {
             </div>
           </div>
 
-          {/* Ejaculation Control Score */}
-          <div className="relative group rounded-2xl bg-gradient-to-br from-emerald-500/20 to-emerald-500/5 border border-emerald-500/40 p-6 overflow-hidden">
+          {/* ED: Confidence Level */}
+          <div className="relative group rounded-2xl bg-gradient-to-br from-violet-500/20 to-violet-500/5 border border-violet-500/40 p-6 overflow-hidden">
+            <div className="absolute -top-10 -right-10 w-24 h-24 bg-violet-500/30 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+            <div className="relative z-10">
+              <p className="text-xs text-[#B0C4DE] font-semibold mb-4">CONFIDENCE</p>
+              <div className="space-y-3">
+                <div className="flex items-end gap-2 h-16">
+                  {[60, 65, 72, 75, 82, 88, confidence].map((val, idx) => (
+                    <motion.div
+                      key={idx}
+                      initial={{ height: 0 }}
+                      animate={{ height: `${val * 0.8}%` }}
+                      transition={{ delay: idx * 0.1, duration: 0.5 }}
+                      className="flex-1 bg-gradient-to-t from-violet-500 to-violet-300 rounded-t-lg"
+                    />
+                  ))}
+                </div>
+                <p className="text-xs text-center">
+                  <span className="text-white font-bold">{confidence}%</span>
+                  <span className="text-[#88A0BB]"> (+5% this week)</span>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* ED: Recovery Index */}
+          <div className="relative group rounded-2xl bg-gradient-to-br from-cyan-500/20 to-cyan-500/5 border border-cyan-500/40 p-6 overflow-hidden">
+            <div className="absolute -top-10 -right-10 w-24 h-24 bg-cyan-500/30 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+            <div className="relative z-10">
+              <p className="text-xs text-[#B0C4DE] font-semibold mb-4">RECOVERY INDEX</p>
+              <div className="space-y-3">
+                <div>
+                  <div className="flex justify-between text-xs mb-1">
+                    <span className="text-[#88A0BB]">Time to Recovery</span>
+                    <span className="text-white font-bold">78%</span>
+                  </div>
+                  <div className="w-full h-2 bg-cyan-500/20 rounded-full overflow-hidden">
+                    <div
+                      className="h-full bg-gradient-to-r from-cyan-500 to-blue-400 rounded-full transition-all duration-500"
+                      style={{ width: `78%` }}
+                    />
+                  </div>
+                </div>
+                <p className="text-xs text-[#88A0BB]">Faster responses</p>
+              </div>
+            </div>
+          </div>
+            </>
+          ) : (
+            <>
+              {/* PE: Ejaculation Control Score */}
+              <div className="relative group rounded-2xl bg-gradient-to-br from-emerald-500/20 to-emerald-500/5 border border-emerald-500/40 p-6 overflow-hidden">
             <div className="absolute -top-10 -right-10 w-24 h-24 bg-emerald-500/30 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
             <div className="relative z-10">
               <p className="text-xs text-[#B0C4DE] font-semibold mb-4">EJACULATION CONTROL</p>
@@ -255,11 +316,39 @@ export default function Progress() {
             </div>
           </div>
 
-          {/* Confidence Level */}
+          {/* PE: Pelvic Floor Endurance */}
+          <div className="relative group rounded-2xl bg-gradient-to-br from-orange-500/20 to-orange-500/5 border border-orange-500/40 p-6 overflow-hidden">
+            <div className="absolute -top-10 -right-10 w-24 h-24 bg-violet-500/30 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+            <div className="relative z-10">
+              <p className="text-xs text-[#B0C4DE] font-semibold mb-4">HOLD TIME</p>
+              <div className="flex items-center justify-center mb-4">
+                <svg width="120" height="120" viewBox="0 0 120 120">
+                  <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(249, 115, 22, 0.1)" strokeWidth="8" />
+                  <circle
+                    cx="60"
+                    cy="60"
+                    r="50"
+                    fill="none"
+                    stroke="#F97316"
+                    strokeWidth="8"
+                    strokeDasharray={`${(75 / 100) * 314} 314`}
+                    strokeLinecap="round"
+                    transform="rotate(-90 60 60)"
+                  />
+                  <text x="60" y="65" textAnchor="middle" fontSize="24" fontWeight="bold" fill="white">
+                    2m 15s
+                  </text>
+                </svg>
+              </div>
+              <p className="text-xs text-[#88A0BB] text-center">Average Hold Duration</p>
+            </div>
+          </div>
+
+          {/* PE: Confidence Level */}
           <div className="relative group rounded-2xl bg-gradient-to-br from-violet-500/20 to-violet-500/5 border border-violet-500/40 p-6 overflow-hidden">
             <div className="absolute -top-10 -right-10 w-24 h-24 bg-violet-500/30 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
             <div className="relative z-10">
-              <p className="text-xs text-[#B0C4DE] font-semibold mb-4">CONFIDENCE LEVEL</p>
+              <p className="text-xs text-[#B0C4DE] font-semibold mb-4">CONFIDENCE</p>
               <div className="space-y-3">
                 <div className="flex items-end gap-2 h-16">
                   {[60, 65, 72, 75, 82, 88, confidence].map((val, idx) => (
@@ -279,6 +368,8 @@ export default function Progress() {
               </div>
             </div>
           </div>
+            </>
+          )}
         </motion.div>
 
         {/* COMPLIANCE SECTION */}
