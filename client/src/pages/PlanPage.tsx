@@ -43,7 +43,7 @@ export default function PlanPage() {
               <ChevronLeft size={24} />
             </Button>
             <div>
-              <h1 className="text-2xl font-bold text-white">Your 30-Day Plan</h1>
+              <h1 className="text-2xl font-bold text-white">PrimeMen • Your 30-Day Plan</h1>
               <p className="text-xs text-[#88A0BB]">Day {currentDay} • Personalized routine</p>
             </div>
           </div>

@@ -98,16 +98,18 @@ export default function Profile() {
   return (
     <div className="w-full bg-gradient-to-b from-[#0A1A2F] via-[#0D2847] to-[#0A1A2F] min-h-screen pb-24">
       {/* HEADER */}
-      <div className="sticky top-0 z-40 bg-gradient-to-b from-[#0A1A2F] to-[#0D2847]/50 backdrop-blur-sm border-b border-white/10 px-4 py-4 flex items-center justify-between">
+      <div className="sticky top-0 z-40 bg-gradient-to-b from-[#0A1A2F] to-[#0D2847]/50 backdrop-blur-sm border-b border-white/10 px-4 py-4 flex items-center gap-3">
         <button
           onClick={() => setLocation('/settings')}
-          className="p-2 hover:bg-white/10 rounded-lg transition-colors"
+          className="p-2 hover:bg-white/10 rounded-lg transition-colors flex-shrink-0"
           data-testid="button-back-profile"
         >
           <ChevronLeft className="w-6 h-6 text-[#F2B43B]" />
         </button>
-        <h1 className="text-2xl font-bold text-white">Profile</h1>
-        <div className="w-10" />
+        <div className="flex-1 min-w-0">
+          <h1 className="text-xl font-bold text-white truncate">PrimeMen • Profile</h1>
+          <p className="text-xs text-[#88A0BB]">Edit your details</p>
+        </div>
       </div>
 
       <div className="p-4 space-y-6">
