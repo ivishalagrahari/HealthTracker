@@ -37,20 +37,23 @@ const PE_QUESTIONS = [
 ];
 
 export default function Questionnaire() {
-  const { condition, setAnswer, answers } = useApp();
+  const { condition, setAnswer, answers, submitAssessment } = useApp();
   const [, setLocation] = useLocation();
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  // Default to ED if not set (development fallback)
   const questions = condition === 'PE' ? PE_QUESTIONS : ED_QUESTIONS;
   const currentQuestion = questions[currentIndex];
   const progress = ((currentIndex + 1) / questions.length) * 100;
 
-  const handleOptionSelect = (option: string) => {
+  const handleOptionSelect = async (option: string) => {
     setAnswer(currentQuestion.id, option);
+    
     if (currentIndex < questions.length - 1) {
       setCurrentIndex(prev => prev + 1);
     } else {
+      setIsSubmitting(true);
+      await submitAssessment();
       setLocation('/analysis');
     }
   };
@@ -65,23 +68,20 @@ export default function Questionnaire() {
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
-      {/* Header */}
       <div className="pt-12 pb-4 px-6 flex items-center justify-between bg-background/50 backdrop-blur-sm sticky top-0 z-10">
-        <Button variant="ghost" size="icon" onClick={handleBack} className="text-muted-foreground hover:text-white -ml-2">
+        <Button variant="ghost" size="icon" onClick={handleBack} className="text-muted-foreground hover:text-white -ml-2" disabled={isSubmitting}>
           <ChevronLeft />
         </Button>
         <span className="text-sm font-medium text-muted-foreground">
           Question {currentIndex + 1} of {questions.length}
         </span>
-        <div className="w-8" /> {/* Spacer */}
+        <div className="w-8" />
       </div>
 
-      {/* Progress Bar */}
       <div className="px-6 mb-8">
         <Progress value={progress} className="h-2 bg-muted" />
       </div>
 
-      {/* Question Content */}
       <div className="flex-1 px-6 flex flex-col max-w-md mx-auto w-full pb-10">
         <AnimatePresence mode="wait">
           <motion.div
@@ -103,6 +103,7 @@ export default function Questionnaire() {
                   <Button
                     key={option}
                     variant="outline"
+                    disabled={isSubmitting}
                     className={`w-full justify-between h-auto py-4 px-5 text-left text-lg rounded-xl border-2 transition-all ${
                       isSelected 
                         ? "border-primary bg-primary/10 text-primary" 

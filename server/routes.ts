@@ -1,16 +1,188 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
+import { setupAuth, isAuthenticated } from "./replitAuth";
+import { insertAssessmentSchema, insertUserProgressSchema, insertDailyPlanSchema, updateUserProfileSchema } from "@shared/schema";
+import { fromError } from "zod-validation-error";
 
-export async function registerRoutes(
-  httpServer: Server,
-  app: Express
-): Promise<Server> {
-  // put application routes here
-  // prefix all routes with /api
+export async function registerRoutes(app: Express): Promise<Server> {
+  // Auth middleware
+  await setupAuth(app);
 
-  // use storage to perform CRUD operations on the storage interface
-  // e.g. storage.insertUser(user) or storage.getUserByUsername(username)
+  // Auth routes
+  app.get('/api/auth/user', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const user = await storage.getUser(userId);
+      res.json(user);
+    } catch (error) {
+      console.error("Error fetching user:", error);
+      res.status(500).json({ message: "Failed to fetch user" });
+    }
+  });
 
+  // User profile routes
+  app.patch('/api/user/profile', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const validation = updateUserProfileSchema.safeParse(req.body);
+      
+      if (!validation.success) {
+        return res.status(400).json({ 
+          message: fromError(validation.error).toString() 
+        });
+      }
+
+      const user = await storage.updateUserProfile(userId, validation.data);
+      res.json(user);
+    } catch (error) {
+      console.error("Error updating profile:", error);
+      res.status(500).json({ message: "Failed to update profile" });
+    }
+  });
+
+  // Assessment routes
+  app.post('/api/assessments', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const validation = insertAssessmentSchema.safeParse({
+        ...req.body,
+        userId,
+      });
+
+      if (!validation.success) {
+        return res.status(400).json({ 
+          message: fromError(validation.error).toString() 
+        });
+      }
+
+      const assessment = await storage.createAssessment(validation.data);
+      res.json(assessment);
+    } catch (error) {
+      console.error("Error creating assessment:", error);
+      res.status(500).json({ message: "Failed to create assessment" });
+    }
+  });
+
+  app.get('/api/assessments/latest', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const assessment = await storage.getLatestAssessment(userId);
+      res.json(assessment || null);
+    } catch (error) {
+      console.error("Error fetching assessment:", error);
+      res.status(500).json({ message: "Failed to fetch assessment" });
+    }
+  });
+
+  // Exercise routes
+  app.get('/api/exercises', isAuthenticated, async (req: any, res) => {
+    try {
+      const condition = req.query.condition as string;
+      
+      if (condition && (condition === 'ED' || condition === 'PE')) {
+        const exercises = await storage.getExercisesByCondition(condition);
+        res.json(exercises);
+      } else {
+        const exercises = await storage.getAllExercises();
+        res.json(exercises);
+      }
+    } catch (error) {
+      console.error("Error fetching exercises:", error);
+      res.status(500).json({ message: "Failed to fetch exercises" });
+    }
+  });
+
+  // Progress tracking routes
+  app.post('/api/progress', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const validation = insertUserProgressSchema.safeParse({
+        ...req.body,
+        userId,
+      });
+
+      if (!validation.success) {
+        return res.status(400).json({ 
+          message: fromError(validation.error).toString() 
+        });
+      }
+
+      const progress = await storage.trackProgress(validation.data);
+      res.json(progress);
+    } catch (error) {
+      console.error("Error tracking progress:", error);
+      res.status(500).json({ message: "Failed to track progress" });
+    }
+  });
+
+  app.get('/api/progress/today', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const progress = await storage.getTodayProgress(userId);
+      res.json(progress);
+    } catch (error) {
+      console.error("Error fetching progress:", error);
+      res.status(500).json({ message: "Failed to fetch progress" });
+    }
+  });
+
+  app.get('/api/progress', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const progress = await storage.getUserProgress(userId);
+      res.json(progress);
+    } catch (error) {
+      console.error("Error fetching progress:", error);
+      res.status(500).json({ message: "Failed to fetch progress" });
+    }
+  });
+
+  // Daily plan routes
+  app.post('/api/daily-plan', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const validation = insertDailyPlanSchema.safeParse({
+        ...req.body,
+        userId,
+      });
+
+      if (!validation.success) {
+        return res.status(400).json({ 
+          message: fromError(validation.error).toString() 
+        });
+      }
+
+      const plan = await storage.createDailyPlan(validation.data);
+      res.json(plan);
+    } catch (error) {
+      console.error("Error creating daily plan:", error);
+      res.status(500).json({ message: "Failed to create daily plan" });
+    }
+  });
+
+  app.get('/api/daily-plan/today', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const plan = await storage.getTodayPlan(userId);
+      res.json(plan || null);
+    } catch (error) {
+      console.error("Error fetching daily plan:", error);
+      res.status(500).json({ message: "Failed to fetch daily plan" });
+    }
+  });
+
+  app.patch('/api/daily-plan/:id/complete', isAuthenticated, async (req: any, res) => {
+    try {
+      const planId = req.params.id;
+      await storage.markPlanComplete(planId);
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error completing plan:", error);
+      res.status(500).json({ message: "Failed to complete plan" });
+    }
+  });
+
+  const httpServer = createServer(app);
   return httpServer;
 }

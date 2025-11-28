@@ -4,10 +4,11 @@ import { queryClient } from "./lib/queryClient";
 import { Toaster } from "@/components/ui/toaster";
 import { AppProvider } from "@/lib/app-context";
 import { Layout } from "@/components/Layout";
+import { useAuth } from "@/hooks/useAuth";
 import NotFound from "@/pages/not-found";
 
 // Pages
-import Welcome from "@/pages/Welcome";
+import Landing from "@/pages/Landing";
 import ConditionSelection from "@/pages/ConditionSelection";
 import Questionnaire from "@/pages/Questionnaire";
 import Analysis from "@/pages/Analysis";
@@ -19,44 +20,59 @@ import Articles from "@/pages/Articles";
 import Settings from "@/pages/Settings";
 
 function Router() {
+  const { isAuthenticated, isLoading } = useAuth();
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="w-12 h-12 border-4 border-primary border-t-transparent rounded-full animate-spin" />
+      </div>
+    );
+  }
+
   return (
     <Switch>
-      <Route path="/" component={Welcome} />
-      <Route path="/condition" component={ConditionSelection} />
-      <Route path="/questionnaire" component={Questionnaire} />
-      <Route path="/analysis" component={Analysis} />
-      <Route path="/subscription" component={Subscription} />
-      
-      {/* Protected-ish Routes */}
-      <Route path="/dashboard">
-        <Layout showNav={true}>
-          <Dashboard />
-        </Layout>
-      </Route>
-      
-      <Route path="/exercises">
-        <Layout showNav={true}>
-          <Exercises />
-        </Layout>
-      </Route>
+      {!isAuthenticated ? (
+        <Route path="/" component={Landing} />
+      ) : (
+        <>
+          <Route path="/" component={ConditionSelection} />
+          <Route path="/condition" component={ConditionSelection} />
+          <Route path="/questionnaire" component={Questionnaire} />
+          <Route path="/analysis" component={Analysis} />
+          <Route path="/subscription" component={Subscription} />
+          
+          <Route path="/dashboard">
+            <Layout showNav={true}>
+              <Dashboard />
+            </Layout>
+          </Route>
+          
+          <Route path="/exercises">
+            <Layout showNav={true}>
+              <Exercises />
+            </Layout>
+          </Route>
 
-      <Route path="/videos">
-        <Layout showNav={true}>
-          <Videos />
-        </Layout>
-      </Route>
+          <Route path="/videos">
+            <Layout showNav={true}>
+              <Videos />
+            </Layout>
+          </Route>
 
-      <Route path="/articles">
-        <Layout showNav={true}>
-          <Articles />
-        </Layout>
-      </Route>
+          <Route path="/articles">
+            <Layout showNav={true}>
+              <Articles />
+            </Layout>
+          </Route>
 
-      <Route path="/settings">
-        <Layout showNav={true}>
-          <Settings />
-        </Layout>
-      </Route>
+          <Route path="/settings">
+            <Layout showNav={true}>
+              <Settings />
+            </Layout>
+          </Route>
+        </>
+      )}
 
       <Route component={NotFound} />
     </Switch>

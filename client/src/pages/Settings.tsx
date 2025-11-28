@@ -1,16 +1,21 @@
-import { useApp } from '@/lib/app-context';
+import { useAuth } from '@/hooks/useAuth';
 import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
-import { User, Bell, Shield, LogOut, HelpCircle, ChevronRight } from 'lucide-react';
+import { Bell, Shield, LogOut, HelpCircle, ChevronRight } from 'lucide-react';
 
 export default function Settings() {
-  const { userName, isSubscribed } = useApp();
+  const { user } = useAuth();
+  const userName = (user as any)?.name || 'User';
+  const isSubscribed = (user as any)?.isSubscribed || false;
+
+  const handleLogout = () => {
+    window.location.href = "/api/logout";
+  };
 
   return (
     <div className="min-h-screen bg-background pb-24 pt-6 px-6">
       <h1 className="text-2xl font-bold text-white mb-6">Settings</h1>
 
-      {/* Profile Card */}
       <div className="bg-card border border-border rounded-2xl p-4 flex items-center gap-4 mb-8">
         <div className="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center text-primary text-xl font-bold">
           {userName.charAt(0)}
@@ -26,7 +31,6 @@ export default function Settings() {
         </Button>
       </div>
 
-      {/* Settings Groups */}
       <div className="space-y-6">
         <SettingsGroup title="Preferences">
           <SettingsItem icon={Bell} label="Notifications" action={<Switch defaultChecked />} />
@@ -38,7 +42,7 @@ export default function Settings() {
           <SettingsItem icon={Shield} label="Terms & Privacy" />
         </SettingsGroup>
 
-        <Button variant="destructive" className="w-full mt-8 gap-2">
+        <Button variant="destructive" className="w-full mt-8 gap-2" onClick={handleLogout}>
           <LogOut size={16} /> Sign Out
         </Button>
         
