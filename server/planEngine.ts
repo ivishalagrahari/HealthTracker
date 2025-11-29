@@ -4,6 +4,20 @@ interface AssessmentAnswers {
   [key: number]: string;
 }
 
+interface Exercise {
+  type: 'kegel' | 'breathing' | 'yoga';
+  count: number;
+  duration: string;
+  description: string;
+}
+
+interface FoodItem {
+  name: string;
+  emoji: string;
+  imageUrl: string;
+  benefit: string;
+}
+
 interface DayPlan {
   dayNumber: number;
   phase: string;
@@ -17,6 +31,8 @@ interface DayPlan {
   evening: string;
   affirmation: string;
   progressReason: string;
+  exercises?: Exercise[];
+  foods?: FoodItem[];
 }
 
 export function generatePersonalizedPlan(
@@ -96,6 +112,28 @@ function analyzeConfidence(answers: AssessmentAnswers): 'low' | 'medium' | 'high
   return 'high';
 }
 
+const foodDatabase: { [key: string]: FoodItem[] } = {
+  'nitric_oxide': [
+    { name: 'Beets', emoji: '🍓', imageUrl: 'https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=200', benefit: 'Improves blood flow' },
+    { name: 'Spinach', emoji: '🥬', imageUrl: 'https://images.unsplash.com/photo-1511621776486-a01980e01a18?w=200', benefit: 'Rich in nitric oxide' },
+    { name: 'Pomegranate', emoji: '🍎', imageUrl: 'https://images.unsplash.com/photo-1599599810694-b5ac4dd5a0d7?w=200', benefit: 'Boosts circulation' }
+  ],
+  'zinc': [
+    { name: 'Oysters', emoji: '🦪', imageUrl: 'https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=200', benefit: 'High in zinc' },
+    { name: 'Pumpkin Seeds', emoji: '🎃', imageUrl: 'https://images.unsplash.com/photo-1585644156929-51fa2e7b2d25?w=200', benefit: 'Testosterone boost' },
+    { name: 'Beef', emoji: '🥩', imageUrl: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=200', benefit: 'Protein & zinc' }
+  ],
+  'magnesium': [
+    { name: 'Dark Leafy Greens', emoji: '🥗', imageUrl: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=200', benefit: 'Relaxation' },
+    { name: 'Almonds', emoji: '🌰', imageUrl: 'https://images.unsplash.com/photo-1585518419759-ce22f2ac9ca9?w=200', benefit: 'Stress relief' }
+  ],
+  'arginine': [
+    { name: 'Nuts', emoji: '🥜', imageUrl: 'https://images.unsplash.com/photo-1585704032915-c3400ca199e7?w=200', benefit: 'Blood flow' },
+    { name: 'Seeds', emoji: '🌾', imageUrl: 'https://images.unsplash.com/photo-1599599810620-f5e5b5e9d4f0?w=200', benefit: 'Energy' },
+    { name: 'Chicken', emoji: '🍗', imageUrl: 'https://images.unsplash.com/photo-1598103442097-8b74394b95c6?w=200', benefit: 'Lean protein' }
+  ]
+};
+
 function generateEDPlan(
   severity: 'mild' | 'moderate' | 'severe',
   pelvicFloor: 'weak' | 'moderate' | 'strong',
@@ -108,6 +146,11 @@ function generateEDPlan(
 
   // Days 1-7: Foundation Phase
   for (let day = 1; day <= 7; day++) {
+    const baseExercises: Exercise[] = [
+      { type: 'kegel', count: 2, duration: '5 min', description: 'Gentle pelvic floor awareness' },
+      { type: 'breathing', count: 3, duration: '5 min', description: '4-7-8 breathing technique' },
+      { type: 'yoga', count: 2, duration: '10 min', description: 'Gentle stretching' }
+    ];
     plans.push({
       dayNumber: day,
       phase: 'foundation',
@@ -120,13 +163,20 @@ function generateEDPlan(
       foodToAvoid: porn === 'high' ? 'Avoid overstimulating content' : 'Limit caffeine after 2pm',
       evening: '10-minute guided meditation for relaxation',
       affirmation: 'My body is healing and becoming stronger every day',
-      progressReason: 'Building awareness and establishing baseline habits for gradual improvement'
+      progressReason: 'Building awareness and establishing baseline habits for gradual improvement',
+      exercises: baseExercises,
+      foods: foodDatabase['nitric_oxide']
     });
   }
 
   // Days 8-15: Strengthening Phase
   for (let day = 8; day <= 15; day++) {
     const dayInPhase = day - 7;
+    const strengthExercises: Exercise[] = [
+      { type: 'kegel', count: 3 + dayInPhase, duration: '10 min', description: `Progressive Kegel Training Level ${Math.ceil(dayInPhase / 2)}` },
+      { type: 'breathing', count: 4, duration: '5 min', description: 'Box breathing (4-4-4-4)' },
+      { type: 'yoga', count: 3, duration: '15 min', description: 'Progressive stretching & core' }
+    ];
     plans.push({
       dayNumber: day,
       phase: 'strengthening',
@@ -139,13 +189,20 @@ function generateEDPlan(
       foodToAvoid: porn === 'high' ? 'Eliminate pornography (Day ${day - 7} of detox)' : 'Reduce alcohol',
       evening: 'Progressive relaxation exercise (10 min)',
       affirmation: 'My confidence and strength grow with each passing day',
-      progressReason: 'Increasing pelvic floor strength gradually improves blood flow and erectile function'
+      progressReason: 'Increasing pelvic floor strength gradually improves blood flow and erectile function',
+      exercises: strengthExercises,
+      foods: foodDatabase['zinc']
     });
   }
 
   // Days 16-25: Performance Phase
   for (let day = 16; day <= 25; day++) {
     const dayInPhase = day - 15;
+    const performExercises: Exercise[] = [
+      { type: 'kegel', count: 4 + dayInPhase, duration: '15 min', description: `Advanced Kegel Protocol Day ${dayInPhase}` },
+      { type: 'breathing', count: 5, duration: '7 min', description: 'Rhythmic breathing during arousal' },
+      { type: 'yoga', count: 4, duration: '20 min', description: 'Dynamic flow & strengthening' }
+    ];
     plans.push({
       dayNumber: day,
       phase: 'performance',
@@ -158,12 +215,19 @@ function generateEDPlan(
       foodToAvoid: porn === 'high' ? 'Continue abstinence' : 'Minimize processed foods',
       evening: 'Visualization of success (5 min)',
       affirmation: 'I am reclaiming my sexual health and confidence',
-      progressReason: 'Combined physical training with psychological strengthening creates sustainable improvement'
+      progressReason: 'Combined physical training with psychological strengthening creates sustainable improvement',
+      exercises: performExercises,
+      foods: foodDatabase['arginine']
     });
   }
 
   // Days 26-30: Stabilization Phase
   for (let day = 26; day <= 30; day++) {
+    const stabilityExercises: Exercise[] = [
+      { type: 'kegel', count: 5, duration: '10 min', description: 'Maintenance Kegel Protocol' },
+      { type: 'breathing', count: 3, duration: '5 min', description: 'Integrated daily breathing' },
+      { type: 'yoga', count: 3, duration: '15 min', description: 'Maintenance flow & balance' }
+    ];
     plans.push({
       dayNumber: day,
       phase: 'stabilization',
@@ -176,7 +240,9 @@ function generateEDPlan(
       foodToAvoid: 'Maintain healthy lifestyle choices',
       evening: 'Gratitude practice and reflection',
       affirmation: 'My improvements are permanent and I am in control',
-      progressReason: 'Building lasting habits ensures sustained erectile function improvements'
+      progressReason: 'Building lasting habits ensures sustained erectile function improvements',
+      exercises: stabilityExercises,
+      foods: foodDatabase['nitric_oxide']
     });
   }
 
@@ -195,6 +261,11 @@ function generatePEPlan(
 
   // Days 1-7: Foundation Phase
   for (let day = 1; day <= 7; day++) {
+    const peFoundationExercises: Exercise[] = [
+      { type: 'kegel', count: 2, duration: '5 min', description: 'Reverse Kegels - relaxation focus' },
+      { type: 'breathing', count: 3, duration: '5 min', description: '4-7-8 breathing for anxiety' },
+      { type: 'yoga', count: 2, duration: '10 min', description: 'Relaxation & flexibility' }
+    ];
     plans.push({
       dayNumber: day,
       phase: 'foundation',
@@ -207,13 +278,20 @@ function generatePEPlan(
       foodToAvoid: porn === 'high' ? 'Begin masturbation frequency reduction' : 'Limit spicy foods',
       evening: 'Guided relaxation (8 min)',
       affirmation: 'I am learning to listen to and control my body',
-      progressReason: 'Building awareness is the foundation for ejaculation control'
+      progressReason: 'Building awareness is the foundation for ejaculation control',
+      exercises: peFoundationExercises,
+      foods: foodDatabase['magnesium']
     });
   }
 
   // Days 8-15: Strengthening Phase
   for (let day = 8; day <= 15; day++) {
     const dayInPhase = day - 7;
+    const peStrengthExercises: Exercise[] = [
+      { type: 'kegel', count: 3 + dayInPhase, duration: '10 min', description: `Start-Stop Technique Training Session ${dayInPhase}` },
+      { type: 'breathing', count: 4, duration: '5 min', description: 'Arousal-control breathing' },
+      { type: 'yoga', count: 3, duration: '15 min', description: 'Core strengthening & flexibility' }
+    ];
     plans.push({
       dayNumber: day,
       phase: 'strengthening',
@@ -226,13 +304,20 @@ function generatePEPlan(
       foodToAvoid: porn === 'high' ? `Day ${dayInPhase} of porn reduction protocol` : 'Reduce caffeine',
       evening: 'Anxiety reduction meditation (10 min)',
       affirmation: 'My pelvic muscles respond to my commands',
-      progressReason: 'The start-stop method rewires arousal response and builds lasting control'
+      progressReason: 'The start-stop method rewires arousal response and builds lasting control',
+      exercises: peStrengthExercises,
+      foods: foodDatabase['zinc']
     });
   }
 
   // Days 16-25: Performance Phase
   for (let day = 16; day <= 25; day++) {
     const dayInPhase = day - 15;
+    const pePerformExercises: Exercise[] = [
+      { type: 'kegel', count: 4 + dayInPhase, duration: '15 min', description: `Squeeze Technique Advanced Day ${dayInPhase}` },
+      { type: 'breathing', count: 5, duration: '7 min', description: 'Deep breathing during arousal' },
+      { type: 'yoga', count: 4, duration: '20 min', description: 'Power & confidence building' }
+    ];
     plans.push({
       dayNumber: day,
       phase: 'performance',
@@ -245,12 +330,19 @@ function generatePEPlan(
       foodToAvoid: porn === 'high' ? 'Continue abstinence' : 'Avoid alcohol before intimacy',
       evening: 'Confidence visualization (7 min)',
       affirmation: 'My control is real and my confidence is growing',
-      progressReason: 'Combining multiple techniques ensures comprehensive ejaculation control'
+      progressReason: 'Combining multiple techniques ensures comprehensive ejaculation control',
+      exercises: pePerformExercises,
+      foods: foodDatabase['arginine']
     });
   }
 
   // Days 26-30: Stabilization Phase
   for (let day = 26; day <= 30; day++) {
+    const peStabilityExercises: Exercise[] = [
+      { type: 'kegel', count: 5, duration: '10 min', description: 'Maintenance Protocol' },
+      { type: 'breathing', count: 3, duration: '5 min', description: 'Natural breathing practice' },
+      { type: 'yoga', count: 3, duration: '15 min', description: 'Maintenance & balance' }
+    ];
     plans.push({
       dayNumber: day,
       phase: 'stabilization',
@@ -263,7 +355,9 @@ function generatePEPlan(
       foodToAvoid: 'Continue healthy lifestyle',
       evening: 'Gratitude and reflection practice',
       affirmation: 'I have mastered my body and my confidence is unshakeable',
-      progressReason: 'Lasting improvements come from consistent application and lifestyle changes'
+      progressReason: 'Lasting improvements come from consistent application and lifestyle changes',
+      exercises: peStabilityExercises,
+      foods: foodDatabase['magnesium']
     });
   }
 

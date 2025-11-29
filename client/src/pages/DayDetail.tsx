@@ -1,9 +1,22 @@
 import { useState, useEffect } from 'react';
 import { useLocation } from 'wouter';
 import { ChevronLeft } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import { motion } from 'framer-motion';
 import { toast } from 'sonner';
+
+interface Exercise {
+  type: 'kegel' | 'breathing' | 'yoga';
+  count: number;
+  duration: string;
+  description: string;
+}
+
+interface FoodItem {
+  name: string;
+  emoji: string;
+  imageUrl: string;
+  benefit: string;
+}
 
 interface DayPlan {
   dayNumber: number;
@@ -18,14 +31,14 @@ interface DayPlan {
   evening: string;
   affirmation: string;
   progressReason: string;
+  exercises?: Exercise[];
+  foods?: FoodItem[];
 }
 
-const exerciseImages: { [key: string]: string } = {
-  'kegel': '🧘‍♂️',
-  'pelvic': '💜',
-  'yoga': '🧘',
+const exerciseIcons: { [key: string]: string } = {
+  'kegel': '💜',
   'breathing': '🌬️',
-  'meditation': '🧘‍♀️',
+  'yoga': '🧘'
 };
 
 export default function DayDetail() {
@@ -100,45 +113,6 @@ export default function DayDetail() {
     );
   }
 
-  const exerciseSections = [
-    {
-      title: 'Kegel Exercise',
-      icon: '💜',
-      description: currentDay.mainExercise,
-      details: currentDay.pelvicFloorTraining,
-      duration: '30 mins',
-      color: 'from-purple-500/20 to-purple-500/5',
-      borderColor: 'border-purple-500/40'
-    },
-    {
-      title: 'Yoga',
-      icon: '🧘',
-      description: currentDay.breathing,
-      details: currentDay.morning,
-      duration: '20 mins',
-      color: 'from-blue-500/20 to-blue-500/5',
-      borderColor: 'border-blue-500/40'
-    },
-    {
-      title: 'Breathing Exercise',
-      icon: '🌬️',
-      description: currentDay.breathing,
-      details: currentDay.dailyTask,
-      duration: '10 mins',
-      color: 'from-cyan-500/20 to-cyan-500/5',
-      borderColor: 'border-cyan-500/40'
-    },
-    {
-      title: 'What to Eat',
-      icon: '🥗',
-      description: currentDay.nutrition,
-      details: `❌ Avoid: ${currentDay.foodToAvoid}`,
-      duration: 'All day',
-      color: 'from-green-500/20 to-green-500/5',
-      borderColor: 'border-green-500/40'
-    }
-  ];
-
   return (
     <div className="w-full bg-gradient-to-b from-[#0A1A2F] via-[#0D2847] to-[#0A1A2F] min-h-screen pb-24">
       {/* HEADER */}
@@ -160,64 +134,118 @@ export default function DayDetail() {
       </div>
 
       <div className="p-4 space-y-4">
-        {/* Phase & Affirmation */}
+        {/* Affirmation Banner */}
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           className="bg-gradient-to-br from-[#F2B43B]/15 to-[#1A66FF]/10 rounded-2xl border border-[#F2B43B]/30 p-4"
         >
-          <p className="text-sm text-[#88A0BB] mb-2">Phase: <span className="text-[#F2B43B] font-semibold">{currentDay.phase.toUpperCase()}</span></p>
           <p className="text-lg font-bold text-[#F2B43B]">✨ {currentDay.affirmation}</p>
         </motion.div>
 
-        {/* Exercise Sections */}
-        {exerciseSections.map((section, idx) => (
+        {/* Exercises Section */}
+        {currentDay.exercises && currentDay.exercises.length > 0 && (
           <motion.div
-            key={idx}
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: idx * 0.1 }}
-            className={`bg-gradient-to-br ${section.color} rounded-2xl border ${section.borderColor} overflow-hidden`}
+            transition={{ delay: 0.1 }}
+            className="space-y-3"
           >
-            {/* Section Header with Icon */}
-            <div className="p-4 flex items-start gap-3">
-              <div className="text-4xl">{section.icon}</div>
-              <div className="flex-1">
-                <h3 className="text-lg font-bold text-white">{section.title}</h3>
-                <p className="text-sm text-[#88A0BB] mt-1">{section.duration}</p>
-              </div>
-            </div>
-
-            {/* Divider */}
-            <div className="border-t border-white/10" />
-
-            {/* Section Content */}
-            <div className="p-4 space-y-3">
-              <div>
-                <p className="text-sm text-[#B0C4DE] leading-relaxed">{section.description}</p>
-              </div>
-
-              {section.details && (
-                <div className="bg-white/5 rounded-lg p-3 border border-white/10">
-                  <p className="text-xs text-[#B0C4DE]">{section.details}</p>
-                </div>
-              )}
-
-              <button
-                className="w-full bg-gradient-to-r from-[#1A66FF] to-[#0E4B91] hover:from-[#2575FF] hover:to-[#1559B0] text-white font-semibold py-2 px-4 rounded-lg transition-all mt-2"
-                data-testid={`button-start-${section.title.toLowerCase().replace(/\s+/g, '-')}`}
-              >
-                Start {section.title}
-              </button>
+            <h2 className="text-lg font-bold text-white px-2">💪 Today's Exercises</h2>
+            
+            <div className="grid gap-3">
+              {currentDay.exercises.map((exercise, idx) => (
+                <motion.div
+                  key={idx}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.15 + idx * 0.05 }}
+                  className="bg-gradient-to-br from-white/10 to-white/5 rounded-xl border border-white/20 p-4"
+                >
+                  <div className="flex items-start gap-3">
+                    <div className="text-3xl">{exerciseIcons[exercise.type]}</div>
+                    <div className="flex-1">
+                      <h3 className="text-base font-bold text-white capitalize">{exercise.type} Exercises</h3>
+                      <p className="text-sm text-[#88A0BB]">{exercise.description}</p>
+                      <div className="flex gap-4 mt-2">
+                        <span className="text-xs font-semibold text-[#F2B43B]">📊 {exercise.count} sets</span>
+                        <span className="text-xs font-semibold text-[#1A66FF]">⏱️ {exercise.duration}</span>
+                      </div>
+                    </div>
+                  </div>
+                </motion.div>
+              ))}
             </div>
           </motion.div>
-        ))}
+        )}
+
+        {/* Food Section */}
+        {currentDay.foods && currentDay.foods.length > 0 && (
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.3 }}
+            className="space-y-3"
+          >
+            <h2 className="text-lg font-bold text-white px-2">🥗 Food to Eat Today</h2>
+            
+            <div className="grid grid-cols-1 gap-3">
+              {currentDay.foods.map((food, idx) => (
+                <motion.div
+                  key={idx}
+                  initial={{ opacity: 0, x: -10 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.35 + idx * 0.05 }}
+                  className="bg-gradient-to-r from-green-500/10 to-emerald-500/5 rounded-xl border border-green-500/20 overflow-hidden"
+                >
+                  <div className="flex gap-3 p-3">
+                    {/* Food Image */}
+                    <div className="flex-shrink-0 w-20 h-20 rounded-lg overflow-hidden bg-white/10 border border-white/20">
+                      <img
+                        src={food.imageUrl}
+                        alt={food.name}
+                        className="w-full h-full object-cover"
+                        onError={(e) => {
+                          e.currentTarget.src = 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2280%22 height=%2280%22 viewBox=%220 0 80 80%22%3E%3Crect fill=%22%231A66FF%22 width=%2280%22 height=%2280%22/%3E%3Ctext x=%2240%22 y=%2245%22 font-size=%2240%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22%3E' + encodeURIComponent(food.emoji) + '%3C/text%3E%3C/svg%3E';
+                        }}
+                      />
+                    </div>
+                    
+                    {/* Food Info */}
+                    <div className="flex-1 flex flex-col justify-center">
+                      <h3 className="text-sm font-bold text-white">{food.name}</h3>
+                      <p className="text-xs text-[#88A0BB]">{food.benefit}</p>
+                      <div className="mt-2 inline-flex bg-green-500/20 rounded-full px-2 py-1 w-fit">
+                        <span className="text-xs font-semibold text-green-300">{food.emoji}</span>
+                      </div>
+                    </div>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </motion.div>
+        )}
+
+        {/* Daily Guidance */}
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.5 }}
+          className="bg-gradient-to-br from-blue-500/10 to-blue-500/5 rounded-2xl border border-blue-500/20 p-4"
+        >
+          <h4 className="text-sm font-bold text-[#1A66FF] mb-2">📅 Today's Routine</h4>
+          <div className="space-y-2 text-xs text-[#B0C4DE]">
+            <p><span className="text-[#F2B43B] font-semibold">🌅 Morning:</span> {currentDay.morning}</p>
+            <p><span className="text-[#F2B43B] font-semibold">⚡ Main:</span> {currentDay.mainExercise}</p>
+            <p><span className="text-[#F2B43B] font-semibold">🌙 Evening:</span> {currentDay.evening}</p>
+          </div>
+        </motion.div>
 
         {/* Why This Helps */}
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4 }}
+          transition={{ delay: 0.55 }}
           className="bg-gradient-to-br from-white/10 to-white/5 rounded-2xl border border-white/20 p-4"
         >
           <h4 className="text-sm font-bold text-[#F2B43B] mb-2">📖 Why This Helps</h4>
@@ -228,7 +256,7 @@ export default function DayDetail() {
         <motion.button
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.5 }}
+          transition={{ delay: 0.6 }}
           onClick={handleCompleteDay}
           disabled={completing}
           className="w-full bg-gradient-to-r from-[#F2B43B] to-[#FFC857] hover:from-[#E5A82A] hover:to-[#FFB741] disabled:opacity-50 text-[#0A1A2F] font-bold py-3 rounded-xl transition-all"
