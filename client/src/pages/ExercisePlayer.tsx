@@ -64,18 +64,18 @@ export default function ExercisePlayer() {
   };
 
   return (
-    <div className="w-full bg-white min-h-screen pb-20">
+    <div className="w-full bg-white min-h-screen pb-28">
       {/* HEADER */}
-      <div className="sticky top-0 z-40 bg-white border-b border-gray-200 px-4 py-3 flex items-center gap-3">
+      <div className="sticky top-0 z-40 bg-white border-b border-gray-200 px-4 py-3 flex items-center gap-3 shadow-sm">
         <button
           onClick={() => setLocation(`/exercise-list?day=${dayNumber}`)}
-          className="p-2 hover:bg-gray-100 rounded-lg"
-          data-testid="button-back"
+          className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+          data-testid="button-back-exercises"
         >
           <ChevronLeft className="w-6 h-6 text-gray-700" />
         </button>
         <div>
-          <h1 className="text-xl font-bold text-gray-800">{exercise.name}</h1>
+          <h1 className="text-xl font-bold text-gray-900">{exercise.name}</h1>
           <p className="text-xs text-gray-600">Day {dayNumber}</p>
         </div>
       </div>
@@ -85,75 +85,63 @@ export default function ExercisePlayer() {
         <video
           ref={videoRef}
           src={exercise.videoUrl}
-          className="w-full rounded-xl aspect-video bg-gray-900 object-cover"
+          className="w-full rounded-2xl aspect-video bg-gray-900 object-cover shadow-lg"
           loop
           playsInline
           data-testid="video-player"
         />
 
-        {/* TIMER */}
-        <div className="flex flex-col items-center gap-4">
+        {/* TIMER SECTION */}
+        <div className="flex flex-col items-center gap-4 bg-gradient-to-b from-blue-50 to-white p-6 rounded-2xl border border-blue-200">
           {/* PROGRESS BAR */}
-          <div className="w-full h-2 bg-gray-200 rounded-full overflow-hidden">
-            <motion.div
-              className="h-full bg-blue-600"
-              initial={{ width: 0 }}
-              animate={{ width: `${progress}%` }}
-              transition={{ duration: 0.5 }}
-            />
+          <div className="w-full space-y-2">
+            <div className="flex justify-between text-xs">
+              <span className="text-gray-600">Progress</span>
+              <span className="text-gray-600">{Math.round(progress)}%</span>
+            </div>
+            <div className="w-full h-3 bg-gray-200 rounded-full overflow-hidden">
+              <motion.div
+                className="h-full bg-gradient-to-r from-blue-500 to-blue-600 shadow-md"
+                initial={{ width: 0 }}
+                animate={{ width: `${progress}%` }}
+                transition={{ duration: 0.5 }}
+              />
+            </div>
           </div>
 
           {/* COUNTDOWN */}
           <motion.div
-            className="text-6xl font-bold text-blue-600"
+            className="text-7xl font-bold text-blue-600 font-mono"
             animate={isCompleted ? { scale: [1, 1.2, 1] } : {}}
             transition={{ duration: 0.5, repeat: isCompleted ? 1 : 0 }}
           >
             {formatTime(timeLeft)}
           </motion.div>
 
-          {/* STATUS */}
+          {/* COMPLETION STATUS */}
           {isCompleted && (
             <motion.div
               initial={{ opacity: 0, scale: 0 }}
               animate={{ opacity: 1, scale: 1 }}
-              className="flex flex-col items-center gap-2"
+              transition={{ type: 'spring', stiffness: 200 }}
+              className="flex flex-col items-center gap-3 pt-4"
             >
-              <div className="text-5xl">✅</div>
-              <p className="text-lg font-bold text-green-600">Exercise Completed!</p>
+              <div className="text-6xl animate-bounce">✅</div>
+              <p className="text-xl font-bold text-green-600">Excellent Work!</p>
+              <p className="text-sm text-gray-600">Exercise completed</p>
             </motion.div>
           )}
         </div>
 
-        {/* PLAY/PAUSE */}
-        {!isCompleted && (
-          <div className="flex gap-3">
-            <button
-              onClick={() => {
-                setIsPlaying(!isPlaying);
-                if (videoRef.current) {
-                  if (!isPlaying) {
-                    videoRef.current.play();
-                  } else {
-                    videoRef.current.pause();
-                  }
-                }
-              }}
-              className="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-lg transition-colors"
-              data-testid="button-play-pause"
-            >
-              {isPlaying ? '⏸ PAUSE' : '▶ PLAY'}
-            </button>
-          </div>
-        )}
-
         {/* BENEFITS */}
-        <div>
-          <h3 className="text-sm font-bold text-gray-800 mb-3">Benefits:</h3>
+        <div className="bg-gradient-to-br from-green-50 to-green-50/50 p-4 rounded-xl border border-green-200">
+          <h3 className="text-sm font-bold text-green-900 mb-3 flex items-center gap-2">
+            <span>✨</span> Benefits
+          </h3>
           <div className="space-y-2">
             {exercise.benefits.map((benefit: string, idx: number) => (
-              <div key={idx} className="flex items-center gap-2 p-2 bg-gray-50 rounded-lg">
-                <span className="text-lg">✨</span>
+              <div key={idx} className="flex items-start gap-2">
+                <span className="text-green-600 font-bold">•</span>
                 <span className="text-sm text-gray-700">{benefit}</span>
               </div>
             ))}
@@ -161,26 +149,52 @@ export default function ExercisePlayer() {
         </div>
 
         {/* INSTRUCTIONS */}
-        <div>
-          <h3 className="text-sm font-bold text-gray-800 mb-3">Instructions:</h3>
-          <div className="p-3 bg-blue-50 rounded-lg text-sm text-gray-700 space-y-2">
-            <p>• Focus on proper form</p>
-            <p>• Breathe naturally throughout</p>
-            <p>• Listen to your body</p>
-            <p>• Rest as needed between reps</p>
+        <div className="bg-gradient-to-br from-blue-50 to-blue-50/50 p-4 rounded-xl border border-blue-200">
+          <h3 className="text-sm font-bold text-blue-900 mb-3 flex items-center gap-2">
+            <span>📝</span> Instructions
+          </h3>
+          <div className="text-sm text-gray-700 space-y-2">
+            <p className="flex items-start gap-2"><span>✓</span> <span>Focus on proper form</span></p>
+            <p className="flex items-start gap-2"><span>✓</span> <span>Breathe naturally throughout</span></p>
+            <p className="flex items-start gap-2"><span>✓</span> <span>Listen to your body</span></p>
+            <p className="flex items-start gap-2"><span>✓</span> <span>Rest as needed between reps</span></p>
           </div>
         </div>
+
+        {/* PLAY/PAUSE */}
+        {!isCompleted && (
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            onClick={() => {
+              setIsPlaying(!isPlaying);
+              if (videoRef.current) {
+                if (!isPlaying) {
+                  videoRef.current.play();
+                } else {
+                  videoRef.current.pause();
+                }
+              }
+            }}
+            className="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-bold py-4 rounded-xl transition-all shadow-lg flex items-center justify-center gap-2"
+            data-testid="button-play-pause"
+          >
+            {isPlaying ? '⏸ PAUSE EXERCISE' : '▶ PLAY EXERCISE'}
+          </motion.button>
+        )}
 
         {/* NEXT BUTTON */}
         {isCompleted && (
           <motion.button
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
             onClick={() => setLocation(`/exercise-list?day=${dayNumber}`)}
-            className="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-4 rounded-lg text-lg transition-colors"
+            className="w-full bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white font-bold py-4 rounded-xl text-lg transition-all shadow-lg"
             data-testid="button-next-exercise"
           >
-            NEXT EXERCISE
+            ➜ NEXT EXERCISE
           </motion.button>
         )}
       </div>
