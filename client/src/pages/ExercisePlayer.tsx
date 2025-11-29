@@ -121,6 +121,10 @@ export default function ExercisePlayer() {
           className="w-full rounded-2xl aspect-video bg-gray-900 object-cover shadow-lg"
           loop
           playsInline
+          controls
+          muted
+          autoPlay
+          crossOrigin="anonymous"
           data-testid="video-player"
         />
 
