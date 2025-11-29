@@ -19,6 +19,9 @@ import Payment from "@/pages/Payment";
 import Dashboard from "@/pages/Dashboard";
 import PlanPage from "@/pages/PlanPage";
 import DayDetail from "@/pages/DayDetail";
+import DaysScreen from "@/pages/DaysScreen";
+import ExerciseList from "@/pages/ExerciseList";
+import ExercisePlayer from "@/pages/ExercisePlayer";
 import Progress from "@/pages/Progress";
 import Exercises from "@/pages/Exercises";
 import MealPlan from "@/pages/MealPlan";
@@ -99,6 +102,24 @@ function Router() {
           <Route path="/day" component={() => (
             <Layout showNav={false}>
               <DayDetail />
+            </Layout>
+          )} />
+
+          <Route path="/days" component={() => (
+            <Layout showNav={false}>
+              <DaysScreen />
+            </Layout>
+          )} />
+
+          <Route path="/exercise-list" component={() => (
+            <Layout showNav={false}>
+              <ExerciseList />
+            </Layout>
+          )} />
+
+          <Route path="/exercise-player" component={() => (
+            <Layout showNav={false}>
+              <ExercisePlayer />
             </Layout>
           )} />
 
