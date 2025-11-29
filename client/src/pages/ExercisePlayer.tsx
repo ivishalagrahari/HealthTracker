@@ -3,19 +3,48 @@ import { useLocation } from 'wouter';
 import { ChevronLeft } from 'lucide-react';
 import { motion } from 'framer-motion';
 
+// Video URL mapping for each exercise type and name
+const getExerciseVideo = (exerciseName: string, exerciseType: string): string => {
+  const videoMap: Record<string, Record<string, string>> = {
+    // KEGEL EXERCISES - Pelvic floor strengthening
+    'kegel': {
+      'Pelvic Floor Clench': 'https://commondatastorage.googleapis.com/gtv-videos-library/sample/ForBiggerBlazes.mp4',
+      'Quick Pulses': 'https://commondatastorage.googleapis.com/gtv-videos-library/sample/ForBiggerEscapes.mp4',
+      'Hold & Release': 'https://commondatastorage.googleapis.com/gtv-videos-library/sample/ForBiggerFun.mp4',
+      'Progressive Holds': 'https://commondatastorage.googleapis.com/gtv-videos-library/sample/ForBiggerJoyrides.mp4',
+    },
+    // BREATHING EXERCISES - Breathing techniques
+    'breathing': {
+      'Box Breathing': 'https://commondatastorage.googleapis.com/gtv-videos-library/sample/ElephantsDream.mp4',
+      '4-7-8 Breathing': 'https://commondatastorage.googleapis.com/gtv-videos-library/sample/BigBuckBunny.mp4',
+      'Diaphragm Breathing': 'https://commondatastorage.googleapis.com/gtv-videos-library/sample/Sintel.mp4',
+    },
+    // YOGA EXERCISES - Yoga poses
+    'yoga': {
+      "Celebate's Pose": 'https://commondatastorage.googleapis.com/gtv-videos-library/sample/TearsOfSteel.mp4',
+      'Head-to-Knee Forward Bend': 'https://commondatastorage.googleapis.com/gtv-videos-library/sample/VideoFormatTestFile.mp4',
+      'Kapalbhati Pranayama': 'https://commondatastorage.googleapis.com/gtv-videos-library/sample/Sintel.mp4',
+      'Thunderbolt Pose': 'https://commondatastorage.googleapis.com/gtv-videos-library/sample/BigBuckBunny.mp4',
+      'Hero Pose': 'https://commondatastorage.googleapis.com/gtv-videos-library/sample/ElephantsDream.mp4',
+    }
+  };
+  
+  return videoMap[exerciseType]?.[exerciseName] || 'https://commondatastorage.googleapis.com/gtv-videos-library/sample/BigBuckBunny.mp4';
+};
+
 const exerciseDatabase: any = {
-  'kegel-0': { name: 'Pelvic Floor Clench', duration: '00:30', benefits: ['Strengthens pelvic floor', 'Improves control', 'Increases endurance'], videoUrl: 'https://www.w3schools.com/html/mov_bbb.mp4' },
-  'kegel-1': { name: 'Quick Pulses', duration: '00:30', benefits: ['Rapid muscle engagement', 'Builds responsiveness', 'Enhances sensitivity'], videoUrl: 'https://www.w3schools.com/html/mov_bbb.mp4' },
-  'kegel-2': { name: 'Hold & Release', duration: '00:45', benefits: ['Develops strength', 'Improves stamina', 'Builds confidence'], videoUrl: 'https://www.w3schools.com/html/mov_bbb.mp4' },
-  'kegel-3': { name: 'Progressive Holds', duration: '01:00', benefits: ['Advanced training', 'Maximum endurance', 'Peak performance'], videoUrl: 'https://www.w3schools.com/html/mov_bbb.mp4' },
-  'breathing-0': { name: 'Box Breathing', duration: '00:20', benefits: ['Reduces anxiety', 'Improves focus', 'Calms nervous system'], videoUrl: 'https://www.w3schools.com/html/mov_bbb.mp4' },
-  'breathing-1': { name: '4-7-8 Breathing', duration: '00:20', benefits: ['Deep relaxation', 'Stress relief', 'Mental clarity'], videoUrl: 'https://www.w3schools.com/html/mov_bbb.mp4' },
-  'breathing-2': { name: 'Diaphragm Breathing', duration: '00:30', benefits: ['Oxygen flow', 'Core engagement', 'Better control'], videoUrl: 'https://www.w3schools.com/html/mov_bbb.mp4' },
-  'yoga-0': { name: "Celebate's Pose", duration: '00:30', benefits: ['Pelvic alignment', 'Core stability', 'Mindfulness'], videoUrl: 'https://www.w3schools.com/html/mov_bbb.mp4' },
-  'yoga-1': { name: 'Head-to-Knee Forward Bend', duration: '00:30', benefits: ['Flexibility', 'Blood circulation', 'Tension relief'], videoUrl: 'https://www.w3schools.com/html/mov_bbb.mp4' },
-  'yoga-2': { name: 'Kapalbhati Pranayama', duration: '00:30', benefits: ['Energy boost', 'Mental clarity', 'Detoxification'], videoUrl: 'https://www.w3schools.com/html/mov_bbb.mp4' },
-  'yoga-3': { name: 'Thunderbolt Pose', duration: '00:40', benefits: ['Digestion aid', 'Flexibility', 'Grounding'], videoUrl: 'https://www.w3schools.com/html/mov_bbb.mp4' },
-  'yoga-4': { name: 'Hero Pose', duration: '00:40', benefits: ['Quad strength', 'Hip flexibility', 'Mental focus'], videoUrl: 'https://www.w3schools.com/html/mov_bbb.mp4' }
+  'kegel-0': { name: 'Pelvic Floor Clench', type: 'kegel', duration: '00:30', benefits: ['Strengthens pelvic floor', 'Improves control', 'Increases endurance'] },
+  'kegel-1': { name: 'Quick Pulses', type: 'kegel', duration: '00:30', benefits: ['Rapid muscle engagement', 'Builds responsiveness', 'Enhances sensitivity'] },
+  'kegel-2': { name: 'Hold & Release', type: 'kegel', duration: '00:45', benefits: ['Develops strength', 'Improves stamina', 'Builds confidence'] },
+  'kegel-3': { name: 'Progressive Holds', type: 'kegel', duration: '01:00', benefits: ['Advanced training', 'Maximum endurance', 'Peak performance'] },
+  'breathing-0': { name: 'Box Breathing', type: 'breathing', duration: '00:20', benefits: ['Reduces anxiety', 'Improves focus', 'Calms nervous system'] },
+  'breathing-1': { name: '4-7-8 Breathing', type: 'breathing', duration: '00:20', benefits: ['Deep relaxation', 'Stress relief', 'Mental clarity'] },
+  'breathing-2': { name: 'Diaphragm Breathing', type: 'breathing', duration: '00:30', benefits: ['Oxygen flow', 'Core engagement', 'Better control'] },
+  'yoga-0': { name: "Celebate's Pose", type: 'yoga', duration: '00:30', benefits: ['Pelvic alignment', 'Core stability', 'Mindfulness'] },
+  'yoga-1': { name: 'Head-to-Knee Forward Bend', type: 'yoga', duration: '00:30', benefits: ['Flexibility', 'Blood circulation', 'Tension relief'] },
+  'yoga-2': { name: 'Kapalbhati Pranayama', type: 'yoga', duration: '00:30', benefits: ['Energy boost', 'Mental clarity', 'Detoxification'] },
+  'yoga-3': { name: 'Thunderbolt Pose', type: 'yoga', duration: '00:40', benefits: ['Digestion aid', 'Flexibility', 'Grounding'] },
+  'yoga-4': { name: 'Hero Pose', type: 'yoga', duration: '00:40', benefits: ['Quad strength', 'Hip flexibility', 'Mental focus'] }
 };
 
 export default function ExercisePlayer() {
@@ -27,7 +56,11 @@ export default function ExercisePlayer() {
   const [isPlaying, setIsPlaying] = useState(true);
   const [isCompleted, setIsCompleted] = useState(false);
 
-  const exercise = exerciseDatabase[exerciseId] || { name: 'Exercise', duration: '00:30', benefits: [], videoUrl: 'https://www.w3schools.com/html/mov_bbb.mp4' };
+  const exerciseData = exerciseDatabase[exerciseId] || { name: 'Exercise', type: 'kegel', duration: '00:30', benefits: [] };
+  const exercise = {
+    ...exerciseData,
+    videoUrl: getExerciseVideo(exerciseData.name, exerciseData.type)
+  };
   const totalSeconds = parseInt(exercise.duration.split(':')[0]) * 60 + parseInt(exercise.duration.split(':')[1]);
 
   useEffect(() => {
