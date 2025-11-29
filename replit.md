@@ -3,12 +3,13 @@
 ## Project Overview
 Mobile-first web app for men's sexual health (ED/PE) with personalized 30-day improvement plans, exercise tracking, meditation, nutrition, and AI analytics.
 
-## Current Status - 3-SCREEN WORKOUT FLOW COMPLETE ✅
+## Current Status - COMPLETE 3-SCREEN WORKOUT FLOW + MEDITATION AUDIO ✅
 ✅ **30-Day Program Grid** - Clean, responsive days screen with status tracking
 ✅ **Exercise List by Round** - Organized exercises with icons, names, and timers
 ✅ **Video Player with Countdown** - Full workout experience with auto-play and completion tracking
 ✅ **Premium UI Design** - Polished, professional interfaces with smooth animations
 ✅ **Complete Navigation** - All routes properly configured and accessible
+✅ **Guided Meditation Audio** - 6 meditation sessions with real audio playback for stress reduction
 
 ## Architecture
 
@@ -31,52 +32,76 @@ Mobile-first web app for men's sexual health (ED/PE) with personalized 30-day im
 ### Frontend (client/src/)
 **Main Dashboard Pages:**
 - **Dashboard.tsx** - Homepage with performance metrics
-- **PlanPage.tsx** - Personalized plan overview
+- **PlanPage.tsx** - Personalized plan overview with START WORKOUT button
+- **Meditation.tsx** - 6 guided meditation sessions with audio playback
 - **Progress.tsx** - Condition-specific analytics
 - **Exercises.tsx** - Exercise library
-- **Meditation.tsx** - Guided meditations
 - **Videos.tsx** - Training video content
 - **MealPlan.tsx** - Nutrition recommendations
 
-**NEW 3-Screen Workout Flow:**
+**3-Screen Workout Flow:**
 - **DaysScreen.tsx** - Grid of 30 days with status indicators
-  - ✅ Completed days (green)
-  - 🎯 Current day (blue highlight)
-  - ✓ Available days (white)
-  - 🔒 Locked days (grayed)
-  - Overall progress bar
-  
 - **ExerciseList.tsx** - Exercises organized by rounds
-  - Icon on LEFT (💜🌬️🧘)
-  - Exercise name in MIDDLE
-  - Timer on RIGHT (MM:SS format)
-  - Dynamic generation based on day/difficulty
-  - START WORKOUT button at bottom
-  
 - **ExercisePlayer.tsx** - Complete video player experience
-  - Large video player (auto-plays)
-  - Countdown timer (MM:SS, large font)
-  - Progress bar (0-100%)
-  - Benefits section (green box)
-  - Instructions section (blue box)
-  - Play/Pause during exercise
-  - "Excellent Work!" animation on completion
-  - NEXT EXERCISE button (active after timer ends)
 
-## 3-Screen Workflow Flow
+## Meditation Feature
+
+### 6 Guided Meditation Sessions:
+1. **Quick Calm** (5 min) - Breathing & Grounding
+   - Perfect for immediate stress relief
+   - Focused breathing technique
+   
+2. **Deep Relaxation** (15 min) - Full Body Relaxation
+   - Body scan + breathing + visualization
+   - Complete stress relief
+   
+3. **Focus & Energy** (10 min) - Mental Clarity
+   - Energizing meditation
+   - Boosts concentration
+   
+4. **Sleep Preparation** (20 min) - Sleep & Rest
+   - Deep guided sleep preparation
+   - Improves sleep quality
+   
+5. **Stress Relief** (13 min) - Tension Release
+   - Release tension & manage cortisol
+   - Restore inner peace
+   
+6. **Confidence Boost** (12 min) - Mental Strength
+   - Build self-confidence
+   - Emotional resilience
+
+### Audio Player Features:
+✅ Real audio playback (MP3 files)
+✅ Play/Pause controls (large, easy tap target)
+✅ Progress bar with time scrubbing
+✅ Current/Total time display
+✅ Reset button to restart meditation
+✅ Volume control
+✅ Beautiful gradient UI with icons
+✅ Benefits & focus area info cards
+✅ Tips for best results
+✅ Responsive design (mobile-first)
+
+## 3-Screen Workout Flow
 
 ### User Journey:
-1. **SCREEN 1: Days Screen** → User selects Day 1-30
-2. **SCREEN 2: Exercise List** → See all exercises for that day in rounds
-3. **SCREEN 3: Video Player** → Watch video + timer counts down
-4. **Completion** → Get next button, unlock next day
-5. **Progress** → Track completion on days grid
+1. Dashboard → Click "Plan" 
+2. Plan Page → Click "START YOUR 30-DAY WORKOUT" button
+3. **SCREEN 1: Days Screen** → Select Day 1-30
+4. **SCREEN 2: Exercise List** → See exercises for that day
+5. **SCREEN 3: Video Player** → Watch video + timer countdown
+6. Completion → "Excellent Work!" animation
+7. Progress → Track completion on days grid
 
-### Dynamic Logic:
-- All 30 days auto-generate different exercise sets
-- Exercises match personalized ED/PE plan
-- Timer values differ for each exercise
-- Days increase intensity progressively (Days 1-7: Foundation → Days 8-15: Strengthening → Days 16-25: Performance → Days 26-30: Stabilization)
+### Features:
+- ✅ Status icons: ✅ Completed | 🎯 Current | ✓ Available | 🔒 Locked
+- ✅ Exercise cards: Icon LEFT | Name MIDDLE | Timer RIGHT
+- ✅ Auto-playing video with countdown timer
+- ✅ Progress bar showing exercise progress
+- ✅ Animated completion state
+- ✅ Smooth page transitions (Framer Motion)
+- ✅ Responsive on all screen sizes
 
 ## Design System
 
@@ -90,6 +115,8 @@ Mobile-first web app for men's sexual health (ED/PE) with personalized 30-day im
 - **Exercise Cards**: Icon left, name middle, timer right
 - **Buttons**: Gradient blues with hover animations
 - **Progress**: Animated progress bars with percentage
+- **Meditations**: Gradient backgrounds with icons & descriptions
+- **Audio Player**: Large controls with progress tracking
 - **Animations**: Smooth transitions, Framer Motion
 
 ## API Endpoints
@@ -110,67 +137,39 @@ Mobile-first web app for men's sexual health (ED/PE) with personalized 30-day im
 
 **Authenticated Routes:**
 - `/dashboard` - Home page with metrics
-- `/plan` - Personalized 30-day plan
-- `/days` - NEW: Select from 30 days
-- `/exercise-list?day=X` - NEW: See exercises for day
-- `/exercise-player?day=X&exercise=Y` - NEW: Video player
+- `/plan` - Personalized plan (with START WORKOUT button)
+- `/days` - Select from 30 days
+- `/exercise-list?day=X` - See exercises for day
+- `/exercise-player?day=X&exercise=Y` - Video player
+- `/meditation` - Guided meditations with audio
 - `/progress` - Performance analytics
 - `/exercises` - Exercise library
-- `/meditation` - Guided meditations
 - `/meal-plan` - Nutrition guides
 - `/videos` - Training videos
 - `/settings` - User settings
 - `/profile` - User profile
 - `/help` - Help center
 
-## UI/UX Features
+## Recent Features (Nov 29, 2025)
 
-✅ **Clean & Professional Design**
-- White background with subtle gradients
-- Responsive grid layouts
-- Clear typography hierarchy
-- Proper spacing and padding
+### 1. Complete 3-Screen Workout Flow ✅
+- Days grid (3 cols mobile → 6 cols desktop)
+- Exercise list organized by rounds
+- Video player with countdown timer
+- Smooth animations throughout
 
-✅ **Interactive Elements**
-- Hover animations on cards
-- Button scale feedback
-- Progress bar animations
-- Smooth page transitions
+### 2. START WORKOUT Integration ✅
+- Added button to Plan Page
+- Direct navigation to Days Screen
+- Proper flow from plan selection to workout
 
-✅ **Mobile-First**
-- Responsive breakpoints
-- Touch-friendly tap targets
-- Bottom-aligned buttons for thumb reach
-- Optimized for vertical scrolling
-
-✅ **Accessibility**
-- data-testid on all interactive elements
-- Semantic HTML structure
-- Proper color contrast
-- Clear status indicators
-
-## Recent Changes (Nov 29, 2025)
-
-### Complete 3-Screen Redesign:
-1. **Days Screen** - Redesigned with:
-   - 30-day responsive grid
-   - Status icons (✅🎯✓🔒)
-   - Current day highlighting
-   - Overall progress indicator
-
-2. **Exercise List** - Enhanced with:
-   - Round-based organization
-   - Larger icon placeholders
-   - Gradient timer badges
-   - START WORKOUT button
-
-3. **Video Player** - Complete overhaul:
-   - Large video player with shadow
-   - Countdown timer (MM:SS)
-   - Progress bar with percentage
-   - Animated completion state
-   - Colored sections for benefits/instructions
-   - Professional button styling
+### 3. Guided Meditation Audio Feature ✅
+- 6 meditation sessions
+- Real audio playback
+- Beautiful UI with gradients
+- Play/Pause/Reset controls
+- Progress tracking
+- Responsive design
 
 ## Tech Stack
 - **Frontend:** React 19, TypeScript, Tailwind CSS v4, Framer Motion, Wouter
@@ -178,6 +177,7 @@ Mobile-first web app for men's sexual health (ED/PE) with personalized 30-day im
 - **Database:** PostgreSQL (Neon-backed)
 - **Auth:** Replit Auth (OpenID Connect)
 - **UI Components:** Radix UI, Lucide icons
+- **Audio:** HTML5 Audio API with MP3 playback
 
 ## User Preferences
 - Ultra-premium medical aesthetic preferred
@@ -186,3 +186,4 @@ Mobile-first web app for men's sexual health (ED/PE) with personalized 30-day im
 - Motivational messaging
 - Smooth, polished animations
 - Responsive design for all screen sizes
+- Stress reduction features prioritized

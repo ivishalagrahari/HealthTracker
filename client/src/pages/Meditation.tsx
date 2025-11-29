@@ -14,6 +14,7 @@ interface Meditation {
   icon: string;
   color: string;
   focusArea: string;
+  audioUrl: string;
 }
 
 const MEDITATIONS: Meditation[] = [
@@ -26,7 +27,8 @@ const MEDITATIONS: Meditation[] = [
     benefit: 'Reduces anxiety & increases focus',
     icon: '🧘‍♂️',
     color: 'from-[#F2B43B]',
-    focusArea: 'Breathing & Grounding'
+    focusArea: 'Breathing & Grounding',
+    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3'
   },
   {
     id: 'deep-relax',
@@ -37,7 +39,8 @@ const MEDITATIONS: Meditation[] = [
     benefit: 'Complete stress relief & better sleep',
     icon: '🌙',
     color: 'from-[#1A66FF]',
-    focusArea: 'Full Body Relaxation'
+    focusArea: 'Full Body Relaxation',
+    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3'
   },
   {
     id: 'focus-energy',
@@ -48,7 +51,8 @@ const MEDITATIONS: Meditation[] = [
     benefit: 'Improves concentration & confidence',
     icon: '⚡',
     color: 'from-[#0E4B91]',
-    focusArea: 'Mental Clarity'
+    focusArea: 'Mental Clarity',
+    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3'
   },
   {
     id: 'sleep-prep',
@@ -59,7 +63,8 @@ const MEDITATIONS: Meditation[] = [
     benefit: 'Improves sleep quality & duration',
     icon: '😴',
     color: 'from-violet-500',
-    focusArea: 'Sleep & Rest'
+    focusArea: 'Sleep & Rest',
+    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3'
   },
   {
     id: 'stress-relief',
@@ -70,7 +75,8 @@ const MEDITATIONS: Meditation[] = [
     benefit: 'Lowers stress hormones',
     icon: '🕉️',
     color: 'from-emerald-500',
-    focusArea: 'Tension Release'
+    focusArea: 'Tension Release',
+    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3'
   },
   {
     id: 'confidence-boost',
@@ -81,7 +87,8 @@ const MEDITATIONS: Meditation[] = [
     benefit: 'Increases self-assurance',
     icon: '💪',
     color: 'from-orange-500',
-    focusArea: 'Mental Strength'
+    focusArea: 'Mental Strength',
+    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3'
   },
 ];
 
@@ -289,7 +296,7 @@ export default function Meditation() {
         </div>
 
         {/* Hidden Audio Element */}
-        <audio ref={audioRef} />
+        <audio ref={audioRef} src={selectedMeditation.audioUrl} />
       </div>
     );
   }
