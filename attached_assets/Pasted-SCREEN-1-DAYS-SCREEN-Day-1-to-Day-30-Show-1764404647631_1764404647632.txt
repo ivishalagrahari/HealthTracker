@@ -1,0 +1,97 @@
+SCREEN 1: DAYS SCREEN (Day 1 to Day 30)
+====================================================
+
+• Show 30 days in a clean list or grid.
+• Each day should appear as: 
+    - “Day 1”
+    - “Day 2”
+    - “Day 3”
+      ...
+      up to “Day 30”
+• Each day card should have:
+    - Day number
+    - Small status icon (Locked / Available / Completed)
+• When the user clicks any day, it should open that day’s Exercise List Screen.
+
+Style:
+• Simple and clean
+• White background
+• Rounded cards
+• Consistent color theme
+
+====================================================
+SCREEN 2: EXERCISE LIST SCREEN (for Day X)
+====================================================
+
+This screen opens after the user clicks “Day 1”, “Day 2”, etc.
+
+Layout Requirements:
+• Header: “Day X”
+• Exercises divided into Rounds (Round 1, Round 2, etc.)
+• Each exercise must be shown in a card with:
+    - Small exercise image/illustration on the left
+    - Exercise name in bold
+    - Timer on the right (example: 00:30, 00:40)
+• Show 6–12 exercises per day depending on difficulty
+• A “START” button at the bottom
+
+Dynamic Logic:
+• All 30 days should auto-generate different exercise sets
+• Exercises must match the user's personalized ED/PE plan
+• Timer values must be different for each exercise
+• Days should increase intensity slowly
+
+Style Requirements:
+• Identical to my sample screenshot layout
+• Clean white cards
+• Exercise image on left, text on right
+• Easy-to-read timer
+
+When user clicks any exercise card → open Screen 3.
+
+====================================================
+SCREEN 3: VIDEO SCREEN (Exercise Player Screen)
+====================================================
+
+This screen opens when user clicks an exercise.
+
+Video Screen Requirements:
+• Header with back arrow + exercise name
+• Large video player that auto-plays when screen opens
+• Large countdown timer based on the exercise duration
+• A progress bar or circular progress indicator
+• Below the video, show:
+    - Step-by-step instructions
+    - Benefits of the exercise
+    - Breathing guidance
+• At the bottom:
+    - “Next Exercise” button (becomes active after the timer hits zero)
+• When timer completes, show green “Completed” check mark
+
+Dynamic Behavior:
+• Timer must use the same duration shown on Exercise List
+• Video auto-plays
+• Timer auto-starts
+• After completion → show Next button
+
+====================================================
+FLOW LOGIC (FULL WORKOUT JOURNEY)
+====================================================
+
+1. User opens app → sees DAYS SCREEN (Day 1 to Day 30)
+2. User taps any day → open EXERCISE LIST SCREEN for that day
+3. User taps an exercise → open VIDEO SCREEN
+4. After video finishes → user taps Next Exercise
+5. After finishing all exercises → show “Day Completed” status
+6. Update progress and unlock next day
+
+====================================================
+FINAL OUTPUT NEEDED
+====================================================
+
+Generate UI designs, layout descriptions, and component structure for all 3 screens:
+• Days Screen
+• Exercise List Screen
+• Video Screen
+
+Make sure the design matches the style of the sample image I provided.
