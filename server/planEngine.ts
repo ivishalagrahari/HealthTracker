@@ -4,11 +4,17 @@ interface AssessmentAnswers {
   [key: number]: string;
 }
 
-interface Exercise {
-  type: 'kegel' | 'breathing' | 'yoga';
-  count: number;
+interface ExerciseItem {
+  name: string;
+  sanskritName?: string;
   duration: string;
-  description: string;
+  type: 'kegel' | 'breathing' | 'yoga';
+  imageUrl?: string;
+}
+
+interface ExerciseRound {
+  round: number;
+  exercises: ExerciseItem[];
 }
 
 interface FoodItem {
@@ -31,7 +37,7 @@ interface DayPlan {
   evening: string;
   affirmation: string;
   progressReason: string;
-  exercises?: Exercise[];
+  exerciseRounds?: ExerciseRound[];
   foods?: FoodItem[];
 }
 
@@ -112,6 +118,35 @@ function analyzeConfidence(answers: AssessmentAnswers): 'low' | 'medium' | 'high
   return 'high';
 }
 
+const yogaExercises = [
+  { name: 'Celebate\'s Pose', sanskritName: 'BRAHMA CHARYASANA', duration: '00:30' },
+  { name: 'Head-to-Knee Forward Bend', sanskritName: 'JANU SIRSASANA', duration: '00:30' },
+  { name: 'Kapalbhati Pranayama', sanskritName: 'KAPALBHATI PRANAYAMA', duration: '00:30' },
+  { name: 'Thunderbolt Pose', sanskritName: 'VAJRASANA', duration: '00:40' },
+  { name: 'Hero Pose', sanskritName: 'VIRASANA', duration: '00:40' },
+  { name: 'Child\'s Pose', sanskritName: 'BALASANA', duration: '00:45' },
+  { name: 'Downward Dog', sanskritName: 'ADHO MUKHA SVANASANA', duration: '00:30' },
+  { name: 'Mountain Pose', sanskritName: 'TADASANA', duration: '00:20' },
+  { name: 'Warrior Pose I', sanskritName: 'VIRABHADRASANA I', duration: '00:45' },
+  { name: 'Cat-Cow Pose', sanskritName: 'MARJARYASANA-BITILASANA', duration: '00:40' }
+];
+
+const kegelExercises = [
+  { name: 'Pelvic Floor Clench', duration: '00:30' },
+  { name: 'Quick Pulses', duration: '00:30' },
+  { name: 'Hold & Release', duration: '00:45' },
+  { name: 'Progressive Holds', duration: '01:00' },
+  { name: 'Advanced Protocol', duration: '01:15' }
+];
+
+const breathingExercises = [
+  { name: 'Box Breathing', duration: '00:20' },
+  { name: '4-7-8 Breathing', duration: '00:20' },
+  { name: 'Diaphragm Breathing', duration: '00:30' },
+  { name: 'Rhythmic Breathing', duration: '00:25' },
+  { name: 'Deep Ocean Breath', duration: '00:30' }
+];
+
 const foodDatabase: { [key: string]: FoodItem[] } = {
   'nitric_oxide': [
     { name: 'Beets', emoji: '🍓', imageUrl: 'https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=200', benefit: 'Improves blood flow' },
@@ -134,6 +169,51 @@ const foodDatabase: { [key: string]: FoodItem[] } = {
   ]
 };
 
+function generateExerciseRounds(day: number, phase: string, count: { kegel: number; breathing: number; yoga: number }): ExerciseRound[] {
+  const rounds: ExerciseRound[] = [];
+  let round = 1;
+  let kegelIdx = (day * 3) % kegelExercises.length;
+  let breathingIdx = (day * 2) % breathingExercises.length;
+  let yogaIdx = (day * 5) % yogaExercises.length;
+
+  // Distribute exercises across rounds
+  for (let i = 0; i < count.kegel; i++) {
+    if (!rounds[round - 1]) rounds.push({ round, exercises: [] });
+    rounds[round - 1].exercises.push({
+      name: kegelExercises[kegelIdx % kegelExercises.length].name,
+      duration: kegelExercises[kegelIdx % kegelExercises.length].duration,
+      type: 'kegel'
+    });
+    kegelIdx++;
+    round = (i + 1) % 2 === 0 ? 2 : 1;
+  }
+
+  round = 1;
+  for (let i = 0; i < count.breathing; i++) {
+    if (!rounds[round - 1]) rounds.push({ round, exercises: [] });
+    rounds[round - 1].exercises.push({
+      name: breathingExercises[breathingIdx % breathingExercises.length].name,
+      duration: breathingExercises[breathingIdx % breathingExercises.length].duration,
+      type: 'breathing'
+    });
+    breathingIdx++;
+  }
+
+  round = 1;
+  for (let i = 0; i < count.yoga; i++) {
+    if (!rounds[round - 1]) rounds.push({ round, exercises: [] });
+    rounds[round - 1].exercises.push({
+      name: yogaExercises[yogaIdx % yogaExercises.length].name,
+      sanskritName: yogaExercises[yogaIdx % yogaExercises.length].sanskritName,
+      duration: yogaExercises[yogaIdx % yogaExercises.length].duration,
+      type: 'yoga'
+    });
+    yogaIdx++;
+  }
+
+  return rounds;
+}
+
 function generateEDPlan(
   severity: 'mild' | 'moderate' | 'severe',
   pelvicFloor: 'weak' | 'moderate' | 'strong',
@@ -146,11 +226,7 @@ function generateEDPlan(
 
   // Days 1-7: Foundation Phase
   for (let day = 1; day <= 7; day++) {
-    const baseExercises: Exercise[] = [
-      { type: 'kegel', count: 2, duration: '5 min', description: 'Gentle pelvic floor awareness' },
-      { type: 'breathing', count: 3, duration: '5 min', description: '4-7-8 breathing technique' },
-      { type: 'yoga', count: 2, duration: '10 min', description: 'Gentle stretching' }
-    ];
+    const exerciseRounds = generateExerciseRounds(day, 'foundation', { kegel: 2, breathing: 2, yoga: 3 });
     plans.push({
       dayNumber: day,
       phase: 'foundation',
@@ -164,7 +240,7 @@ function generateEDPlan(
       evening: '10-minute guided meditation for relaxation',
       affirmation: 'My body is healing and becoming stronger every day',
       progressReason: 'Building awareness and establishing baseline habits for gradual improvement',
-      exercises: baseExercises,
+      exerciseRounds,
       foods: foodDatabase['nitric_oxide']
     });
   }
@@ -172,11 +248,7 @@ function generateEDPlan(
   // Days 8-15: Strengthening Phase
   for (let day = 8; day <= 15; day++) {
     const dayInPhase = day - 7;
-    const strengthExercises: Exercise[] = [
-      { type: 'kegel', count: 3 + dayInPhase, duration: '10 min', description: `Progressive Kegel Training Level ${Math.ceil(dayInPhase / 2)}` },
-      { type: 'breathing', count: 4, duration: '5 min', description: 'Box breathing (4-4-4-4)' },
-      { type: 'yoga', count: 3, duration: '15 min', description: 'Progressive stretching & core' }
-    ];
+    const exerciseRounds = generateExerciseRounds(day, 'strengthening', { kegel: 3, breathing: 2, yoga: 3 });
     plans.push({
       dayNumber: day,
       phase: 'strengthening',
@@ -190,7 +262,7 @@ function generateEDPlan(
       evening: 'Progressive relaxation exercise (10 min)',
       affirmation: 'My confidence and strength grow with each passing day',
       progressReason: 'Increasing pelvic floor strength gradually improves blood flow and erectile function',
-      exercises: strengthExercises,
+      exerciseRounds,
       foods: foodDatabase['zinc']
     });
   }
@@ -198,11 +270,7 @@ function generateEDPlan(
   // Days 16-25: Performance Phase
   for (let day = 16; day <= 25; day++) {
     const dayInPhase = day - 15;
-    const performExercises: Exercise[] = [
-      { type: 'kegel', count: 4 + dayInPhase, duration: '15 min', description: `Advanced Kegel Protocol Day ${dayInPhase}` },
-      { type: 'breathing', count: 5, duration: '7 min', description: 'Rhythmic breathing during arousal' },
-      { type: 'yoga', count: 4, duration: '20 min', description: 'Dynamic flow & strengthening' }
-    ];
+    const exerciseRounds = generateExerciseRounds(day, 'performance', { kegel: 4, breathing: 2, yoga: 4 });
     plans.push({
       dayNumber: day,
       phase: 'performance',
@@ -216,18 +284,14 @@ function generateEDPlan(
       evening: 'Visualization of success (5 min)',
       affirmation: 'I am reclaiming my sexual health and confidence',
       progressReason: 'Combined physical training with psychological strengthening creates sustainable improvement',
-      exercises: performExercises,
+      exerciseRounds,
       foods: foodDatabase['arginine']
     });
   }
 
   // Days 26-30: Stabilization Phase
   for (let day = 26; day <= 30; day++) {
-    const stabilityExercises: Exercise[] = [
-      { type: 'kegel', count: 5, duration: '10 min', description: 'Maintenance Kegel Protocol' },
-      { type: 'breathing', count: 3, duration: '5 min', description: 'Integrated daily breathing' },
-      { type: 'yoga', count: 3, duration: '15 min', description: 'Maintenance flow & balance' }
-    ];
+    const exerciseRounds = generateExerciseRounds(day, 'stabilization', { kegel: 3, breathing: 2, yoga: 3 });
     plans.push({
       dayNumber: day,
       phase: 'stabilization',
@@ -241,7 +305,7 @@ function generateEDPlan(
       evening: 'Gratitude practice and reflection',
       affirmation: 'My improvements are permanent and I am in control',
       progressReason: 'Building lasting habits ensures sustained erectile function improvements',
-      exercises: stabilityExercises,
+      exerciseRounds,
       foods: foodDatabase['nitric_oxide']
     });
   }
@@ -261,11 +325,7 @@ function generatePEPlan(
 
   // Days 1-7: Foundation Phase
   for (let day = 1; day <= 7; day++) {
-    const peFoundationExercises: Exercise[] = [
-      { type: 'kegel', count: 2, duration: '5 min', description: 'Reverse Kegels - relaxation focus' },
-      { type: 'breathing', count: 3, duration: '5 min', description: '4-7-8 breathing for anxiety' },
-      { type: 'yoga', count: 2, duration: '10 min', description: 'Relaxation & flexibility' }
-    ];
+    const exerciseRounds = generateExerciseRounds(day, 'foundation', { kegel: 2, breathing: 2, yoga: 3 });
     plans.push({
       dayNumber: day,
       phase: 'foundation',
@@ -279,7 +339,7 @@ function generatePEPlan(
       evening: 'Guided relaxation (8 min)',
       affirmation: 'I am learning to listen to and control my body',
       progressReason: 'Building awareness is the foundation for ejaculation control',
-      exercises: peFoundationExercises,
+      exerciseRounds,
       foods: foodDatabase['magnesium']
     });
   }
@@ -287,11 +347,7 @@ function generatePEPlan(
   // Days 8-15: Strengthening Phase
   for (let day = 8; day <= 15; day++) {
     const dayInPhase = day - 7;
-    const peStrengthExercises: Exercise[] = [
-      { type: 'kegel', count: 3 + dayInPhase, duration: '10 min', description: `Start-Stop Technique Training Session ${dayInPhase}` },
-      { type: 'breathing', count: 4, duration: '5 min', description: 'Arousal-control breathing' },
-      { type: 'yoga', count: 3, duration: '15 min', description: 'Core strengthening & flexibility' }
-    ];
+    const exerciseRounds = generateExerciseRounds(day, 'strengthening', { kegel: 3, breathing: 2, yoga: 3 });
     plans.push({
       dayNumber: day,
       phase: 'strengthening',
@@ -305,7 +361,7 @@ function generatePEPlan(
       evening: 'Anxiety reduction meditation (10 min)',
       affirmation: 'My pelvic muscles respond to my commands',
       progressReason: 'The start-stop method rewires arousal response and builds lasting control',
-      exercises: peStrengthExercises,
+      exerciseRounds,
       foods: foodDatabase['zinc']
     });
   }
@@ -313,11 +369,7 @@ function generatePEPlan(
   // Days 16-25: Performance Phase
   for (let day = 16; day <= 25; day++) {
     const dayInPhase = day - 15;
-    const pePerformExercises: Exercise[] = [
-      { type: 'kegel', count: 4 + dayInPhase, duration: '15 min', description: `Squeeze Technique Advanced Day ${dayInPhase}` },
-      { type: 'breathing', count: 5, duration: '7 min', description: 'Deep breathing during arousal' },
-      { type: 'yoga', count: 4, duration: '20 min', description: 'Power & confidence building' }
-    ];
+    const exerciseRounds = generateExerciseRounds(day, 'performance', { kegel: 4, breathing: 2, yoga: 4 });
     plans.push({
       dayNumber: day,
       phase: 'performance',
@@ -331,18 +383,14 @@ function generatePEPlan(
       evening: 'Confidence visualization (7 min)',
       affirmation: 'My control is real and my confidence is growing',
       progressReason: 'Combining multiple techniques ensures comprehensive ejaculation control',
-      exercises: pePerformExercises,
+      exerciseRounds,
       foods: foodDatabase['arginine']
     });
   }
 
   // Days 26-30: Stabilization Phase
   for (let day = 26; day <= 30; day++) {
-    const peStabilityExercises: Exercise[] = [
-      { type: 'kegel', count: 5, duration: '10 min', description: 'Maintenance Protocol' },
-      { type: 'breathing', count: 3, duration: '5 min', description: 'Natural breathing practice' },
-      { type: 'yoga', count: 3, duration: '15 min', description: 'Maintenance & balance' }
-    ];
+    const exerciseRounds = generateExerciseRounds(day, 'stabilization', { kegel: 3, breathing: 2, yoga: 3 });
     plans.push({
       dayNumber: day,
       phase: 'stabilization',
@@ -356,7 +404,7 @@ function generatePEPlan(
       evening: 'Gratitude and reflection practice',
       affirmation: 'I have mastered my body and my confidence is unshakeable',
       progressReason: 'Lasting improvements come from consistent application and lifestyle changes',
-      exercises: peStabilityExercises,
+      exerciseRounds,
       foods: foodDatabase['magnesium']
     });
   }
