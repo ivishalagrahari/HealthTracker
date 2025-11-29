@@ -1,6 +1,7 @@
 import { useLocation } from 'wouter';
 import { motion } from 'framer-motion';
 import { useState, useEffect } from 'react';
+import { ChevronLeft, Home } from 'lucide-react';
 
 export default function DaysScreen() {
   const [, setLocation] = useLocation();
@@ -40,6 +41,22 @@ export default function DaysScreen() {
     <div className="w-full bg-white min-h-screen pb-20">
       {/* HEADER */}
       <div className="sticky top-0 z-40 bg-white border-b border-gray-200 px-4 py-4">
+        <div className="flex items-center justify-between mb-3">
+          <button
+            onClick={() => setLocation('/plan')}
+            className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+            data-testid="button-back-home"
+          >
+            <ChevronLeft className="w-6 h-6 text-gray-700" />
+          </button>
+          <button
+            onClick={() => setLocation('/dashboard')}
+            className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+            data-testid="button-home"
+          >
+            <Home className="w-6 h-6 text-blue-600" />
+          </button>
+        </div>
         <div className="flex items-center gap-2 mb-2">
           <div className="text-3xl">🍌</div>
           <h1 className="text-2xl font-bold text-gray-800">Your 30-Day Program</h1>
