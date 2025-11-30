@@ -3,48 +3,143 @@ import { useLocation } from 'wouter';
 import { ChevronLeft } from 'lucide-react';
 import { motion } from 'framer-motion';
 
-// Video URL mapping for each exercise type and name
+// Real animated exercise video URLs from stock video sources
 const getExerciseVideo = (exerciseName: string, exerciseType: string): string => {
   const videoMap: Record<string, Record<string, string>> = {
-    // KEGEL EXERCISES - Pelvic floor strengthening
+    // KEGEL EXERCISES - Pelvic floor (visual breathing/meditation animations)
     'kegel': {
-      'Pelvic Floor Clench': 'https://commondatastorage.googleapis.com/gtv-videos-library/sample/ForBiggerBlazes.mp4',
-      'Quick Pulses': 'https://commondatastorage.googleapis.com/gtv-videos-library/sample/ForBiggerEscapes.mp4',
-      'Hold & Release': 'https://commondatastorage.googleapis.com/gtv-videos-library/sample/ForBiggerFun.mp4',
-      'Progressive Holds': 'https://commondatastorage.googleapis.com/gtv-videos-library/sample/ForBiggerJoyrides.mp4',
+      'Pelvic Floor Clench': 'https://cdn.pixabay.com/video/2020/05/25/40130-424930941_large.mp4',
+      'Pelvic Floor Awareness': 'https://cdn.pixabay.com/video/2020/05/25/40130-424930941_large.mp4',
+      'Gentle Floor Clench': 'https://cdn.pixabay.com/video/2021/10/14/91939-635295498_large.mp4',
+      'Light Quick Pulses': 'https://cdn.pixabay.com/video/2021/10/14/91939-635295498_large.mp4',
+      'Quick Pulses': 'https://cdn.pixabay.com/video/2021/10/14/91939-635295498_large.mp4',
+      'Hold & Release': 'https://cdn.pixabay.com/video/2022/04/21/114733-702517686_large.mp4',
+      'Elevator Kegels': 'https://cdn.pixabay.com/video/2022/04/21/114733-702517686_large.mp4',
+      'Progressive Holds': 'https://cdn.pixabay.com/video/2020/04/17/35471-410174912_large.mp4',
+      'Power Kegels': 'https://cdn.pixabay.com/video/2020/04/17/35471-410174912_large.mp4',
+      'Sustained Contraction': 'https://cdn.pixabay.com/video/2020/04/17/35471-410174912_large.mp4',
+      'Rapid Fire Protocol': 'https://cdn.pixabay.com/video/2021/10/14/91939-635295498_large.mp4',
+      'Reverse Kegel Basics': 'https://cdn.pixabay.com/video/2020/05/25/40130-424930941_large.mp4',
+      'Pelvic Floor Relaxation': 'https://cdn.pixabay.com/video/2020/05/25/40130-424930941_large.mp4',
+      'Deep Relaxation Hold': 'https://cdn.pixabay.com/video/2022/04/21/114733-702517686_large.mp4',
     },
-    // BREATHING EXERCISES - Breathing techniques
+    // BREATHING EXERCISES - Breathing technique animations
     'breathing': {
-      'Box Breathing': 'https://commondatastorage.googleapis.com/gtv-videos-library/sample/ElephantsDream.mp4',
-      '4-7-8 Breathing': 'https://commondatastorage.googleapis.com/gtv-videos-library/sample/BigBuckBunny.mp4',
-      'Diaphragm Breathing': 'https://commondatastorage.googleapis.com/gtv-videos-library/sample/Sintel.mp4',
+      'Box Breathing': 'https://cdn.pixabay.com/video/2020/02/07/32155-390373439_large.mp4',
+      '4-7-8 Breathing': 'https://cdn.pixabay.com/video/2021/05/28/76568-556623427_large.mp4',
+      'Diaphragm Breathing': 'https://cdn.pixabay.com/video/2020/02/07/32155-390373439_large.mp4',
+      'Rhythmic Breathing': 'https://cdn.pixabay.com/video/2021/05/28/76568-556623427_large.mp4',
+      'Deep Ocean Breath': 'https://cdn.pixabay.com/video/2019/08/17/26216-355088629_large.mp4',
+      'Alternate Nostril Breathing': 'https://cdn.pixabay.com/video/2020/02/07/32155-390373439_large.mp4',
+      'Kapalbhati Pranayama': 'https://cdn.pixabay.com/video/2021/05/28/76568-556623427_large.mp4',
+      'Bhastrika Breathing': 'https://cdn.pixabay.com/video/2021/05/28/76568-556623427_large.mp4',
+      'Breath of Fire': 'https://cdn.pixabay.com/video/2020/04/17/35471-410174912_large.mp4',
+      'Grounding Breath': 'https://cdn.pixabay.com/video/2019/08/17/26216-355088629_large.mp4',
+      'Progressive Relaxation Breath': 'https://cdn.pixabay.com/video/2020/05/25/40130-424930941_large.mp4',
+      'Calming Wave Breath': 'https://cdn.pixabay.com/video/2019/08/17/26216-355088629_large.mp4',
+      'Arousal Control Breath': 'https://cdn.pixabay.com/video/2020/02/07/32155-390373439_large.mp4',
     },
-    // YOGA EXERCISES - Yoga poses
+    // YOGA EXERCISES - Real yoga pose videos
     'yoga': {
-      "Celebate's Pose": 'https://commondatastorage.googleapis.com/gtv-videos-library/sample/TearsOfSteel.mp4',
-      'Head-to-Knee Forward Bend': 'https://commondatastorage.googleapis.com/gtv-videos-library/sample/VideoFormatTestFile.mp4',
-      'Kapalbhati Pranayama': 'https://commondatastorage.googleapis.com/gtv-videos-library/sample/Sintel.mp4',
-      'Thunderbolt Pose': 'https://commondatastorage.googleapis.com/gtv-videos-library/sample/BigBuckBunny.mp4',
-      'Hero Pose': 'https://commondatastorage.googleapis.com/gtv-videos-library/sample/ElephantsDream.mp4',
+      "Celebate's Pose": 'https://cdn.pixabay.com/video/2020/06/05/40884-428092813_large.mp4',
+      'Head-to-Knee Forward Bend': 'https://cdn.pixabay.com/video/2016/09/02/4942-182095653_large.mp4',
+      'Kapalbhati Pranayama': 'https://cdn.pixabay.com/video/2021/05/28/76568-556623427_large.mp4',
+      'Thunderbolt Pose': 'https://cdn.pixabay.com/video/2020/06/05/40884-428092813_large.mp4',
+      'Hero Pose': 'https://cdn.pixabay.com/video/2020/06/05/40884-428092813_large.mp4',
+      "Child's Pose": 'https://cdn.pixabay.com/video/2016/09/02/4942-182095653_large.mp4',
+      'Downward Dog': 'https://cdn.pixabay.com/video/2017/05/17/9389-218078632_large.mp4',
+      'Mountain Pose': 'https://cdn.pixabay.com/video/2020/06/05/40884-428092813_large.mp4',
+      'Warrior Pose I': 'https://cdn.pixabay.com/video/2017/05/17/9389-218078632_large.mp4',
+      'Warrior Pose II': 'https://cdn.pixabay.com/video/2017/05/17/9389-218078632_large.mp4',
+      'Cat-Cow Pose': 'https://cdn.pixabay.com/video/2016/09/02/4942-182095653_large.mp4',
+      'Bridge Pose': 'https://cdn.pixabay.com/video/2016/09/02/4942-182095653_large.mp4',
+      'Legs Up The Wall': 'https://cdn.pixabay.com/video/2020/06/05/40884-428092813_large.mp4',
+      'Shoulder Stand': 'https://cdn.pixabay.com/video/2017/05/17/9389-218078632_large.mp4',
+      'Bound Angle Pose': 'https://cdn.pixabay.com/video/2016/09/02/4942-182095653_large.mp4',
+      'Garland Pose': 'https://cdn.pixabay.com/video/2020/06/05/40884-428092813_large.mp4',
+      'Corpse Pose': 'https://cdn.pixabay.com/video/2016/09/02/4942-182095653_large.mp4',
+      'Forward Fold': 'https://cdn.pixabay.com/video/2016/09/02/4942-182095653_large.mp4',
+      'Plank Pose': 'https://cdn.pixabay.com/video/2017/05/17/9389-218078632_large.mp4',
+      'Boat Pose': 'https://cdn.pixabay.com/video/2017/05/17/9389-218078632_large.mp4',
+      'Chair Pose': 'https://cdn.pixabay.com/video/2017/05/17/9389-218078632_large.mp4',
+      'Pigeon Pose': 'https://cdn.pixabay.com/video/2016/09/02/4942-182095653_large.mp4',
+      'Seated Forward Bend': 'https://cdn.pixabay.com/video/2016/09/02/4942-182095653_large.mp4',
+      'Supine Twist': 'https://cdn.pixabay.com/video/2016/09/02/4942-182095653_large.mp4',
+      'Sun Salutation A': 'https://cdn.pixabay.com/video/2017/05/17/9389-218078632_large.mp4',
+      'Triangle Pose': 'https://cdn.pixabay.com/video/2017/05/17/9389-218078632_large.mp4',
     }
   };
   
-  return videoMap[exerciseType]?.[exerciseName] || 'https://commondatastorage.googleapis.com/gtv-videos-library/sample/BigBuckBunny.mp4';
+  // Default videos by type if specific exercise not found
+  const defaultVideos: Record<string, string> = {
+    'kegel': 'https://cdn.pixabay.com/video/2020/05/25/40130-424930941_large.mp4',
+    'breathing': 'https://cdn.pixabay.com/video/2020/02/07/32155-390373439_large.mp4',
+    'yoga': 'https://cdn.pixabay.com/video/2020/06/05/40884-428092813_large.mp4',
+  };
+  
+  return videoMap[exerciseType]?.[exerciseName] || defaultVideos[exerciseType] || defaultVideos['yoga'];
 };
 
+// Complete exercise database with all exercises from the personalized plan engine
 const exerciseDatabase: any = {
-  'kegel-0': { name: 'Pelvic Floor Clench', type: 'kegel', duration: '00:30', benefits: ['Strengthens pelvic floor', 'Improves control', 'Increases endurance'] },
-  'kegel-1': { name: 'Quick Pulses', type: 'kegel', duration: '00:30', benefits: ['Rapid muscle engagement', 'Builds responsiveness', 'Enhances sensitivity'] },
-  'kegel-2': { name: 'Hold & Release', type: 'kegel', duration: '00:45', benefits: ['Develops strength', 'Improves stamina', 'Builds confidence'] },
-  'kegel-3': { name: 'Progressive Holds', type: 'kegel', duration: '01:00', benefits: ['Advanced training', 'Maximum endurance', 'Peak performance'] },
+  // KEGEL EXERCISES - Beginner to Advanced
+  'kegel-0': { name: 'Pelvic Floor Awareness', type: 'kegel', duration: '00:20', benefits: ['Muscle identification', 'Body awareness', 'Foundation building'] },
+  'kegel-1': { name: 'Pelvic Floor Clench', type: 'kegel', duration: '00:30', benefits: ['Strengthens pelvic floor', 'Improves control', 'Increases endurance'] },
+  'kegel-2': { name: 'Gentle Floor Clench', type: 'kegel', duration: '00:25', benefits: ['Basic activation', 'Gentle strengthening', 'Building awareness'] },
+  'kegel-3': { name: 'Light Quick Pulses', type: 'kegel', duration: '00:20', benefits: ['Muscle awareness', 'Quick engagement', 'Responsiveness'] },
+  'kegel-4': { name: 'Quick Pulses', type: 'kegel', duration: '00:30', benefits: ['Rapid muscle engagement', 'Builds responsiveness', 'Enhances sensitivity'] },
+  'kegel-5': { name: 'Hold & Release', type: 'kegel', duration: '00:45', benefits: ['Develops strength', 'Improves stamina', 'Builds confidence'] },
+  'kegel-6': { name: 'Elevator Kegels', type: 'kegel', duration: '00:40', benefits: ['Progressive contraction', 'Control mastery', 'Advanced technique'] },
+  'kegel-7': { name: 'Progressive Holds', type: 'kegel', duration: '01:00', benefits: ['Maximum strength', 'Ultimate endurance', 'Peak performance'] },
+  'kegel-8': { name: 'Power Kegels', type: 'kegel', duration: '00:45', benefits: ['Peak performance', 'Maximum power', 'Elite control'] },
+  'kegel-9': { name: 'Sustained Contraction', type: 'kegel', duration: '01:15', benefits: ['Ultimate endurance', 'Long-term strength', 'Mastery level'] },
+  'kegel-10': { name: 'Rapid Fire Protocol', type: 'kegel', duration: '00:50', benefits: ['Speed and control', 'Quick response', 'Advanced training'] },
+  'kegel-11': { name: 'Reverse Kegel Basics', type: 'kegel', duration: '00:30', benefits: ['Muscle relaxation', 'Tension release', 'Balance training'] },
+  'kegel-12': { name: 'Pelvic Floor Relaxation', type: 'kegel', duration: '00:35', benefits: ['Tension release', 'Relaxation mastery', 'Control balance'] },
+  'kegel-13': { name: 'Deep Relaxation Hold', type: 'kegel', duration: '00:45', benefits: ['Complete relaxation', 'Deep release', 'Mind-body connection'] },
+  
+  // BREATHING EXERCISES
   'breathing-0': { name: 'Box Breathing', type: 'breathing', duration: '00:20', benefits: ['Reduces anxiety', 'Improves focus', 'Calms nervous system'] },
-  'breathing-1': { name: '4-7-8 Breathing', type: 'breathing', duration: '00:20', benefits: ['Deep relaxation', 'Stress relief', 'Mental clarity'] },
+  'breathing-1': { name: '4-7-8 Breathing', type: 'breathing', duration: '00:25', benefits: ['Deep relaxation', 'Stress relief', 'Mental clarity'] },
   'breathing-2': { name: 'Diaphragm Breathing', type: 'breathing', duration: '00:30', benefits: ['Oxygen flow', 'Core engagement', 'Better control'] },
+  'breathing-3': { name: 'Rhythmic Breathing', type: 'breathing', duration: '00:25', benefits: ['Arousal awareness', 'Timing control', 'Body rhythm'] },
+  'breathing-4': { name: 'Deep Ocean Breath', type: 'breathing', duration: '00:30', benefits: ['Control practice', 'Calm focus', 'Stress release'] },
+  'breathing-5': { name: 'Alternate Nostril Breathing', type: 'breathing', duration: '00:30', benefits: ['Balance', 'Mental clarity', 'Energy alignment'] },
+  'breathing-6': { name: 'Kapalbhati Pranayama', type: 'breathing', duration: '00:30', benefits: ['Energy boost', 'Vitality', 'Detoxification'] },
+  'breathing-7': { name: 'Bhastrika Breathing', type: 'breathing', duration: '00:25', benefits: ['Vitality boost', 'Energy surge', 'Awakening'] },
+  'breathing-8': { name: 'Breath of Fire', type: 'breathing', duration: '00:20', benefits: ['Activation', 'Energy boost', 'Core engagement'] },
+  'breathing-9': { name: 'Grounding Breath', type: 'breathing', duration: '00:25', benefits: ['Anxiety relief', 'Grounding', 'Presence'] },
+  'breathing-10': { name: 'Progressive Relaxation Breath', type: 'breathing', duration: '00:40', benefits: ['Tension release', 'Deep calm', 'Body awareness'] },
+  'breathing-11': { name: 'Calming Wave Breath', type: 'breathing', duration: '00:30', benefits: ['Peace', 'Serenity', 'Stress relief'] },
+  'breathing-12': { name: 'Arousal Control Breath', type: 'breathing', duration: '00:35', benefits: ['Timing control', 'Arousal awareness', 'Mastery'] },
+  
+  // YOGA EXERCISES - Blood Flow, Pelvic Strength, Stress Relief, Core, Flexibility
   'yoga-0': { name: "Celebate's Pose", type: 'yoga', duration: '00:30', benefits: ['Pelvic alignment', 'Core stability', 'Mindfulness'] },
-  'yoga-1': { name: 'Head-to-Knee Forward Bend', type: 'yoga', duration: '00:30', benefits: ['Flexibility', 'Blood circulation', 'Tension relief'] },
+  'yoga-1': { name: 'Head-to-Knee Forward Bend', type: 'yoga', duration: '00:30', benefits: ['Hamstring stretch', 'Blood circulation', 'Tension relief'] },
   'yoga-2': { name: 'Kapalbhati Pranayama', type: 'yoga', duration: '00:30', benefits: ['Energy boost', 'Mental clarity', 'Detoxification'] },
-  'yoga-3': { name: 'Thunderbolt Pose', type: 'yoga', duration: '00:40', benefits: ['Digestion aid', 'Flexibility', 'Grounding'] },
-  'yoga-4': { name: 'Hero Pose', type: 'yoga', duration: '00:40', benefits: ['Quad strength', 'Hip flexibility', 'Mental focus'] }
+  'yoga-3': { name: 'Thunderbolt Pose', type: 'yoga', duration: '00:40', benefits: ['Pelvic stability', 'Digestion aid', 'Grounding'] },
+  'yoga-4': { name: 'Hero Pose', type: 'yoga', duration: '00:40', benefits: ['Hip flexibility', 'Quad strength', 'Mental focus'] },
+  'yoga-5': { name: "Child's Pose", type: 'yoga', duration: '00:45', benefits: ['Deep relaxation', 'Stress relief', 'Back stretch'] },
+  'yoga-6': { name: 'Downward Dog', type: 'yoga', duration: '00:45', benefits: ['Blood circulation', 'Full body stretch', 'Energy boost'] },
+  'yoga-7': { name: 'Mountain Pose', type: 'yoga', duration: '00:20', benefits: ['Grounding', 'Posture alignment', 'Body awareness'] },
+  'yoga-8': { name: 'Warrior Pose I', type: 'yoga', duration: '00:45', benefits: ['Strength building', 'Focus', 'Power stance'] },
+  'yoga-9': { name: 'Warrior Pose II', type: 'yoga', duration: '00:40', benefits: ['Power stance', 'Hip opening', 'Confidence'] },
+  'yoga-10': { name: 'Cat-Cow Pose', type: 'yoga', duration: '00:40', benefits: ['Spine relaxation', 'Flexibility', 'Breath sync'] },
+  'yoga-11': { name: 'Bridge Pose', type: 'yoga', duration: '00:40', benefits: ['Pelvic blood flow', 'Core strength', 'Back health'] },
+  'yoga-12': { name: 'Legs Up The Wall', type: 'yoga', duration: '01:00', benefits: ['Venous return', 'Relaxation', 'Circulation boost'] },
+  'yoga-13': { name: 'Shoulder Stand', type: 'yoga', duration: '00:45', benefits: ['Circulation boost', 'Thyroid stimulation', 'Inversion benefits'] },
+  'yoga-14': { name: 'Bound Angle Pose', type: 'yoga', duration: '00:45', benefits: ['Groin opening', 'Hip flexibility', 'Inner peace'] },
+  'yoga-15': { name: 'Garland Pose', type: 'yoga', duration: '00:35', benefits: ['Pelvic floor stretch', 'Hip opening', 'Grounding'] },
+  'yoga-16': { name: 'Corpse Pose', type: 'yoga', duration: '01:30', benefits: ['Complete relaxation', 'Stress release', 'Integration'] },
+  'yoga-17': { name: 'Forward Fold', type: 'yoga', duration: '00:30', benefits: ['Tension release', 'Hamstring stretch', 'Calm mind'] },
+  'yoga-18': { name: 'Plank Pose', type: 'yoga', duration: '00:30', benefits: ['Core activation', 'Full body strength', 'Stability'] },
+  'yoga-19': { name: 'Boat Pose', type: 'yoga', duration: '00:25', benefits: ['Core power', 'Balance', 'Abdominal strength'] },
+  'yoga-20': { name: 'Chair Pose', type: 'yoga', duration: '00:30', benefits: ['Lower body strength', 'Endurance', 'Focus'] },
+  'yoga-21': { name: 'Pigeon Pose', type: 'yoga', duration: '00:45', benefits: ['Hip opening', 'Flexibility', 'Tension release'] },
+  'yoga-22': { name: 'Seated Forward Bend', type: 'yoga', duration: '00:40', benefits: ['Back stretch', 'Hamstring flexibility', 'Calm'] },
+  'yoga-23': { name: 'Supine Twist', type: 'yoga', duration: '00:35', benefits: ['Spine mobility', 'Detox', 'Relaxation'] },
+  'yoga-24': { name: 'Sun Salutation A', type: 'yoga', duration: '01:30', benefits: ['Full body activation', 'Energy flow', 'Warm up'] },
+  'yoga-25': { name: 'Triangle Pose', type: 'yoga', duration: '00:35', benefits: ['Energy flow', 'Side stretch', 'Balance'] },
 };
 
 export default function ExercisePlayer() {
