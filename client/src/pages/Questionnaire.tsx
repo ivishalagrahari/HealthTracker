@@ -43,9 +43,19 @@ export default function Questionnaire() {
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const questions = condition === 'PE' ? PE_QUESTIONS : ED_QUESTIONS;
-  const isLastQuestion = currentIndex === questions.length - 1;
-  const currentQuestion = questions[currentIndex];
-  const progress = ((currentIndex + 1) / questions.length) * 100;
+  const safeIndex = Math.min(currentIndex, questions.length - 1);
+  const currentQuestion = questions[safeIndex];
+  const isLastQuestion = safeIndex === questions.length - 1;
+  const progress = ((safeIndex + 1) / questions.length) * 100;
+
+  // Guard against undefined currentQuestion
+  if (!currentQuestion) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <p className="text-white">Loading questions...</p>
+      </div>
+    );
+  }
 
   const handleOptionSelect = (option: string) => {
     setAnswer(currentQuestion.id, option);
@@ -71,8 +81,8 @@ export default function Questionnaire() {
   }, [isSubmitting, isLastQuestion]);
 
   const handleBack = () => {
-    if (currentIndex > 0) {
-      setCurrentIndex(prev => prev - 1);
+    if (safeIndex > 0) {
+      setCurrentIndex(prev => Math.max(0, prev - 1));
     } else {
       setLocation('/condition');
     }
@@ -85,7 +95,7 @@ export default function Questionnaire() {
           <ChevronLeft />
         </Button>
         <span className="text-sm font-medium text-muted-foreground">
-          Question {currentIndex + 1} of {questions.length}
+          Question {safeIndex + 1} of {questions.length}
         </span>
         <div className="w-8" />
       </div>
@@ -97,7 +107,7 @@ export default function Questionnaire() {
       <div className="flex-1 px-6 flex flex-col max-w-md mx-auto w-full pb-10">
         <AnimatePresence mode="wait">
           <motion.div
-            key={currentIndex}
+            key={safeIndex}
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -20 }}
