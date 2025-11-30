@@ -145,26 +145,49 @@ const exerciseDatabase: any = {
 export default function ExercisePlayer() {
   const [, setLocation] = useLocation();
   const videoRef = useRef<HTMLVideoElement>(null);
-  const dayNumber = parseInt(new URLSearchParams(window.location.search).get('day') || '1');
-  const exerciseId = new URLSearchParams(window.location.search).get('exercise') || 'kegel-0';
-  const [timeLeft, setTimeLeft] = useState(30);
-  const [isPlaying, setIsPlaying] = useState(true);
-  const [isCompleted, setIsCompleted] = useState(false);
-
-  const exerciseData = exerciseDatabase[exerciseId] || { name: 'Exercise', type: 'kegel', duration: '00:30', benefits: [] };
+  
+  // Get URL parameters
+  const params = new URLSearchParams(window.location.search);
+  const dayNumber = parseInt(params.get('day') || '1');
+  const exerciseId = params.get('exercise') || 'kegel-0';
+  const urlExerciseName = params.get('name') || '';
+  const urlExerciseType = (params.get('type') || 'kegel') as 'kegel' | 'breathing' | 'yoga';
+  
+  // Get exercise data from database, or use URL params as fallback
+  const exerciseData = exerciseDatabase[exerciseId] || { 
+    name: decodeURIComponent(urlExerciseName) || 'Exercise', 
+    type: urlExerciseType, 
+    duration: '00:30', 
+    benefits: ['Follow along with the video', 'Focus on proper form', 'Breathe naturally'] 
+  };
+  
+  // Get the video URL based on exercise name and type
   const exercise = {
     ...exerciseData,
     videoUrl: getExerciseVideo(exerciseData.name, exerciseData.type)
   };
+  
   const totalSeconds = parseInt(exercise.duration.split(':')[0]) * 60 + parseInt(exercise.duration.split(':')[1]);
+  
+  const [timeLeft, setTimeLeft] = useState(totalSeconds);
+  const [isPlaying, setIsPlaying] = useState(true);
+  const [isCompleted, setIsCompleted] = useState(false);
 
+  // Reset timer when exercise changes
+  useEffect(() => {
+    setTimeLeft(totalSeconds);
+    setIsCompleted(false);
+    setIsPlaying(true);
+  }, [exerciseId, totalSeconds]);
+
+  // Auto-play video
   useEffect(() => {
     if (videoRef.current && isPlaying && !isCompleted) {
       videoRef.current.play().catch(() => {
-        console.log('Auto-play failed, may need user interaction');
+        console.log('Video autoplay requires user interaction first');
       });
     }
-  }, [isPlaying, isCompleted]);
+  }, [isPlaying, isCompleted, exercise.videoUrl]);
 
   useEffect(() => {
     if (!isPlaying || isCompleted) return;
