@@ -258,7 +258,7 @@ export default function ExercisePlayer() {
                 Upgrade to Pro
               </Button>
             </div>
-          ) : !videoError ? (
+          ) : (
             <>
               <video
                 ref={videoRef}
@@ -287,21 +287,6 @@ export default function ExercisePlayer() {
                 </button>
               )}
             </>
-          ) : (
-            <div className="w-full h-full flex flex-col items-center justify-center gap-4 bg-gradient-to-br from-blue-900 to-gray-900" style={{ display: isSubscribed ? 'flex' : 'none' }}>
-              <div className="text-6xl">🎯</div>
-              <div className="text-center">
-                <p className="text-white font-bold text-lg mb-2">Ready to Exercise?</p>
-                <p className="text-gray-300 text-sm">Follow the instructions below and use the timer to track your workout</p>
-              </div>
-              <button
-                onClick={handlePlayClick}
-                className="mt-4 px-8 py-3 bg-[#2962ff] text-white font-bold rounded-lg hover:bg-blue-700 transition-colors"
-                data-testid="button-start-workout"
-              >
-                Start Workout
-              </button>
-            </div>
           )}
         </div>
 
