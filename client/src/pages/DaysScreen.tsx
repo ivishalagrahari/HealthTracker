@@ -1,5 +1,4 @@
 import { useLocation } from 'wouter';
-import { motion } from 'framer-motion';
 import { useState, useEffect } from 'react';
 import { ChevronLeft, Home, Check, Lock, Target, LockIcon } from 'lucide-react';
 import { useApp } from '@/lib/app-context';
@@ -72,22 +71,24 @@ export default function DaysScreen() {
       {/* Clean Header */}
       <div className="sticky top-0 z-50 bg-gradient-to-b from-[#0A1A2F] to-transparent backdrop-blur-sm border-b border-white/10">
         <div className="px-5 py-4 flex items-center gap-4">
-          <motion.button
+          <button
             onClick={() => setLocation('/plan')}
             className="w-10 h-10 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 transition-colors"
             data-testid="button-back-plan"
           >
             <ChevronLeft className="w-5 h-5 text-white" />
+          </button>
           <div className="flex-1 text-center">
             <h1 className="text-xl font-semibold text-white tracking-tight">30-Day Program</h1>
             <p className="text-sm text-[#B0C4DE] font-medium">Day {currentDay} of 30</p>
           </div>
-          <motion.button
+          <button
             onClick={() => setLocation('/dashboard')}
             className="w-10 h-10 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 transition-colors"
             data-testid="button-home-nav"
           >
             <Home className="w-5 h-5 text-white" />
+          </button>
         </div>
       </div>
 
@@ -124,7 +125,7 @@ export default function DaysScreen() {
             const isCurrent = status === 'current';
 
             return (
-              <motion.button
+              <button
                 key={day}
                 onClick={() => !isLocked && setLocation(`/exercise-list?day=${day}`)}
                 disabled={isLocked}
@@ -158,6 +159,7 @@ export default function DaysScreen() {
                 <span className={`text-sm font-bold ${isCurrent ? 'text-white' : ''}`}>
                   {day}
                 </span>
+              </button>
             );
           })}
         </div>
@@ -188,12 +190,13 @@ export default function DaysScreen() {
 
       {/* Sticky Bottom CTA */}
       <div className="fixed bottom-0 left-0 right-0 bg-gradient-to-b from-[#0A1A2F] via-[#0D2847] to-[#0A1A2F]/95 backdrop-blur-sm border-t border-white/10 p-5 pb-8">
-        <motion.button
+        <button
           onClick={() => setLocation(`/exercise-list?day=${currentDay}`)}
           className="w-full bg-[#2962ff] hover:bg-[#1e4bd8] text-white font-semibold py-4 rounded-full text-base tracking-wide transition-all shadow-xl shadow-blue-500/25"
           data-testid="button-continue-workout"
         >
           CONTINUE DAY {currentDay}
+        </button>
       </div>
     </div>
   );

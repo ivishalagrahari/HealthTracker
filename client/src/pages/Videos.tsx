@@ -2,7 +2,6 @@ import { useState, useRef } from 'react';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Play, Pause, Volume2, Maximize, ChevronLeft, X } from 'lucide-react';
-import { motion } from 'framer-motion';
 
 const VIDEO_SECTIONS = {
   yoga: {
@@ -233,10 +232,7 @@ export default function Videos() {
 
       <div className="px-6 space-y-8">
         {Object.entries(VIDEO_SECTIONS).map(([key, section]: [string, any]) => (
-          <div
-            key={key}
-            transition={{ delay: 0.1 }}
-          >
+          <div key={key}>
             {/* Section Header */}
             <div className="mb-4">
               <h2 className="text-2xl font-bold text-white mb-1">{section.title}</h2>
@@ -246,7 +242,7 @@ export default function Videos() {
             {/* Video Grid */}
             <div className="grid grid-cols-1 gap-4">
               {section.videos.map((video: any, idx: number) => (
-                <motion.button
+                <button
                   key={video.id}
                   onClick={() => setActiveVideo({ id: video.id, data: video })}
                   className="group text-left"
@@ -276,8 +272,10 @@ export default function Videos() {
                     <h3 className="text-lg font-bold text-white group-hover:text-[#F2B43B] transition-colors">{video.title}</h3>
                     <p className="text-sm text-[#B0C4DE] mt-1">{video.description}</p>
                   </div>
+                </button>
               ))}
             </div>
+          </div>
         ))}
       </div>
     </div>

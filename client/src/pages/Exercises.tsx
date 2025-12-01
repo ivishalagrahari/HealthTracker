@@ -1,5 +1,4 @@
 import { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
 import { useLocation } from 'wouter';
 import { Play, Clock, CheckCircle, Pause, RotateCcw, ChevronLeft, Zap } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -91,11 +90,9 @@ export default function Exercises() {
 
         <Card className="bg-gradient-to-br from-[#0D2847] to-[#0A1A2F] border border-[#F2B43B]/30 p-8 rounded-2xl">
           {/* Large Exercise Image */}
-          <div
-            className="w-full h-48 bg-gradient-to-br from-[#1A66FF]/30 to-[#F2B43B]/30 rounded-2xl flex items-center justify-center mb-8 text-8xl border border-[#1A66FF]/20"
-            animate={{ scale: 1, opacity: 1 }}
-          >
+          <div className="w-full h-48 bg-gradient-to-br from-[#1A66FF]/30 to-[#F2B43B]/30 rounded-2xl flex items-center justify-center mb-8 text-8xl border border-[#1A66FF]/20">
             {activeExercise.image}
+          </div>
 
           <h2 className="text-3xl font-bold text-white mb-4">{activeExercise.title}</h2>
 
@@ -169,7 +166,6 @@ export default function Exercises() {
               onClick={async () => {
                 if (timerSeconds > 0 && !completedExercises.includes(activeExercise.id)) {
                   setCompletedExercises(prev => [...prev, activeExercise.id]);
-                  // Track exercise completion
                   try {
                     await fetch('/api/progress', {
                       method: 'POST',
@@ -195,6 +191,7 @@ export default function Exercises() {
             </Button>
           </div>
         </Card>
+      </div>
     );
   }
 
@@ -220,7 +217,7 @@ export default function Exercises() {
           {EXERCISES.map((exercise) => {
             const isCompleted = completedExercises.includes(exercise.id);
             return (
-              <motion.button
+              <button
                 key={exercise.id}
                 onClick={() => setActiveExercise(exercise)}
                 className="w-full text-left"
@@ -251,9 +248,11 @@ export default function Exercises() {
                     <Play size={24} className="text-[#F2B43B]" />
                   </div>
                 </Card>
+              </button>
             );
           })}
         </div>
       </div>
+    </div>
   );
 }

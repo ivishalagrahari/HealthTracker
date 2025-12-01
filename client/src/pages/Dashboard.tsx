@@ -4,7 +4,6 @@ import { Activity, Brain, Play, BookOpen, BarChart3, ChevronRight, Sparkles, Win
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { useAuth } from '@/hooks/useAuth';
-import { motion } from 'framer-motion';
 
 export default function Dashboard() {
   const { user } = useAuth();
@@ -42,7 +41,6 @@ export default function Dashboard() {
     
     fetchData();
     
-    // Refresh every 60 seconds to update day automatically
     const interval = setInterval(fetchData, 60000);
     return () => clearInterval(interval);
   }, []);
@@ -107,9 +105,7 @@ export default function Dashboard() {
         </div>
 
         {/* MAIN CARDS */}
-        <div
-          className="space-y-4"
-        >
+        <div className="space-y-4">
           {/* EXERCISE CARD */}
           <Card className="bg-gradient-to-br from-[#1A66FF]/20 to-[#0E4B91]/20 border-[#1A66FF]/40 overflow-hidden group hover:border-[#1A66FF]/60 transition-all">
             <div className="relative p-6 flex items-center gap-4">
@@ -143,6 +139,7 @@ export default function Dashboard() {
               </Button>
             </div>
           </Card>
+        </div>
 
         {/* AI INTELLIGENCE HUB */}
         <div 
@@ -162,18 +159,17 @@ export default function Dashboard() {
               View Report
             </Button>
           </div>
+        </div>
 
         {/* QUICK GRID */}
-        <div 
-          className="grid grid-cols-2 gap-4"
-        >
+        <div className="grid grid-cols-2 gap-4">
           {[
             { icon: Play, label: 'Exercise Videos', color: 'from-[#F2B43B]', border: 'border-[#F2B43B]/30', route: '/exercises' },
             { icon: BookOpen, label: 'Articles', color: 'from-[#1A66FF]', border: 'border-[#1A66FF]/30', route: '/articles' },
             { icon: BarChart3, label: 'Reports', color: 'from-green-400', border: 'border-green-400/30', route: '/progress' },
             { icon: Apple, label: 'Meal Plans', color: 'from-[#0E4B91]', border: 'border-[#0E4B91]/30', route: '/meal-plan' }
           ].map((item, idx) => (
-            <motion.button
+            <button
               key={idx}
               onClick={() => setLocation(item.route)}
               className={`group relative backdrop-blur-xl bg-gradient-to-br from-white/10 to-white/5 border ${item.border} rounded-2xl p-6 text-center hover:from-white/20 hover:to-white/10 transition-all`}
@@ -182,12 +178,12 @@ export default function Dashboard() {
                 <item.icon size={24} className="text-white" />
               </div>
               <p className="font-semibold text-white group-hover:text-white">{item.label}</p>
+            </button>
           ))}
+        </div>
 
         {/* TIP OF THE DAY */}
-        <div 
-          className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#1A66FF]/20 to-[#0E4B91]/20 border border-[#1A66FF]/40 p-6 backdrop-blur-xl"
-        >
+        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#1A66FF]/20 to-[#0E4B91]/20 border border-[#1A66FF]/40 p-6 backdrop-blur-xl">
           <div className="absolute -right-20 -top-20 w-40 h-40 bg-[#1A66FF]/20 rounded-full blur-3xl pointer-events-none" />
           <div className="relative z-10 flex items-start gap-4">
             <div className="p-2 bg-[#1A66FF]/30 rounded-lg flex-shrink-0">
@@ -198,6 +194,7 @@ export default function Dashboard() {
               <p className="text-white font-medium">Consistency is key to progress. Complete your daily routine even when motivation is low.</p>
             </div>
           </div>
+        </div>
       </div>
     </div>
   );

@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useLocation } from 'wouter';
 import { ChevronLeft, Upload, Save } from 'lucide-react';
-import { motion } from 'framer-motion';
 import { toast } from 'sonner';
 
 export default function Profile() {
@@ -117,9 +116,7 @@ export default function Profile() {
 
       <div className="p-4 space-y-6">
         {/* Photo Section */}
-        <div
-          className="bg-gradient-to-br from-[#1A66FF]/20 to-[#0E4B91]/10 rounded-3xl border border-[#1A66FF]/30 p-6 flex flex-col items-center"
-        >
+        <div className="bg-gradient-to-br from-[#1A66FF]/20 to-[#0E4B91]/10 rounded-3xl border border-[#1A66FF]/30 p-6 flex flex-col items-center">
           <div className="relative">
             {photoPreview ? (
               <img
@@ -149,12 +146,10 @@ export default function Profile() {
             />
           </div>
           <p className="text-xs text-[#88A0BB] mt-3 text-center">Click the upload button to change your photo</p>
+        </div>
 
         {/* Form Section */}
-        <div
-          transition={{ delay: 0.1 }}
-          className="space-y-4"
-        >
+        <div className="space-y-4">
           {/* Name */}
           <div className="bg-white/5 rounded-2xl border border-white/10 p-4">
             <label className="text-sm font-semibold text-[#F2B43B] mb-2 block">Full Name</label>
@@ -198,10 +193,10 @@ export default function Profile() {
             />
             <p className="text-xs text-[#88A0BB] mt-2">{formData.bio.length}/150 characters</p>
           </div>
+        </div>
 
         {/* Save Button */}
-        <motion.button
-          transition={{ delay: 0.2 }}
+        <button
           onClick={handleSave}
           disabled={saving}
           className="w-full bg-gradient-to-r from-[#F2B43B] to-[#FFC857] hover:from-[#E5A82A] hover:to-[#FFB741] disabled:opacity-50 text-[#0A1A2F] font-bold py-3 rounded-xl transition-all flex items-center justify-center gap-2"
@@ -209,6 +204,7 @@ export default function Profile() {
         >
           <Save size={20} />
           {saving ? 'Saving...' : 'Save Profile'}
+        </button>
       </div>
     </div>
   );

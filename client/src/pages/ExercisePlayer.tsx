@@ -1,15 +1,11 @@
 import { useState, useEffect, useRef } from 'react';
 import { useLocation } from 'wouter';
-import { ChevronLeft, Lock } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { ChevronLeft } from 'lucide-react';
 import { useApp } from '@/lib/app-context';
 import { Button } from '@/components/ui/button';
 
-// Real animated exercise video URLs from stock video sources
 const getExerciseVideo = (exerciseName: string, exerciseType: string): string => {
-  // Using reliable public video sources
   const videoMap: Record<string, Record<string, string>> = {
-    // KEGEL EXERCISES - Breathing/meditation animations
     'kegel': {
       'Pelvic Floor Clench': 'https://media.istockphoto.com/id/1386632143/video/abstract-blue-gradient-flowing-background-seamless-loop.mp4',
       'Pelvic Floor Awareness': 'https://media.istockphoto.com/id/1386632143/video/abstract-blue-gradient-flowing-background-seamless-loop.mp4',
@@ -26,7 +22,6 @@ const getExerciseVideo = (exerciseName: string, exerciseType: string): string =>
       'Pelvic Floor Relaxation': 'https://media.istockphoto.com/id/1386632143/video/abstract-blue-gradient-flowing-background-seamless-loop.mp4',
       'Deep Relaxation Hold': 'https://media.istockphoto.com/id/1386632143/video/abstract-blue-gradient-flowing-background-seamless-loop.mp4',
     },
-    // BREATHING EXERCISES
     'breathing': {
       'Box Breathing': 'https://media.istockphoto.com/id/1407556751/video/4k-animation-of-blue-and-purple-particle-flow-background.mp4',
       '4-7-8 Breathing': 'https://media.istockphoto.com/id/1407556751/video/4k-animation-of-blue-and-purple-particle-flow-background.mp4',
@@ -42,7 +37,6 @@ const getExerciseVideo = (exerciseName: string, exerciseType: string): string =>
       'Calming Wave Breath': 'https://media.istockphoto.com/id/1407556751/video/4k-animation-of-blue-and-purple-particle-flow-background.mp4',
       'Arousal Control Breath': 'https://media.istockphoto.com/id/1407556751/video/4k-animation-of-blue-and-purple-particle-flow-background.mp4',
     },
-    // YOGA EXERCISES
     'yoga': {
       "Celebate's Pose": 'https://media.istockphoto.com/id/1461435671/video/4k-soft-green-abstract-flowing-particles-motion-background.mp4',
       'Head-to-Knee Forward Bend': 'https://media.istockphoto.com/id/1461435671/video/4k-soft-green-abstract-flowing-particles-motion-background.mp4',
@@ -73,7 +67,6 @@ const getExerciseVideo = (exerciseName: string, exerciseType: string): string =>
     }
   };
   
-  // Default videos by type
   const defaultVideos: Record<string, string> = {
     'kegel': 'https://media.istockphoto.com/id/1386632143/video/abstract-blue-gradient-flowing-background-seamless-loop.mp4',
     'breathing': 'https://media.istockphoto.com/id/1407556751/video/4k-animation-of-blue-and-purple-particle-flow-background.mp4',
@@ -83,9 +76,7 @@ const getExerciseVideo = (exerciseName: string, exerciseType: string): string =>
   return videoMap[exerciseType]?.[exerciseName] || defaultVideos[exerciseType] || defaultVideos['yoga'];
 };
 
-// Complete exercise database with all exercises from the personalized plan engine
 const exerciseDatabase: any = {
-  // KEGEL EXERCISES - Beginner to Advanced
   'kegel-0': { name: 'Pelvic Floor Awareness', type: 'kegel', duration: '00:20', benefits: ['Muscle identification', 'Body awareness', 'Foundation building'] },
   'kegel-1': { name: 'Pelvic Floor Clench', type: 'kegel', duration: '00:30', benefits: ['Strengthens pelvic floor', 'Improves control', 'Increases endurance'] },
   'kegel-2': { name: 'Gentle Floor Clench', type: 'kegel', duration: '00:25', benefits: ['Basic activation', 'Gentle strengthening', 'Building awareness'] },
@@ -100,8 +91,6 @@ const exerciseDatabase: any = {
   'kegel-11': { name: 'Reverse Kegel Basics', type: 'kegel', duration: '00:30', benefits: ['Muscle relaxation', 'Tension release', 'Balance training'] },
   'kegel-12': { name: 'Pelvic Floor Relaxation', type: 'kegel', duration: '00:35', benefits: ['Tension release', 'Relaxation mastery', 'Control balance'] },
   'kegel-13': { name: 'Deep Relaxation Hold', type: 'kegel', duration: '00:45', benefits: ['Complete relaxation', 'Deep release', 'Mind-body connection'] },
-  
-  // BREATHING EXERCISES
   'breathing-0': { name: 'Box Breathing', type: 'breathing', duration: '00:20', benefits: ['Reduces anxiety', 'Improves focus', 'Calms nervous system'] },
   'breathing-1': { name: '4-7-8 Breathing', type: 'breathing', duration: '00:25', benefits: ['Deep relaxation', 'Stress relief', 'Mental clarity'] },
   'breathing-2': { name: 'Diaphragm Breathing', type: 'breathing', duration: '00:30', benefits: ['Oxygen flow', 'Core engagement', 'Better control'] },
@@ -115,8 +104,6 @@ const exerciseDatabase: any = {
   'breathing-10': { name: 'Progressive Relaxation Breath', type: 'breathing', duration: '00:40', benefits: ['Tension release', 'Deep calm', 'Body awareness'] },
   'breathing-11': { name: 'Calming Wave Breath', type: 'breathing', duration: '00:30', benefits: ['Peace', 'Serenity', 'Stress relief'] },
   'breathing-12': { name: 'Arousal Control Breath', type: 'breathing', duration: '00:35', benefits: ['Timing control', 'Arousal awareness', 'Mastery'] },
-  
-  // YOGA EXERCISES - Blood Flow, Pelvic Strength, Stress Relief, Core, Flexibility
   'yoga-0': { name: "Celebate's Pose", type: 'yoga', duration: '00:30', benefits: ['Pelvic alignment', 'Core stability', 'Mindfulness'] },
   'yoga-1': { name: 'Head-to-Knee Forward Bend', type: 'yoga', duration: '00:30', benefits: ['Hamstring stretch', 'Blood circulation', 'Tension relief'] },
   'yoga-2': { name: 'Kapalbhati Pranayama', type: 'yoga', duration: '00:30', benefits: ['Energy boost', 'Mental clarity', 'Detoxification'] },
@@ -150,14 +137,12 @@ export default function ExercisePlayer() {
   const [, setLocation] = useLocation();
   const videoRef = useRef<HTMLVideoElement>(null);
   
-  // Get URL parameters
   const params = new URLSearchParams(window.location.search);
   const dayNumber = parseInt(params.get('day') || '1');
   const exerciseId = params.get('exercise') || 'kegel-0';
   const urlExerciseName = params.get('name') || '';
   const urlExerciseType = (params.get('type') || 'kegel') as 'kegel' | 'breathing' | 'yoga';
   
-  // Get exercise data from database, or use URL params as fallback
   const exerciseData = exerciseDatabase[exerciseId] || { 
     name: decodeURIComponent(urlExerciseName) || 'Exercise', 
     type: urlExerciseType, 
@@ -165,7 +150,6 @@ export default function ExercisePlayer() {
     benefits: ['Follow along with the video', 'Focus on proper form', 'Breathe naturally'] 
   };
   
-  // Get the video URL based on exercise name and type
   const exercise = {
     ...exerciseData,
     videoUrl: getExerciseVideo(exerciseData.name, exerciseData.type)
@@ -176,16 +160,13 @@ export default function ExercisePlayer() {
   const [timeLeft, setTimeLeft] = useState(totalSeconds);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isCompleted, setIsCompleted] = useState(false);
-  const [videoError, setVideoError] = useState(false);
 
-  // Reset timer when exercise changes
   useEffect(() => {
     setTimeLeft(totalSeconds);
     setIsCompleted(false);
     setIsPlaying(false);
   }, [exerciseId, totalSeconds]);
 
-  // Play video when isPlaying changes
   useEffect(() => {
     if (videoRef.current && isPlaying && !isCompleted) {
       videoRef.current.play().catch((err) => {
@@ -227,7 +208,6 @@ export default function ExercisePlayer() {
 
   return (
     <div className="w-full bg-gradient-to-b from-[#0A1A2F] via-[#0D2847] to-[#0A1A2F] min-h-screen pb-28">
-      {/* HEADER */}
       <div className="sticky top-0 z-40 bg-gradient-to-b from-[#0A1A2F] via-[#0D2847] to-[#0A1A2F] border-b border-white/10 px-4 py-3 flex items-center gap-3 shadow-sm">
         <button
           onClick={() => setLocation(`/exercise-list?day=${dayNumber}`)}
@@ -243,7 +223,6 @@ export default function ExercisePlayer() {
       </div>
 
       <div className="p-4 space-y-6">
-        {/* VIDEO PLAYER */}
         <div className="relative w-full rounded-2xl aspect-video bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 shadow-lg overflow-hidden">
           {!isSubscribed ? (
             <div className="w-full h-full flex flex-col items-center justify-center gap-4 bg-gradient-to-br from-red-900 to-gray-900">
@@ -268,7 +247,6 @@ export default function ExercisePlayer() {
                 playsInline
                 muted
                 crossOrigin="anonymous"
-                onError={() => setVideoError(true)}
                 data-testid="video-player"
               >
                 <source src={exercise.videoUrl} type="video/mp4" />
@@ -280,108 +258,94 @@ export default function ExercisePlayer() {
                   className="absolute inset-0 flex items-center justify-center bg-black/30 hover:bg-black/40 transition-colors"
                   data-testid="button-play-video"
                 >
-                  <div
-                    className="w-20 h-20 bg-[#2962ff] rounded-full flex items-center justify-center shadow-xl shadow-blue-500/50"
-                  >
+                  <div className="w-20 h-20 bg-[#2962ff] rounded-full flex items-center justify-center shadow-xl shadow-blue-500/50">
                     <span className="text-4xl ml-1">▶</span>
+                  </div>
                 </button>
               )}
             </>
           )}
         </div>
 
-        {/* TIMER SECTION */}
-        <div className="flex flex-col items-center gap-4 bg-gradient-to-b from-blue-50 to-white p-6 rounded-2xl border border-white/10">
-          {/* PROGRESS BAR */}
+        <div className="flex flex-col items-center gap-4 bg-gradient-to-b from-[#0D2847] to-[#0A1A2F] p-6 rounded-2xl border border-white/10">
           <div className="w-full space-y-2">
             <div className="flex justify-between text-xs">
               <span className="text-white/80">Progress</span>
               <span className="text-white/80">{Math.round(progress)}%</span>
             </div>
-            <div className="w-full h-3 bg-gray-200 rounded-full overflow-hidden">
+            <div className="w-full h-3 bg-gray-700 rounded-full overflow-hidden">
               <div
-                className="h-full bg-gradient-to-r from-blue-500 to-blue-600 shadow-md"
-                initial={{ width: 0 }}
-                animate={{ width: `${progress}%` }}
-                transition={{ duration: 0.5 }}
+                className="h-full bg-gradient-to-r from-blue-500 to-blue-600 shadow-md transition-all duration-500"
+                style={{ width: `${progress}%` }}
               />
             </div>
           </div>
 
-          {/* COUNTDOWN */}
-          <div
-            className="text-7xl font-bold text-blue-600 font-mono"
-            animate={isCompleted ? { scale: [1, 1.2, 1] } : {}}
-            transition={{ duration: 0.5, repeat: isCompleted ? 1 : 0 }}
-          >
+          <div className="text-7xl font-bold text-blue-400 font-mono">
             {formatTime(timeLeft)}
+          </div>
 
-          {/* COMPLETION STATUS */}
           {isCompleted && (
-            <div
-              className="flex flex-col items-center gap-3 pt-4"
-            >
+            <div className="flex flex-col items-center gap-3 pt-4">
               <div className="text-6xl animate-bounce">✅</div>
-              <p className="text-xl font-bold text-green-600">Excellent Work!</p>
+              <p className="text-xl font-bold text-green-400">Excellent Work!</p>
               <p className="text-sm text-white/80">Exercise completed</p>
+            </div>
           )}
         </div>
 
-        {/* BENEFITS */}
-        <div className="bg-gradient-to-br from-green-50 to-green-50/50 p-4 rounded-xl border border-green-200">
-          <h3 className="text-sm font-bold text-green-900 mb-3 flex items-center gap-2">
+        <div className="bg-gradient-to-br from-green-900/30 to-green-900/10 p-4 rounded-xl border border-green-500/20">
+          <h3 className="text-sm font-bold text-green-300 mb-3 flex items-center gap-2">
             <span>✨</span> Benefits
           </h3>
           <div className="space-y-2">
             {exercise.benefits.map((benefit: string, idx: number) => (
               <div key={idx} className="flex items-start gap-2">
-                <span className="text-green-600 font-bold">•</span>
-                <span className="text-sm text-white">{benefit}</span>
+                <span className="text-green-400 font-bold">•</span>
+                <span className="text-sm text-white/90">{benefit}</span>
               </div>
             ))}
           </div>
         </div>
 
-        {/* INSTRUCTIONS */}
-        <div className="bg-gradient-to-br from-blue-50 to-blue-50/50 p-4 rounded-xl border border-white/10">
-          <h3 className="text-sm font-bold text-blue-900 mb-3 flex items-center gap-2">
+        <div className="bg-gradient-to-br from-blue-900/30 to-blue-900/10 p-4 rounded-xl border border-blue-500/20">
+          <h3 className="text-sm font-bold text-blue-300 mb-3 flex items-center gap-2">
             <span>📝</span> Instructions
           </h3>
-          <div className="text-sm text-white space-y-2">
+          <div className="text-sm text-white/90 space-y-2">
             <p className="flex items-start gap-2"><span>✓</span> <span>Focus on proper form</span></p>
             <p className="flex items-start gap-2"><span>✓</span> <span>Breathe naturally throughout</span></p>
-            <p className="flex items-start gap-2"><span>✓</span> <span>Listen to your body</span></p>
-            <p className="flex items-start gap-2"><span>✓</span> <span>Rest as needed between reps</span></p>
+            <p className="flex items-start gap-2"><span>✓</span> <span>Stop if you feel any discomfort</span></p>
           </div>
         </div>
 
-        {/* PLAY/PAUSE */}
         {!isCompleted && (
-          <motion.button
+          <button
             onClick={() => {
               setIsPlaying(!isPlaying);
               if (videoRef.current) {
                 if (!isPlaying) {
-                  videoRef.current.play();
+                  videoRef.current.play().catch(() => {});
                 } else {
                   videoRef.current.pause();
                 }
               }
             }}
-            className="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-bold py-4 rounded-xl transition-all shadow-lg flex items-center justify-center gap-2"
-            data-testid="button-play-pause"
+            className="w-full py-4 rounded-full font-bold text-lg bg-[#2962ff] hover:bg-[#1e4bd8] text-white transition-colors shadow-xl shadow-blue-500/25"
+            data-testid="button-toggle-play"
           >
-            {isPlaying ? '⏸ PAUSE EXERCISE' : '▶ PLAY EXERCISE'}
+            {isPlaying ? 'PAUSE' : 'START EXERCISE'}
+          </button>
         )}
 
-        {/* NEXT BUTTON */}
         {isCompleted && (
-          <motion.button
+          <button
             onClick={() => setLocation(`/exercise-list?day=${dayNumber}`)}
-            className="w-full bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white font-bold py-4 rounded-xl text-lg transition-all shadow-lg"
-            data-testid="button-next-exercise"
+            className="w-full py-4 rounded-full font-bold text-lg bg-green-600 hover:bg-green-700 text-white transition-colors"
+            data-testid="button-back-to-list"
           >
-            ➜ NEXT EXERCISE
+            BACK TO EXERCISES
+          </button>
         )}
       </div>
     </div>

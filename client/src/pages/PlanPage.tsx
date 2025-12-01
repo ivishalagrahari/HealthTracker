@@ -3,7 +3,6 @@ import { useLocation } from 'wouter';
 import { ChevronLeft, Play, Lock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { PlanDisplay } from '@/components/PlanDisplay';
-import { motion } from 'framer-motion';
 import { useApp } from '@/lib/app-context';
 
 export default function PlanPage() {
@@ -26,7 +25,6 @@ export default function PlanPage() {
     
     fetchData();
     
-    // Refresh every 60 seconds to update day automatically
     const interval = setInterval(fetchData, 60000);
     return () => clearInterval(interval);
   }, []);
@@ -86,13 +84,14 @@ export default function PlanPage() {
       {/* START WORKOUT BUTTON - Only visible for subscribers */}
       {isSubscribed && (
         <div className="px-6 pt-6 pb-4">
-          <motion.button
+          <button
             onClick={() => setLocation('/days')}
             className="w-full bg-gradient-to-r from-[#1A66FF] to-[#0E4B91] hover:from-[#0E4B91] hover:to-[#0A1A2F] text-white font-bold py-5 rounded-xl shadow-lg transition-all flex items-center justify-center gap-3"
             data-testid="button-start-workout-plan"
           >
             <Play size={24} fill="white" />
             <span className="text-lg">START YOUR 30-DAY WORKOUT</span>
+          </button>
         </div>
       )}
 

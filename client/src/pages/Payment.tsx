@@ -6,7 +6,6 @@ import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { ChevronLeft, CreditCard, Lock, Check, Shield, Smartphone } from 'lucide-react';
-import { motion } from 'framer-motion';
 import { queryClient } from '@/lib/queryClient';
 import { useToast } from '@/hooks/use-toast';
 
@@ -18,13 +17,10 @@ export default function Payment() {
   const [isProcessing, setIsProcessing] = useState(false);
   const [selectedMethod, setSelectedMethod] = useState<PaymentMethod>('card');
   
-  // Card state
   const [cardNumber, setCardNumber] = useState('');
   const [expiry, setExpiry] = useState('');
   const [cvv, setCvv] = useState('');
   const [name, setName] = useState('');
-  
-  // UPI state
   const [upiId, setUpiId] = useState('');
 
   const formatCardNumber = (value: string) => {
@@ -53,15 +49,10 @@ export default function Payment() {
     setIsProcessing(true);
     
     try {
-      // Simulate payment processing
       await new Promise(resolve => setTimeout(resolve, 2000));
-      
       await updateSubscription(true);
-      
-      // Refetch user data to pick up subscription changes
       await queryClient.refetchQueries({ queryKey: ["/api/auth/user"] });
       
-      // Generate personalized plan for new subscriber
       try {
         await fetch('/api/plan/generate', {
           method: 'POST',
@@ -70,12 +61,9 @@ export default function Payment() {
         });
       } catch (planError) {
         console.warn("Plan generation initiated:", planError);
-        // Don't fail payment if plan generation has issue, it can be retried
       }
       
-      // Brief delay to ensure state updates
       await new Promise(resolve => setTimeout(resolve, 300));
-      
       setLocation('/dashboard');
     } catch (error: any) {
       toast({
@@ -89,7 +77,6 @@ export default function Payment() {
 
   return (
     <div className="min-h-screen bg-background">
-      {/* Header */}
       <div className="sticky top-0 z-20 bg-background/95 backdrop-blur-sm border-b border-border">
         <div className="p-4 flex items-center gap-4">
           <Button variant="ghost" size="icon" onClick={() => setLocation('/subscription')}>
@@ -100,7 +87,6 @@ export default function Payment() {
       </div>
 
       <div className="p-6">
-        {/* Order Summary */}
         <Card className="bg-card border-primary/20 p-4 mb-6">
           <div className="flex justify-between items-center mb-2">
             <span className="text-muted-foreground">PrimeMen Pro Plan</span>
@@ -112,7 +98,6 @@ export default function Payment() {
           </div>
         </Card>
 
-        {/* Payment Method Selection */}
         <div className="mb-8">
           <h2 className="text-white font-bold mb-4 text-sm">Choose Payment Method</h2>
           <div className="grid grid-cols-2 gap-3 mb-6">
@@ -123,7 +108,7 @@ export default function Payment() {
               { id: 'paypal', label: 'PayPal', icon: '🌐' },
               { id: 'upi', label: 'UPI', icon: '₹' },
             ].map((method) => (
-              <motion.button
+              <button
                 key={method.id}
                 onClick={() => setSelectedMethod(method.id as PaymentMethod)}
                 className={`p-3 rounded-xl border-2 transition-all text-center font-medium text-sm ${
@@ -134,14 +119,14 @@ export default function Payment() {
               >
                 <span className="text-xl block mb-1">{method.icon}</span>
                 {method.label}
+              </button>
             ))}
           </div>
         </div>
 
-        {/* Forms based on selected method */}
         <form onSubmit={handleSubmit} className="space-y-5">
-          {/* Card Payment */}
           {selectedMethod === 'card' && (
+            <>
               <div>
                 <Label htmlFor="name" className="text-muted-foreground text-sm mb-2 block">Cardholder Name</Label>
                 <Input
@@ -197,49 +182,47 @@ export default function Payment() {
                   />
                 </div>
               </div>
+            </>
           )}
 
-          {/* Google Pay */}
           {selectedMethod === 'googlepay' && (
-              <div className="bg-card border-2 border-blue-500/20 rounded-xl p-6 text-center py-8">
-                <div className="text-4xl mb-4">🔵</div>
-                <h3 className="text-white font-bold mb-2">Google Pay</h3>
-                <p className="text-muted-foreground text-sm mb-4">You'll be redirected to Google Pay to complete payment</p>
-                <div className="inline-flex items-center gap-2 px-3 py-1 bg-blue-500/10 rounded-full text-blue-400 text-xs font-medium">
-                  <Shield size={12} />
-                  Secure & Fast
-                </div>
+            <div className="bg-card border-2 border-blue-500/20 rounded-xl p-6 text-center py-8">
+              <div className="text-4xl mb-4">🔵</div>
+              <h3 className="text-white font-bold mb-2">Google Pay</h3>
+              <p className="text-muted-foreground text-sm mb-4">You'll be redirected to Google Pay to complete payment</p>
+              <div className="inline-flex items-center gap-2 px-3 py-1 bg-blue-500/10 rounded-full text-blue-400 text-xs font-medium">
+                <Shield size={12} />
+                Secure & Fast
               </div>
+            </div>
           )}
 
-          {/* PhonePe */}
           {selectedMethod === 'phonepe' && (
-              <div className="bg-card border-2 border-purple-500/20 rounded-xl p-6 text-center py-8">
-                <div className="text-4xl mb-4">🟣</div>
-                <h3 className="text-white font-bold mb-2">PhonePe</h3>
-                <p className="text-muted-foreground text-sm mb-4">You'll be redirected to PhonePe to complete payment</p>
-                <div className="inline-flex items-center gap-2 px-3 py-1 bg-purple-500/10 rounded-full text-purple-400 text-xs font-medium">
-                  <Smartphone size={12} />
-                  Mobile Payment
-                </div>
+            <div className="bg-card border-2 border-purple-500/20 rounded-xl p-6 text-center py-8">
+              <div className="text-4xl mb-4">🟣</div>
+              <h3 className="text-white font-bold mb-2">PhonePe</h3>
+              <p className="text-muted-foreground text-sm mb-4">You'll be redirected to PhonePe to complete payment</p>
+              <div className="inline-flex items-center gap-2 px-3 py-1 bg-purple-500/10 rounded-full text-purple-400 text-xs font-medium">
+                <Smartphone size={12} />
+                Mobile Payment
               </div>
+            </div>
           )}
 
-          {/* PayPal */}
           {selectedMethod === 'paypal' && (
-              <div className="bg-card border-2 border-blue-600/20 rounded-xl p-6 text-center py-8">
-                <div className="text-4xl mb-4">🌐</div>
-                <h3 className="text-white font-bold mb-2">PayPal</h3>
-                <p className="text-muted-foreground text-sm mb-4">You'll be redirected to PayPal to complete payment</p>
-                <div className="inline-flex items-center gap-2 px-3 py-1 bg-blue-600/10 rounded-full text-blue-300 text-xs font-medium">
-                  <Shield size={12} />
-                  Buyer Protection
-                </div>
+            <div className="bg-card border-2 border-blue-600/20 rounded-xl p-6 text-center py-8">
+              <div className="text-4xl mb-4">🌐</div>
+              <h3 className="text-white font-bold mb-2">PayPal</h3>
+              <p className="text-muted-foreground text-sm mb-4">You'll be redirected to PayPal to complete payment</p>
+              <div className="inline-flex items-center gap-2 px-3 py-1 bg-blue-600/10 rounded-full text-blue-300 text-xs font-medium">
+                <Shield size={12} />
+                Buyer Protection
               </div>
+            </div>
           )}
 
-          {/* UPI */}
           {selectedMethod === 'upi' && (
+            <>
               <div>
                 <Label htmlFor="upi" className="text-muted-foreground text-sm mb-2 block">UPI ID</Label>
                 <Input
@@ -254,15 +237,14 @@ export default function Payment() {
               <div className="bg-card/50 border border-border/50 rounded-lg p-3 text-xs text-muted-foreground">
                 <p>UPI payment will open your default UPI app to complete the transaction</p>
               </div>
+            </>
           )}
 
-          {/* Security Badge */}
           <div className="flex items-center justify-center gap-2 py-4 text-muted-foreground text-sm">
             <Lock size={14} />
             <span>256-bit SSL Encrypted</span>
           </div>
 
-          {/* Submit Button */}
           <Button
             type="submit"
             disabled={isProcessing || (selectedMethod === 'card' && (!cardNumber || !expiry || !cvv || !name)) || (selectedMethod === 'upi' && !upiId)}
@@ -279,7 +261,6 @@ export default function Payment() {
           </Button>
         </form>
 
-        {/* Trust Badges */}
         <div className="mt-8 flex flex-col items-center gap-4">
           <div className="flex items-center gap-4 text-muted-foreground">
             <Shield size={24} />

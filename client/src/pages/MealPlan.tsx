@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
 import { useLocation } from 'wouter';
 import { Apple, Utensils, Flame, ChevronRight } from 'lucide-react';
 import { Card } from '@/components/ui/card';

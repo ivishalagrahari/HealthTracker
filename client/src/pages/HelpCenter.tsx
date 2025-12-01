@@ -3,7 +3,6 @@ import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { ChevronLeft, ChevronDown, ChevronUp, Mail, MessageCircle, Send, X } from 'lucide-react';
 import { useLocation } from 'wouter';
-import { motion, AnimatePresence } from 'framer-motion';
 import { toast } from 'sonner';
 
 const FAQS = [
@@ -82,12 +81,10 @@ export default function HelpCenter() {
     e.preventDefault();
     if (!chatInput.trim()) return;
 
-    // Add user message
     const newMessages = [...chatMessages, { type: 'user' as const, text: chatInput }];
     setChatMessages(newMessages);
     setChatInput('');
 
-    // Simulate support response
     setTimeout(() => {
       const responses = [
         'Thanks for your message! Our support team is looking into this.',
@@ -119,7 +116,7 @@ export default function HelpCenter() {
       <div className="p-6 space-y-8">
         {/* Contact Options */}
         <div className="grid grid-cols-2 gap-4">
-          <motion.button
+          <button
             onClick={() => setShowEmailForm(true)}
             className="relative group"
             data-testid="button-email-support"
@@ -132,8 +129,9 @@ export default function HelpCenter() {
               <h3 className="font-bold text-white text-sm">Email Support</h3>
               <p className="text-xs text-[#B0C4DE] mt-2">Response within 24 hours</p>
             </Card>
+          </button>
 
-          <motion.button
+          <button
             onClick={() => setShowLiveChat(true)}
             className="relative group"
             data-testid="button-live-chat"
@@ -146,6 +144,7 @@ export default function HelpCenter() {
               <h3 className="font-bold text-white text-sm">Live Chat</h3>
               <p className="text-xs text-[#B0C4DE] mt-2">9am - 6pm IST</p>
             </Card>
+          </button>
         </div>
 
         {/* FAQs */}
@@ -153,7 +152,7 @@ export default function HelpCenter() {
           <h2 className="text-2xl font-bold text-white mb-4">📖 Frequently Asked Questions</h2>
           <div className="space-y-3">
             {FAQS.map((faq, index) => (
-              <div key={index} layout>
+              <div key={index}>
                 <button
                   onClick={() => setOpenFaq(openFaq === index ? null : index)}
                   className="w-full"
@@ -174,172 +173,150 @@ export default function HelpCenter() {
                         <ChevronDown size={18} className="text-[#B0C4DE] shrink-0" />
                       )}
                     </div>
-                    <AnimatePresence>
-                      {openFaq === index && (
-                        <div
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: 'auto', opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.2 }}
-                        >
-                          <div className="px-4 pb-4 text-sm text-[#B0C4DE] border-t border-[#F2B43B]/20 pt-3">
-                            {faq.answer}
-                          </div>
-                      )}
-                    </AnimatePresence>
+                    {openFaq === index && (
+                      <div className="px-4 pb-4 text-sm text-[#B0C4DE] border-t border-[#F2B43B]/20 pt-3">
+                        {faq.answer}
+                      </div>
+                    )}
                   </Card>
                 </button>
+              </div>
             ))}
           </div>
         </div>
       </div>
 
       {/* EMAIL FORM MODAL */}
-      <AnimatePresence>
-        {showEmailForm && (
-          <div
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/50 backdrop-blur-sm p-4"
-          >
-            <div
-              animate={{ y: 0, opacity: 1 }}
-              exit={{ y: 100, opacity: 0 }}
-              className="w-full max-w-md bg-gradient-to-br from-[#0D2847] to-[#0A1A2F] border border-[#F2B43B]/30 rounded-2xl shadow-2xl"
-            >
-              <div className="p-6 border-b border-[#F2B43B]/20 flex items-center justify-between">
-                <h2 className="text-xl font-bold text-white flex items-center gap-2">
-                  <Mail size={20} className="text-[#F2B43B]" />
-                  Email Support
-                </h2>
-                <button
-                  onClick={() => setShowEmailForm(false)}
-                  className="p-1 hover:bg-white/10 rounded-lg transition-colors"
-                  data-testid="button-close-email"
-                >
-                  <X size={20} className="text-white" />
-                </button>
-              </div>
+      {showEmailForm && (
+        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+          <div className="w-full max-w-md bg-gradient-to-br from-[#0D2847] to-[#0A1A2F] border border-[#F2B43B]/30 rounded-2xl shadow-2xl">
+            <div className="p-6 border-b border-[#F2B43B]/20 flex items-center justify-between">
+              <h2 className="text-xl font-bold text-white flex items-center gap-2">
+                <Mail size={20} className="text-[#F2B43B]" />
+                Email Support
+              </h2>
+              <button
+                onClick={() => setShowEmailForm(false)}
+                className="p-1 hover:bg-white/10 rounded-lg transition-colors"
+                data-testid="button-close-email"
+              >
+                <X size={20} className="text-white" />
+              </button>
+            </div>
 
-              <form onSubmit={handleEmailSubmit} className="p-6 space-y-4">
-                <div>
-                  <label className="block text-sm font-semibold text-white mb-2">
-                    Subject
-                  </label>
-                  <input
-                    type="text"
-                    value={emailFormData.subject}
-                    onChange={(e) => setEmailFormData({ ...emailFormData, subject: e.target.value })}
-                    placeholder="What is this about?"
-                    className="w-full bg-white/5 border border-[#F2B43B]/20 rounded-lg px-4 py-2 text-white placeholder-[#B0C4DE] focus:outline-none focus:border-[#F2B43B]/60 transition-colors"
-                    data-testid="input-email-subject"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-sm font-semibold text-white mb-2">
-                    Message
-                  </label>
-                  <textarea
-                    value={emailFormData.message}
-                    onChange={(e) => setEmailFormData({ ...emailFormData, message: e.target.value })}
-                    placeholder="Tell us how we can help..."
-                    rows={4}
-                    className="w-full bg-white/5 border border-[#F2B43B]/20 rounded-lg px-4 py-2 text-white placeholder-[#B0C4DE] focus:outline-none focus:border-[#F2B43B]/60 transition-colors resize-none"
-                    data-testid="input-email-message"
-                  />
-                </div>
-
-                <div className="flex gap-3 pt-4">
-                  <Button
-                    type="button"
-                    onClick={() => setShowEmailForm(false)}
-                    className="flex-1 bg-white/10 hover:bg-white/20 text-white border border-[#F2B43B]/20"
-                    data-testid="button-cancel-email"
-                  >
-                    Cancel
-                  </Button>
-                  <Button
-                    type="submit"
-                    disabled={isSubmitting}
-                    className="flex-1 bg-gradient-to-r from-[#F2B43B] to-[#FFC857] hover:from-[#E5A82A] hover:to-[#FFB741] text-[#0A1A2F] font-bold"
-                    data-testid="button-send-email"
-                  >
-                    <Send size={16} className="mr-2" />
-                    Send Email
-                  </Button>
-                </div>
-              </form>
-        )}
-      </AnimatePresence>
-
-      {/* LIVE CHAT MODAL */}
-      <AnimatePresence>
-        {showLiveChat && (
-          <div
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/50 backdrop-blur-sm p-4"
-          >
-            <div
-              animate={{ y: 0, opacity: 1 }}
-              exit={{ y: 100, opacity: 0 }}
-              className="w-full max-w-md h-96 sm:h-96 bg-gradient-to-br from-[#0D2847] to-[#0A1A2F] border border-green-500/30 rounded-2xl shadow-2xl flex flex-col"
-            >
-              <div className="p-4 border-b border-green-500/20 flex items-center justify-between">
-                <h2 className="text-lg font-bold text-white flex items-center gap-2">
-                  <MessageCircle size={18} className="text-green-400 animate-pulse" />
-                  Live Chat Support
-                </h2>
-                <button
-                  onClick={() => setShowLiveChat(false)}
-                  className="p-1 hover:bg-white/10 rounded-lg transition-colors"
-                  data-testid="button-close-chat"
-                >
-                  <X size={18} className="text-white" />
-                </button>
-              </div>
-
-              {/* Chat Messages */}
-              <div className="flex-1 overflow-y-auto p-4 space-y-3 no-scrollbar">
-                {chatMessages.map((msg, idx) => (
-                  <div
-                    key={idx}
-                    className={`flex ${msg.type === 'user' ? 'justify-end' : 'justify-start'}`}
-                  >
-                    <div
-                      className={`max-w-xs px-3 py-2 rounded-lg text-sm ${
-                        msg.type === 'user'
-                          ? 'bg-[#F2B43B]/30 border border-[#F2B43B]/60 text-white'
-                          : 'bg-green-500/20 border border-green-500/40 text-[#B0C4DE]'
-                      }`}
-                    >
-                      {msg.text}
-                    </div>
-                ))}
-              </div>
-
-              {/* Chat Input */}
-              <form onSubmit={handleChatSubmit} className="p-4 border-t border-green-500/20 flex gap-2">
+            <form onSubmit={handleEmailSubmit} className="p-6 space-y-4">
+              <div>
+                <label className="block text-sm font-semibold text-white mb-2">
+                  Subject
+                </label>
                 <input
                   type="text"
-                  value={chatInput}
-                  onChange={(e) => setChatInput(e.target.value)}
-                  placeholder="Type a message..."
-                  className="flex-1 bg-white/5 border border-green-500/20 rounded-lg px-3 py-2 text-sm text-white placeholder-[#B0C4DE] focus:outline-none focus:border-green-500/60 transition-colors"
-                  data-testid="input-chat-message"
+                  value={emailFormData.subject}
+                  onChange={(e) => setEmailFormData({ ...emailFormData, subject: e.target.value })}
+                  placeholder="What is this about?"
+                  className="w-full bg-white/5 border border-[#F2B43B]/20 rounded-lg px-4 py-2 text-white placeholder-[#B0C4DE] focus:outline-none focus:border-[#F2B43B]/60 transition-colors"
+                  data-testid="input-email-subject"
                 />
+              </div>
+
+              <div>
+                <label className="block text-sm font-semibold text-white mb-2">
+                  Message
+                </label>
+                <textarea
+                  value={emailFormData.message}
+                  onChange={(e) => setEmailFormData({ ...emailFormData, message: e.target.value })}
+                  placeholder="Tell us how we can help..."
+                  rows={4}
+                  className="w-full bg-white/5 border border-[#F2B43B]/20 rounded-lg px-4 py-2 text-white placeholder-[#B0C4DE] focus:outline-none focus:border-[#F2B43B]/60 transition-colors resize-none"
+                  data-testid="input-email-message"
+                />
+              </div>
+
+              <div className="flex gap-3 pt-4">
+                <Button
+                  type="button"
+                  onClick={() => setShowEmailForm(false)}
+                  className="flex-1 bg-white/10 hover:bg-white/20 text-white border border-[#F2B43B]/20"
+                  data-testid="button-cancel-email"
+                >
+                  Cancel
+                </Button>
                 <Button
                   type="submit"
-                  size="icon"
-                  className="bg-green-500 hover:bg-green-600 text-white"
-                  data-testid="button-send-chat"
+                  disabled={isSubmitting}
+                  className="flex-1 bg-gradient-to-r from-[#F2B43B] to-[#FFC857] hover:from-[#E5A82A] hover:to-[#FFB741] text-[#0A1A2F] font-bold"
+                  data-testid="button-send-email"
                 >
-                  <Send size={16} />
+                  <Send size={16} className="mr-2" />
+                  Send Email
                 </Button>
-              </form>
-        )}
-      </AnimatePresence>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* LIVE CHAT MODAL */}
+      {showLiveChat && (
+        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+          <div className="w-full max-w-md h-96 sm:h-96 bg-gradient-to-br from-[#0D2847] to-[#0A1A2F] border border-green-500/30 rounded-2xl shadow-2xl flex flex-col">
+            <div className="p-4 border-b border-green-500/20 flex items-center justify-between">
+              <h2 className="text-lg font-bold text-white flex items-center gap-2">
+                <MessageCircle size={18} className="text-green-400 animate-pulse" />
+                Live Chat Support
+              </h2>
+              <button
+                onClick={() => setShowLiveChat(false)}
+                className="p-1 hover:bg-white/10 rounded-lg transition-colors"
+                data-testid="button-close-chat"
+              >
+                <X size={18} className="text-white" />
+              </button>
+            </div>
+
+            {/* Chat Messages */}
+            <div className="flex-1 overflow-y-auto p-4 space-y-3 no-scrollbar">
+              {chatMessages.map((msg, idx) => (
+                <div
+                  key={idx}
+                  className={`flex ${msg.type === 'user' ? 'justify-end' : 'justify-start'}`}
+                >
+                  <div
+                    className={`max-w-xs px-3 py-2 rounded-lg text-sm ${
+                      msg.type === 'user'
+                        ? 'bg-[#F2B43B]/30 border border-[#F2B43B]/60 text-white'
+                        : 'bg-green-500/20 border border-green-500/40 text-[#B0C4DE]'
+                    }`}
+                  >
+                    {msg.text}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Chat Input */}
+            <form onSubmit={handleChatSubmit} className="p-4 border-t border-green-500/20 flex gap-2">
+              <input
+                type="text"
+                value={chatInput}
+                onChange={(e) => setChatInput(e.target.value)}
+                placeholder="Type a message..."
+                className="flex-1 bg-white/5 border border-green-500/20 rounded-lg px-3 py-2 text-sm text-white placeholder-[#B0C4DE] focus:outline-none focus:border-green-500/60 transition-colors"
+                data-testid="input-chat-message"
+              />
+              <Button
+                type="submit"
+                size="icon"
+                className="bg-green-500 hover:bg-green-600 text-white"
+                data-testid="button-send-chat"
+              >
+                <Send size={16} />
+              </Button>
+            </form>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

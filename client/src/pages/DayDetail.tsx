@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useLocation } from 'wouter';
 import { ChevronLeft } from 'lucide-react';
-import { motion } from 'framer-motion';
 import { toast } from 'sonner';
 
 const yogaExercises = [
@@ -71,8 +70,7 @@ export default function DayDetail() {
   const counts = getExerciseCounts(dayNumber);
   const foods = (foodDatabase as any)[phase] || foodDatabase.foundation;
 
-  // Build exercise list
-  const exercises = [];
+  const exercises: any[] = [];
   for (let i = 0; i < counts.kegel; i++) {
     exercises.push({
       ...kegelExercises[(dayNumber + i) % kegelExercises.length],
@@ -92,7 +90,6 @@ export default function DayDetail() {
     });
   }
 
-  // Split into rounds
   const round1 = exercises.filter((_, i) => i % 2 === 0);
   const round2 = exercises.filter((_, i) => i % 2 === 1);
 
@@ -144,7 +141,6 @@ export default function DayDetail() {
             {round1.map((ex, idx) => (
               <div
                 key={idx}
-                animate={{ opacity: 1 }}
                 className="bg-gray-50 border border-gray-200 rounded-lg p-3 flex gap-3"
               >
                 <div className="flex-shrink-0 w-16 h-16 bg-blue-100 rounded-lg flex items-center justify-center text-2xl">
@@ -159,6 +155,7 @@ export default function DayDetail() {
                   </h3>
                   <p className="text-sm font-bold text-blue-600 mt-1">{ex.duration}</p>
                 </div>
+              </div>
             ))}
           </div>
         )}
@@ -170,7 +167,6 @@ export default function DayDetail() {
             {round2.map((ex, idx) => (
               <div
                 key={idx}
-                animate={{ opacity: 1 }}
                 className="bg-gray-50 border border-gray-200 rounded-lg p-3 flex gap-3"
               >
                 <div className="flex-shrink-0 w-16 h-16 bg-blue-100 rounded-lg flex items-center justify-center text-2xl">
@@ -185,6 +181,7 @@ export default function DayDetail() {
                   </h3>
                   <p className="text-sm font-bold text-blue-600 mt-1">{ex.duration}</p>
                 </div>
+              </div>
             ))}
           </div>
         )}
@@ -195,7 +192,6 @@ export default function DayDetail() {
           {foods.map((food: any, idx: number) => (
             <div
               key={idx}
-              animate={{ opacity: 1 }}
               className="bg-gray-50 border border-gray-200 rounded-lg p-3 flex gap-3"
             >
               <img
@@ -213,6 +209,7 @@ export default function DayDetail() {
                 <h3 className="text-sm font-bold text-gray-800">{food.name}</h3>
                 <p className="text-xs text-gray-600">{food.benefit}</p>
               </div>
+            </div>
           ))}
         </div>
 

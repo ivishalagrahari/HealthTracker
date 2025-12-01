@@ -2,9 +2,7 @@ import { useApp } from '@/lib/app-context';
 import { useLocation } from 'wouter';
 import { Button } from '@/components/ui/button';
 import { Check, Shield, Lock, Zap, TrendingUp, Award, Clock, Heart } from 'lucide-react';
-import { Card } from '@/components/ui/card';
 import { useState } from 'react';
-import { motion } from 'framer-motion';
 
 export default function Subscription() {
   const { updateSubscription } = useApp();
@@ -16,42 +14,20 @@ export default function Subscription() {
     setLocation('/payment');
   };
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { staggerChildren: 0.1, delayChildren: 0.2 }
-    }
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.5 } }
-  };
-
   return (
-    <div 
-      className="min-h-screen bg-gradient-to-b from-[#0A1A2F] via-[#0D2847] to-[#0A1A2F] pb-24"
-      initial="hidden"
-      animate="visible"
-      variants={containerVariants}
-    >
-      {/* HERO SECTION */}
-      <div variants={itemVariants} className="pt-12 px-6 pb-8 text-center">
+    <div className="min-h-screen bg-gradient-to-b from-[#0A1A2F] via-[#0D2847] to-[#0A1A2F] pb-24">
+      <div className="pt-12 px-6 pb-8 text-center">
         <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-[#1A66FF]/10 to-[#0E4B91]/10 rounded-2xl mb-6">
           <Award size={32} className="text-[#1A66FF]" />
         </div>
-        <h1 className="text-4xl font-bold text-white mb-3">
-          Unlock Your Full Potential
-        </h1>
+        <h1 className="text-4xl font-bold text-white mb-3">Unlock Your Full Potential</h1>
         <p className="text-lg text-[#B0C4DE] max-w-md mx-auto">
           Join thousands achieving real results with our personalized program
         </p>
+      </div>
 
-      {/* PRICING CARDS */}
-      <div variants={itemVariants} className="px-6 mb-12">
+      <div className="px-6 mb-12">
         <div className="grid gap-6 max-w-2xl mx-auto">
-          {/* PRO PLAN - FEATURED */}
           <div
             className={`relative rounded-3xl p-8 border-2 transition-all cursor-pointer ${
               selectedPlan === 'pro'
@@ -60,7 +36,6 @@ export default function Subscription() {
             }`}
             onClick={() => setSelectedPlan('pro')}
           >
-            {/* BADGE */}
             <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
               <div className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider ${
                 selectedPlan === 'pro'
@@ -72,22 +47,17 @@ export default function Subscription() {
               </div>
             </div>
 
-            {/* CONTENT */}
             <div className={`space-y-6 ${selectedPlan === 'pro' ? 'text-white' : 'text-white'}`}>
               <div>
                 <h2 className="text-2xl font-bold mb-2">PrimeMen Pro</h2>
-                <p className={selectedPlan === 'pro' ? 'text-blue-100' : 'text-[#88A0BB]'}>
-                  Everything you need to succeed
-                </p>
+                <p className={selectedPlan === 'pro' ? 'text-blue-100' : 'text-[#88A0BB]'}>Everything you need to succeed</p>
               </div>
 
-              {/* PRICE */}
               <div className="flex items-baseline gap-1">
                 <span className="text-5xl font-bold">₹99</span>
                 <span className={selectedPlan === 'pro' ? 'text-blue-100' : 'text-[#88A0BB]'}>/month</span>
               </div>
 
-              {/* CTA */}
               <Button 
                 size="lg"
                 disabled={isLoading}
@@ -101,7 +71,6 @@ export default function Subscription() {
                 {isLoading ? "Processing..." : "Subscribe & Continue"}
               </Button>
 
-              {/* FEATURES */}
               <div className="space-y-3 border-t border-current border-opacity-20 pt-6">
                 <ProFeatureItem text="✨ Personalized 30-Day Plan" white={selectedPlan === 'pro'} />
                 <ProFeatureItem text="🎬 50+ Animated Exercise Videos" white={selectedPlan === 'pro'} />
@@ -112,33 +81,28 @@ export default function Subscription() {
                 <ProFeatureItem text="💬 Expert Support" white={selectedPlan === 'pro'} />
               </div>
 
-              {/* SECURITY */}
               <div className={`flex items-center justify-center gap-2 text-sm font-medium ${selectedPlan === 'pro' ? 'text-blue-100' : 'text-[#88A0BB]'}`}>
                 <Lock size={14} />
                 Secure Payment • Cancel Anytime
               </div>
             </div>
+          </div>
 
-          {/* FREE PLAN - ALTERNATIVE */}
           <div
             className="relative rounded-3xl p-8 border-2 border-white/20 bg-white/5 hover:border-[#1A66FF]/40 transition-all cursor-pointer"
             onClick={() => setSelectedPlan('free')}
           >
-            <div className={`space-y-6 text-white`}>
+            <div className="space-y-6 text-white">
               <div>
                 <h2 className="text-2xl font-bold mb-2">Free Trial</h2>
-                <p className="text-[#88A0BB]">
-                  Start your journey risk-free
-                </p>
+                <p className="text-[#88A0BB]">Start your journey risk-free</p>
               </div>
 
-              {/* PRICE */}
               <div className="flex items-baseline gap-1">
                 <span className="text-5xl font-bold">Free</span>
                 <span className="text-[#88A0BB]">7 days included</span>
               </div>
 
-              {/* CTA */}
               <Button 
                 size="lg"
                 className="w-full h-14 text-lg font-bold rounded-xl bg-white/5 border-2 border-white/20 text-[#1A66FF] hover:border-[#1A66FF] hover:bg-white/5"
@@ -147,22 +111,21 @@ export default function Subscription() {
                 Start Free Trial
               </Button>
 
-              {/* FEATURES */}
               <div className="space-y-3 border-t border-white/20 pt-6">
                 <FreeFeatureItem text="Basic Exercise Plan" />
                 <FreeFeatureItem text="Limited Video Access" />
                 <FreeFeatureItem text="Basic Progress Tracking" />
               </div>
 
-              {/* INFO */}
               <div className="text-sm text-[#88A0BB] font-medium text-center">
                 Upgrade to Pro to unlock full features
               </div>
             </div>
+          </div>
         </div>
+      </div>
 
-      {/* BENEFITS GRID */}
-      <div variants={itemVariants} className="px-6 mb-12">
+      <div className="px-6 mb-12">
         <div className="max-w-2xl mx-auto">
           <h3 className="text-2xl font-bold text-white mb-8 text-center">Why Choose PrimeMen Pro?</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -188,9 +151,9 @@ export default function Subscription() {
             />
           </div>
         </div>
+      </div>
 
-      {/* TESTIMONIALS */}
-      <div variants={itemVariants} className="px-6 mb-12">
+      <div className="px-6 mb-12">
         <div className="max-w-2xl mx-auto">
           <h3 className="text-2xl font-bold text-white mb-8 text-center">Real Results</h3>
           <div className="space-y-4">
@@ -211,9 +174,9 @@ export default function Subscription() {
             />
           </div>
         </div>
+      </div>
 
-      {/* FAQ */}
-      <div variants={itemVariants} className="px-6 pb-12">
+      <div className="px-6 pb-12">
         <div className="max-w-2xl mx-auto">
           <h3 className="text-2xl font-bold text-white mb-8 text-center">Questions?</h3>
           <div className="space-y-4 bg-white/5 rounded-2xl p-8 border border-white/20">
@@ -235,21 +198,21 @@ export default function Subscription() {
             />
           </div>
         </div>
+      </div>
+    </div>
   );
 }
 
 function ProFeatureItem({ text, white }: { text: string; white?: boolean }) {
   return (
+    <div className="flex items-center gap-3">
       <div className={`w-6 h-6 rounded-lg flex items-center justify-center shrink-0 ${
-        white 
-          ? 'bg-white/5/20' 
-          : 'bg-[#1A66FF]/10'
+        white ? 'bg-white/20' : 'bg-[#1A66FF]/10'
       }`}>
         <Check size={16} className={white ? 'text-white' : 'text-[#1A66FF]'} />
       </div>
-      <span className={`text-sm font-medium ${white ? 'text-white' : 'text-white'}`}>
-        {text}
-      </span>
+      <span className={`text-sm font-medium ${white ? 'text-white' : 'text-white'}`}>{text}</span>
+    </div>
   );
 }
 
@@ -259,32 +222,28 @@ function FreeFeatureItem({ text }: { text: string }) {
       <div className="w-6 h-6 rounded-lg bg-[#E5E7EB] flex items-center justify-center shrink-0">
         <Check size={16} className="text-[#9CA3AF]" />
       </div>
-      <span className="text-sm font-medium text-[#88A0BB]">
-        {text}
-      </span>
+      <span className="text-sm font-medium text-[#88A0BB]">{text}</span>
     </div>
   );
 }
 
 function BenefitCard({ icon, title, description }: { icon: React.ReactNode; title: string; description: string }) {
   return (
-    <div 
-      className="p-6 rounded-2xl bg-white/5 border border-white/20 hover:border-[#1A66FF]/40 hover:shadow-lg transition-all"
-    >
+    <div className="p-6 rounded-2xl bg-white/5 border border-white/20 hover:border-[#1A66FF]/40 hover:shadow-lg transition-all">
       <div className="mb-3">{icon}</div>
       <h4 className="font-bold text-white mb-2">{title}</h4>
       <p className="text-sm text-[#88A0BB]">{description}</p>
+    </div>
   );
 }
 
 function TestimonialCard({ rating, text, author }: { rating: string; text: string; author: string }) {
   return (
-    <div 
-      className="p-6 rounded-2xl bg-white/5 border border-white/20 hover:border-[#1A66FF]/40 transition-all"
-    >
+    <div className="p-6 rounded-2xl bg-white/5 border border-white/20 hover:border-[#1A66FF]/40 transition-all">
       <div className="text-[#F2B43B] font-bold mb-2">{rating}</div>
       <p className="text-white font-medium mb-3">{text}</p>
       <p className="text-sm text-[#88A0BB]">— {author}</p>
+    </div>
   );
 }
 
@@ -293,18 +252,16 @@ function FAQItem({ question, answer }: { question: string; answer: string }) {
 
   return (
     <div className="border-t border-white/20 pt-4 first:border-0 first:pt-0">
-      <motion.button
+      <button
         onClick={() => setOpen(!open)}
         className="w-full flex items-center justify-between"
       >
         <h5 className="font-bold text-white text-left">{question}</h5>
-        <div animate={{ rotate: open ? 180 : 0 }}>
-          ▼
-      <div
-        animate={{ opacity: open ? 1 : 0, height: open ? 'auto' : 0 }}
-        transition={{ duration: 0.3 }}
-        className="overflow-hidden"
-      >
+        <span className={`transform transition-transform ${open ? 'rotate-180' : ''}`}>▼</span>
+      </button>
+      {open && (
         <p className="text-[#88A0BB] mt-3">{answer}</p>
+      )}
+    </div>
   );
 }

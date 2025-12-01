@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useLocation } from 'wouter';
 import { ChevronLeft, Play } from 'lucide-react';
-import { motion } from 'framer-motion';
 import kegelImage1 from '@assets/generated_images/kegel_exercise_-_pelvic_floor.png';
 import kegelImage2 from '@assets/generated_images/advanced_kegel_exercise.png';
 import breathingImage1 from '@assets/generated_images/breathing_exercise_-_deep_breath.png';
@@ -104,56 +103,41 @@ const categoryLabels = {
   yoga: 'Yoga',
 };
 
-// Get exercise image based on type and name for variety
 const getExerciseImage = (type: 'kegel' | 'breathing' | 'yoga', name?: string): string => {
-  // Kegel exercises with specific images
   const kegelMap: Record<string, string> = {
-    // Beginner/basic kegel exercises - Image 1
     "Basic Kegel Contraction": kegelImage1,
     "Quick Flicks": kegelImage1,
     "Slow Squeeze": kegelImage1,
     "Endurance Hold": kegelImage1,
-    
-    // Advanced kegel exercises - Image 2
     "Advanced Kegel": kegelImage2,
     "Reverse Kegel": kegelImage2,
     "Kegel with Pulse": kegelImage2,
     "Power Kegel": kegelImage2,
   };
 
-  // Breathing exercises with specific images
   const breathingMap: Record<string, string> = {
-    // Basic breathing - Image 1
     "Deep Breathing": breathingImage1,
     "Box Breathing": breathingImage1,
     "Grounding Breath": breathingImage1,
     "Nasal Breathing": breathingImage1,
-    
-    // Advanced breathing - Image 2
     "Arousal Control Breathing": breathingImage2,
     "Extended Exhale": breathingImage2,
     "Alternate Nostril": breathingImage2,
     "Power Breathing": breathingImage2,
   };
 
-  // Yoga poses with specific images
   const yogaPoseMap: Record<string, string> = {
-    // Image 1 - Downward Dog style (stretching)
     "Downward Dog": yogaImage1,
     "Head-to-Knee Forward Bend": yogaImage1,
     "Forward Fold": yogaImage1,
     "Seated Forward Bend": yogaImage1,
     "Child's Pose": yogaImage1,
-    
-    // Image 2 - Warrior Pose style (power/strength)
     "Warrior Pose I": yogaImage2,
     "Warrior Pose II": yogaImage2,
     "Mountain Pose": yogaImage2,
     "Chair Pose": yogaImage2,
     "Plank Pose": yogaImage2,
     "Hero Pose": yogaImage2,
-    
-    // Image 3 - Bridge Pose style (core/pelvic)
     "Bridge Pose": yogaImage3,
     "Boat Pose": yogaImage3,
     "Celebate's Pose": yogaImage3,
@@ -161,15 +145,9 @@ const getExerciseImage = (type: 'kegel' | 'breathing' | 'yoga', name?: string): 
     "Bound Angle Pose": yogaImage3,
   };
 
-  if (type === 'kegel' && name && kegelMap[name]) {
-    return kegelMap[name];
-  }
-  if (type === 'breathing' && name && breathingMap[name]) {
-    return breathingMap[name];
-  }
-  if (type === 'yoga' && name && yogaPoseMap[name]) {
-    return yogaPoseMap[name];
-  }
+  if (type === 'kegel' && name && kegelMap[name]) return kegelMap[name];
+  if (type === 'breathing' && name && breathingMap[name]) return breathingMap[name];
+  if (type === 'yoga' && name && yogaPoseMap[name]) return yogaPoseMap[name];
 
   const images: Record<string, string> = {
     kegel: kegelImage1,
@@ -177,17 +155,6 @@ const getExerciseImage = (type: 'kegel' | 'breathing' | 'yoga', name?: string): 
     yoga: yogaImage1,
   };
   return images[type] || kegelImage1;
-};
-
-// Get exercise video URL based on type
-const getExerciseVideo = (type: 'kegel' | 'breathing' | 'yoga'): string => {
-  // Video sources for different exercise types
-  const videos: Record<string, string> = {
-    kegel: 'https://commondatastorage.googleapis.com/gtv-videos-library/sample/BigBuckBunny.mp4',
-    breathing: 'https://commondatastorage.googleapis.com/gtv-videos-library/sample/ElephantsDream.mp4',
-    yoga: 'https://commondatastorage.googleapis.com/gtv-videos-library/sample/ForBiggerBlazes.mp4',
-  };
-  return videos[type] || videos.kegel;
 };
 
 export default function ExerciseList() {
@@ -201,33 +168,17 @@ export default function ExerciseList() {
       let kegelStartIdx: number, breathingStartIdx: number, yogaStartIdx: number;
       
       if (day <= 7) {
-        kegelCount = 2;
-        breathingCount = 2;
-        yogaCount = 3;
-        kegelStartIdx = 0;
-        breathingStartIdx = 0;
-        yogaStartIdx = 0;
+        kegelCount = 2; breathingCount = 2; yogaCount = 3;
+        kegelStartIdx = 0; breathingStartIdx = 0; yogaStartIdx = 0;
       } else if (day <= 15) {
-        kegelCount = 3;
-        breathingCount = 2;
-        yogaCount = 3;
-        kegelStartIdx = 2;
-        breathingStartIdx = 1;
-        yogaStartIdx = 4;
+        kegelCount = 3; breathingCount = 2; yogaCount = 3;
+        kegelStartIdx = 2; breathingStartIdx = 1; yogaStartIdx = 4;
       } else if (day <= 25) {
-        kegelCount = 4;
-        breathingCount = 2;
-        yogaCount = 4;
-        kegelStartIdx = 5;
-        breathingStartIdx = 3;
-        yogaStartIdx = 8;
+        kegelCount = 4; breathingCount = 2; yogaCount = 4;
+        kegelStartIdx = 5; breathingStartIdx = 3; yogaStartIdx = 8;
       } else {
-        kegelCount = 3;
-        breathingCount = 2;
-        yogaCount = 3;
-        kegelStartIdx = 3;
-        breathingStartIdx = 0;
-        yogaStartIdx = 12;
+        kegelCount = 3; breathingCount = 2; yogaCount = 3;
+        kegelStartIdx = 3; breathingStartIdx = 0; yogaStartIdx = 12;
       }
 
       const exerciseList: Exercise[] = [];
@@ -235,31 +186,19 @@ export default function ExerciseList() {
       for (let i = 0; i < kegelCount; i++) {
         const idx = (kegelStartIdx + i + (day % 3)) % allKegelExercises.length;
         const ex = allKegelExercises[idx];
-        exerciseList.push({ 
-          ...ex, 
-          id: getExerciseId(ex.name, 'kegel'), 
-          type: 'kegel' 
-        });
+        exerciseList.push({ ...ex, id: getExerciseId(ex.name, 'kegel'), type: 'kegel' });
       }
 
       for (let i = 0; i < breathingCount; i++) {
         const idx = (breathingStartIdx + i + (day % 4)) % allBreathingExercises.length;
         const ex = allBreathingExercises[idx];
-        exerciseList.push({ 
-          ...ex, 
-          id: getExerciseId(ex.name, 'breathing'), 
-          type: 'breathing' 
-        });
+        exerciseList.push({ ...ex, id: getExerciseId(ex.name, 'breathing'), type: 'breathing' });
       }
 
       for (let i = 0; i < yogaCount; i++) {
         const idx = (yogaStartIdx + i + (day % 5)) % allYogaExercises.length;
         const ex = allYogaExercises[idx];
-        exerciseList.push({ 
-          ...ex, 
-          id: getExerciseId(ex.name, 'yoga'), 
-          type: 'yoga' 
-        });
+        exerciseList.push({ ...ex, id: getExerciseId(ex.name, 'yoga'), type: 'yoga' });
       }
 
       return exerciseList;
@@ -273,21 +212,19 @@ export default function ExerciseList() {
     exercises.filter((_, i) => i >= Math.ceil(exercises.length / 2))
   ];
 
-  const formatDuration = (duration: string) => {
-    return `${duration} mins`;
-  };
+  const formatDuration = (duration: string) => `${duration} mins`;
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-[#0A1A2F] via-[#0D2847] to-[#0A1A2F]">
-      {/* Clean Header */}
       <div className="sticky top-0 z-50 bg-gradient-to-b from-[#0A1A2F] via-[#0D2847] to-[#0A1A2F]/95 backdrop-blur-sm border-b border-white/10">
         <div className="px-5 py-4 flex items-center gap-4">
-          <motion.button
+          <button
             onClick={() => setLocation('/days')}
             className="w-10 h-10 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 transition-colors"
             data-testid="button-back-days"
           >
             <ChevronLeft className="w-5 h-5 text-white" />
+          </button>
           <div className="flex-1">
             <h1 className="text-xl font-semibold text-white tracking-tight">Day {dayNumber}</h1>
             <p className="text-sm text-[#B0C4DE] font-medium">{exercises.length} exercises</p>
@@ -295,15 +232,10 @@ export default function ExerciseList() {
         </div>
       </div>
 
-      {/* Scrollable Content */}
       <div className="px-5 py-6 pb-32 space-y-8">
         {rounds.map((round, roundIdx) => (
           round.length > 0 && (
-            <section 
-              key={roundIdx}
-              className="space-y-4"
-            >
-              {/* Section Title */}
+            <section key={roundIdx} className="space-y-4">
               <div className="flex items-center gap-3">
                 <div className="w-1 h-5 bg-[#2962ff] rounded-full" />
                 <h2 className="text-xs font-bold tracking-widest text-[#2962ff] uppercase">
@@ -311,65 +243,54 @@ export default function ExerciseList() {
                 </h2>
               </div>
 
-              {/* Exercise Cards */}
               <div className="space-y-3">
                 {round.map((exercise, idx) => (
-                  <div
+                  <button
                     key={exercise.id + idx}
+                    onClick={() => setLocation(`/exercise-player?day=${dayNumber}&exercise=${exercise.id}&name=${encodeURIComponent(exercise.name)}&type=${exercise.type}`)}
+                    className="w-full bg-gradient-to-b from-[#0A1A2F] via-[#0D2847] to-[#0A1A2F] rounded-2xl p-4 flex items-center gap-4 shadow-[0_2px_12px_rgba(0,0,0,0.06)] hover:shadow-[0_4px_20px_rgba(0,0,0,0.1)] transition-all duration-300 border border-white/10"
+                    data-testid={`card-exercise-${exercise.id}`}
                   >
-                    <motion.button
-                      onClick={() => setLocation(`/exercise-player?day=${dayNumber}&exercise=${exercise.id}&name=${encodeURIComponent(exercise.name)}&type=${exercise.type}`)}
-                      className="w-full bg-gradient-to-b from-[#0A1A2F] via-[#0D2847] to-[#0A1A2F] rounded-2xl p-4 flex items-center gap-4 shadow-[0_2px_12px_rgba(0,0,0,0.06)] hover:shadow-[0_4px_20px_rgba(0,0,0,0.1)] transition-all duration-300 border border-white/10"
-                      data-testid={`card-exercise-${exercise.id}`}
-                    >
-                      {/* Left: Exercise Image with Play Overlay */}
-                      <div className="flex-shrink-0 w-12 h-12 rounded-xl overflow-hidden bg-gray-900 flex items-center justify-center relative group">
-                        <img 
-                          src={getExerciseImage(exercise.type, exercise.name)}
-                          alt={exercise.name}
-                          className="w-full h-full object-cover"
-                        />
-                        <div className="absolute inset-0 bg-black/30 group-hover:bg-black/50 transition-all flex items-center justify-center">
-                          <Play className="w-4 h-4 text-white fill-white" />
-                        </div>
+                    <div className="flex-shrink-0 w-12 h-12 rounded-xl overflow-hidden bg-gray-900 flex items-center justify-center relative group">
+                      <img 
+                        src={getExerciseImage(exercise.type, exercise.name)}
+                        alt={exercise.name}
+                        className="w-full h-full object-cover"
+                      />
+                      <div className="absolute inset-0 bg-black/30 group-hover:bg-black/50 transition-all flex items-center justify-center">
+                        <Play className="w-4 h-4 text-white fill-white" />
                       </div>
+                    </div>
 
-                      {/* Middle: Name & Category */}
-                      <div className="flex-1 min-w-0 text-left">
-                        <p className="text-[15px] font-semibold text-white truncate leading-tight">
-                          {exercise.name}
-                        </p>
-                        <div className="flex items-center gap-1.5 mt-1">
-                          <span className={`w-2 h-2 rounded-full ${categoryColors[exercise.type].dot}`} />
-                          <span className={`text-xs font-medium ${categoryColors[exercise.type].text}`}>
-                            {categoryLabels[exercise.type]}
-                          </span>
-                        </div>
-                      </div>
-
-                      {/* Right: Duration Badge */}
-                      <div className="flex-shrink-0 bg-white/10 px-3 py-1.5 rounded-full">
-                        <span className="text-xs font-semibold text-[#B0C4DE]">
-                          {formatDuration(exercise.duration)}
+                    <div className="flex-1 min-w-0 text-left">
+                      <p className="text-[15px] font-semibold text-white truncate leading-tight">
+                        {exercise.name}
+                      </p>
+                      <div className="flex items-center gap-1.5 mt-1">
+                        <span className={`w-2 h-2 rounded-full ${categoryColors[exercise.type].dot}`} />
+                        <span className={`text-xs font-medium ${categoryColors[exercise.type].text}`}>
+                          {categoryLabels[exercise.type]}
                         </span>
                       </div>
+                    </div>
 
-                      {/* Far Right: Play Button */}
-                      <div 
-                        className="flex-shrink-0 w-10 h-10 bg-[#2962ff] rounded-full flex items-center justify-center shadow-lg shadow-blue-500/30"
-                      >
-                        <Play className="w-4 h-4 text-white fill-white ml-0.5" />
-                  </div>
+                    <div className="flex-shrink-0 bg-white/10 px-3 py-1.5 rounded-full">
+                      <span className="text-xs font-semibold text-[#B0C4DE]">
+                        {formatDuration(exercise.duration)}
+                      </span>
+                    </div>
+
+                    <div className="flex-shrink-0 w-10 h-10 bg-[#2962ff] rounded-full flex items-center justify-center shadow-lg shadow-blue-500/30">
+                      <Play className="w-4 h-4 text-white fill-white ml-0.5" />
+                    </div>
+                  </button>
                 ))}
               </div>
             </section>
           )
         ))}
 
-        {/* Exercise Summary */}
-        <div
-          className="bg-white/5 rounded-2xl p-5 border border-white/10"
-        >
+        <div className="bg-white/5 rounded-2xl p-5 border border-white/10">
           <h3 className="text-xs font-bold tracking-widest text-[#B0C4DE] uppercase mb-4">Today's Breakdown</h3>
           <div className="flex justify-between">
             <div className="text-center">
@@ -394,9 +315,8 @@ export default function ExerciseList() {
         </div>
       </div>
 
-      {/* Sticky Bottom CTA */}
       <div className="fixed bottom-0 left-0 right-0 bg-gradient-to-b from-[#0A1A2F] via-[#0D2847] to-[#0A1A2F]/95 backdrop-blur-sm border-t border-white/10 p-5 pb-8">
-        <motion.button
+        <button
           onClick={() => {
             const first = exercises[0];
             if (first) {
@@ -407,6 +327,7 @@ export default function ExerciseList() {
           data-testid="button-start-workout"
         >
           START WORKOUT
+        </button>
       </div>
     </div>
   );

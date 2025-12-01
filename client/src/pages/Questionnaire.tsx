@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useApp } from '@/lib/app-context';
 import { useLocation } from 'wouter';
-import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import { ChevronLeft, Check } from 'lucide-react';
@@ -48,7 +47,6 @@ export default function Questionnaire() {
   const isLastQuestion = safeIndex === questions.length - 1;
   const progress = ((safeIndex + 1) / questions.length) * 100;
 
-  // Guard against undefined currentQuestion
   if (!currentQuestion) {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">
@@ -61,15 +59,12 @@ export default function Questionnaire() {
     setAnswer(currentQuestion.id, option);
     
     if (isLastQuestion) {
-      // Submit on last question
       setIsSubmitting(true);
     } else {
-      // Move to next question
       setCurrentIndex(prev => prev + 1);
     }
   };
 
-  // Handle submission after last question is answered
   useEffect(() => {
     if (isSubmitting && isLastQuestion) {
       const submitAndNavigate = async () => {
@@ -105,39 +100,33 @@ export default function Questionnaire() {
       </div>
 
       <div className="flex-1 px-6 flex flex-col max-w-md mx-auto w-full pb-10">
-        <AnimatePresence mode="wait">
-          <div
-            key={safeIndex}
-            exit={{ opacity: 0, x: -20 }}
-            transition={{ duration: 0.3 }}
-            className="flex-1 flex flex-col"
-          >
-            <h2 className="text-2xl font-bold text-white mb-8 leading-tight">
-              {currentQuestion.question}
-            </h2>
+        <div className="flex-1 flex flex-col">
+          <h2 className="text-2xl font-bold text-white mb-8 leading-tight">
+            {currentQuestion.question}
+          </h2>
 
-            <div className="space-y-3">
-              {currentQuestion.options.map((option) => {
-                const isSelected = answers[currentQuestion.id] === option;
-                return (
-                  <Button
-                    key={option}
-                    variant="outline"
-                    disabled={isSubmitting}
-                    className={`w-full justify-between h-auto py-4 px-5 text-left text-lg rounded-xl border-2 transition-all ${
-                      isSelected 
-                        ? "border-primary bg-primary/10 text-primary" 
-                        : "border-muted bg-card/50 text-muted-foreground hover:border-primary/50 hover:text-white"
-                    }`}
-                    onClick={() => handleOptionSelect(option)}
-                  >
-                    <span>{option}</span>
-                    {isSelected && <Check className="w-5 h-5 text-primary" />}
-                  </Button>
-                );
-              })}
-            </div>
-        </AnimatePresence>
+          <div className="space-y-3">
+            {currentQuestion.options.map((option) => {
+              const isSelected = answers[currentQuestion.id] === option;
+              return (
+                <Button
+                  key={option}
+                  variant="outline"
+                  disabled={isSubmitting}
+                  className={`w-full justify-between h-auto py-4 px-5 text-left text-lg rounded-xl border-2 transition-all ${
+                    isSelected 
+                      ? "border-primary bg-primary/10 text-primary" 
+                      : "border-muted bg-card/50 text-muted-foreground hover:border-primary/50 hover:text-white"
+                  }`}
+                  onClick={() => handleOptionSelect(option)}
+                >
+                  <span>{option}</span>
+                  {isSelected && <Check className="w-5 h-5 text-primary" />}
+                </Button>
+              );
+            })}
+          </div>
+        </div>
       </div>
     </div>
   );

@@ -1,6 +1,5 @@
 import { useApp } from '@/lib/app-context';
 import { useLocation } from 'wouter';
-import { motion } from 'framer-motion';
 import { ArrowRight, Zap, Clock } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import edImg from '@assets/generated_images/ed_illustration.png';
@@ -17,17 +16,14 @@ export default function ConditionSelection() {
 
   return (
     <div className="min-h-screen bg-background px-6 py-10 flex flex-col">
-      <div
-        className="mb-8 text-center"
-      >
+      <div className="mb-8 text-center">
         <h1 className="text-3xl font-bold text-white mb-3">What's your goal?</h1>
         <p className="text-muted-foreground">Select the area you want to improve. We'll build a custom plan for you.</p>
+      </div>
 
       <div className="flex-1 space-y-6 flex flex-col justify-center">
         {/* ED Option */}
-        <div
-          transition={{ delay: 0.1 }}
-        >
+        <div>
           <Card 
             className="group relative overflow-hidden border-border/50 bg-card/50 hover:bg-card/80 transition-all cursor-pointer active:scale-98 ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             onClick={() => handleSelect('ED')}
@@ -50,11 +46,10 @@ export default function ConditionSelection() {
               </div>
             </div>
           </Card>
+        </div>
 
         {/* PE Option */}
-        <div
-          transition={{ delay: 0.2 }}
-        >
+        <div>
           <Card 
             className="group relative overflow-hidden border-border/50 bg-card/50 hover:bg-card/80 transition-all cursor-pointer active:scale-98"
             onClick={() => handleSelect('PE')}
@@ -77,6 +72,7 @@ export default function ConditionSelection() {
               </div>
             </div>
           </Card>
+        </div>
       </div>
       
       <p className="text-xs text-center text-muted-foreground/50 mt-8">

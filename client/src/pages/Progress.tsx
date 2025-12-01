@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react';
 import { Brain, TrendingUp, AlertCircle, Zap, Heart, Target, CheckCircle2, ChevronRight } from 'lucide-react';
-import { motion } from 'framer-motion';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, BarChart, Bar } from 'recharts';
 import { useAuth } from '@/hooks/useAuth';
 
@@ -57,12 +56,6 @@ export default function Progress() {
   const weeklyCompletion = metrics.weeklyCompletion;
   const streak = metrics.streak;
 
-  const circleGauge = (value: number, maxValue: number = 100) => {
-    const circumference = 2 * Math.PI * 45;
-    const strokeDashoffset = circumference - (value / maxValue) * circumference;
-    return { circumference, strokeDashoffset };
-  };
-
   const timelineEvents = [
     { id: 1, title: 'Higher pelvic floor hold time', date: '3 days ago', icon: '💪' },
     { id: 2, title: 'Better control during stimulation', date: '5 days ago', icon: '🎯' },
@@ -85,9 +78,7 @@ export default function Progress() {
   return (
     <div className="w-full min-h-screen bg-gradient-to-b from-[#0A1A2F] via-[#0D2847] to-[#0A1A2F] pb-24">
       {/* HEADER */}
-      <div
-        className="sticky top-0 z-30 bg-[#0A1A2F]/95 backdrop-blur-md border-b border-[#F2B43B]/20 px-6 py-8"
-      >
+      <div className="sticky top-0 z-30 bg-[#0A1A2F]/95 backdrop-blur-md border-b border-[#F2B43B]/20 px-6 py-8">
         <div className="flex items-start justify-between mb-4">
           <div>
             <h1 className="text-4xl font-bold text-white mb-1">Your Performance Report</h1>
@@ -122,13 +113,11 @@ export default function Progress() {
             <line x1="50" y1="50" x2="80" y2="80" stroke="#F2B43B" strokeWidth="0.5" />
           </svg>
         </div>
+      </div>
 
       <div className="px-6 py-8 space-y-8">
         {/* HERO CHART */}
-        <div
-          transition={{ delay: 0.1 }}
-          className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#1A1A3E]/60 to-[#0D0D1F]/60 border border-[#F2B43B]/30 p-8 backdrop-blur-xl"
-        >
+        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#1A1A3E]/60 to-[#0D0D1F]/60 border border-[#F2B43B]/30 p-8 backdrop-blur-xl">
           <div className="absolute -top-20 -right-20 w-40 h-40 bg-[#F2B43B]/20 rounded-full blur-3xl pointer-events-none" />
           <div className="absolute -bottom-20 -left-20 w-40 h-40 bg-[#1A66FF]/20 rounded-full blur-3xl pointer-events-none" />
 
@@ -171,201 +160,195 @@ export default function Progress() {
               </LineChart>
             </ResponsiveContainer>
           </div>
+        </div>
 
         {/* METRICS GRID - CONDITION SPECIFIC */}
-        <div
-          transition={{ delay: 0.2 }}
-          className="grid grid-cols-2 gap-4"
-        >
+        <div className="grid grid-cols-2 gap-4">
           {condition === 'ED' ? (
             <>
               {/* ED: Pelvic Strength Score */}
               <div className="relative group rounded-2xl bg-gradient-to-br from-[#F2B43B]/20 to-[#F2B43B]/5 border border-[#F2B43B]/40 p-6 overflow-hidden">
-            <div className="absolute -top-10 -right-10 w-24 h-24 bg-[#F2B43B]/30 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-            <div className="relative z-10">
-              <p className="text-xs text-[#B0C4DE] font-semibold mb-4">PELVIC STRENGTH</p>
-              <div className="flex items-center justify-center mb-4">
-                <svg width="120" height="120" viewBox="0 0 120 120">
-                  <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(242, 180, 59, 0.1)" strokeWidth="8" />
-                  <circle
-                    cx="60"
-                    cy="60"
-                    r="50"
-                    fill="none"
-                    stroke="#F2B43B"
-                    strokeWidth="8"
-                    strokeDasharray={`${(pelvicStrength / 100) * 314} 314`}
-                    strokeLinecap="round"
-                    transform="rotate(-90 60 60)"
-                  />
-                  <text x="60" y="65" textAnchor="middle" fontSize="28" fontWeight="bold" fill="white">
-                    {pelvicStrength}%
-                  </text>
-                </svg>
-              </div>
-              <p className="text-xs text-[#88A0BB] text-center">Floor Strength</p>
-            </div>
-          </div>
-
-          {/* ED: Erection Quality Index */}
-          <div className="relative group rounded-2xl bg-gradient-to-br from-[#1A66FF]/20 to-[#1A66FF]/5 border border-[#1A66FF]/40 p-6 overflow-hidden">
-            <div className="absolute -top-10 -right-10 w-24 h-24 bg-[#1A66FF]/30 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-            <div className="relative z-10">
-              <p className="text-xs text-[#B0C4DE] font-semibold mb-4">ERECTION QUALITY</p>
-              <div className="space-y-3">
-                <div>
-                  <div className="flex justify-between text-xs mb-1">
-                    <span className="text-[#88A0BB]">Quality Index</span>
-                    <span className="text-white font-bold">{erectionQuality}%</span>
+                <div className="absolute -top-10 -right-10 w-24 h-24 bg-[#F2B43B]/30 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                <div className="relative z-10">
+                  <p className="text-xs text-[#B0C4DE] font-semibold mb-4">PELVIC STRENGTH</p>
+                  <div className="flex items-center justify-center mb-4">
+                    <svg width="120" height="120" viewBox="0 0 120 120">
+                      <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(242, 180, 59, 0.1)" strokeWidth="8" />
+                      <circle
+                        cx="60"
+                        cy="60"
+                        r="50"
+                        fill="none"
+                        stroke="#F2B43B"
+                        strokeWidth="8"
+                        strokeDasharray={`${(pelvicStrength / 100) * 314} 314`}
+                        strokeLinecap="round"
+                        transform="rotate(-90 60 60)"
+                      />
+                      <text x="60" y="65" textAnchor="middle" fontSize="28" fontWeight="bold" fill="white">
+                        {pelvicStrength}%
+                      </text>
+                    </svg>
                   </div>
-                  <div className="w-full h-2 bg-[#1A66FF]/20 rounded-full overflow-hidden">
-                    <div
-                      className="h-full bg-gradient-to-r from-[#1A66FF] to-[#0E4B91] rounded-full transition-all duration-500"
-                      style={{ width: `${erectionQuality}%` }}
-                    />
+                  <p className="text-xs text-[#88A0BB] text-center">Floor Strength</p>
+                </div>
+              </div>
+
+              {/* ED: Erection Quality Index */}
+              <div className="relative group rounded-2xl bg-gradient-to-br from-[#1A66FF]/20 to-[#1A66FF]/5 border border-[#1A66FF]/40 p-6 overflow-hidden">
+                <div className="absolute -top-10 -right-10 w-24 h-24 bg-[#1A66FF]/30 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                <div className="relative z-10">
+                  <p className="text-xs text-[#B0C4DE] font-semibold mb-4">ERECTION QUALITY</p>
+                  <div className="space-y-3">
+                    <div>
+                      <div className="flex justify-between text-xs mb-1">
+                        <span className="text-[#88A0BB]">Quality Index</span>
+                        <span className="text-white font-bold">{erectionQuality}%</span>
+                      </div>
+                      <div className="w-full h-2 bg-[#1A66FF]/20 rounded-full overflow-hidden">
+                        <div
+                          className="h-full bg-gradient-to-r from-[#1A66FF] to-[#0E4B91] rounded-full transition-all duration-500"
+                          style={{ width: `${erectionQuality}%` }}
+                        />
+                      </div>
+                    </div>
+                    <p className="text-xs text-[#88A0BB]">Firmness & Durability</p>
                   </div>
                 </div>
-                <p className="text-xs text-[#88A0BB]">Firmness & Durability</p>
               </div>
-            </div>
-          </div>
 
-          {/* ED: Confidence Level */}
-          <div className="relative group rounded-2xl bg-gradient-to-br from-violet-500/20 to-violet-500/5 border border-violet-500/40 p-6 overflow-hidden">
-            <div className="absolute -top-10 -right-10 w-24 h-24 bg-violet-500/30 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-            <div className="relative z-10">
-              <p className="text-xs text-[#B0C4DE] font-semibold mb-4">CONFIDENCE</p>
-              <div className="space-y-3">
-                <div className="flex items-end gap-2 h-16">
-                  {[60, 65, 72, 75, 82, 88, confidence].map((val, idx) => (
-                    <div
-                      key={idx}
-                      initial={{ height: 0 }}
-                      animate={{ height: `${val * 0.8}%` }}
-                      className="flex-1 bg-gradient-to-t from-violet-500 to-violet-300 rounded-t-lg"
-                    />
-                  ))}
-                </div>
-                <p className="text-xs text-center">
-                  <span className="text-white font-bold">{confidence}%</span>
-                  <span className="text-[#88A0BB]"> (+5% this week)</span>
-                </p>
-              </div>
-            </div>
-          </div>
-
-          {/* ED: Recovery Index */}
-          <div className="relative group rounded-2xl bg-gradient-to-br from-cyan-500/20 to-cyan-500/5 border border-cyan-500/40 p-6 overflow-hidden">
-            <div className="absolute -top-10 -right-10 w-24 h-24 bg-cyan-500/30 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-            <div className="relative z-10">
-              <p className="text-xs text-[#B0C4DE] font-semibold mb-4">RECOVERY INDEX</p>
-              <div className="space-y-3">
-                <div>
-                  <div className="flex justify-between text-xs mb-1">
-                    <span className="text-[#88A0BB]">Time to Recovery</span>
-                    <span className="text-white font-bold">78%</span>
-                  </div>
-                  <div className="w-full h-2 bg-cyan-500/20 rounded-full overflow-hidden">
-                    <div
-                      className="h-full bg-gradient-to-r from-cyan-500 to-blue-400 rounded-full transition-all duration-500"
-                      style={{ width: `78%` }}
-                    />
+              {/* ED: Confidence Level */}
+              <div className="relative group rounded-2xl bg-gradient-to-br from-violet-500/20 to-violet-500/5 border border-violet-500/40 p-6 overflow-hidden">
+                <div className="absolute -top-10 -right-10 w-24 h-24 bg-violet-500/30 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                <div className="relative z-10">
+                  <p className="text-xs text-[#B0C4DE] font-semibold mb-4">CONFIDENCE</p>
+                  <div className="space-y-3">
+                    <div className="flex items-end gap-2 h-16">
+                      {[60, 65, 72, 75, 82, 88, confidence].map((val, idx) => (
+                        <div
+                          key={idx}
+                          className="flex-1 bg-gradient-to-t from-violet-500 to-violet-300 rounded-t-lg"
+                          style={{ height: `${val * 0.8}%` }}
+                        />
+                      ))}
+                    </div>
+                    <p className="text-xs text-center">
+                      <span className="text-white font-bold">{confidence}%</span>
+                      <span className="text-[#88A0BB]"> (+5% this week)</span>
+                    </p>
                   </div>
                 </div>
-                <p className="text-xs text-[#88A0BB]">Faster responses</p>
               </div>
-            </div>
-          </div>
+
+              {/* ED: Recovery Index */}
+              <div className="relative group rounded-2xl bg-gradient-to-br from-cyan-500/20 to-cyan-500/5 border border-cyan-500/40 p-6 overflow-hidden">
+                <div className="absolute -top-10 -right-10 w-24 h-24 bg-cyan-500/30 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                <div className="relative z-10">
+                  <p className="text-xs text-[#B0C4DE] font-semibold mb-4">RECOVERY INDEX</p>
+                  <div className="space-y-3">
+                    <div>
+                      <div className="flex justify-between text-xs mb-1">
+                        <span className="text-[#88A0BB]">Time to Recovery</span>
+                        <span className="text-white font-bold">78%</span>
+                      </div>
+                      <div className="w-full h-2 bg-cyan-500/20 rounded-full overflow-hidden">
+                        <div
+                          className="h-full bg-gradient-to-r from-cyan-500 to-blue-400 rounded-full transition-all duration-500"
+                          style={{ width: `78%` }}
+                        />
+                      </div>
+                    </div>
+                    <p className="text-xs text-[#88A0BB]">Faster responses</p>
+                  </div>
+                </div>
+              </div>
             </>
           ) : (
             <>
               {/* PE: Ejaculation Control Score */}
               <div className="relative group rounded-2xl bg-gradient-to-br from-emerald-500/20 to-emerald-500/5 border border-emerald-500/40 p-6 overflow-hidden">
-            <div className="absolute -top-10 -right-10 w-24 h-24 bg-emerald-500/30 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-            <div className="relative z-10">
-              <p className="text-xs text-[#B0C4DE] font-semibold mb-4">EJACULATION CONTROL</p>
-              <div className="flex items-center justify-center mb-4">
-                <svg width="120" height="120" viewBox="0 0 120 120">
-                  <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(16, 185, 129, 0.1)" strokeWidth="8" />
-                  <circle
-                    cx="60"
-                    cy="60"
-                    r="50"
-                    fill="none"
-                    stroke="#10B981"
-                    strokeWidth="8"
-                    strokeDasharray={`${(ejaculationControl / 100) * 314} 314`}
-                    strokeLinecap="round"
-                    transform="rotate(-90 60 60)"
-                  />
-                  <text x="60" y="65" textAnchor="middle" fontSize="28" fontWeight="bold" fill="white">
-                    {ejaculationControl}%
-                  </text>
-                </svg>
-              </div>
-              <p className="text-xs text-[#88A0BB] text-center">Timing Precision</p>
-            </div>
-          </div>
-
-          {/* PE: Pelvic Floor Endurance */}
-          <div className="relative group rounded-2xl bg-gradient-to-br from-orange-500/20 to-orange-500/5 border border-orange-500/40 p-6 overflow-hidden">
-            <div className="absolute -top-10 -right-10 w-24 h-24 bg-violet-500/30 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-            <div className="relative z-10">
-              <p className="text-xs text-[#B0C4DE] font-semibold mb-4">HOLD TIME</p>
-              <div className="flex items-center justify-center mb-4">
-                <svg width="120" height="120" viewBox="0 0 120 120">
-                  <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(249, 115, 22, 0.1)" strokeWidth="8" />
-                  <circle
-                    cx="60"
-                    cy="60"
-                    r="50"
-                    fill="none"
-                    stroke="#F97316"
-                    strokeWidth="8"
-                    strokeDasharray={`${(75 / 100) * 314} 314`}
-                    strokeLinecap="round"
-                    transform="rotate(-90 60 60)"
-                  />
-                  <text x="60" y="65" textAnchor="middle" fontSize="24" fontWeight="bold" fill="white">
-                    2m 15s
-                  </text>
-                </svg>
-              </div>
-              <p className="text-xs text-[#88A0BB] text-center">Average Hold Duration</p>
-            </div>
-          </div>
-
-          {/* PE: Confidence Level */}
-          <div className="relative group rounded-2xl bg-gradient-to-br from-violet-500/20 to-violet-500/5 border border-violet-500/40 p-6 overflow-hidden">
-            <div className="absolute -top-10 -right-10 w-24 h-24 bg-violet-500/30 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-            <div className="relative z-10">
-              <p className="text-xs text-[#B0C4DE] font-semibold mb-4">CONFIDENCE</p>
-              <div className="space-y-3">
-                <div className="flex items-end gap-2 h-16">
-                  {[60, 65, 72, 75, 82, 88, confidence].map((val, idx) => (
-                    <div
-                      key={idx}
-                      initial={{ height: 0 }}
-                      animate={{ height: `${val * 0.8}%` }}
-                      className="flex-1 bg-gradient-to-t from-violet-500 to-violet-300 rounded-t-lg"
-                    />
-                  ))}
+                <div className="absolute -top-10 -right-10 w-24 h-24 bg-emerald-500/30 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                <div className="relative z-10">
+                  <p className="text-xs text-[#B0C4DE] font-semibold mb-4">EJACULATION CONTROL</p>
+                  <div className="flex items-center justify-center mb-4">
+                    <svg width="120" height="120" viewBox="0 0 120 120">
+                      <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(16, 185, 129, 0.1)" strokeWidth="8" />
+                      <circle
+                        cx="60"
+                        cy="60"
+                        r="50"
+                        fill="none"
+                        stroke="#10B981"
+                        strokeWidth="8"
+                        strokeDasharray={`${(ejaculationControl / 100) * 314} 314`}
+                        strokeLinecap="round"
+                        transform="rotate(-90 60 60)"
+                      />
+                      <text x="60" y="65" textAnchor="middle" fontSize="28" fontWeight="bold" fill="white">
+                        {ejaculationControl}%
+                      </text>
+                    </svg>
+                  </div>
+                  <p className="text-xs text-[#88A0BB] text-center">Timing Precision</p>
                 </div>
-                <p className="text-xs text-center">
-                  <span className="text-white font-bold">{confidence}%</span>
-                  <span className="text-[#88A0BB]"> (+5% this week)</span>
-                </p>
               </div>
-            </div>
-          </div>
+
+              {/* PE: Pelvic Floor Endurance */}
+              <div className="relative group rounded-2xl bg-gradient-to-br from-orange-500/20 to-orange-500/5 border border-orange-500/40 p-6 overflow-hidden">
+                <div className="absolute -top-10 -right-10 w-24 h-24 bg-violet-500/30 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                <div className="relative z-10">
+                  <p className="text-xs text-[#B0C4DE] font-semibold mb-4">HOLD TIME</p>
+                  <div className="flex items-center justify-center mb-4">
+                    <svg width="120" height="120" viewBox="0 0 120 120">
+                      <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(249, 115, 22, 0.1)" strokeWidth="8" />
+                      <circle
+                        cx="60"
+                        cy="60"
+                        r="50"
+                        fill="none"
+                        stroke="#F97316"
+                        strokeWidth="8"
+                        strokeDasharray={`${(75 / 100) * 314} 314`}
+                        strokeLinecap="round"
+                        transform="rotate(-90 60 60)"
+                      />
+                      <text x="60" y="65" textAnchor="middle" fontSize="24" fontWeight="bold" fill="white">
+                        2m 15s
+                      </text>
+                    </svg>
+                  </div>
+                  <p className="text-xs text-[#88A0BB] text-center">Average Hold Duration</p>
+                </div>
+              </div>
+
+              {/* PE: Confidence Level */}
+              <div className="relative group rounded-2xl bg-gradient-to-br from-violet-500/20 to-violet-500/5 border border-violet-500/40 p-6 overflow-hidden">
+                <div className="absolute -top-10 -right-10 w-24 h-24 bg-violet-500/30 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                <div className="relative z-10">
+                  <p className="text-xs text-[#B0C4DE] font-semibold mb-4">CONFIDENCE</p>
+                  <div className="space-y-3">
+                    <div className="flex items-end gap-2 h-16">
+                      {[60, 65, 72, 75, 82, 88, confidence].map((val, idx) => (
+                        <div
+                          key={idx}
+                          className="flex-1 bg-gradient-to-t from-violet-500 to-violet-300 rounded-t-lg"
+                          style={{ height: `${val * 0.8}%` }}
+                        />
+                      ))}
+                    </div>
+                    <p className="text-xs text-center">
+                      <span className="text-white font-bold">{confidence}%</span>
+                      <span className="text-[#88A0BB]"> (+5% this week)</span>
+                    </p>
+                  </div>
+                </div>
+              </div>
             </>
           )}
+        </div>
 
         {/* COMPLIANCE SECTION */}
-        <div
-          transition={{ delay: 0.3 }}
-          className="relative rounded-3xl bg-gradient-to-br from-[#1A1A3E]/60 to-[#0D0D1F]/60 border border-[#F2B43B]/30 p-8 overflow-hidden"
-        >
+        <div className="relative rounded-3xl bg-gradient-to-br from-[#1A1A3E]/60 to-[#0D0D1F]/60 border border-[#F2B43B]/30 p-8 overflow-hidden">
           <div className="absolute -top-20 -left-20 w-40 h-40 bg-[#F2B43B]/20 rounded-full blur-3xl pointer-events-none" />
 
           <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
@@ -386,6 +369,7 @@ export default function Progress() {
                       data-testid={`day-completion-${day}`}
                     >
                       {idx < 6 ? '✓' : day[0]}
+                    </div>
                   ))}
                 </div>
 
@@ -396,10 +380,8 @@ export default function Progress() {
                   </div>
                   <div className="w-full h-3 bg-white/10 rounded-full overflow-hidden">
                     <div
-                      initial={{ width: 0 }}
-                      animate={{ width: `${weeklyCompletion}%` }}
-                      transition={{ duration: 1 }}
                       className="h-full bg-gradient-to-r from-[#F2B43B] to-[#1A66FF] rounded-full"
+                      style={{ width: `${weeklyCompletion}%` }}
                     />
                   </div>
                 </div>
@@ -437,23 +419,17 @@ export default function Progress() {
               </div>
             </div>
           </div>
+        </div>
 
         {/* IMPROVEMENT TIMELINE */}
-        <div
-          transition={{ delay: 0.4 }}
-          className="relative rounded-3xl bg-gradient-to-br from-[#1A1A3E]/60 to-[#0D0D1F]/60 border border-[#1A66FF]/30 p-8 overflow-hidden"
-        >
+        <div className="relative rounded-3xl bg-gradient-to-br from-[#1A1A3E]/60 to-[#0D0D1F]/60 border border-[#1A66FF]/30 p-8 overflow-hidden">
           <div className="absolute -bottom-20 -right-20 w-40 h-40 bg-[#1A66FF]/20 rounded-full blur-3xl pointer-events-none" />
 
           <h3 className="text-xl font-bold text-white mb-6 relative z-10">Improvement Timeline</h3>
 
           <div className="relative z-10 space-y-6">
             {timelineEvents.map((event, idx) => (
-              <div
-                key={event.id}
-                transition={{ delay: 0.4 + idx * 0.1 }}
-                className="flex gap-4"
-              >
+              <div key={event.id} className="flex gap-4">
                 <div className="flex flex-col items-center">
                   <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#1A66FF]/40 to-[#0E4B91]/40 flex items-center justify-center text-lg border border-[#1A66FF]/60">
                     {event.icon}
@@ -466,14 +442,13 @@ export default function Progress() {
                   <p className="text-white font-semibold">{event.title}</p>
                   <p className="text-xs text-[#B0C4DE]">{event.date}</p>
                 </div>
+              </div>
             ))}
           </div>
+        </div>
 
         {/* AI INSIGHTS PANEL */}
-        <div
-          transition={{ delay: 0.5 }}
-          className="relative rounded-3xl bg-gradient-to-br from-[#F2B43B]/30 to-[#F2B43B]/10 border border-[#F2B43B]/50 p-8 overflow-hidden"
-        >
+        <div className="relative rounded-3xl bg-gradient-to-br from-[#F2B43B]/30 to-[#F2B43B]/10 border border-[#F2B43B]/50 p-8 overflow-hidden">
           <div className="absolute -top-20 -right-20 w-40 h-40 bg-[#F2B43B]/40 rounded-full blur-3xl pointer-events-none" />
 
           <div className="relative z-10">
@@ -486,52 +461,40 @@ export default function Progress() {
               {aiInsights.map((insight, idx) => (
                 <div
                   key={idx}
-                  animate={{ opacity: 1 }}
-                  transition={{ delay: 0.5 + idx * 0.1 }}
                   className="flex gap-3 p-4 bg-white/5 rounded-xl border border-[#F2B43B]/30 hover:border-[#F2B43B]/60 transition-all"
                 >
                   <div className="text-[#F2B43B] font-bold text-lg flex-shrink-0">•</div>
-                  <p className="text-[#B0C4DE] text-sm leading-relaxed">{insight}</p>
+                  <p className="text-[#B0C4DE] text-sm">{insight}</p>
+                </div>
               ))}
             </div>
+
+            <p className="text-[#88A0BB] text-xs mt-6 text-center">
+              💡 Data updates daily. Keep consistent with your routine for best results.
+            </p>
           </div>
+        </div>
 
         {/* RECOMMENDATIONS */}
-        <div
-          transition={{ delay: 0.6 }}
-          className="relative rounded-3xl bg-gradient-to-br from-[#1A66FF]/20 to-[#1A66FF]/5 border border-[#1A66FF]/40 p-8 overflow-hidden"
-        >
-          <div className="absolute -bottom-20 -left-20 w-40 h-40 bg-[#1A66FF]/30 rounded-full blur-3xl pointer-events-none" />
+        <div className="relative rounded-3xl bg-gradient-to-br from-[#1A1A3E]/60 to-[#0D0D1F]/60 border border-white/20 p-8 overflow-hidden">
+          <h3 className="text-xl font-bold text-white mb-6">Recommended Next Steps</h3>
 
-          <h3 className="text-xl font-bold text-white mb-6 relative z-10">Recommended for You</h3>
-
-          <div className="relative z-10 grid grid-cols-1 gap-4">
+          <div className="space-y-4">
             {recommendations.map((rec, idx) => (
               <div
                 key={idx}
-                className="flex items-center justify-between p-4 bg-white/5 rounded-xl border border-[#1A66FF]/30 hover:border-[#1A66FF]/60 cursor-pointer transition-all group"
-                data-testid={`recommendation-${idx}`}
+                className="flex items-center gap-4 p-4 bg-white/5 rounded-xl border border-white/10 hover:border-[#1A66FF]/50 cursor-pointer transition-all group"
               >
-                <div className="flex items-center gap-4 flex-1">
-                  <div className="text-3xl">{rec.icon}</div>
-                  <div>
-                    <p className="text-white font-semibold text-sm">{rec.title}</p>
-                    <p className="text-xs text-[#B0C4DE]">{rec.desc}</p>
-                  </div>
+                <div className="text-3xl">{rec.icon}</div>
+                <div className="flex-1">
+                  <p className="text-white font-semibold">{rec.title}</p>
+                  <p className="text-xs text-[#88A0BB]">{rec.desc}</p>
                 </div>
-                <ChevronRight size={20} className="text-[#B0C4DE] group-hover:text-[#F2B43B] transition-colors" />
+                <ChevronRight size={20} className="text-[#88A0BB] group-hover:text-[#1A66FF] transition-colors" />
+              </div>
             ))}
           </div>
-
-        {/* Bottom Info */}
-        <div
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.7 }}
-          className="text-center pt-4 pb-8"
-        >
-          <p className="text-sm text-[#88A0BB]">
-            💡 Data updates daily. Keep consistent with your routine for best results.
-          </p>
+        </div>
       </div>
     </div>
   );
