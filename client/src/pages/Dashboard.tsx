@@ -106,112 +106,40 @@ export default function Dashboard() {
           </div>
         </div>
 
-        {/* PERFORMANCE SNAPSHOTS */}
-        <div className="grid grid-cols-1 gap-4">
-          <div className="grid grid-cols-3 gap-3">
-            <div className="group backdrop-blur-xl bg-gradient-to-br from-white/10 to-white/5 border border-white/20 rounded-2xl p-4 hover:border-[#F2B43B]/40 transition-all cursor-pointer">
-              <p className="text-xs text-[#B0C4DE] font-semibold mb-3">Pelvic Floor</p>
-              <div className="w-full bg-white/10 rounded-full h-2 mb-3 overflow-hidden">
-                <div className="h-full bg-gradient-to-r from-[#F2B43B] to-[#FFC857] rounded-full" style={{ width: '72%' }} />
+        {/* MAIN CARDS */}
+        <motion.div
+          className="space-y-4"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.2, duration: 0.5 }}
+        >
+          {/* EXERCISE CARD */}
+          <Card className="bg-gradient-to-br from-[#1A66FF]/20 to-[#0E4B91]/20 border-[#1A66FF]/40 overflow-hidden group hover:border-[#1A66FF]/60 transition-all">
+            <div className="relative p-6 flex items-center gap-4">
+              <div className="absolute -right-20 -top-20 w-40 h-40 bg-[#1A66FF]/10 rounded-full blur-3xl group-hover:bg-[#1A66FF]/20 transition-all pointer-events-none" />
+              <div className="p-3 bg-gradient-to-br from-[#1A66FF] to-[#0E4B91] rounded-xl flex-shrink-0">
+                <Activity size={28} className="text-white" />
               </div>
-              <p className="text-lg font-bold text-white">72%</p>
-            </div>
-
-            <div className="group backdrop-blur-xl bg-gradient-to-br from-white/10 to-white/5 border border-white/20 rounded-2xl p-4 hover:border-[#1A66FF]/40 transition-all cursor-pointer">
-              <p className="text-xs text-[#B0C4DE] font-semibold mb-3">Control</p>
-              <div className="w-full bg-white/10 rounded-full h-2 mb-3 overflow-hidden">
-                <div className="h-full bg-gradient-to-r from-[#1A66FF] to-[#0E4B91] rounded-full" style={{ width: '58%' }} />
+              <div>
+                <h3 className="text-lg font-bold text-white">Today's Workout</h3>
+                <p className="text-sm text-[#B0C4DE]">Complete your personalized routine</p>
               </div>
-              <p className="text-lg font-bold text-white">58%</p>
-            </div>
-
-            <div className="group backdrop-blur-xl bg-gradient-to-br from-white/10 to-white/5 border border-white/20 rounded-2xl p-4 hover:border-green-400/40 transition-all cursor-pointer">
-              <p className="text-xs text-[#B0C4DE] font-semibold mb-3">Confidence</p>
-              <div className="w-full bg-white/10 rounded-full h-2 mb-3 overflow-hidden">
-                <div className="h-full bg-gradient-to-r from-green-400 to-green-500 rounded-full" style={{ width: '85%' }} />
-              </div>
-              <p className="text-lg font-bold text-white">85%</p>
-            </div>
-          </div>
-        </div>
-
-        {/* TODAY'S EXERCISES */}
-        <div className="relative group cursor-pointer" onClick={() => setLocation('/exercises')}>
-          <div className="absolute -inset-0.5 bg-gradient-to-r from-[#F2B43B] to-[#FFC857] rounded-2xl blur opacity-40 group-hover:opacity-60 transition pointer-events-none" />
-          <Card className="relative bg-gradient-to-br from-[#0D2847] to-[#0A1A2F] border border-[#F2B43B]/30 p-6 rounded-2xl">
-            <div className="flex items-center justify-between mb-4">
-              <div className="flex items-center gap-3">
-                <div className="p-2 bg-[#F2B43B]/20 rounded-lg">
-                  <Activity size={20} className="text-[#F2B43B]" />
-                </div>
-                <h3 className="text-lg font-bold text-white">Today's Exercises</h3>
-              </div>
-              <ChevronRight size={20} className="text-[#F2B43B]" />
-            </div>
-            
-            <div className="grid grid-cols-3 gap-3">
-              {[
-                { name: 'Kegel', duration: '5 min', icon: '💪' },
-                { name: 'Breathing', duration: '3 min', icon: '🫁' },
-                { name: 'Control', duration: '7 min', icon: '⚡' }
-              ].map((exercise, idx) => (
-                <button
-                  key={idx}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setLocation('/exercises');
-                  }}
-                  className="bg-white/5 hover:bg-[#F2B43B]/10 border border-white/10 hover:border-[#F2B43B]/30 rounded-xl p-3 text-center transition-all group/exercise"
-                >
-                  <div className="text-2xl mb-2">{exercise.icon}</div>
-                  <p className="text-xs font-semibold text-white">{exercise.name}</p>
-                  <p className="text-xs text-[#B0C4DE]">{exercise.duration}</p>
-                </button>
-              ))}
-            </div>
-          </Card>
-        </div>
-
-        {/* BREATHING ROUTINE */}
-        <div className="relative group">
-          <div className="absolute -inset-0.5 bg-gradient-to-r from-[#1A66FF] to-[#0E4B91] rounded-2xl blur opacity-40 group-hover:opacity-60 transition pointer-events-none" />
-          <Card className="relative bg-gradient-to-br from-[#0D2847] to-[#0A1A2F] border border-[#1A66FF]/30 p-6 rounded-2xl">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-4 flex-1">
-                <div className="p-3 bg-[#1A66FF]/20 rounded-xl">
-                  <Wind size={24} className="text-[#1A66FF] animate-pulse" />
-                </div>
-                <div>
-                  <h3 className="text-lg font-bold text-white">Breathing Routine</h3>
-                  <p className="text-sm text-[#B0C4DE]">5 minutes • Proven technique</p>
-                </div>
-              </div>
-              <Button onClick={() => setLocation('/exercises')} className="bg-[#1A66FF] hover:bg-[#0E4B91] text-white font-bold px-6 py-2 rounded-full z-20 relative">
+              <Button onClick={() => setLocation('/plan')} className="bg-gradient-to-r from-[#1A66FF] to-[#0E4B91] hover:from-[#0E4B91] hover:to-[#0A1A2F] text-white font-bold px-6 py-2 rounded-full flex-shrink-0 z-20 relative">
                 Start
               </Button>
             </div>
           </Card>
-        </div>
 
-        {/* GUIDED MEDITATION */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3 }}
-          className="relative group cursor-pointer"
-          onClick={() => setLocation('/meditation')}
-        >
-          <div className="absolute -inset-0.5 bg-gradient-to-r from-violet-500 to-purple-600 rounded-2xl blur opacity-40 group-hover:opacity-60 transition pointer-events-none" />
-          <Card className="relative bg-gradient-to-br from-violet-900/30 to-purple-900/20 border border-violet-500/30 p-6 rounded-2xl">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-4 flex-1">
-                <div className="p-3 bg-violet-500/20 rounded-xl animate-pulse">
-                  <Sparkles size={24} className="text-violet-400" />
-                </div>
-                <div>
-                  <h3 className="text-lg font-bold text-white">🧘 Guided Meditation</h3>
-                  <p className="text-sm text-[#B0C4DE]">Stress relief & deep relaxation</p>
-                </div>
+          {/* MEDITATION CARD */}
+          <Card className="bg-gradient-to-br from-violet-600/20 to-purple-600/20 border-violet-600/40 overflow-hidden group hover:border-violet-600/60 transition-all">
+            <div className="relative p-6 flex items-center gap-4">
+              <div className="absolute -right-20 -top-20 w-40 h-40 bg-violet-600/10 rounded-full blur-3xl group-hover:bg-violet-600/20 transition-all pointer-events-none" />
+              <div className="p-3 bg-gradient-to-br from-violet-600 to-purple-600 rounded-xl flex-shrink-0">
+                <Wind size={28} className="text-white" />
+              </div>
+              <div>
+                <h3 className="text-lg font-bold text-white">🧘 Guided Meditation</h3>
+                <p className="text-sm text-[#B0C4DE]">Stress relief & deep relaxation</p>
               </div>
               <Button onClick={() => setLocation('/meditation')} className="bg-violet-600 hover:bg-violet-700 text-white font-bold px-6 py-2 rounded-full z-20 relative">
                 Start
@@ -221,7 +149,13 @@ export default function Dashboard() {
         </motion.div>
 
         {/* AI INTELLIGENCE HUB */}
-        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#1A1A2E] to-[#0F0F1E] border border-[#F2B43B]/20 p-6 cursor-pointer" onClick={() => setLocation('/progress')}>
+        <motion.div 
+          className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#1A1A2E] to-[#0F0F1E] border border-[#F2B43B]/20 p-6 cursor-pointer hover:border-[#F2B43B]/40 transition-all"
+          onClick={() => setLocation('/progress')}
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.3, duration: 0.5 }}
+        >
           <div className="absolute -top-20 -right-20 w-40 h-40 bg-[#F2B43B]/10 rounded-full blur-3xl pointer-events-none" />
           <div className="relative z-10 flex items-center gap-4">
             <div className="p-3 bg-gradient-to-br from-[#F2B43B] to-[#1A66FF] rounded-xl flex-shrink-0">
@@ -235,32 +169,43 @@ export default function Dashboard() {
               View Report
             </Button>
           </div>
-        </div>
-
+        </motion.div>
 
         {/* QUICK GRID */}
-        <div className="grid grid-cols-2 gap-4">
+        <motion.div 
+          className="grid grid-cols-2 gap-4"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.4, duration: 0.5 }}
+        >
           {[
             { icon: Play, label: 'Exercise Videos', color: 'from-[#F2B43B]', border: 'border-[#F2B43B]/30', route: '/exercises' },
             { icon: BookOpen, label: 'Articles', color: 'from-[#1A66FF]', border: 'border-[#1A66FF]/30', route: '/articles' },
             { icon: BarChart3, label: 'Reports', color: 'from-green-400', border: 'border-green-400/30', route: '/progress' },
             { icon: Apple, label: 'Meal Plans', color: 'from-[#0E4B91]', border: 'border-[#0E4B91]/30', route: '/meal-plan' }
           ].map((item, idx) => (
-            <button
+            <motion.button
               key={idx}
               onClick={() => setLocation(item.route)}
+              whileHover={{ scale: 1.05, y: -4 }}
+              whileTap={{ scale: 0.98 }}
               className={`group relative backdrop-blur-xl bg-gradient-to-br from-white/10 to-white/5 border ${item.border} rounded-2xl p-6 text-center hover:from-white/20 hover:to-white/10 transition-all`}
             >
               <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${item.color} to-transparent flex items-center justify-center mx-auto mb-3 shadow-lg`}>
                 <item.icon size={24} className="text-white" />
               </div>
               <p className="font-semibold text-white group-hover:text-white">{item.label}</p>
-            </button>
+            </motion.button>
           ))}
-        </div>
+        </motion.div>
 
         {/* TIP OF THE DAY */}
-        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#1A66FF]/20 to-[#0E4B91]/20 border border-[#1A66FF]/40 p-6 backdrop-blur-xl">
+        <motion.div 
+          className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#1A66FF]/20 to-[#0E4B91]/20 border border-[#1A66FF]/40 p-6 backdrop-blur-xl"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.5, duration: 0.5 }}
+        >
           <div className="absolute -right-20 -top-20 w-40 h-40 bg-[#1A66FF]/20 rounded-full blur-3xl pointer-events-none" />
           <div className="relative z-10 flex items-start gap-4">
             <div className="p-2 bg-[#1A66FF]/30 rounded-lg flex-shrink-0">
@@ -271,7 +216,7 @@ export default function Dashboard() {
               <p className="text-white font-medium">Consistency is key to progress. Complete your daily routine even when motivation is low.</p>
             </div>
           </div>
-        </div>
+        </motion.div>
       </div>
     </div>
   );
