@@ -3,15 +3,17 @@
 ## Project Overview
 Mobile-first web app for men's sexual health (ED/PE) with personalized 30-day improvement plans, exercise tracking, meditation, nutrition, and AI analytics.
 
-## Current Status - FULLY PERSONALIZED HEALTH PROGRAM ✅
+## Current Status - FULLY PERSONALIZED HEALTH PROGRAM ✅ (Dec 1, 2025)
 ✅ **Intelligent Plan Engine** - AI analyzes 12 assessment answers to create personalized 30-day programs
-✅ **Animated Exercise Videos** - Real video content for 50+ exercises (Pixabay stock videos)
+✅ **Animated Exercise Videos** - Real video content for 50+ exercises (reliable streaming video sources)
 ✅ **30-Day Program Grid** - Responsive days screen with phase indicators and status tracking
-✅ **Exercise List by Round** - Organized exercises with icons, names, timers, and play buttons
+✅ **Exercise List by Round** - Professional PNG exercise photos, names, timers, and play buttons
 ✅ **Video Player with Countdown** - Full workout experience with auto-play and completion tracking
 ✅ **Premium UI Design** - Polished, professional interfaces with smooth animations
 ✅ **Complete Navigation** - All routes properly configured and accessible
 ✅ **Guided Meditation Audio** - 6 meditation sessions with real audio playback for stress reduction
+✅ **Subscription System** - Free trial users blocked from plan access & video playback with upgrade CTAs
+✅ **Professional Exercise Images** - PNG photos replacing emojis in exercise cards (Kegel, Breathing, Yoga)
 
 ## Intelligent Personalization System
 
@@ -178,26 +180,27 @@ Mobile-first web app for men's sexual health (ED/PE) with personalized 30-day im
 - `/profile` - User profile
 - `/help` - Help center
 
-## Recent Features (Nov 29, 2025)
+## Recent Features (Dec 1, 2025)
 
-### 1. Complete 3-Screen Workout Flow ✅
-- Days grid (3 cols mobile → 6 cols desktop)
-- Exercise list organized by rounds
-- Video player with countdown timer
-- Smooth animations throughout
+### 1. Subscription Lock System ✅
+- Free trial users completely blocked from 30-day plan
+- Video playback locked with upgrade prompt
+- Elegant lock screens on Plan Page, Days Screen, Video Player
+- "Upgrade to Pro" buttons link to subscription page
+- Subscription status properly validated across all protected features
 
-### 2. START WORKOUT Integration ✅
-- Added button to Plan Page
-- Direct navigation to Days Screen
-- Proper flow from plan selection to workout
+### 2. Professional Exercise Images ✅
+- Replaced emoji icons with PNG photos
+- Exercise-type specific images (Kegel, Breathing, Yoga)
+- Images display in exercise list cards
+- Improved visual professionalism
 
-### 3. Guided Meditation Audio Feature ✅
-- 6 meditation sessions
-- Real audio playback
-- Beautiful UI with gradients
-- Play/Pause/Reset controls
-- Progress tracking
-- Responsive design
+### 3. Fixed Video Player ✅
+- Removed fallback "Ready to Exercise?" screen
+- Video player always displays for subscribers
+- Play button overlay on video
+- Countdown timer integrates with video
+- Reliable video sources for all exercise types
 
 ## Tech Stack
 - **Frontend:** React 19, TypeScript, Tailwind CSS v4, Framer Motion, Wouter

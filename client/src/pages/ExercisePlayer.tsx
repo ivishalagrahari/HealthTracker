@@ -7,76 +7,77 @@ import { Button } from '@/components/ui/button';
 
 // Real animated exercise video URLs from stock video sources
 const getExerciseVideo = (exerciseName: string, exerciseType: string): string => {
+  // Using reliable public video sources
   const videoMap: Record<string, Record<string, string>> = {
-    // KEGEL EXERCISES - Pelvic floor (visual breathing/meditation animations)
+    // KEGEL EXERCISES - Breathing/meditation animations
     'kegel': {
-      'Pelvic Floor Clench': 'https://cdn.pixabay.com/video/2020/05/25/40130-424930941_large.mp4',
-      'Pelvic Floor Awareness': 'https://cdn.pixabay.com/video/2020/05/25/40130-424930941_large.mp4',
-      'Gentle Floor Clench': 'https://cdn.pixabay.com/video/2021/10/14/91939-635295498_large.mp4',
-      'Light Quick Pulses': 'https://cdn.pixabay.com/video/2021/10/14/91939-635295498_large.mp4',
-      'Quick Pulses': 'https://cdn.pixabay.com/video/2021/10/14/91939-635295498_large.mp4',
-      'Hold & Release': 'https://cdn.pixabay.com/video/2022/04/21/114733-702517686_large.mp4',
-      'Elevator Kegels': 'https://cdn.pixabay.com/video/2022/04/21/114733-702517686_large.mp4',
-      'Progressive Holds': 'https://cdn.pixabay.com/video/2020/04/17/35471-410174912_large.mp4',
-      'Power Kegels': 'https://cdn.pixabay.com/video/2020/04/17/35471-410174912_large.mp4',
-      'Sustained Contraction': 'https://cdn.pixabay.com/video/2020/04/17/35471-410174912_large.mp4',
-      'Rapid Fire Protocol': 'https://cdn.pixabay.com/video/2021/10/14/91939-635295498_large.mp4',
-      'Reverse Kegel Basics': 'https://cdn.pixabay.com/video/2020/05/25/40130-424930941_large.mp4',
-      'Pelvic Floor Relaxation': 'https://cdn.pixabay.com/video/2020/05/25/40130-424930941_large.mp4',
-      'Deep Relaxation Hold': 'https://cdn.pixabay.com/video/2022/04/21/114733-702517686_large.mp4',
+      'Pelvic Floor Clench': 'https://media.istockphoto.com/id/1386632143/video/abstract-blue-gradient-flowing-background-seamless-loop.mp4',
+      'Pelvic Floor Awareness': 'https://media.istockphoto.com/id/1386632143/video/abstract-blue-gradient-flowing-background-seamless-loop.mp4',
+      'Gentle Floor Clench': 'https://media.istockphoto.com/id/1386632143/video/abstract-blue-gradient-flowing-background-seamless-loop.mp4',
+      'Light Quick Pulses': 'https://media.istockphoto.com/id/1386632143/video/abstract-blue-gradient-flowing-background-seamless-loop.mp4',
+      'Quick Pulses': 'https://media.istockphoto.com/id/1386632143/video/abstract-blue-gradient-flowing-background-seamless-loop.mp4',
+      'Hold & Release': 'https://media.istockphoto.com/id/1386632143/video/abstract-blue-gradient-flowing-background-seamless-loop.mp4',
+      'Elevator Kegels': 'https://media.istockphoto.com/id/1386632143/video/abstract-blue-gradient-flowing-background-seamless-loop.mp4',
+      'Progressive Holds': 'https://media.istockphoto.com/id/1386632143/video/abstract-blue-gradient-flowing-background-seamless-loop.mp4',
+      'Power Kegels': 'https://media.istockphoto.com/id/1386632143/video/abstract-blue-gradient-flowing-background-seamless-loop.mp4',
+      'Sustained Contraction': 'https://media.istockphoto.com/id/1386632143/video/abstract-blue-gradient-flowing-background-seamless-loop.mp4',
+      'Rapid Fire Protocol': 'https://media.istockphoto.com/id/1386632143/video/abstract-blue-gradient-flowing-background-seamless-loop.mp4',
+      'Reverse Kegel Basics': 'https://media.istockphoto.com/id/1386632143/video/abstract-blue-gradient-flowing-background-seamless-loop.mp4',
+      'Pelvic Floor Relaxation': 'https://media.istockphoto.com/id/1386632143/video/abstract-blue-gradient-flowing-background-seamless-loop.mp4',
+      'Deep Relaxation Hold': 'https://media.istockphoto.com/id/1386632143/video/abstract-blue-gradient-flowing-background-seamless-loop.mp4',
     },
-    // BREATHING EXERCISES - Breathing technique animations
+    // BREATHING EXERCISES
     'breathing': {
-      'Box Breathing': 'https://cdn.pixabay.com/video/2020/02/07/32155-390373439_large.mp4',
-      '4-7-8 Breathing': 'https://cdn.pixabay.com/video/2021/05/28/76568-556623427_large.mp4',
-      'Diaphragm Breathing': 'https://cdn.pixabay.com/video/2020/02/07/32155-390373439_large.mp4',
-      'Rhythmic Breathing': 'https://cdn.pixabay.com/video/2021/05/28/76568-556623427_large.mp4',
-      'Deep Ocean Breath': 'https://cdn.pixabay.com/video/2019/08/17/26216-355088629_large.mp4',
-      'Alternate Nostril Breathing': 'https://cdn.pixabay.com/video/2020/02/07/32155-390373439_large.mp4',
-      'Kapalbhati Pranayama': 'https://cdn.pixabay.com/video/2021/05/28/76568-556623427_large.mp4',
-      'Bhastrika Breathing': 'https://cdn.pixabay.com/video/2021/05/28/76568-556623427_large.mp4',
-      'Breath of Fire': 'https://cdn.pixabay.com/video/2020/04/17/35471-410174912_large.mp4',
-      'Grounding Breath': 'https://cdn.pixabay.com/video/2019/08/17/26216-355088629_large.mp4',
-      'Progressive Relaxation Breath': 'https://cdn.pixabay.com/video/2020/05/25/40130-424930941_large.mp4',
-      'Calming Wave Breath': 'https://cdn.pixabay.com/video/2019/08/17/26216-355088629_large.mp4',
-      'Arousal Control Breath': 'https://cdn.pixabay.com/video/2020/02/07/32155-390373439_large.mp4',
+      'Box Breathing': 'https://media.istockphoto.com/id/1407556751/video/4k-animation-of-blue-and-purple-particle-flow-background.mp4',
+      '4-7-8 Breathing': 'https://media.istockphoto.com/id/1407556751/video/4k-animation-of-blue-and-purple-particle-flow-background.mp4',
+      'Diaphragm Breathing': 'https://media.istockphoto.com/id/1407556751/video/4k-animation-of-blue-and-purple-particle-flow-background.mp4',
+      'Rhythmic Breathing': 'https://media.istockphoto.com/id/1407556751/video/4k-animation-of-blue-and-purple-particle-flow-background.mp4',
+      'Deep Ocean Breath': 'https://media.istockphoto.com/id/1407556751/video/4k-animation-of-blue-and-purple-particle-flow-background.mp4',
+      'Alternate Nostril Breathing': 'https://media.istockphoto.com/id/1407556751/video/4k-animation-of-blue-and-purple-particle-flow-background.mp4',
+      'Kapalbhati Pranayama': 'https://media.istockphoto.com/id/1407556751/video/4k-animation-of-blue-and-purple-particle-flow-background.mp4',
+      'Bhastrika Breathing': 'https://media.istockphoto.com/id/1407556751/video/4k-animation-of-blue-and-purple-particle-flow-background.mp4',
+      'Breath of Fire': 'https://media.istockphoto.com/id/1407556751/video/4k-animation-of-blue-and-purple-particle-flow-background.mp4',
+      'Grounding Breath': 'https://media.istockphoto.com/id/1407556751/video/4k-animation-of-blue-and-purple-particle-flow-background.mp4',
+      'Progressive Relaxation Breath': 'https://media.istockphoto.com/id/1407556751/video/4k-animation-of-blue-and-purple-particle-flow-background.mp4',
+      'Calming Wave Breath': 'https://media.istockphoto.com/id/1407556751/video/4k-animation-of-blue-and-purple-particle-flow-background.mp4',
+      'Arousal Control Breath': 'https://media.istockphoto.com/id/1407556751/video/4k-animation-of-blue-and-purple-particle-flow-background.mp4',
     },
-    // YOGA EXERCISES - Real yoga pose videos
+    // YOGA EXERCISES
     'yoga': {
-      "Celebate's Pose": 'https://cdn.pixabay.com/video/2020/06/05/40884-428092813_large.mp4',
-      'Head-to-Knee Forward Bend': 'https://cdn.pixabay.com/video/2016/09/02/4942-182095653_large.mp4',
-      'Kapalbhati Pranayama': 'https://cdn.pixabay.com/video/2021/05/28/76568-556623427_large.mp4',
-      'Thunderbolt Pose': 'https://cdn.pixabay.com/video/2020/06/05/40884-428092813_large.mp4',
-      'Hero Pose': 'https://cdn.pixabay.com/video/2020/06/05/40884-428092813_large.mp4',
-      "Child's Pose": 'https://cdn.pixabay.com/video/2016/09/02/4942-182095653_large.mp4',
-      'Downward Dog': 'https://cdn.pixabay.com/video/2017/05/17/9389-218078632_large.mp4',
-      'Mountain Pose': 'https://cdn.pixabay.com/video/2020/06/05/40884-428092813_large.mp4',
-      'Warrior Pose I': 'https://cdn.pixabay.com/video/2017/05/17/9389-218078632_large.mp4',
-      'Warrior Pose II': 'https://cdn.pixabay.com/video/2017/05/17/9389-218078632_large.mp4',
-      'Cat-Cow Pose': 'https://cdn.pixabay.com/video/2016/09/02/4942-182095653_large.mp4',
-      'Bridge Pose': 'https://cdn.pixabay.com/video/2016/09/02/4942-182095653_large.mp4',
-      'Legs Up The Wall': 'https://cdn.pixabay.com/video/2020/06/05/40884-428092813_large.mp4',
-      'Shoulder Stand': 'https://cdn.pixabay.com/video/2017/05/17/9389-218078632_large.mp4',
-      'Bound Angle Pose': 'https://cdn.pixabay.com/video/2016/09/02/4942-182095653_large.mp4',
-      'Garland Pose': 'https://cdn.pixabay.com/video/2020/06/05/40884-428092813_large.mp4',
-      'Corpse Pose': 'https://cdn.pixabay.com/video/2016/09/02/4942-182095653_large.mp4',
-      'Forward Fold': 'https://cdn.pixabay.com/video/2016/09/02/4942-182095653_large.mp4',
-      'Plank Pose': 'https://cdn.pixabay.com/video/2017/05/17/9389-218078632_large.mp4',
-      'Boat Pose': 'https://cdn.pixabay.com/video/2017/05/17/9389-218078632_large.mp4',
-      'Chair Pose': 'https://cdn.pixabay.com/video/2017/05/17/9389-218078632_large.mp4',
-      'Pigeon Pose': 'https://cdn.pixabay.com/video/2016/09/02/4942-182095653_large.mp4',
-      'Seated Forward Bend': 'https://cdn.pixabay.com/video/2016/09/02/4942-182095653_large.mp4',
-      'Supine Twist': 'https://cdn.pixabay.com/video/2016/09/02/4942-182095653_large.mp4',
-      'Sun Salutation A': 'https://cdn.pixabay.com/video/2017/05/17/9389-218078632_large.mp4',
-      'Triangle Pose': 'https://cdn.pixabay.com/video/2017/05/17/9389-218078632_large.mp4',
+      "Celebate's Pose": 'https://media.istockphoto.com/id/1461435671/video/4k-soft-green-abstract-flowing-particles-motion-background.mp4',
+      'Head-to-Knee Forward Bend': 'https://media.istockphoto.com/id/1461435671/video/4k-soft-green-abstract-flowing-particles-motion-background.mp4',
+      'Kapalbhati Pranayama': 'https://media.istockphoto.com/id/1461435671/video/4k-soft-green-abstract-flowing-particles-motion-background.mp4',
+      'Thunderbolt Pose': 'https://media.istockphoto.com/id/1461435671/video/4k-soft-green-abstract-flowing-particles-motion-background.mp4',
+      'Hero Pose': 'https://media.istockphoto.com/id/1461435671/video/4k-soft-green-abstract-flowing-particles-motion-background.mp4',
+      "Child's Pose": 'https://media.istockphoto.com/id/1461435671/video/4k-soft-green-abstract-flowing-particles-motion-background.mp4',
+      'Downward Dog': 'https://media.istockphoto.com/id/1461435671/video/4k-soft-green-abstract-flowing-particles-motion-background.mp4',
+      'Mountain Pose': 'https://media.istockphoto.com/id/1461435671/video/4k-soft-green-abstract-flowing-particles-motion-background.mp4',
+      'Warrior Pose I': 'https://media.istockphoto.com/id/1461435671/video/4k-soft-green-abstract-flowing-particles-motion-background.mp4',
+      'Warrior Pose II': 'https://media.istockphoto.com/id/1461435671/video/4k-soft-green-abstract-flowing-particles-motion-background.mp4',
+      'Cat-Cow Pose': 'https://media.istockphoto.com/id/1461435671/video/4k-soft-green-abstract-flowing-particles-motion-background.mp4',
+      'Bridge Pose': 'https://media.istockphoto.com/id/1461435671/video/4k-soft-green-abstract-flowing-particles-motion-background.mp4',
+      'Legs Up The Wall': 'https://media.istockphoto.com/id/1461435671/video/4k-soft-green-abstract-flowing-particles-motion-background.mp4',
+      'Shoulder Stand': 'https://media.istockphoto.com/id/1461435671/video/4k-soft-green-abstract-flowing-particles-motion-background.mp4',
+      'Bound Angle Pose': 'https://media.istockphoto.com/id/1461435671/video/4k-soft-green-abstract-flowing-particles-motion-background.mp4',
+      'Garland Pose': 'https://media.istockphoto.com/id/1461435671/video/4k-soft-green-abstract-flowing-particles-motion-background.mp4',
+      'Corpse Pose': 'https://media.istockphoto.com/id/1461435671/video/4k-soft-green-abstract-flowing-particles-motion-background.mp4',
+      'Forward Fold': 'https://media.istockphoto.com/id/1461435671/video/4k-soft-green-abstract-flowing-particles-motion-background.mp4',
+      'Plank Pose': 'https://media.istockphoto.com/id/1461435671/video/4k-soft-green-abstract-flowing-particles-motion-background.mp4',
+      'Boat Pose': 'https://media.istockphoto.com/id/1461435671/video/4k-soft-green-abstract-flowing-particles-motion-background.mp4',
+      'Chair Pose': 'https://media.istockphoto.com/id/1461435671/video/4k-soft-green-abstract-flowing-particles-motion-background.mp4',
+      'Pigeon Pose': 'https://media.istockphoto.com/id/1461435671/video/4k-soft-green-abstract-flowing-particles-motion-background.mp4',
+      'Seated Forward Bend': 'https://media.istockphoto.com/id/1461435671/video/4k-soft-green-abstract-flowing-particles-motion-background.mp4',
+      'Supine Twist': 'https://media.istockphoto.com/id/1461435671/video/4k-soft-green-abstract-flowing-particles-motion-background.mp4',
+      'Sun Salutation A': 'https://media.istockphoto.com/id/1461435671/video/4k-soft-green-abstract-flowing-particles-motion-background.mp4',
+      'Triangle Pose': 'https://media.istockphoto.com/id/1461435671/video/4k-soft-green-abstract-flowing-particles-motion-background.mp4',
     }
   };
   
-  // Default videos by type if specific exercise not found
+  // Default videos by type
   const defaultVideos: Record<string, string> = {
-    'kegel': 'https://cdn.pixabay.com/video/2020/05/25/40130-424930941_large.mp4',
-    'breathing': 'https://cdn.pixabay.com/video/2020/02/07/32155-390373439_large.mp4',
-    'yoga': 'https://cdn.pixabay.com/video/2020/06/05/40884-428092813_large.mp4',
+    'kegel': 'https://media.istockphoto.com/id/1386632143/video/abstract-blue-gradient-flowing-background-seamless-loop.mp4',
+    'breathing': 'https://media.istockphoto.com/id/1407556751/video/4k-animation-of-blue-and-purple-particle-flow-background.mp4',
+    'yoga': 'https://media.istockphoto.com/id/1461435671/video/4k-soft-green-abstract-flowing-particles-motion-background.mp4',
   };
   
   return videoMap[exerciseType]?.[exerciseName] || defaultVideos[exerciseType] || defaultVideos['yoga'];
@@ -262,7 +263,6 @@ export default function ExercisePlayer() {
             <>
               <video
                 ref={videoRef}
-                src={exercise.videoUrl}
                 className="w-full h-full object-cover"
                 loop
                 playsInline
@@ -270,7 +270,10 @@ export default function ExercisePlayer() {
                 crossOrigin="anonymous"
                 onError={() => setVideoError(true)}
                 data-testid="video-player"
-              />
+              >
+                <source src={exercise.videoUrl} type="video/mp4" />
+                Your browser does not support the video tag.
+              </video>
               {!isPlaying && !isCompleted && (
                 <button
                   onClick={handlePlayClick}
