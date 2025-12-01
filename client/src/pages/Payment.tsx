@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useApp } from '@/lib/app-context';
 import { useLocation } from 'wouter';
 import { Button } from '@/components/ui/button';
@@ -8,12 +8,25 @@ import { Label } from '@/components/ui/label';
 import { ChevronLeft, CreditCard, Lock, Check, Shield, Smartphone } from 'lucide-react';
 import { queryClient } from '@/lib/queryClient';
 import { useToast } from '@/hooks/use-toast';
+import { useAuth } from '@/hooks/useAuth';
 
 type PaymentMethod = 'card' | 'googlepay' | 'phonepe' | 'paypal' | 'upi';
 
 export default function Payment() {
   const { updateSubscription } = useApp();
+  const { isAuthenticated, isLoading: authLoading } = useAuth();
   const [, setLocation] = useLocation();
+
+  useEffect(() => {
+    if (authLoading) return;
+    
+    if (!isAuthenticated) {
+      localStorage.setItem('subscription_intent', JSON.stringify({ plan: 'pro' }));
+      window.location.href = '/api/login';
+    } else {
+      localStorage.removeItem('subscription_intent');
+    }
+  }, [isAuthenticated, authLoading]);
   const [isProcessing, setIsProcessing] = useState(false);
   const [selectedMethod, setSelectedMethod] = useState<PaymentMethod>('card');
   

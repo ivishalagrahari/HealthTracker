@@ -1,17 +1,86 @@
 import { useApp } from '@/lib/app-context';
 import { useLocation } from 'wouter';
 import { Button } from '@/components/ui/button';
-import { Check, Shield, Lock, Zap, TrendingUp, Award, Clock, Heart } from 'lucide-react';
-import { useState } from 'react';
+import { Check, Shield, Lock, Zap, TrendingUp, Award, Clock, Heart, LogIn } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { useAuth } from '@/hooks/useAuth';
 
 export default function Subscription() {
   const { updateSubscription } = useApp();
+  const { user, isLoading: authLoading, isAuthenticated } = useAuth();
   const [, setLocation] = useLocation();
   const [isLoading, setIsLoading] = useState(false);
   const [selectedPlan, setSelectedPlan] = useState('pro');
+  const [pendingAction, setPendingAction] = useState<'pro' | 'free' | null>(null);
+
+  const handleFreeTrial = async () => {
+    try {
+      await updateSubscription(false);
+      setLocation('/dashboard');
+    } catch (error) {
+      console.error('Error starting free trial:', error);
+      setLocation('/dashboard');
+    }
+  };
+
+  const executeAction = (plan: 'pro' | 'free') => {
+    if (plan === 'pro') {
+      setLocation('/payment');
+    } else {
+      handleFreeTrial();
+    }
+  };
+
+  useEffect(() => {
+    if (authLoading) return;
+
+    try {
+      const storedIntent = localStorage.getItem('subscription_intent');
+      if (storedIntent && isAuthenticated) {
+        localStorage.removeItem('subscription_intent');
+        const intent = JSON.parse(storedIntent);
+        if (intent.plan === 'pro' || intent.plan === 'free') {
+          executeAction(intent.plan);
+          return;
+        }
+      }
+    } catch (error) {
+      console.error('Error parsing subscription intent:', error);
+      localStorage.removeItem('subscription_intent');
+    }
+
+    if (pendingAction) {
+      if (isAuthenticated) {
+        executeAction(pendingAction);
+      } else {
+        localStorage.setItem('subscription_intent', JSON.stringify({ plan: pendingAction }));
+        window.location.href = '/api/login';
+      }
+      setPendingAction(null);
+    }
+  }, [isAuthenticated, authLoading, pendingAction]);
+
+  const requireAuthAndAction = (plan: 'pro' | 'free') => {
+    if (authLoading) {
+      setPendingAction(plan);
+      return;
+    }
+    
+    if (!isAuthenticated) {
+      localStorage.setItem('subscription_intent', JSON.stringify({ plan }));
+      window.location.href = '/api/login';
+      return;
+    }
+    
+    executeAction(plan);
+  };
 
   const handleSubscribe = () => {
-    setLocation('/payment');
+    requireAuthAndAction('pro');
+  };
+
+  const handleStartFreeTrial = () => {
+    requireAuthAndAction('free');
   };
 
   return (
@@ -67,6 +136,7 @@ export default function Subscription() {
                     : 'bg-gradient-to-r from-[#1A66FF] to-[#0E4B91] text-white hover:shadow-lg'
                 }`}
                 onClick={handleSubscribe}
+                data-testid="button-subscribe"
               >
                 {isLoading ? "Processing..." : "Subscribe & Continue"}
               </Button>
@@ -106,7 +176,8 @@ export default function Subscription() {
               <Button 
                 size="lg"
                 className="w-full h-14 text-lg font-bold rounded-xl bg-white/10 border-2 border-white/30 text-white hover:border-[#1A66FF] hover:bg-white/20"
-                onClick={() => setLocation('/dashboard')}
+                onClick={handleStartFreeTrial}
+                data-testid="button-start-free-trial"
               >
                 Start Free Trial
               </Button>
