@@ -280,19 +280,19 @@ export default function ExerciseList() {
   return (
     <div className="min-h-screen bg-gradient-to-b from-[#0A1A2F] via-[#0D2847] to-[#0A1A2F]">
       {/* Clean Header */}
-      <div className="sticky top-0 z-50 bg-gradient-to-b from-[#0A1A2F] via-[#0D2847] to-[#0A1A2F]/95 backdrop-blur-sm border-b border-gray-100">
+      <div className="sticky top-0 z-50 bg-gradient-to-b from-[#0A1A2F] via-[#0D2847] to-[#0A1A2F]/95 backdrop-blur-sm border-b border-white/10">
         <div className="px-5 py-4 flex items-center gap-4">
           <motion.button
             onClick={() => setLocation('/days')}
             whileTap={{ scale: 0.95 }}
-            className="w-10 h-10 flex items-center justify-center rounded-full bg-gray-50 hover:bg-gray-100 transition-colors"
+            className="w-10 h-10 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 transition-colors"
             data-testid="button-back-days"
           >
-            <ChevronLeft className="w-5 h-5 text-gray-600" />
+            <ChevronLeft className="w-5 h-5 text-white" />
           </motion.button>
           <div className="flex-1">
-            <h1 className="text-xl font-semibold text-gray-900 tracking-tight">Day {dayNumber}</h1>
-            <p className="text-sm text-gray-500 font-medium">{exercises.length} exercises</p>
+            <h1 className="text-xl font-semibold text-white tracking-tight">Day {dayNumber}</h1>
+            <p className="text-sm text-[#B0C4DE] font-medium">{exercises.length} exercises</p>
           </div>
         </div>
       </div>
@@ -329,24 +329,24 @@ export default function ExerciseList() {
                       onClick={() => setLocation(`/exercise-player?day=${dayNumber}&exercise=${exercise.id}&name=${encodeURIComponent(exercise.name)}&type=${exercise.type}`)}
                       whileHover={{ y: -2 }}
                       whileTap={{ scale: 0.98 }}
-                      className="w-full bg-gradient-to-b from-[#0A1A2F] via-[#0D2847] to-[#0A1A2F] rounded-2xl p-4 flex items-center gap-4 shadow-[0_2px_12px_rgba(0,0,0,0.06)] hover:shadow-[0_4px_20px_rgba(0,0,0,0.1)] transition-all duration-300 border border-gray-100"
+                      className="w-full bg-gradient-to-b from-[#0A1A2F] via-[#0D2847] to-[#0A1A2F] rounded-2xl p-4 flex items-center gap-4 shadow-[0_2px_12px_rgba(0,0,0,0.06)] hover:shadow-[0_4px_20px_rgba(0,0,0,0.1)] transition-all duration-300 border border-white/10"
                       data-testid={`card-exercise-${exercise.id}`}
                     >
-                      {/* Left: Exercise Video Animation */}
-                      <div className="flex-shrink-0 w-12 h-12 rounded-xl overflow-hidden bg-gray-900 flex items-center justify-center">
-                        <video 
-                          src={getExerciseVideo(exercise.type)}
-                          autoPlay
-                          muted
-                          loop
-                          playsInline
+                      {/* Left: Exercise Image with Play Overlay */}
+                      <div className="flex-shrink-0 w-12 h-12 rounded-xl overflow-hidden bg-gray-900 flex items-center justify-center relative group">
+                        <img 
+                          src={getExerciseImage(exercise.type, exercise.name)}
+                          alt={exercise.name}
                           className="w-full h-full object-cover"
                         />
+                        <div className="absolute inset-0 bg-black/30 group-hover:bg-black/50 transition-all flex items-center justify-center">
+                          <Play className="w-4 h-4 text-white fill-white" />
+                        </div>
                       </div>
 
                       {/* Middle: Name & Category */}
                       <div className="flex-1 min-w-0 text-left">
-                        <p className="text-[15px] font-semibold text-gray-900 truncate leading-tight">
+                        <p className="text-[15px] font-semibold text-white truncate leading-tight">
                           {exercise.name}
                         </p>
                         <div className="flex items-center gap-1.5 mt-1">
@@ -358,8 +358,8 @@ export default function ExerciseList() {
                       </div>
 
                       {/* Right: Duration Badge */}
-                      <div className="flex-shrink-0 bg-gray-100 px-3 py-1.5 rounded-full">
-                        <span className="text-xs font-semibold text-gray-700">
+                      <div className="flex-shrink-0 bg-white/10 px-3 py-1.5 rounded-full">
+                        <span className="text-xs font-semibold text-[#B0C4DE]">
                           {formatDuration(exercise.duration)}
                         </span>
                       </div>
@@ -385,34 +385,34 @@ export default function ExerciseList() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.4, duration: 0.4 }}
-          className="bg-gradient-to-br from-gray-50 to-white rounded-2xl p-5 border border-gray-100"
+          className="bg-white/5 rounded-2xl p-5 border border-white/10"
         >
-          <h3 className="text-xs font-bold tracking-widest text-gray-400 uppercase mb-4">Today's Breakdown</h3>
+          <h3 className="text-xs font-bold tracking-widest text-[#B0C4DE] uppercase mb-4">Today's Breakdown</h3>
           <div className="flex justify-between">
             <div className="text-center">
-              <div className="w-14 h-14 mx-auto bg-purple-50 rounded-2xl flex items-center justify-center mb-2">
-                <span className="text-2xl font-bold text-purple-600">{exercises.filter(e => e.type === 'kegel').length}</span>
+              <div className="w-14 h-14 mx-auto bg-purple-500/20 rounded-2xl flex items-center justify-center mb-2">
+                <span className="text-2xl font-bold text-purple-300">{exercises.filter(e => e.type === 'kegel').length}</span>
               </div>
-              <span className="text-xs font-medium text-gray-500">Kegel</span>
+              <span className="text-xs font-medium text-[#B0C4DE]">Kegel</span>
             </div>
             <div className="text-center">
-              <div className="w-14 h-14 mx-auto bg-sky-50 rounded-2xl flex items-center justify-center mb-2">
-                <span className="text-2xl font-bold text-sky-600">{exercises.filter(e => e.type === 'breathing').length}</span>
+              <div className="w-14 h-14 mx-auto bg-sky-500/20 rounded-2xl flex items-center justify-center mb-2">
+                <span className="text-2xl font-bold text-sky-300">{exercises.filter(e => e.type === 'breathing').length}</span>
               </div>
-              <span className="text-xs font-medium text-gray-500">Breathing</span>
+              <span className="text-xs font-medium text-[#B0C4DE]">Breathing</span>
             </div>
             <div className="text-center">
-              <div className="w-14 h-14 mx-auto bg-emerald-50 rounded-2xl flex items-center justify-center mb-2">
-                <span className="text-2xl font-bold text-emerald-600">{exercises.filter(e => e.type === 'yoga').length}</span>
+              <div className="w-14 h-14 mx-auto bg-emerald-500/20 rounded-2xl flex items-center justify-center mb-2">
+                <span className="text-2xl font-bold text-emerald-300">{exercises.filter(e => e.type === 'yoga').length}</span>
               </div>
-              <span className="text-xs font-medium text-gray-500">Yoga</span>
+              <span className="text-xs font-medium text-[#B0C4DE]">Yoga</span>
             </div>
           </div>
         </motion.div>
       </div>
 
       {/* Sticky Bottom CTA */}
-      <div className="fixed bottom-0 left-0 right-0 bg-gradient-to-b from-[#0A1A2F] via-[#0D2847] to-[#0A1A2F]/95 backdrop-blur-sm border-t border-gray-100 p-5 pb-8">
+      <div className="fixed bottom-0 left-0 right-0 bg-gradient-to-b from-[#0A1A2F] via-[#0D2847] to-[#0A1A2F]/95 backdrop-blur-sm border-t border-white/10 p-5 pb-8">
         <motion.button
           onClick={() => {
             const first = exercises[0];

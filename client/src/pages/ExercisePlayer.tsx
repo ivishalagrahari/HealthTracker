@@ -228,17 +228,17 @@ export default function ExercisePlayer() {
   return (
     <div className="w-full bg-gradient-to-b from-[#0A1A2F] via-[#0D2847] to-[#0A1A2F] min-h-screen pb-28">
       {/* HEADER */}
-      <div className="sticky top-0 z-40 bg-gradient-to-b from-[#0A1A2F] via-[#0D2847] to-[#0A1A2F] border-b border-gray-200 px-4 py-3 flex items-center gap-3 shadow-sm">
+      <div className="sticky top-0 z-40 bg-gradient-to-b from-[#0A1A2F] via-[#0D2847] to-[#0A1A2F] border-b border-white/10 px-4 py-3 flex items-center gap-3 shadow-sm">
         <button
           onClick={() => setLocation(`/exercise-list?day=${dayNumber}`)}
-          className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+          className="p-2 hover:bg-white/10 rounded-lg transition-colors"
           data-testid="button-back-exercises"
         >
-          <ChevronLeft className="w-6 h-6 text-gray-700" />
+          <ChevronLeft className="w-6 h-6 text-white" />
         </button>
         <div>
-          <h1 className="text-xl font-bold text-gray-900">{exercise.name}</h1>
-          <p className="text-xs text-gray-600">Day {dayNumber}</p>
+          <h1 className="text-xl font-bold text-white">{exercise.name}</h1>
+          <p className="text-xs text-white/80">Day {dayNumber}</p>
         </div>
       </div>
 
@@ -298,8 +298,8 @@ export default function ExercisePlayer() {
           {/* PROGRESS BAR */}
           <div className="w-full space-y-2">
             <div className="flex justify-between text-xs">
-              <span className="text-gray-600">Progress</span>
-              <span className="text-gray-600">{Math.round(progress)}%</span>
+              <span className="text-white/80">Progress</span>
+              <span className="text-white/80">{Math.round(progress)}%</span>
             </div>
             <div className="w-full h-3 bg-gray-200 rounded-full overflow-hidden">
               <motion.div
@@ -330,7 +330,7 @@ export default function ExercisePlayer() {
             >
               <div className="text-6xl animate-bounce">✅</div>
               <p className="text-xl font-bold text-green-600">Excellent Work!</p>
-              <p className="text-sm text-gray-600">Exercise completed</p>
+              <p className="text-sm text-white/80">Exercise completed</p>
             </motion.div>
           )}
         </div>
@@ -344,7 +344,7 @@ export default function ExercisePlayer() {
             {exercise.benefits.map((benefit: string, idx: number) => (
               <div key={idx} className="flex items-start gap-2">
                 <span className="text-green-600 font-bold">•</span>
-                <span className="text-sm text-gray-700">{benefit}</span>
+                <span className="text-sm text-white">{benefit}</span>
               </div>
             ))}
           </div>
@@ -355,7 +355,7 @@ export default function ExercisePlayer() {
           <h3 className="text-sm font-bold text-blue-900 mb-3 flex items-center gap-2">
             <span>📝</span> Instructions
           </h3>
-          <div className="text-sm text-gray-700 space-y-2">
+          <div className="text-sm text-white space-y-2">
             <p className="flex items-start gap-2"><span>✓</span> <span>Focus on proper form</span></p>
             <p className="flex items-start gap-2"><span>✓</span> <span>Breathe naturally throughout</span></p>
             <p className="flex items-start gap-2"><span>✓</span> <span>Listen to your body</span></p>
