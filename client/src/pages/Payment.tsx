@@ -125,7 +125,6 @@ export default function Payment() {
             ].map((method) => (
               <motion.button
                 key={method.id}
-                whileTap={{ scale: 0.95 }}
                 onClick={() => setSelectedMethod(method.id as PaymentMethod)}
                 className={`p-3 rounded-xl border-2 transition-all text-center font-medium text-sm ${
                   selectedMethod === method.id

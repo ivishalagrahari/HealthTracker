@@ -284,7 +284,6 @@ export default function ExerciseList() {
         <div className="px-5 py-4 flex items-center gap-4">
           <motion.button
             onClick={() => setLocation('/days')}
-            whileTap={{ scale: 0.95 }}
             className="w-10 h-10 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 transition-colors"
             data-testid="button-back-days"
           >
@@ -320,8 +319,6 @@ export default function ExerciseList() {
                   >
                     <motion.button
                       onClick={() => setLocation(`/exercise-player?day=${dayNumber}&exercise=${exercise.id}&name=${encodeURIComponent(exercise.name)}&type=${exercise.type}`)}
-                      whileHover={{ y: -2 }}
-                      whileTap={{ scale: 0.98 }}
                       className="w-full bg-gradient-to-b from-[#0A1A2F] via-[#0D2847] to-[#0A1A2F] rounded-2xl p-4 flex items-center gap-4 shadow-[0_2px_12px_rgba(0,0,0,0.06)] hover:shadow-[0_4px_20px_rgba(0,0,0,0.1)] transition-all duration-300 border border-white/10"
                       data-testid={`card-exercise-${exercise.id}`}
                     >
@@ -358,9 +355,7 @@ export default function ExerciseList() {
                       </div>
 
                       {/* Far Right: Play Button */}
-                      <motion.div 
-                        whileHover={{ scale: 1.1 }}
-                        whileTap={{ scale: 0.9 }}
+                      <div 
                         className="flex-shrink-0 w-10 h-10 bg-[#2962ff] rounded-full flex items-center justify-center shadow-lg shadow-blue-500/30"
                       >
                         <Play className="w-4 h-4 text-white fill-white ml-0.5" />
@@ -408,8 +403,6 @@ export default function ExerciseList() {
               setLocation(`/exercise-player?day=${dayNumber}&exercise=${first.id}&name=${encodeURIComponent(first.name)}&type=${first.type}`);
             }
           }}
-          whileHover={{ scale: 1.02 }}
-          whileTap={{ scale: 0.98 }}
           className="w-full bg-[#2962ff] hover:bg-[#1e4bd8] text-white font-semibold py-4 rounded-full text-base tracking-wide transition-all shadow-xl shadow-blue-500/25"
           data-testid="button-start-workout"
         >

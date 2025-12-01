@@ -206,7 +206,7 @@ export default function Meditation() {
         {/* Meditation Player */}
         <div className="px-6 py-8 space-y-8">
           {/* Large Icon Display */}
-          <motion.div
+          <div
             animate={{ scale: 1, opacity: 1 }}
             className="flex justify-center"
           >
@@ -320,7 +320,6 @@ export default function Meditation() {
           <motion.button
             key={meditation.id}
             onClick={() => setSelectedMeditation(meditation)}
-            whileTap={{ scale: 0.98 }}
             transition={{ delay: idx * 0.05 }}
             className="w-full text-left group"
             data-testid={`button-meditation-${meditation.id}`}

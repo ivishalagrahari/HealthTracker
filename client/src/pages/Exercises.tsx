@@ -75,7 +75,7 @@ export default function Exercises() {
 
   if (activeExercise) {
     return (
-      <motion.div className="w-full min-h-screen bg-gradient-to-b from-[#0A1A2F] via-[#0D2847] to-[#0A1A2F] pb-24 p-6">
+      <div className="w-full min-h-screen bg-gradient-to-b from-[#0A1A2F] via-[#0D2847] to-[#0A1A2F] pb-24 p-6">
         <Button
           variant="ghost"
           onClick={() => {
@@ -91,7 +91,7 @@ export default function Exercises() {
 
         <Card className="bg-gradient-to-br from-[#0D2847] to-[#0A1A2F] border border-[#F2B43B]/30 p-8 rounded-2xl">
           {/* Large Exercise Image */}
-          <motion.div
+          <div
             className="w-full h-48 bg-gradient-to-br from-[#1A66FF]/30 to-[#F2B43B]/30 rounded-2xl flex items-center justify-center mb-8 text-8xl border border-[#1A66FF]/20"
             animate={{ scale: 1, opacity: 1 }}
           >
@@ -199,7 +199,7 @@ export default function Exercises() {
   }
 
   return (
-    <motion.div className="w-full min-h-screen bg-gradient-to-b from-[#0A1A2F] via-[#0D2847] to-[#0A1A2F] pb-24">
+    <div className="w-full min-h-screen bg-gradient-to-b from-[#0A1A2F] via-[#0D2847] to-[#0A1A2F] pb-24">
       <div className="sticky top-0 z-10 bg-background/95 backdrop-blur-sm border-b border-border p-6">
         <h1 className="text-2xl font-bold text-white">Exercise Library</h1>
         <p className="text-muted-foreground text-sm">Complete your daily routines</p>
@@ -222,7 +222,6 @@ export default function Exercises() {
             return (
               <motion.button
                 key={exercise.id}
-                whileHover={{ scale: 1.02 }}
                 onClick={() => setActiveExercise(exercise)}
                 className="w-full text-left"
               >

@@ -106,7 +106,7 @@ export default function Questionnaire() {
 
       <div className="flex-1 px-6 flex flex-col max-w-md mx-auto w-full pb-10">
         <AnimatePresence mode="wait">
-          <motion.div
+          <div
             key={safeIndex}
             exit={{ opacity: 0, x: -20 }}
             transition={{ duration: 0.3 }}

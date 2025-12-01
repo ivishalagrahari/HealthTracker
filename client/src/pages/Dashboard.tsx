@@ -107,7 +107,7 @@ export default function Dashboard() {
         </div>
 
         {/* MAIN CARDS */}
-        <motion.div
+        <div
           className="space-y-4"
         >
           {/* EXERCISE CARD */}
@@ -145,7 +145,7 @@ export default function Dashboard() {
           </Card>
 
         {/* AI INTELLIGENCE HUB */}
-        <motion.div 
+        <div 
           className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#1A1A2E] to-[#0F0F1E] border border-[#F2B43B]/20 p-6 cursor-pointer hover:border-[#F2B43B]/40 transition-all"
           onClick={() => setLocation('/progress')}
         >
@@ -164,7 +164,7 @@ export default function Dashboard() {
           </div>
 
         {/* QUICK GRID */}
-        <motion.div 
+        <div 
           className="grid grid-cols-2 gap-4"
         >
           {[
@@ -176,8 +176,6 @@ export default function Dashboard() {
             <motion.button
               key={idx}
               onClick={() => setLocation(item.route)}
-              whileHover={{ scale: 1.05, y: -4 }}
-              whileTap={{ scale: 0.98 }}
               className={`group relative backdrop-blur-xl bg-gradient-to-br from-white/10 to-white/5 border ${item.border} rounded-2xl p-6 text-center hover:from-white/20 hover:to-white/10 transition-all`}
             >
               <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${item.color} to-transparent flex items-center justify-center mx-auto mb-3 shadow-lg`}>
@@ -187,7 +185,7 @@ export default function Dashboard() {
           ))}
 
         {/* TIP OF THE DAY */}
-        <motion.div 
+        <div 
           className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#1A66FF]/20 to-[#0E4B91]/20 border border-[#1A66FF]/40 p-6 backdrop-blur-xl"
         >
           <div className="absolute -right-20 -top-20 w-40 h-40 bg-[#1A66FF]/20 rounded-full blur-3xl pointer-events-none" />

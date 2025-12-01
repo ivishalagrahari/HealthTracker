@@ -142,7 +142,7 @@ export default function DayDetail() {
           <div className="space-y-3">
             <h2 className="text-sm font-bold text-blue-600 border-l-4 border-blue-600 pl-2">Round 1</h2>
             {round1.map((ex, idx) => (
-              <motion.div
+              <div
                 key={idx}
                 animate={{ opacity: 1 }}
                 className="bg-gray-50 border border-gray-200 rounded-lg p-3 flex gap-3"
@@ -168,7 +168,7 @@ export default function DayDetail() {
           <div className="space-y-3">
             <h2 className="text-sm font-bold text-blue-600 border-l-4 border-blue-600 pl-2">Round 2</h2>
             {round2.map((ex, idx) => (
-              <motion.div
+              <div
                 key={idx}
                 animate={{ opacity: 1 }}
                 className="bg-gray-50 border border-gray-200 rounded-lg p-3 flex gap-3"
@@ -193,7 +193,7 @@ export default function DayDetail() {
         <div className="mt-6 space-y-3">
           <h2 className="text-sm font-bold text-gray-800">Food to eat today:</h2>
           {foods.map((food: any, idx: number) => (
-            <motion.div
+            <div
               key={idx}
               animate={{ opacity: 1 }}
               className="bg-gray-50 border border-gray-200 rounded-lg p-3 flex gap-3"

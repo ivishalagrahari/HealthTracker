@@ -280,9 +280,7 @@ export default function ExercisePlayer() {
                   className="absolute inset-0 flex items-center justify-center bg-black/30 hover:bg-black/40 transition-colors"
                   data-testid="button-play-video"
                 >
-                  <motion.div
-                    whileHover={{ scale: 1.1 }}
-                    whileTap={{ scale: 0.95 }}
+                  <div
                     className="w-20 h-20 bg-[#2962ff] rounded-full flex items-center justify-center shadow-xl shadow-blue-500/50"
                   >
                     <span className="text-4xl ml-1">▶</span>
@@ -301,7 +299,7 @@ export default function ExercisePlayer() {
               <span className="text-white/80">{Math.round(progress)}%</span>
             </div>
             <div className="w-full h-3 bg-gray-200 rounded-full overflow-hidden">
-              <motion.div
+              <div
                 className="h-full bg-gradient-to-r from-blue-500 to-blue-600 shadow-md"
                 initial={{ width: 0 }}
                 animate={{ width: `${progress}%` }}
@@ -311,7 +309,7 @@ export default function ExercisePlayer() {
           </div>
 
           {/* COUNTDOWN */}
-          <motion.div
+          <div
             className="text-7xl font-bold text-blue-600 font-mono"
             animate={isCompleted ? { scale: [1, 1.2, 1] } : {}}
             transition={{ duration: 0.5, repeat: isCompleted ? 1 : 0 }}
@@ -320,7 +318,7 @@ export default function ExercisePlayer() {
 
           {/* COMPLETION STATUS */}
           {isCompleted && (
-            <motion.div
+            <div
               className="flex flex-col items-center gap-3 pt-4"
             >
               <div className="text-6xl animate-bounce">✅</div>
@@ -360,8 +358,6 @@ export default function ExercisePlayer() {
         {/* PLAY/PAUSE */}
         {!isCompleted && (
           <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
             onClick={() => {
               setIsPlaying(!isPlaying);
               if (videoRef.current) {
@@ -381,8 +377,6 @@ export default function ExercisePlayer() {
         {/* NEXT BUTTON */}
         {isCompleted && (
           <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
             onClick={() => setLocation(`/exercise-list?day=${dayNumber}`)}
             className="w-full bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white font-bold py-4 rounded-xl text-lg transition-all shadow-lg"
             data-testid="button-next-exercise"

@@ -120,7 +120,6 @@ export default function HelpCenter() {
         {/* Contact Options */}
         <div className="grid grid-cols-2 gap-4">
           <motion.button
-            whileTap={{ scale: 0.95 }}
             onClick={() => setShowEmailForm(true)}
             className="relative group"
             data-testid="button-email-support"
@@ -135,7 +134,6 @@ export default function HelpCenter() {
             </Card>
 
           <motion.button
-            whileTap={{ scale: 0.95 }}
             onClick={() => setShowLiveChat(true)}
             className="relative group"
             data-testid="button-live-chat"
@@ -155,7 +153,7 @@ export default function HelpCenter() {
           <h2 className="text-2xl font-bold text-white mb-4">📖 Frequently Asked Questions</h2>
           <div className="space-y-3">
             {FAQS.map((faq, index) => (
-              <motion.div key={index} layout>
+              <div key={index} layout>
                 <button
                   onClick={() => setOpenFaq(openFaq === index ? null : index)}
                   className="w-full"
@@ -178,7 +176,7 @@ export default function HelpCenter() {
                     </div>
                     <AnimatePresence>
                       {openFaq === index && (
-                        <motion.div
+                        <div
                           initial={{ height: 0, opacity: 0 }}
                           animate={{ height: 'auto', opacity: 1 }}
                           exit={{ height: 0, opacity: 0 }}
@@ -199,12 +197,12 @@ export default function HelpCenter() {
       {/* EMAIL FORM MODAL */}
       <AnimatePresence>
         {showEmailForm && (
-          <motion.div
+          <div
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/50 backdrop-blur-sm p-4"
           >
-            <motion.div
+            <div
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: 100, opacity: 0 }}
               className="w-full max-w-md bg-gradient-to-br from-[#0D2847] to-[#0A1A2F] border border-[#F2B43B]/30 rounded-2xl shadow-2xl"
@@ -278,12 +276,12 @@ export default function HelpCenter() {
       {/* LIVE CHAT MODAL */}
       <AnimatePresence>
         {showLiveChat && (
-          <motion.div
+          <div
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/50 backdrop-blur-sm p-4"
           >
-            <motion.div
+            <div
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: 100, opacity: 0 }}
               className="w-full max-w-md h-96 sm:h-96 bg-gradient-to-br from-[#0D2847] to-[#0A1A2F] border border-green-500/30 rounded-2xl shadow-2xl flex flex-col"
@@ -305,7 +303,7 @@ export default function HelpCenter() {
               {/* Chat Messages */}
               <div className="flex-1 overflow-y-auto p-4 space-y-3 no-scrollbar">
                 {chatMessages.map((msg, idx) => (
-                  <motion.div
+                  <div
                     key={idx}
                     className={`flex ${msg.type === 'user' ? 'justify-end' : 'justify-start'}`}
                   >

@@ -117,7 +117,7 @@ export default function Profile() {
 
       <div className="p-4 space-y-6">
         {/* Photo Section */}
-        <motion.div
+        <div
           className="bg-gradient-to-br from-[#1A66FF]/20 to-[#0E4B91]/10 rounded-3xl border border-[#1A66FF]/30 p-6 flex flex-col items-center"
         >
           <div className="relative">
@@ -151,7 +151,7 @@ export default function Profile() {
           <p className="text-xs text-[#88A0BB] mt-3 text-center">Click the upload button to change your photo</p>
 
         {/* Form Section */}
-        <motion.div
+        <div
           transition={{ delay: 0.1 }}
           className="space-y-4"
         >

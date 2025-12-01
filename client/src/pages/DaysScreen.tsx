@@ -74,7 +74,6 @@ export default function DaysScreen() {
         <div className="px-5 py-4 flex items-center gap-4">
           <motion.button
             onClick={() => setLocation('/plan')}
-            whileTap={{ scale: 0.95 }}
             className="w-10 h-10 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 transition-colors"
             data-testid="button-back-plan"
           >
@@ -85,7 +84,6 @@ export default function DaysScreen() {
           </div>
           <motion.button
             onClick={() => setLocation('/dashboard')}
-            whileTap={{ scale: 0.95 }}
             className="w-10 h-10 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 transition-colors"
             data-testid="button-home-nav"
           >
@@ -130,8 +128,6 @@ export default function DaysScreen() {
                 key={day}
                 onClick={() => !isLocked && setLocation(`/exercise-list?day=${day}`)}
                 disabled={isLocked}
-                whileHover={{ scale: isLocked ? 1 : 1.08, y: isLocked ? 0 : -4 }}
-                whileTap={{ scale: isLocked ? 1 : 0.95 }}
                 className={`
                   relative aspect-square rounded-2xl flex flex-col items-center justify-center transition-all duration-300
                   ${isLocked 
@@ -194,8 +190,6 @@ export default function DaysScreen() {
       <div className="fixed bottom-0 left-0 right-0 bg-gradient-to-b from-[#0A1A2F] via-[#0D2847] to-[#0A1A2F]/95 backdrop-blur-sm border-t border-white/10 p-5 pb-8">
         <motion.button
           onClick={() => setLocation(`/exercise-list?day=${currentDay}`)}
-          whileHover={{ scale: 1.02 }}
-          whileTap={{ scale: 0.98 }}
           className="w-full bg-[#2962ff] hover:bg-[#1e4bd8] text-white font-semibold py-4 rounded-full text-base tracking-wide transition-all shadow-xl shadow-blue-500/25"
           data-testid="button-continue-workout"
         >

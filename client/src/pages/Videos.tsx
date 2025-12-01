@@ -233,7 +233,7 @@ export default function Videos() {
 
       <div className="px-6 space-y-8">
         {Object.entries(VIDEO_SECTIONS).map(([key, section]: [string, any]) => (
-          <motion.div
+          <div
             key={key}
             transition={{ delay: 0.1 }}
           >
@@ -249,7 +249,6 @@ export default function Videos() {
                 <motion.button
                   key={video.id}
                   onClick={() => setActiveVideo({ id: video.id, data: video })}
-                  whileTap={{ scale: 0.98 }}
                   className="group text-left"
                   data-testid={`button-video-${video.id}`}
                 >

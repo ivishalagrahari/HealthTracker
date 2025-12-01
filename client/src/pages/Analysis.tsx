@@ -33,7 +33,7 @@ export default function Analysis() {
       {/* Background effects */}
       <div className="absolute top-0 left-0 w-full h-1/2 bg-gradient-to-b from-blue-900/20 to-transparent pointer-events-none" />
       
-      <motion.div
+      <div
         animate={{ scale: 1, opacity: 1 }}
         transition={{ duration: 0.5 }}
         className="w-64 h-64 mb-12 relative"
@@ -68,7 +68,7 @@ export default function Analysis() {
 
 function AnalysisItem({ icon: Icon, label, delay }: { icon: any, label: string, delay: number }) {
   return (
-    <motion.div 
+    <div 
       transition={{ delay }}
       className="flex flex-col items-center space-y-2"
     >

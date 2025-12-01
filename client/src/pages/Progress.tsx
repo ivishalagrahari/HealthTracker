@@ -85,7 +85,7 @@ export default function Progress() {
   return (
     <div className="w-full min-h-screen bg-gradient-to-b from-[#0A1A2F] via-[#0D2847] to-[#0A1A2F] pb-24">
       {/* HEADER */}
-      <motion.div
+      <div
         className="sticky top-0 z-30 bg-[#0A1A2F]/95 backdrop-blur-md border-b border-[#F2B43B]/20 px-6 py-8"
       >
         <div className="flex items-start justify-between mb-4">
@@ -125,7 +125,7 @@ export default function Progress() {
 
       <div className="px-6 py-8 space-y-8">
         {/* HERO CHART */}
-        <motion.div
+        <div
           transition={{ delay: 0.1 }}
           className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#1A1A3E]/60 to-[#0D0D1F]/60 border border-[#F2B43B]/30 p-8 backdrop-blur-xl"
         >
@@ -173,7 +173,7 @@ export default function Progress() {
           </div>
 
         {/* METRICS GRID - CONDITION SPECIFIC */}
-        <motion.div
+        <div
           transition={{ delay: 0.2 }}
           className="grid grid-cols-2 gap-4"
         >
@@ -238,7 +238,7 @@ export default function Progress() {
               <div className="space-y-3">
                 <div className="flex items-end gap-2 h-16">
                   {[60, 65, 72, 75, 82, 88, confidence].map((val, idx) => (
-                    <motion.div
+                    <div
                       key={idx}
                       initial={{ height: 0 }}
                       animate={{ height: `${val * 0.8}%` }}
@@ -343,7 +343,7 @@ export default function Progress() {
               <div className="space-y-3">
                 <div className="flex items-end gap-2 h-16">
                   {[60, 65, 72, 75, 82, 88, confidence].map((val, idx) => (
-                    <motion.div
+                    <div
                       key={idx}
                       initial={{ height: 0 }}
                       animate={{ height: `${val * 0.8}%` }}
@@ -362,7 +362,7 @@ export default function Progress() {
           )}
 
         {/* COMPLIANCE SECTION */}
-        <motion.div
+        <div
           transition={{ delay: 0.3 }}
           className="relative rounded-3xl bg-gradient-to-br from-[#1A1A3E]/60 to-[#0D0D1F]/60 border border-[#F2B43B]/30 p-8 overflow-hidden"
         >
@@ -376,9 +376,8 @@ export default function Progress() {
               <div className="space-y-4">
                 <div className="flex gap-2">
                   {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((day, idx) => (
-                    <motion.div
+                    <div
                       key={day}
-                      whileHover={{ scale: 1.1 }}
                       className={`flex-1 aspect-square rounded-lg flex items-center justify-center text-xs font-bold transition-all ${
                         idx < 6
                           ? 'bg-gradient-to-br from-[#F2B43B] to-[#FFC857] text-[#0A1A2F] shadow-lg shadow-[#F2B43B]/40'
@@ -396,7 +395,7 @@ export default function Progress() {
                     <span className="text-lg font-bold text-[#F2B43B]">{weeklyCompletion}%</span>
                   </div>
                   <div className="w-full h-3 bg-white/10 rounded-full overflow-hidden">
-                    <motion.div
+                    <div
                       initial={{ width: 0 }}
                       animate={{ width: `${weeklyCompletion}%` }}
                       transition={{ duration: 1 }}
@@ -440,7 +439,7 @@ export default function Progress() {
           </div>
 
         {/* IMPROVEMENT TIMELINE */}
-        <motion.div
+        <div
           transition={{ delay: 0.4 }}
           className="relative rounded-3xl bg-gradient-to-br from-[#1A1A3E]/60 to-[#0D0D1F]/60 border border-[#1A66FF]/30 p-8 overflow-hidden"
         >
@@ -450,7 +449,7 @@ export default function Progress() {
 
           <div className="relative z-10 space-y-6">
             {timelineEvents.map((event, idx) => (
-              <motion.div
+              <div
                 key={event.id}
                 transition={{ delay: 0.4 + idx * 0.1 }}
                 className="flex gap-4"
@@ -471,7 +470,7 @@ export default function Progress() {
           </div>
 
         {/* AI INSIGHTS PANEL */}
-        <motion.div
+        <div
           transition={{ delay: 0.5 }}
           className="relative rounded-3xl bg-gradient-to-br from-[#F2B43B]/30 to-[#F2B43B]/10 border border-[#F2B43B]/50 p-8 overflow-hidden"
         >
@@ -485,7 +484,7 @@ export default function Progress() {
 
             <div className="space-y-4">
               {aiInsights.map((insight, idx) => (
-                <motion.div
+                <div
                   key={idx}
                   animate={{ opacity: 1 }}
                   transition={{ delay: 0.5 + idx * 0.1 }}
@@ -498,7 +497,7 @@ export default function Progress() {
           </div>
 
         {/* RECOMMENDATIONS */}
-        <motion.div
+        <div
           transition={{ delay: 0.6 }}
           className="relative rounded-3xl bg-gradient-to-br from-[#1A66FF]/20 to-[#1A66FF]/5 border border-[#1A66FF]/40 p-8 overflow-hidden"
         >
@@ -508,9 +507,8 @@ export default function Progress() {
 
           <div className="relative z-10 grid grid-cols-1 gap-4">
             {recommendations.map((rec, idx) => (
-              <motion.div
+              <div
                 key={idx}
-                whileHover={{ x: 8 }}
                 className="flex items-center justify-between p-4 bg-white/5 rounded-xl border border-[#1A66FF]/30 hover:border-[#1A66FF]/60 cursor-pointer transition-all group"
                 data-testid={`recommendation-${idx}`}
               >
@@ -526,7 +524,7 @@ export default function Progress() {
           </div>
 
         {/* Bottom Info */}
-        <motion.div
+        <div
           animate={{ opacity: 1 }}
           transition={{ delay: 0.7 }}
           className="text-center pt-4 pb-8"

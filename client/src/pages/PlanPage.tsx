@@ -88,8 +88,6 @@ export default function PlanPage() {
         <div className="px-6 pt-6 pb-4">
           <motion.button
             onClick={() => setLocation('/days')}
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
             className="w-full bg-gradient-to-r from-[#1A66FF] to-[#0E4B91] hover:from-[#0E4B91] hover:to-[#0A1A2F] text-white font-bold py-5 rounded-xl shadow-lg transition-all flex items-center justify-center gap-3"
             data-testid="button-start-workout-plan"
           >

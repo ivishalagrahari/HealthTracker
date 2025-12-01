@@ -30,14 +30,14 @@ export default function Subscription() {
   };
 
   return (
-    <motion.div 
+    <div 
       className="min-h-screen bg-gradient-to-b from-[#0A1A2F] via-[#0D2847] to-[#0A1A2F] pb-24"
       initial="hidden"
       animate="visible"
       variants={containerVariants}
     >
       {/* HERO SECTION */}
-      <motion.div variants={itemVariants} className="pt-12 px-6 pb-8 text-center">
+      <div variants={itemVariants} className="pt-12 px-6 pb-8 text-center">
         <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-[#1A66FF]/10 to-[#0E4B91]/10 rounded-2xl mb-6">
           <Award size={32} className="text-[#1A66FF]" />
         </div>
@@ -49,11 +49,10 @@ export default function Subscription() {
         </p>
 
       {/* PRICING CARDS */}
-      <motion.div variants={itemVariants} className="px-6 mb-12">
+      <div variants={itemVariants} className="px-6 mb-12">
         <div className="grid gap-6 max-w-2xl mx-auto">
           {/* PRO PLAN - FEATURED */}
-          <motion.div
-            whileHover={{ scale: 1.02, y: -4 }}
+          <div
             className={`relative rounded-3xl p-8 border-2 transition-all cursor-pointer ${
               selectedPlan === 'pro'
                 ? 'bg-gradient-to-br from-[#1A66FF] to-[#0E4B91] border-[#1A66FF] shadow-2xl shadow-[#1A66FF]/30'
@@ -121,8 +120,7 @@ export default function Subscription() {
             </div>
 
           {/* FREE PLAN - ALTERNATIVE */}
-          <motion.div
-            whileHover={{ scale: 1.02, y: -2 }}
+          <div
             className="relative rounded-3xl p-8 border-2 border-white/20 bg-white/5 hover:border-[#1A66FF]/40 transition-all cursor-pointer"
             onClick={() => setSelectedPlan('free')}
           >
@@ -164,7 +162,7 @@ export default function Subscription() {
         </div>
 
       {/* BENEFITS GRID */}
-      <motion.div variants={itemVariants} className="px-6 mb-12">
+      <div variants={itemVariants} className="px-6 mb-12">
         <div className="max-w-2xl mx-auto">
           <h3 className="text-2xl font-bold text-white mb-8 text-center">Why Choose PrimeMen Pro?</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -192,7 +190,7 @@ export default function Subscription() {
         </div>
 
       {/* TESTIMONIALS */}
-      <motion.div variants={itemVariants} className="px-6 mb-12">
+      <div variants={itemVariants} className="px-6 mb-12">
         <div className="max-w-2xl mx-auto">
           <h3 className="text-2xl font-bold text-white mb-8 text-center">Real Results</h3>
           <div className="space-y-4">
@@ -215,7 +213,7 @@ export default function Subscription() {
         </div>
 
       {/* FAQ */}
-      <motion.div variants={itemVariants} className="px-6 pb-12">
+      <div variants={itemVariants} className="px-6 pb-12">
         <div className="max-w-2xl mx-auto">
           <h3 className="text-2xl font-bold text-white mb-8 text-center">Questions?</h3>
           <div className="space-y-4 bg-white/5 rounded-2xl p-8 border border-white/20">
@@ -242,7 +240,6 @@ export default function Subscription() {
 
 function ProFeatureItem({ text, white }: { text: string; white?: boolean }) {
   return (
-    <motion.div whileHover={{ x: 4 }} className="flex items-center gap-3">
       <div className={`w-6 h-6 rounded-lg flex items-center justify-center shrink-0 ${
         white 
           ? 'bg-white/5/20' 
@@ -271,8 +268,7 @@ function FreeFeatureItem({ text }: { text: string }) {
 
 function BenefitCard({ icon, title, description }: { icon: React.ReactNode; title: string; description: string }) {
   return (
-    <motion.div 
-      whileHover={{ y: -4 }}
+    <div 
       className="p-6 rounded-2xl bg-white/5 border border-white/20 hover:border-[#1A66FF]/40 hover:shadow-lg transition-all"
     >
       <div className="mb-3">{icon}</div>
@@ -283,8 +279,7 @@ function BenefitCard({ icon, title, description }: { icon: React.ReactNode; titl
 
 function TestimonialCard({ rating, text, author }: { rating: string; text: string; author: string }) {
   return (
-    <motion.div 
-      whileHover={{ x: 4 }}
+    <div 
       className="p-6 rounded-2xl bg-white/5 border border-white/20 hover:border-[#1A66FF]/40 transition-all"
     >
       <div className="text-[#F2B43B] font-bold mb-2">{rating}</div>
@@ -297,15 +292,15 @@ function FAQItem({ question, answer }: { question: string; answer: string }) {
   const [open, setOpen] = useState(false);
 
   return (
-    <motion.div className="border-t border-white/20 pt-4 first:border-0 first:pt-0">
+    <div className="border-t border-white/20 pt-4 first:border-0 first:pt-0">
       <motion.button
         onClick={() => setOpen(!open)}
         className="w-full flex items-center justify-between"
       >
         <h5 className="font-bold text-white text-left">{question}</h5>
-        <motion.div animate={{ rotate: open ? 180 : 0 }}>
+        <div animate={{ rotate: open ? 180 : 0 }}>
           ▼
-      <motion.div
+      <div
         animate={{ opacity: open ? 1 : 0, height: open ? 'auto' : 0 }}
         transition={{ duration: 0.3 }}
         className="overflow-hidden"

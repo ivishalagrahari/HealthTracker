@@ -678,7 +678,7 @@ export default function Articles() {
 
       <div className="space-y-4">
         {ARTICLES.map((article, index) => (
-          <motion.div
+          <div
             key={article.id}
             transition={{ delay: index * 0.1 }}
           >
