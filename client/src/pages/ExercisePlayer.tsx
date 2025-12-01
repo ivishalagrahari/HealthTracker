@@ -172,6 +172,7 @@ export default function ExercisePlayer() {
   const [timeLeft, setTimeLeft] = useState(totalSeconds);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isCompleted, setIsCompleted] = useState(false);
+  const [videoError, setVideoError] = useState(false);
 
   // Reset timer when exercise changes
   useEffect(() => {
@@ -239,31 +240,51 @@ export default function ExercisePlayer() {
 
       <div className="p-4 space-y-6">
         {/* VIDEO PLAYER */}
-        <div className="relative w-full rounded-2xl aspect-video bg-gray-900 shadow-lg overflow-hidden">
-          <video
-            ref={videoRef}
-            src={exercise.videoUrl}
-            className="w-full h-full object-cover"
-            loop
-            playsInline
-            muted
-            crossOrigin="anonymous"
-            data-testid="video-player"
-          />
-          {!isPlaying && !isCompleted && (
-            <button
-              onClick={handlePlayClick}
-              className="absolute inset-0 flex items-center justify-center bg-black/30 hover:bg-black/40 transition-colors"
-              data-testid="button-play-video"
-            >
-              <motion.div
-                whileHover={{ scale: 1.1 }}
-                whileTap={{ scale: 0.95 }}
-                className="w-20 h-20 bg-[#2962ff] rounded-full flex items-center justify-center shadow-xl shadow-blue-500/50"
+        <div className="relative w-full rounded-2xl aspect-video bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 shadow-lg overflow-hidden">
+          {!videoError ? (
+            <>
+              <video
+                ref={videoRef}
+                src={exercise.videoUrl}
+                className="w-full h-full object-cover"
+                loop
+                playsInline
+                muted
+                crossOrigin="anonymous"
+                onError={() => setVideoError(true)}
+                data-testid="video-player"
+              />
+              {!isPlaying && !isCompleted && (
+                <button
+                  onClick={handlePlayClick}
+                  className="absolute inset-0 flex items-center justify-center bg-black/30 hover:bg-black/40 transition-colors"
+                  data-testid="button-play-video"
+                >
+                  <motion.div
+                    whileHover={{ scale: 1.1 }}
+                    whileTap={{ scale: 0.95 }}
+                    className="w-20 h-20 bg-[#2962ff] rounded-full flex items-center justify-center shadow-xl shadow-blue-500/50"
+                  >
+                    <span className="text-4xl ml-1">▶</span>
+                  </motion.div>
+                </button>
+              )}
+            </>
+          ) : (
+            <div className="w-full h-full flex flex-col items-center justify-center gap-4 bg-gradient-to-br from-blue-900 to-gray-900">
+              <div className="text-6xl">🎯</div>
+              <div className="text-center">
+                <p className="text-white font-bold text-lg mb-2">Ready to Exercise?</p>
+                <p className="text-gray-300 text-sm">Follow the instructions below and use the timer to track your workout</p>
+              </div>
+              <button
+                onClick={handlePlayClick}
+                className="mt-4 px-8 py-3 bg-[#2962ff] text-white font-bold rounded-lg hover:bg-blue-700 transition-colors"
+                data-testid="button-start-workout"
               >
-                <span className="text-4xl ml-1">▶</span>
-              </motion.div>
-            </button>
+                Start Workout
+              </button>
+            </div>
           )}
         </div>
 
