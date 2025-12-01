@@ -4,7 +4,9 @@ import { ChevronLeft, Play } from 'lucide-react';
 import { motion } from 'framer-motion';
 import kegelImage from '@assets/generated_images/kegel_exercise_-_pelvic_floor.png';
 import breathingImage from '@assets/generated_images/breathing_exercise_-_deep_breath.png';
-import yogaImage from '@assets/generated_images/yoga_exercise_-_downward_dog.png';
+import yogaImage1 from '@assets/generated_images/yoga_exercise_-_downward_dog.png';
+import yogaImage2 from '@assets/generated_images/warrior_pose_ii_-_standing_power.png';
+import yogaImage3 from '@assets/generated_images/bridge_pose_-_core_strength.png';
 
 interface Exercise {
   id: string;
@@ -100,12 +102,41 @@ const categoryLabels = {
   yoga: 'Yoga',
 };
 
-// Get exercise image based on type
-const getExerciseImage = (type: 'kegel' | 'breathing' | 'yoga'): string => {
+// Get exercise image based on type and name for variety
+const getExerciseImage = (type: 'kegel' | 'breathing' | 'yoga', name?: string): string => {
+  // Yoga poses with specific images
+  const yogaPoseMap: Record<string, string> = {
+    // Image 1 - Downward Dog style (stretching)
+    "Downward Dog": yogaImage1,
+    "Head-to-Knee Forward Bend": yogaImage1,
+    "Forward Fold": yogaImage1,
+    "Seated Forward Bend": yogaImage1,
+    "Child's Pose": yogaImage1,
+    
+    // Image 2 - Warrior Pose style (power/strength)
+    "Warrior Pose I": yogaImage2,
+    "Warrior Pose II": yogaImage2,
+    "Mountain Pose": yogaImage2,
+    "Chair Pose": yogaImage2,
+    "Plank Pose": yogaImage2,
+    "Hero Pose": yogaImage2,
+    
+    // Image 3 - Bridge Pose style (core/pelvic)
+    "Bridge Pose": yogaImage3,
+    "Boat Pose": yogaImage3,
+    "Celebate's Pose": yogaImage3,
+    "Thunderbolt Pose": yogaImage3,
+    "Bound Angle Pose": yogaImage3,
+  };
+
+  if (type === 'yoga' && name && yogaPoseMap[name]) {
+    return yogaPoseMap[name];
+  }
+
   const images: Record<string, string> = {
     kegel: kegelImage,
     breathing: breathingImage,
-    yoga: yogaImage,
+    yoga: yogaImage1,
   };
   return images[type] || kegelImage;
 };
@@ -254,7 +285,7 @@ export default function ExerciseList() {
                     >
                       {/* Left: Exercise Image */}
                       <img 
-                        src={getExerciseImage(exercise.type)}
+                        src={getExerciseImage(exercise.type, exercise.name)}
                         alt={exercise.name}
                         className="flex-shrink-0 w-12 h-12 rounded-xl object-cover"
                       />
