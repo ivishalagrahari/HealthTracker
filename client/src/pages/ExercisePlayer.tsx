@@ -318,7 +318,7 @@ export default function ExercisePlayer() {
             transition={{ duration: 0.5, repeat: isCompleted ? 1 : 0 }}
           >
             {formatTime(timeLeft)}
-          </div>
+          </motion.div>
 
           {/* COMPLETION STATUS */}
           {isCompleted && (
@@ -331,7 +331,7 @@ export default function ExercisePlayer() {
               <div className="text-6xl animate-bounce">✅</div>
               <p className="text-xl font-bold text-green-600">Excellent Work!</p>
               <p className="text-sm text-white/80">Exercise completed</p>
-            </div>
+            </motion.div>
           )}
         </div>
 
