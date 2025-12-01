@@ -5,6 +5,8 @@ import { setupAuth, isAuthenticated } from "./replitAuth";
 import { insertAssessmentSchema, insertUserProgressSchema, insertDailyPlanSchema, insertDailyMoodSchema, updateUserProfileSchema, insertPersonalizedPlanSchema } from "@shared/schema";
 import { fromError } from "zod-validation-error";
 import { generatePersonalizedPlan } from "./planEngine";
+import Razorpay from "razorpay";
+import crypto from "crypto";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Auth middleware
@@ -334,6 +336,144 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error fetching plan:", error);
       res.status(500).json({ message: "Failed to fetch plan" });
+    }
+  });
+
+  // Razorpay Payment Routes
+  const razorpayKeyId = process.env.RAZORPAY_KEY_ID;
+  const razorpayKeySecret = process.env.RAZORPAY_KEY_SECRET;
+
+  const PLAN_PRICES: Record<string, number> = {
+    monthly: 99,
+    quarterly: 249,
+    yearly: 799,
+  };
+
+  const pendingOrders = new Map<string, { userId: string; planType: string; amount: number }>();
+
+  // Create Razorpay order
+  app.post('/api/payment/create-order', isAuthenticated, async (req: any, res) => {
+    try {
+      if (!razorpayKeyId || !razorpayKeySecret) {
+        return res.status(500).json({ 
+          success: false, 
+          message: "Payment gateway not configured" 
+        });
+      }
+
+      const razorpay = new Razorpay({
+        key_id: razorpayKeyId,
+        key_secret: razorpayKeySecret,
+      });
+
+      const { planType = 'monthly' } = req.body;
+
+      const amount = PLAN_PRICES[planType];
+      if (!amount) {
+        return res.status(400).json({ 
+          success: false, 
+          message: "Invalid plan type" 
+        });
+      }
+
+      const options = {
+        amount: Math.round(amount * 100),
+        currency: 'INR',
+        receipt: `receipt_${Date.now()}`,
+        notes: {
+          userId: req.user.claims.sub,
+          planType: planType
+        }
+      };
+
+      const order = await razorpay.orders.create(options);
+
+      pendingOrders.set(order.id, {
+        userId: req.user.claims.sub,
+        planType: planType,
+        amount: amount
+      });
+
+      res.status(200).json({
+        success: true,
+        orderId: order.id,
+        amount: order.amount,
+        currency: order.currency,
+        key: razorpayKeyId,
+      });
+    } catch (error) {
+      console.error("Razorpay order creation failed:", error);
+      res.status(500).json({ 
+        success: false, 
+        message: "Unable to create payment order" 
+      });
+    }
+  });
+
+  // Verify Razorpay payment
+  app.post('/api/payment/verify', isAuthenticated, async (req: any, res) => {
+    try {
+      if (!razorpayKeySecret) {
+        return res.status(500).json({ 
+          success: false, 
+          message: "Payment gateway not configured" 
+        });
+      }
+
+      const { razorpay_order_id, razorpay_payment_id, razorpay_signature } = req.body;
+
+      if (!razorpay_order_id || !razorpay_payment_id || !razorpay_signature) {
+        return res.status(400).json({ 
+          success: false, 
+          message: "Missing payment details" 
+        });
+      }
+
+      const orderDetails = pendingOrders.get(razorpay_order_id);
+      if (!orderDetails) {
+        return res.status(400).json({ 
+          success: false, 
+          message: "Order not found or expired" 
+        });
+      }
+
+      const userId = req.user.claims.sub;
+      if (orderDetails.userId !== userId) {
+        return res.status(403).json({ 
+          success: false, 
+          message: "Order does not belong to this user" 
+        });
+      }
+
+      const generatedSignature = crypto
+        .createHmac('sha256', razorpayKeySecret)
+        .update(`${razorpay_order_id}|${razorpay_payment_id}`)
+        .digest('hex');
+
+      if (generatedSignature === razorpay_signature) {
+        pendingOrders.delete(razorpay_order_id);
+        
+        await storage.updateUserProfile(userId, {
+          isSubscribed: true,
+          subscriptionDate: new Date().toISOString(),
+        });
+
+        res.status(200).json({ 
+          success: true, 
+          message: "Payment verified successfully" 
+        });
+      } else {
+        res.status(400).json({ 
+          success: false, 
+          message: "Invalid payment signature" 
+        });
+      }
+    } catch (error) {
+      console.error("Payment verification failed:", error);
+      res.status(500).json({ 
+        success: false, 
+        message: "Payment verification error" 
+      });
     }
   });
 
