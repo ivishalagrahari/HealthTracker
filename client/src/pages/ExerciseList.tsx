@@ -2,6 +2,9 @@ import { useState, useEffect } from 'react';
 import { useLocation } from 'wouter';
 import { ChevronLeft, Play } from 'lucide-react';
 import { motion } from 'framer-motion';
+import kegelImage from '@assets/generated_images/kegel_exercise_-_pelvic_floor.png';
+import breathingImage from '@assets/generated_images/breathing_exercise_-_deep_breath.png';
+import yogaImage from '@assets/generated_images/yoga_exercise_-_downward_dog.png';
 
 interface Exercise {
   id: string;
@@ -95,6 +98,16 @@ const categoryLabels = {
   kegel: 'Kegel',
   breathing: 'Breathing',
   yoga: 'Yoga',
+};
+
+// Get exercise image based on type
+const getExerciseImage = (type: 'kegel' | 'breathing' | 'yoga'): string => {
+  const images: Record<string, string> = {
+    kegel: kegelImage,
+    breathing: breathingImage,
+    yoga: yogaImage,
+  };
+  return images[type] || kegelImage;
 };
 
 export default function ExerciseList() {
@@ -239,10 +252,12 @@ export default function ExerciseList() {
                       className="w-full bg-white rounded-2xl p-4 flex items-center gap-4 shadow-[0_2px_12px_rgba(0,0,0,0.06)] hover:shadow-[0_4px_20px_rgba(0,0,0,0.1)] transition-all duration-300 border border-gray-100"
                       data-testid={`card-exercise-${exercise.id}`}
                     >
-                      {/* Left: Square Icon */}
-                      <div className="flex-shrink-0 w-12 h-12 bg-gray-50 rounded-xl flex items-center justify-center text-2xl">
-                        {exercise.icon}
-                      </div>
+                      {/* Left: Exercise Image */}
+                      <img 
+                        src={getExerciseImage(exercise.type)}
+                        alt={exercise.name}
+                        className="flex-shrink-0 w-12 h-12 rounded-xl object-cover"
+                      />
 
                       {/* Middle: Name & Category */}
                       <div className="flex-1 min-w-0 text-left">
