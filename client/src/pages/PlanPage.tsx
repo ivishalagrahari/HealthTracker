@@ -1,11 +1,13 @@
 import { useState, useEffect } from 'react';
 import { useLocation } from 'wouter';
-import { ChevronLeft, Play } from 'lucide-react';
+import { ChevronLeft, Play, Lock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { PlanDisplay } from '@/components/PlanDisplay';
 import { motion } from 'framer-motion';
+import { useApp } from '@/lib/app-context';
 
 export default function PlanPage() {
+  const { isSubscribed } = useApp();
   const [, setLocation] = useLocation();
   const [currentDay, setCurrentDay] = useState(1);
 
@@ -58,24 +60,51 @@ export default function PlanPage() {
         </div>
       </div>
 
-      {/* START WORKOUT BUTTON */}
-      <div className="px-6 pt-6 pb-4">
-        <motion.button
-          onClick={() => setLocation('/days')}
-          whileHover={{ scale: 1.02 }}
-          whileTap={{ scale: 0.98 }}
-          className="w-full bg-gradient-to-r from-[#1A66FF] to-[#0E4B91] hover:from-[#0E4B91] hover:to-[#0A1A2F] text-white font-bold py-5 rounded-xl shadow-lg transition-all flex items-center justify-center gap-3"
-          data-testid="button-start-workout-plan"
-        >
-          <Play size={24} fill="white" />
-          <span className="text-lg">START YOUR 30-DAY WORKOUT</span>
-        </motion.button>
-      </div>
+      {/* FREE TRIAL LOCK MESSAGE */}
+      {!isSubscribed && (
+        <div className="mx-6 mt-6 p-6 rounded-2xl bg-gradient-to-br from-amber-50 to-orange-50 border-2 border-amber-200">
+          <div className="flex items-start gap-4">
+            <div className="w-12 h-12 flex items-center justify-center bg-amber-200 rounded-full flex-shrink-0">
+              <Lock size={24} className="text-amber-700" />
+            </div>
+            <div className="flex-1">
+              <h3 className="font-bold text-amber-900 mb-2 text-lg">Pro Feature</h3>
+              <p className="text-amber-800 text-sm mb-4">
+                The 30-Day Personalized Plan is available with PrimeMen Pro subscription.
+              </p>
+              <Button
+                onClick={() => setLocation('/subscription')}
+                className="w-full bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-700 hover:to-orange-700 text-white font-bold py-2 rounded-lg"
+              >
+                Upgrade to Pro
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
 
-      {/* PLAN CONTENT */}
-      <div className="px-6 pt-2">
-        <PlanDisplay currentDay={currentDay} />
-      </div>
+      {/* START WORKOUT BUTTON - Only visible for subscribers */}
+      {isSubscribed && (
+        <div className="px-6 pt-6 pb-4">
+          <motion.button
+            onClick={() => setLocation('/days')}
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            className="w-full bg-gradient-to-r from-[#1A66FF] to-[#0E4B91] hover:from-[#0E4B91] hover:to-[#0A1A2F] text-white font-bold py-5 rounded-xl shadow-lg transition-all flex items-center justify-center gap-3"
+            data-testid="button-start-workout-plan"
+          >
+            <Play size={24} fill="white" />
+            <span className="text-lg">START YOUR 30-DAY WORKOUT</span>
+          </motion.button>
+        </div>
+      )}
+
+      {/* PLAN CONTENT - Only visible for subscribers */}
+      {isSubscribed && (
+        <div className="px-6 pt-2">
+          <PlanDisplay currentDay={currentDay} />
+        </div>
+      )}
     </div>
   );
 }

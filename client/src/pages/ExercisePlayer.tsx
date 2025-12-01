@@ -1,7 +1,9 @@
 import { useState, useEffect, useRef } from 'react';
 import { useLocation } from 'wouter';
-import { ChevronLeft } from 'lucide-react';
+import { ChevronLeft, Lock } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { useApp } from '@/lib/app-context';
+import { Button } from '@/components/ui/button';
 
 // Real animated exercise video URLs from stock video sources
 const getExerciseVideo = (exerciseName: string, exerciseType: string): string => {
@@ -143,6 +145,7 @@ const exerciseDatabase: any = {
 };
 
 export default function ExercisePlayer() {
+  const { isSubscribed } = useApp();
   const [, setLocation] = useLocation();
   const videoRef = useRef<HTMLVideoElement>(null);
   
@@ -241,7 +244,21 @@ export default function ExercisePlayer() {
       <div className="p-4 space-y-6">
         {/* VIDEO PLAYER */}
         <div className="relative w-full rounded-2xl aspect-video bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 shadow-lg overflow-hidden">
-          {!videoError ? (
+          {!isSubscribed ? (
+            <div className="w-full h-full flex flex-col items-center justify-center gap-4 bg-gradient-to-br from-red-900 to-gray-900">
+              <div className="text-6xl">🔒</div>
+              <div className="text-center px-6">
+                <p className="text-white font-bold text-lg mb-2">Videos Locked</p>
+                <p className="text-gray-300 text-sm mb-6">Upgrade to PrimeMen Pro to play exercise videos</p>
+              </div>
+              <Button
+                onClick={() => setLocation('/subscription')}
+                className="px-8 py-3 bg-blue-600 text-white font-bold rounded-lg hover:bg-blue-700 transition-colors"
+              >
+                Upgrade to Pro
+              </Button>
+            </div>
+          ) : !videoError ? (
             <>
               <video
                 ref={videoRef}
@@ -271,7 +288,7 @@ export default function ExercisePlayer() {
               )}
             </>
           ) : (
-            <div className="w-full h-full flex flex-col items-center justify-center gap-4 bg-gradient-to-br from-blue-900 to-gray-900">
+            <div className="w-full h-full flex flex-col items-center justify-center gap-4 bg-gradient-to-br from-blue-900 to-gray-900" style={{ display: isSubscribed ? 'flex' : 'none' }}>
               <div className="text-6xl">🎯</div>
               <div className="text-center">
                 <p className="text-white font-bold text-lg mb-2">Ready to Exercise?</p>

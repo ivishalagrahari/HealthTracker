@@ -1,9 +1,12 @@
 import { useLocation } from 'wouter';
 import { motion } from 'framer-motion';
 import { useState, useEffect } from 'react';
-import { ChevronLeft, Home, Check, Lock, Target } from 'lucide-react';
+import { ChevronLeft, Home, Check, Lock, Target, LockIcon } from 'lucide-react';
+import { useApp } from '@/lib/app-context';
+import { Button } from '@/components/ui/button';
 
 export default function DaysScreen() {
+  const { isSubscribed } = useApp();
   const [, setLocation] = useLocation();
   const [currentDay, setCurrentDay] = useState(1);
   const [completedDays, setCompletedDays] = useState<number[]>([]);
@@ -37,6 +40,32 @@ export default function DaysScreen() {
     if (day <= 25) return { name: 'Performance', color: 'text-purple-600' };
     return { name: 'Stabilize', color: 'text-amber-600' };
   };
+
+  if (!isSubscribed) {
+    return (
+      <div className="min-h-screen bg-gradient-to-b from-white to-gray-50 flex flex-col items-center justify-center px-6 py-12">
+        <div className="w-20 h-20 bg-amber-100 rounded-full flex items-center justify-center mb-6">
+          <LockIcon size={40} className="text-amber-600" />
+        </div>
+        <h1 className="text-3xl font-bold text-gray-900 mb-3 text-center">30-Day Plan Locked</h1>
+        <p className="text-gray-600 text-center mb-8 max-w-sm">
+          The personalized 30-day workout program is exclusive to PrimeMen Pro members.
+        </p>
+        <Button
+          onClick={() => setLocation('/subscription')}
+          className="w-full max-w-sm bg-gradient-to-r from-[#1A66FF] to-[#0E4B91] hover:from-[#0E4B91] hover:to-[#0A1A2F] text-white font-bold py-4 rounded-xl mb-4"
+        >
+          Upgrade to Pro
+        </Button>
+        <Button
+          onClick={() => setLocation('/dashboard')}
+          className="w-full max-w-sm bg-white border-2 border-gray-200 text-gray-700 font-bold py-4 rounded-xl hover:border-gray-300"
+        >
+          Back to Dashboard
+        </Button>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-white">
