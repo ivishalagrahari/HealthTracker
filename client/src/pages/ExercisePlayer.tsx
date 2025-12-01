@@ -294,7 +294,7 @@ export default function ExercisePlayer() {
         </div>
 
         {/* TIMER SECTION */}
-        <div className="flex flex-col items-center gap-4 bg-gradient-to-b from-blue-50 to-white p-6 rounded-2xl border border-blue-200">
+        <div className="flex flex-col items-center gap-4 bg-gradient-to-b from-blue-50 to-white p-6 rounded-2xl border border-white/10">
           {/* PROGRESS BAR */}
           <div className="w-full space-y-2">
             <div className="flex justify-between text-xs">
@@ -318,7 +318,7 @@ export default function ExercisePlayer() {
             transition={{ duration: 0.5, repeat: isCompleted ? 1 : 0 }}
           >
             {formatTime(timeLeft)}
-          </motion.div>
+          </div>
 
           {/* COMPLETION STATUS */}
           {isCompleted && (
@@ -331,7 +331,7 @@ export default function ExercisePlayer() {
               <div className="text-6xl animate-bounce">✅</div>
               <p className="text-xl font-bold text-green-600">Excellent Work!</p>
               <p className="text-sm text-white/80">Exercise completed</p>
-            </motion.div>
+            </div>
           )}
         </div>
 
@@ -351,7 +351,7 @@ export default function ExercisePlayer() {
         </div>
 
         {/* INSTRUCTIONS */}
-        <div className="bg-gradient-to-br from-blue-50 to-blue-50/50 p-4 rounded-xl border border-blue-200">
+        <div className="bg-gradient-to-br from-blue-50 to-blue-50/50 p-4 rounded-xl border border-white/10">
           <h3 className="text-sm font-bold text-blue-900 mb-3 flex items-center gap-2">
             <span>📝</span> Instructions
           </h3>

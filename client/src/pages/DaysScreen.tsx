@@ -134,9 +134,6 @@ export default function DaysScreen() {
                 disabled={isLocked}
                 whileHover={{ scale: isLocked ? 1 : 1.08, y: isLocked ? 0 : -4 }}
                 whileTap={{ scale: isLocked ? 1 : 0.95 }}
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: index * 0.02, duration: 0.3 }}
                 className={`
                   relative aspect-square rounded-2xl flex flex-col items-center justify-center transition-all duration-300
                   ${isLocked 
@@ -173,25 +170,18 @@ export default function DaysScreen() {
         </div>
 
         {/* Progress Card */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.6, duration: 0.4 }}
-          className="mt-8 bg-gradient-to-br from-gray-50 to-white rounded-2xl p-5 border border-gray-100"
-        >
+        <div className="mt-8 bg-gradient-to-br from-white/5 to-white/10 rounded-2xl p-5 border border-white/10">
           <div className="flex items-center justify-between mb-3">
-            <h3 className="text-xs font-bold tracking-widest text-gray-400 uppercase">Your Progress</h3>
-            <span className="text-sm font-bold text-[#2962ff]">{completedDays.length}/30 days</span>
+            <h3 className="text-xs font-bold tracking-widest text-[#B0C4DE] uppercase">Your Progress</h3>
+            <span className="text-sm font-bold text-[#F2B43B]">{completedDays.length}/30 days</span>
           </div>
-          <div className="w-full h-2 bg-gray-100 rounded-full overflow-hidden">
-            <motion.div
+          <div className="w-full h-2 bg-white/10 rounded-full overflow-hidden">
+            <div
               className="h-full bg-gradient-to-r from-[#2962ff] to-[#448aff] rounded-full"
-              initial={{ width: 0 }}
-              animate={{ width: `${(completedDays.length / 30) * 100}%` }}
-              transition={{ duration: 1, delay: 0.8 }}
+              style={{ width: `${(completedDays.length / 30) * 100}%` }}
             />
           </div>
-          <p className="text-xs text-gray-500 mt-3 text-center">
+          <p className="text-xs text-[#B0C4DE] mt-3 text-center">
             {completedDays.length === 0 
               ? "Start your journey today!" 
               : completedDays.length < 10 
@@ -200,11 +190,11 @@ export default function DaysScreen() {
               ? "You're making amazing progress!" 
               : "Almost there! Stay strong!"}
           </p>
-        </motion.div>
+        </div>
       </div>
 
       {/* Sticky Bottom CTA */}
-      <div className="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-sm border-t border-gray-100 p-5 pb-8">
+      <div className="fixed bottom-0 left-0 right-0 bg-gradient-to-b from-[#0A1A2F] via-[#0D2847] to-[#0A1A2F]/95 backdrop-blur-sm border-t border-white/10 p-5 pb-8">
         <motion.button
           onClick={() => setLocation(`/exercise-list?day=${currentDay}`)}
           whileHover={{ scale: 1.02 }}

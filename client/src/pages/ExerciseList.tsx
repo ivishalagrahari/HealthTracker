@@ -301,11 +301,8 @@ export default function ExerciseList() {
       <div className="px-5 py-6 pb-32 space-y-8">
         {rounds.map((round, roundIdx) => (
           round.length > 0 && (
-            <motion.section 
+            <section 
               key={roundIdx}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: roundIdx * 0.15, duration: 0.4 }}
               className="space-y-4"
             >
               {/* Section Title */}
@@ -319,11 +316,8 @@ export default function ExerciseList() {
               {/* Exercise Cards */}
               <div className="space-y-3">
                 {round.map((exercise, idx) => (
-                  <motion.div
+                  <div
                     key={exercise.id + idx}
-                    initial={{ opacity: 0, x: -10 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: roundIdx * 0.1 + idx * 0.05, duration: 0.3 }}
                   >
                     <motion.button
                       onClick={() => setLocation(`/exercise-player?day=${dayNumber}&exercise=${exercise.id}&name=${encodeURIComponent(exercise.name)}&type=${exercise.type}`)}
@@ -373,18 +367,15 @@ export default function ExerciseList() {
                         <Play className="w-4 h-4 text-white fill-white ml-0.5" />
                       </motion.div>
                     </motion.button>
-                  </motion.div>
+                  </div>
                 ))}
               </div>
-            </motion.section>
+            </section>
           )
         ))}
 
         {/* Exercise Summary */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4, duration: 0.4 }}
+        <div
           className="bg-white/5 rounded-2xl p-5 border border-white/10"
         >
           <h3 className="text-xs font-bold tracking-widest text-[#B0C4DE] uppercase mb-4">Today's Breakdown</h3>
@@ -408,7 +399,7 @@ export default function ExerciseList() {
               <span className="text-xs font-medium text-[#B0C4DE]">Yoga</span>
             </div>
           </div>
-        </motion.div>
+        </div>
       </div>
 
       {/* Sticky Bottom CTA */}
