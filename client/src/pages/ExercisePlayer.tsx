@@ -323,9 +323,6 @@ export default function ExercisePlayer() {
           {/* COMPLETION STATUS */}
           {isCompleted && (
             <motion.div
-              initial={{ opacity: 0, scale: 0 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ type: 'spring', stiffness: 200 }}
               className="flex flex-col items-center gap-3 pt-4"
             >
               <div className="text-6xl animate-bounce">✅</div>
@@ -388,8 +385,6 @@ export default function ExercisePlayer() {
         {/* NEXT BUTTON */}
         {isCompleted && (
           <motion.button
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             onClick={() => setLocation(`/exercise-list?day=${dayNumber}`)}

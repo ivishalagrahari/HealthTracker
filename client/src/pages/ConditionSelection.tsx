@@ -18,8 +18,6 @@ export default function ConditionSelection() {
   return (
     <div className="min-h-screen bg-background px-6 py-10 flex flex-col">
       <motion.div
-        initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: 1, y: 0 }}
         className="mb-8 text-center"
       >
         <h1 className="text-3xl font-bold text-white mb-3">What's your goal?</h1>
@@ -29,8 +27,6 @@ export default function ConditionSelection() {
       <div className="flex-1 space-y-6 flex flex-col justify-center">
         {/* ED Option */}
         <motion.div
-          initial={{ opacity: 0, x: -20 }}
-          animate={{ opacity: 1, x: 0 }}
           transition={{ delay: 0.1 }}
         >
           <Card 
@@ -59,8 +55,6 @@ export default function ConditionSelection() {
 
         {/* PE Option */}
         <motion.div
-          initial={{ opacity: 0, x: 20 }}
-          animate={{ opacity: 1, x: 0 }}
           transition={{ delay: 0.2 }}
         >
           <Card 

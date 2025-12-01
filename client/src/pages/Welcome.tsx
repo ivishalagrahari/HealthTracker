@@ -22,8 +22,6 @@ export default function Welcome() {
       {/* Content */}
       <div className="relative z-20 flex flex-col items-center text-center space-y-8 w-full max-w-md">
         <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
           className="flex flex-col items-center"
         >
@@ -40,9 +38,6 @@ export default function Welcome() {
         </motion.div>
 
         <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3, duration: 0.8 }}
           className="w-full space-y-4"
         >
           <Button 

@@ -144,7 +144,6 @@ export default function DayDetail() {
             {round1.map((ex, idx) => (
               <motion.div
                 key={idx}
-                initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 className="bg-gray-50 border border-gray-200 rounded-lg p-3 flex gap-3"
               >
@@ -172,7 +171,6 @@ export default function DayDetail() {
             {round2.map((ex, idx) => (
               <motion.div
                 key={idx}
-                initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 className="bg-gray-50 border border-gray-200 rounded-lg p-3 flex gap-3"
               >
@@ -199,7 +197,6 @@ export default function DayDetail() {
           {foods.map((food: any, idx: number) => (
             <motion.div
               key={idx}
-              initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               className="bg-gray-50 border border-gray-200 rounded-lg p-3 flex gap-3"
             >

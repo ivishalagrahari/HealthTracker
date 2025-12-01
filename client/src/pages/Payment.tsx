@@ -144,7 +144,6 @@ export default function Payment() {
         <form onSubmit={handleSubmit} className="space-y-5">
           {/* Card Payment */}
           {selectedMethod === 'card' && (
-            <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-4">
               <div>
                 <Label htmlFor="name" className="text-muted-foreground text-sm mb-2 block">Cardholder Name</Label>
                 <Input
@@ -205,7 +204,6 @@ export default function Payment() {
 
           {/* Google Pay */}
           {selectedMethod === 'googlepay' && (
-            <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-4">
               <div className="bg-card border-2 border-blue-500/20 rounded-xl p-6 text-center py-8">
                 <div className="text-4xl mb-4">🔵</div>
                 <h3 className="text-white font-bold mb-2">Google Pay</h3>
@@ -220,7 +218,6 @@ export default function Payment() {
 
           {/* PhonePe */}
           {selectedMethod === 'phonepe' && (
-            <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-4">
               <div className="bg-card border-2 border-purple-500/20 rounded-xl p-6 text-center py-8">
                 <div className="text-4xl mb-4">🟣</div>
                 <h3 className="text-white font-bold mb-2">PhonePe</h3>
@@ -235,7 +232,6 @@ export default function Payment() {
 
           {/* PayPal */}
           {selectedMethod === 'paypal' && (
-            <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-4">
               <div className="bg-card border-2 border-blue-600/20 rounded-xl p-6 text-center py-8">
                 <div className="text-4xl mb-4">🌐</div>
                 <h3 className="text-white font-bold mb-2">PayPal</h3>
@@ -250,7 +246,6 @@ export default function Payment() {
 
           {/* UPI */}
           {selectedMethod === 'upi' && (
-            <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-4">
               <div>
                 <Label htmlFor="upi" className="text-muted-foreground text-sm mb-2 block">UPI ID</Label>
                 <Input

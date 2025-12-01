@@ -207,9 +207,7 @@ export default function Meditation() {
         <div className="px-6 py-8 space-y-8">
           {/* Large Icon Display */}
           <motion.div
-            initial={{ scale: 0.8, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
-            transition={{ type: 'spring', stiffness: 100 }}
             className="flex justify-center"
           >
             <div className={`w-32 h-32 rounded-full bg-gradient-to-br ${selectedMeditation.color} to-transparent flex items-center justify-center text-7xl shadow-2xl`}>
@@ -324,8 +322,6 @@ export default function Meditation() {
             key={meditation.id}
             onClick={() => setSelectedMeditation(meditation)}
             whileTap={{ scale: 0.98 }}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
             transition={{ delay: idx * 0.05 }}
             className="w-full text-left group"
             data-testid={`button-meditation-${meditation.id}`}

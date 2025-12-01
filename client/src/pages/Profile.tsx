@@ -118,8 +118,6 @@ export default function Profile() {
       <div className="p-4 space-y-6">
         {/* Photo Section */}
         <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
           className="bg-gradient-to-br from-[#1A66FF]/20 to-[#0E4B91]/10 rounded-3xl border border-[#1A66FF]/30 p-6 flex flex-col items-center"
         >
           <div className="relative">
@@ -155,8 +153,6 @@ export default function Profile() {
 
         {/* Form Section */}
         <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
           className="space-y-4"
         >
@@ -207,8 +203,6 @@ export default function Profile() {
 
         {/* Save Button */}
         <motion.button
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2 }}
           onClick={handleSave}
           disabled={saving}

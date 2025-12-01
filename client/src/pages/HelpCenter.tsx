@@ -204,13 +204,11 @@ export default function HelpCenter() {
       <AnimatePresence>
         {showEmailForm && (
           <motion.div
-            initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/50 backdrop-blur-sm p-4"
           >
             <motion.div
-              initial={{ y: 100, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: 100, opacity: 0 }}
               className="w-full max-w-md bg-gradient-to-br from-[#0D2847] to-[#0A1A2F] border border-[#F2B43B]/30 rounded-2xl shadow-2xl"
@@ -287,13 +285,11 @@ export default function HelpCenter() {
       <AnimatePresence>
         {showLiveChat && (
           <motion.div
-            initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/50 backdrop-blur-sm p-4"
           >
             <motion.div
-              initial={{ y: 100, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: 100, opacity: 0 }}
               className="w-full max-w-md h-96 sm:h-96 bg-gradient-to-br from-[#0D2847] to-[#0A1A2F] border border-green-500/30 rounded-2xl shadow-2xl flex flex-col"
@@ -317,8 +313,6 @@ export default function HelpCenter() {
                 {chatMessages.map((msg, idx) => (
                   <motion.div
                     key={idx}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
                     className={`flex ${msg.type === 'user' ? 'justify-end' : 'justify-start'}`}
                   >
                     <div

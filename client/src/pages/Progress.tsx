@@ -86,8 +86,6 @@ export default function Progress() {
     <div className="w-full min-h-screen bg-gradient-to-b from-[#0A1A2F] via-[#0D2847] to-[#0A1A2F] pb-24">
       {/* HEADER */}
       <motion.div
-        initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: 1, y: 0 }}
         className="sticky top-0 z-30 bg-[#0A1A2F]/95 backdrop-blur-md border-b border-[#F2B43B]/20 px-6 py-8"
       >
         <div className="flex items-start justify-between mb-4">
@@ -129,8 +127,6 @@ export default function Progress() {
       <div className="px-6 py-8 space-y-8">
         {/* HERO CHART */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
           className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#1A1A3E]/60 to-[#0D0D1F]/60 border border-[#F2B43B]/30 p-8 backdrop-blur-xl"
         >
@@ -180,8 +176,6 @@ export default function Progress() {
 
         {/* METRICS GRID - CONDITION SPECIFIC */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2 }}
           className="grid grid-cols-2 gap-4"
         >
@@ -250,7 +244,6 @@ export default function Progress() {
                       key={idx}
                       initial={{ height: 0 }}
                       animate={{ height: `${val * 0.8}%` }}
-                      transition={{ delay: idx * 0.1, duration: 0.5 }}
                       className="flex-1 bg-gradient-to-t from-violet-500 to-violet-300 rounded-t-lg"
                     />
                   ))}
@@ -356,7 +349,6 @@ export default function Progress() {
                       key={idx}
                       initial={{ height: 0 }}
                       animate={{ height: `${val * 0.8}%` }}
-                      transition={{ delay: idx * 0.1, duration: 0.5 }}
                       className="flex-1 bg-gradient-to-t from-violet-500 to-violet-300 rounded-t-lg"
                     />
                   ))}
@@ -374,8 +366,6 @@ export default function Progress() {
 
         {/* COMPLIANCE SECTION */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3 }}
           className="relative rounded-3xl bg-gradient-to-br from-[#1A1A3E]/60 to-[#0D0D1F]/60 border border-[#F2B43B]/30 p-8 overflow-hidden"
         >
@@ -456,8 +446,6 @@ export default function Progress() {
 
         {/* IMPROVEMENT TIMELINE */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.4 }}
           className="relative rounded-3xl bg-gradient-to-br from-[#1A1A3E]/60 to-[#0D0D1F]/60 border border-[#1A66FF]/30 p-8 overflow-hidden"
         >
@@ -469,8 +457,6 @@ export default function Progress() {
             {timelineEvents.map((event, idx) => (
               <motion.div
                 key={event.id}
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.4 + idx * 0.1 }}
                 className="flex gap-4"
               >
@@ -493,8 +479,6 @@ export default function Progress() {
 
         {/* AI INSIGHTS PANEL */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.5 }}
           className="relative rounded-3xl bg-gradient-to-br from-[#F2B43B]/30 to-[#F2B43B]/10 border border-[#F2B43B]/50 p-8 overflow-hidden"
         >
@@ -510,7 +494,6 @@ export default function Progress() {
               {aiInsights.map((insight, idx) => (
                 <motion.div
                   key={idx}
-                  initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ delay: 0.5 + idx * 0.1 }}
                   className="flex gap-3 p-4 bg-white/5 rounded-xl border border-[#F2B43B]/30 hover:border-[#F2B43B]/60 transition-all"
@@ -525,8 +508,6 @@ export default function Progress() {
 
         {/* RECOMMENDATIONS */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.6 }}
           className="relative rounded-3xl bg-gradient-to-br from-[#1A66FF]/20 to-[#1A66FF]/5 border border-[#1A66FF]/40 p-8 overflow-hidden"
         >
@@ -557,7 +538,6 @@ export default function Progress() {
 
         {/* Bottom Info */}
         <motion.div
-          initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.7 }}
           className="text-center pt-4 pb-8"

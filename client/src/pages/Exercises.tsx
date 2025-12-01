@@ -93,7 +93,6 @@ export default function Exercises() {
           {/* Large Exercise Image */}
           <motion.div
             className="w-full h-48 bg-gradient-to-br from-[#1A66FF]/30 to-[#F2B43B]/30 rounded-2xl flex items-center justify-center mb-8 text-8xl border border-[#1A66FF]/20"
-            initial={{ scale: 0.9, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
           >
             {activeExercise.image}

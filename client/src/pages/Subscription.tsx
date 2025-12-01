@@ -319,7 +319,6 @@ function FAQItem({ question, answer }: { question: string; answer: string }) {
         </motion.div>
       </motion.button>
       <motion.div
-        initial={{ opacity: 0, height: 0 }}
         animate={{ opacity: open ? 1 : 0, height: open ? 'auto' : 0 }}
         transition={{ duration: 0.3 }}
         className="overflow-hidden"

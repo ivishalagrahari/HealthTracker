@@ -109,9 +109,6 @@ export default function Dashboard() {
         {/* MAIN CARDS */}
         <motion.div
           className="space-y-4"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2, duration: 0.5 }}
         >
           {/* EXERCISE CARD */}
           <Card className="bg-gradient-to-br from-[#1A66FF]/20 to-[#0E4B91]/20 border-[#1A66FF]/40 overflow-hidden group hover:border-[#1A66FF]/60 transition-all">
@@ -152,9 +149,6 @@ export default function Dashboard() {
         <motion.div 
           className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#1A1A2E] to-[#0F0F1E] border border-[#F2B43B]/20 p-6 cursor-pointer hover:border-[#F2B43B]/40 transition-all"
           onClick={() => setLocation('/progress')}
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3, duration: 0.5 }}
         >
           <div className="absolute -top-20 -right-20 w-40 h-40 bg-[#F2B43B]/10 rounded-full blur-3xl pointer-events-none" />
           <div className="relative z-10 flex items-center gap-4">
@@ -174,9 +168,6 @@ export default function Dashboard() {
         {/* QUICK GRID */}
         <motion.div 
           className="grid grid-cols-2 gap-4"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4, duration: 0.5 }}
         >
           {[
             { icon: Play, label: 'Exercise Videos', color: 'from-[#F2B43B]', border: 'border-[#F2B43B]/30', route: '/exercises' },
@@ -202,9 +193,6 @@ export default function Dashboard() {
         {/* TIP OF THE DAY */}
         <motion.div 
           className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#1A66FF]/20 to-[#0E4B91]/20 border border-[#1A66FF]/40 p-6 backdrop-blur-xl"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.5, duration: 0.5 }}
         >
           <div className="absolute -right-20 -top-20 w-40 h-40 bg-[#1A66FF]/20 rounded-full blur-3xl pointer-events-none" />
           <div className="relative z-10 flex items-start gap-4">
