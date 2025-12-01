@@ -170,24 +170,30 @@ export default function ExercisePlayer() {
   const totalSeconds = parseInt(exercise.duration.split(':')[0]) * 60 + parseInt(exercise.duration.split(':')[1]);
   
   const [timeLeft, setTimeLeft] = useState(totalSeconds);
-  const [isPlaying, setIsPlaying] = useState(true);
+  const [isPlaying, setIsPlaying] = useState(false);
   const [isCompleted, setIsCompleted] = useState(false);
 
   // Reset timer when exercise changes
   useEffect(() => {
     setTimeLeft(totalSeconds);
     setIsCompleted(false);
-    setIsPlaying(true);
+    setIsPlaying(false);
   }, [exerciseId, totalSeconds]);
 
-  // Auto-play video
+  // Play video when isPlaying changes
   useEffect(() => {
     if (videoRef.current && isPlaying && !isCompleted) {
-      videoRef.current.play().catch(() => {
-        console.log('Video autoplay requires user interaction first');
+      videoRef.current.play().catch((err) => {
+        console.log('Could not play video:', err);
       });
+    } else if (videoRef.current && !isPlaying) {
+      videoRef.current.pause();
     }
-  }, [isPlaying, isCompleted, exercise.videoUrl]);
+  }, [isPlaying, isCompleted]);
+
+  const handlePlayClick = () => {
+    setIsPlaying(true);
+  };
 
   useEffect(() => {
     if (!isPlaying || isCompleted) return;
@@ -233,18 +239,33 @@ export default function ExercisePlayer() {
 
       <div className="p-4 space-y-6">
         {/* VIDEO PLAYER */}
-        <video
-          ref={videoRef}
-          src={exercise.videoUrl}
-          className="w-full rounded-2xl aspect-video bg-gray-900 object-cover shadow-lg"
-          loop
-          playsInline
-          controls
-          muted
-          autoPlay
-          crossOrigin="anonymous"
-          data-testid="video-player"
-        />
+        <div className="relative w-full rounded-2xl aspect-video bg-gray-900 shadow-lg overflow-hidden">
+          <video
+            ref={videoRef}
+            src={exercise.videoUrl}
+            className="w-full h-full object-cover"
+            loop
+            playsInline
+            muted
+            crossOrigin="anonymous"
+            data-testid="video-player"
+          />
+          {!isPlaying && !isCompleted && (
+            <button
+              onClick={handlePlayClick}
+              className="absolute inset-0 flex items-center justify-center bg-black/30 hover:bg-black/40 transition-colors"
+              data-testid="button-play-video"
+            >
+              <motion.div
+                whileHover={{ scale: 1.1 }}
+                whileTap={{ scale: 0.95 }}
+                className="w-20 h-20 bg-[#2962ff] rounded-full flex items-center justify-center shadow-xl shadow-blue-500/50"
+              >
+                <span className="text-4xl ml-1">▶</span>
+              </motion.div>
+            </button>
+          )}
+        </div>
 
         {/* TIMER SECTION */}
         <div className="flex flex-col items-center gap-4 bg-gradient-to-b from-blue-50 to-white p-6 rounded-2xl border border-blue-200">
