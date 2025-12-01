@@ -2,8 +2,10 @@ import { useState, useEffect } from 'react';
 import { useLocation } from 'wouter';
 import { ChevronLeft, Play } from 'lucide-react';
 import { motion } from 'framer-motion';
-import kegelImage from '@assets/generated_images/kegel_exercise_-_pelvic_floor.png';
-import breathingImage from '@assets/generated_images/breathing_exercise_-_deep_breath.png';
+import kegelImage1 from '@assets/generated_images/kegel_exercise_-_pelvic_floor.png';
+import kegelImage2 from '@assets/generated_images/advanced_kegel_exercise.png';
+import breathingImage1 from '@assets/generated_images/breathing_exercise_-_deep_breath.png';
+import breathingImage2 from '@assets/generated_images/deep_breathing_technique.png';
 import yogaImage1 from '@assets/generated_images/yoga_exercise_-_downward_dog.png';
 import yogaImage2 from '@assets/generated_images/warrior_pose_ii_-_standing_power.png';
 import yogaImage3 from '@assets/generated_images/bridge_pose_-_core_strength.png';
@@ -104,6 +106,36 @@ const categoryLabels = {
 
 // Get exercise image based on type and name for variety
 const getExerciseImage = (type: 'kegel' | 'breathing' | 'yoga', name?: string): string => {
+  // Kegel exercises with specific images
+  const kegelMap: Record<string, string> = {
+    // Beginner/basic kegel exercises - Image 1
+    "Basic Kegel Contraction": kegelImage1,
+    "Quick Flicks": kegelImage1,
+    "Slow Squeeze": kegelImage1,
+    "Endurance Hold": kegelImage1,
+    
+    // Advanced kegel exercises - Image 2
+    "Advanced Kegel": kegelImage2,
+    "Reverse Kegel": kegelImage2,
+    "Kegel with Pulse": kegelImage2,
+    "Power Kegel": kegelImage2,
+  };
+
+  // Breathing exercises with specific images
+  const breathingMap: Record<string, string> = {
+    // Basic breathing - Image 1
+    "Deep Breathing": breathingImage1,
+    "Box Breathing": breathingImage1,
+    "Grounding Breath": breathingImage1,
+    "Nasal Breathing": breathingImage1,
+    
+    // Advanced breathing - Image 2
+    "Arousal Control Breathing": breathingImage2,
+    "Extended Exhale": breathingImage2,
+    "Alternate Nostril": breathingImage2,
+    "Power Breathing": breathingImage2,
+  };
+
   // Yoga poses with specific images
   const yogaPoseMap: Record<string, string> = {
     // Image 1 - Downward Dog style (stretching)
@@ -129,16 +161,22 @@ const getExerciseImage = (type: 'kegel' | 'breathing' | 'yoga', name?: string): 
     "Bound Angle Pose": yogaImage3,
   };
 
+  if (type === 'kegel' && name && kegelMap[name]) {
+    return kegelMap[name];
+  }
+  if (type === 'breathing' && name && breathingMap[name]) {
+    return breathingMap[name];
+  }
   if (type === 'yoga' && name && yogaPoseMap[name]) {
     return yogaPoseMap[name];
   }
 
   const images: Record<string, string> = {
-    kegel: kegelImage,
-    breathing: breathingImage,
+    kegel: kegelImage1,
+    breathing: breathingImage1,
     yoga: yogaImage1,
   };
-  return images[type] || kegelImage;
+  return images[type] || kegelImage1;
 };
 
 export default function ExerciseList() {
