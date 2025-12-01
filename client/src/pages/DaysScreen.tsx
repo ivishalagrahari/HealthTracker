@@ -1,7 +1,7 @@
 import { useLocation } from 'wouter';
 import { motion } from 'framer-motion';
 import { useState, useEffect } from 'react';
-import { ChevronLeft, Home } from 'lucide-react';
+import { ChevronLeft, Home, Check, Lock, Target } from 'lucide-react';
 
 export default function DaysScreen() {
   const [, setLocation] = useLocation();
@@ -31,98 +31,160 @@ export default function DaysScreen() {
     return 'locked';
   };
 
+  const getPhaseInfo = (day: number) => {
+    if (day <= 7) return { name: 'Foundation', color: 'text-emerald-600' };
+    if (day <= 15) return { name: 'Strengthen', color: 'text-[#2962ff]' };
+    if (day <= 25) return { name: 'Performance', color: 'text-purple-600' };
+    return { name: 'Stabilize', color: 'text-amber-600' };
+  };
+
   return (
-    <div className="w-full bg-white min-h-screen pb-24">
-      {/* HEADER */}
-      <div className="sticky top-0 z-40 bg-white border-b border-gray-200 px-4 py-4">
-        <div className="flex items-center justify-between mb-4">
-          <button
+    <div className="min-h-screen bg-white">
+      {/* Clean Header */}
+      <div className="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-gray-100">
+        <div className="px-5 py-4 flex items-center gap-4">
+          <motion.button
             onClick={() => setLocation('/plan')}
-            className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+            whileTap={{ scale: 0.95 }}
+            className="w-10 h-10 flex items-center justify-center rounded-full bg-gray-50 hover:bg-gray-100 transition-colors"
             data-testid="button-back-plan"
-            title="Back to Plan"
           >
-            <ChevronLeft className="w-6 h-6 text-gray-700" />
-          </button>
-          <div className="text-center flex-1">
-            <h1 className="text-2xl font-bold text-gray-900">30-Day Program</h1>
-            <p className="text-sm text-gray-600 mt-1">Day {currentDay} of 30</p>
+            <ChevronLeft className="w-5 h-5 text-gray-600" />
+          </motion.button>
+          <div className="flex-1 text-center">
+            <h1 className="text-xl font-semibold text-gray-900 tracking-tight">30-Day Program</h1>
+            <p className="text-sm text-gray-500 font-medium">Day {currentDay} of 30</p>
           </div>
-          <button
+          <motion.button
             onClick={() => setLocation('/dashboard')}
-            className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+            whileTap={{ scale: 0.95 }}
+            className="w-10 h-10 flex items-center justify-center rounded-full bg-[#2962ff]/10 hover:bg-[#2962ff]/20 transition-colors"
             data-testid="button-home-nav"
-            title="Go to Home"
           >
-            <Home className="w-6 h-6 text-blue-600" />
-          </button>
+            <Home className="w-5 h-5 text-[#2962ff]" />
+          </motion.button>
         </div>
       </div>
 
-      {/* DAYS GRID - 6 columns for better desktop viewing, 3 for mobile */}
-      <div className="p-5 grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3">
-        {Array.from({ length: 30 }).map((_, index) => {
-          const day = index + 1;
-          const status = getStatus(day);
-          const isLocked = status === 'locked';
-          const isCompleted = status === 'completed';
-          const isCurrent = status === 'current';
-
-          return (
-            <motion.button
-              key={day}
-              onClick={() => !isLocked && setLocation(`/exercise-list?day=${day}`)}
-              disabled={isLocked}
-              whileHover={{ scale: isLocked ? 1 : 1.08 }}
-              whileTap={{ scale: isLocked ? 1 : 0.92 }}
-              className={`
-                relative p-4 rounded-lg border-2 transition-all duration-200 flex flex-col items-center justify-center
-                ${isLocked 
-                  ? 'bg-gray-50 border-gray-300 opacity-50 cursor-not-allowed' 
-                  : isCompleted
-                  ? 'bg-green-50 border-green-400 hover:bg-green-100 shadow-sm hover:shadow-md'
-                  : isCurrent
-                  ? 'bg-blue-100 border-blue-500 shadow-md ring-2 ring-blue-300/50'
-                  : 'bg-white border-gray-300 hover:border-blue-400 hover:bg-blue-50 shadow-sm hover:shadow-md'
-                }
-              `}
-              data-testid={`button-day-${day}`}
-            >
-              {/* Status Icon - Top */}
-              <div className="text-lg mb-1">
-                {isCompleted ? '✅' : isCurrent ? '🎯' : isLocked ? '🔒' : '✓'}
+      {/* Phase Indicator */}
+      <div className="px-5 py-4 border-b border-gray-100">
+        <div className="flex justify-between text-center">
+          {[
+            { range: '1-7', name: 'Foundation', active: currentDay <= 7 },
+            { range: '8-15', name: 'Strengthen', active: currentDay > 7 && currentDay <= 15 },
+            { range: '16-25', name: 'Performance', active: currentDay > 15 && currentDay <= 25 },
+            { range: '26-30', name: 'Stabilize', active: currentDay > 25 },
+          ].map((phase, idx) => (
+            <div key={phase.range} className="flex-1">
+              <div className={`text-xs font-semibold ${phase.active ? 'text-[#2962ff]' : 'text-gray-300'}`}>
+                {phase.name}
               </div>
-              
-              {/* Day Number */}
-              <div className={`text-sm font-bold ${
-                isCurrent ? 'text-blue-600' : isCompleted ? 'text-green-600' : 'text-gray-800'
-              }`}>
-                Day {day}
+              <div className={`text-[10px] mt-0.5 ${phase.active ? 'text-gray-500' : 'text-gray-300'}`}>
+                Day {phase.range}
               </div>
-
-              {/* Status Badge */}
-              {isCurrent && (
-                <div className="text-xs font-semibold text-blue-600 mt-0.5">NOW</div>
-              )}
-            </motion.button>
-          );
-        })}
+              <div className={`mt-2 h-1 rounded-full mx-2 ${phase.active ? 'bg-[#2962ff]' : 'bg-gray-200'}`} />
+            </div>
+          ))}
+        </div>
       </div>
 
-      {/* PROGRESS INDICATOR */}
-      <div className="px-5 py-4 border-t border-gray-200">
-        <div className="flex items-center justify-between mb-2">
-          <span className="text-sm font-semibold text-gray-700">Overall Progress</span>
-          <span className="text-sm font-bold text-blue-600">{completedDays.length}/30</span>
+      {/* Days Grid */}
+      <div className="px-5 py-6 pb-32">
+        <div className="grid grid-cols-5 sm:grid-cols-6 md:grid-cols-10 gap-3">
+          {Array.from({ length: 30 }).map((_, index) => {
+            const day = index + 1;
+            const status = getStatus(day);
+            const isLocked = status === 'locked';
+            const isCompleted = status === 'completed';
+            const isCurrent = status === 'current';
+
+            return (
+              <motion.button
+                key={day}
+                onClick={() => !isLocked && setLocation(`/exercise-list?day=${day}`)}
+                disabled={isLocked}
+                whileHover={{ scale: isLocked ? 1 : 1.08, y: isLocked ? 0 : -4 }}
+                whileTap={{ scale: isLocked ? 1 : 0.95 }}
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: index * 0.02, duration: 0.3 }}
+                className={`
+                  relative aspect-square rounded-2xl flex flex-col items-center justify-center transition-all duration-300
+                  ${isLocked 
+                    ? 'bg-gray-50 text-gray-300' 
+                    : isCompleted
+                    ? 'bg-emerald-50 text-emerald-600 shadow-md shadow-emerald-100'
+                    : isCurrent
+                    ? 'bg-[#2962ff] text-white shadow-xl shadow-blue-500/30'
+                    : 'bg-white text-gray-700 shadow-md shadow-gray-100 hover:shadow-lg hover:shadow-gray-200'
+                  }
+                `}
+                data-testid={`button-day-${day}`}
+              >
+                {/* Status Icon */}
+                <div className="mb-0.5">
+                  {isCompleted ? (
+                    <Check className="w-4 h-4" strokeWidth={3} />
+                  ) : isCurrent ? (
+                    <Target className="w-4 h-4" />
+                  ) : isLocked ? (
+                    <Lock className="w-3 h-3" />
+                  ) : (
+                    <div className="w-1.5 h-1.5 rounded-full bg-gray-300" />
+                  )}
+                </div>
+                
+                {/* Day Number */}
+                <span className={`text-sm font-bold ${isCurrent ? 'text-white' : ''}`}>
+                  {day}
+                </span>
+              </motion.button>
+            );
+          })}
         </div>
-        <div className="w-full h-2 bg-gray-200 rounded-full overflow-hidden">
-          <motion.div
-            className="h-full bg-gradient-to-r from-blue-500 to-blue-600"
-            initial={{ width: 0 }}
-            animate={{ width: `${(completedDays.length / 30) * 100}%` }}
-            transition={{ duration: 0.8 }}
-          />
-        </div>
+
+        {/* Progress Card */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.6, duration: 0.4 }}
+          className="mt-8 bg-gradient-to-br from-gray-50 to-white rounded-2xl p-5 border border-gray-100"
+        >
+          <div className="flex items-center justify-between mb-3">
+            <h3 className="text-xs font-bold tracking-widest text-gray-400 uppercase">Your Progress</h3>
+            <span className="text-sm font-bold text-[#2962ff]">{completedDays.length}/30 days</span>
+          </div>
+          <div className="w-full h-2 bg-gray-100 rounded-full overflow-hidden">
+            <motion.div
+              className="h-full bg-gradient-to-r from-[#2962ff] to-[#448aff] rounded-full"
+              initial={{ width: 0 }}
+              animate={{ width: `${(completedDays.length / 30) * 100}%` }}
+              transition={{ duration: 1, delay: 0.8 }}
+            />
+          </div>
+          <p className="text-xs text-gray-500 mt-3 text-center">
+            {completedDays.length === 0 
+              ? "Start your journey today!" 
+              : completedDays.length < 10 
+              ? "Great start! Keep going!" 
+              : completedDays.length < 20 
+              ? "You're making amazing progress!" 
+              : "Almost there! Stay strong!"}
+          </p>
+        </motion.div>
+      </div>
+
+      {/* Sticky Bottom CTA */}
+      <div className="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-sm border-t border-gray-100 p-5 pb-8">
+        <motion.button
+          onClick={() => setLocation(`/exercise-list?day=${currentDay}`)}
+          whileHover={{ scale: 1.02 }}
+          whileTap={{ scale: 0.98 }}
+          className="w-full bg-[#2962ff] hover:bg-[#1e4bd8] text-white font-semibold py-4 rounded-full text-base tracking-wide transition-all shadow-xl shadow-blue-500/25"
+          data-testid="button-continue-workout"
+        >
+          CONTINUE DAY {currentDay}
+        </motion.button>
       </div>
     </div>
   );

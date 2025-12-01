@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useLocation } from 'wouter';
-import { ChevronLeft } from 'lucide-react';
+import { ChevronLeft, Play } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 interface Exercise {
@@ -11,7 +11,6 @@ interface Exercise {
   icon: string;
 }
 
-// Complete exercise database matching the plan engine
 const allYogaExercises = [
   { name: "Celebate's Pose", duration: '00:30', icon: '🧘' },
   { name: 'Head-to-Knee Forward Bend', duration: '00:30', icon: '🧘' },
@@ -73,7 +72,6 @@ const allBreathingExercises = [
   { name: 'Arousal Control Breath', duration: '00:35', icon: '🎮' },
 ];
 
-// Map exercise name to its ID in the exercise database
 function getExerciseId(name: string, type: 'kegel' | 'breathing' | 'yoga'): string {
   if (type === 'kegel') {
     const idx = allKegelExercises.findIndex(e => e.name === name);
@@ -87,44 +85,50 @@ function getExerciseId(name: string, type: 'kegel' | 'breathing' | 'yoga'): stri
   }
 }
 
+const categoryColors = {
+  kegel: { dot: 'bg-purple-500', text: 'text-purple-600' },
+  breathing: { dot: 'bg-sky-500', text: 'text-sky-600' },
+  yoga: { dot: 'bg-emerald-500', text: 'text-emerald-600' },
+};
+
+const categoryLabels = {
+  kegel: 'Kegel',
+  breathing: 'Breathing',
+  yoga: 'Yoga',
+};
+
 export default function ExerciseList() {
   const [, setLocation] = useLocation();
   const dayNumber = parseInt(new URLSearchParams(window.location.search).get('day') || '1');
   const [exercises, setExercises] = useState<Exercise[]>([]);
 
   useEffect(() => {
-    // Generate exercises based on day and phase
     const getExercisesForDay = (day: number) => {
       let kegelCount: number, breathingCount: number, yogaCount: number;
       let kegelStartIdx: number, breathingStartIdx: number, yogaStartIdx: number;
       
-      // Phase-based exercise selection (matching plan engine)
       if (day <= 7) {
-        // Foundation phase - gentler exercises
         kegelCount = 2;
         breathingCount = 2;
         yogaCount = 3;
-        kegelStartIdx = 0; // Start with beginner kegels
+        kegelStartIdx = 0;
         breathingStartIdx = 0;
         yogaStartIdx = 0;
       } else if (day <= 15) {
-        // Strengthening phase - intermediate
         kegelCount = 3;
         breathingCount = 2;
         yogaCount = 3;
-        kegelStartIdx = 2; // Move to intermediate kegels
+        kegelStartIdx = 2;
         breathingStartIdx = 1;
         yogaStartIdx = 4;
       } else if (day <= 25) {
-        // Performance phase - advanced
         kegelCount = 4;
         breathingCount = 2;
         yogaCount = 4;
-        kegelStartIdx = 5; // Advanced kegels
+        kegelStartIdx = 5;
         breathingStartIdx = 3;
         yogaStartIdx = 8;
       } else {
-        // Stabilization phase - maintenance
         kegelCount = 3;
         breathingCount = 2;
         yogaCount = 3;
@@ -135,7 +139,6 @@ export default function ExerciseList() {
 
       const exerciseList: Exercise[] = [];
       
-      // Add kegel exercises with rotation based on day
       for (let i = 0; i < kegelCount; i++) {
         const idx = (kegelStartIdx + i + (day % 3)) % allKegelExercises.length;
         const ex = allKegelExercises[idx];
@@ -146,7 +149,6 @@ export default function ExerciseList() {
         });
       }
 
-      // Add breathing exercises
       for (let i = 0; i < breathingCount; i++) {
         const idx = (breathingStartIdx + i + (day % 4)) % allBreathingExercises.length;
         const ex = allBreathingExercises[idx];
@@ -157,7 +159,6 @@ export default function ExerciseList() {
         });
       }
 
-      // Add yoga exercises
       for (let i = 0; i < yogaCount; i++) {
         const idx = (yogaStartIdx + i + (day % 5)) % allYogaExercises.length;
         const ex = allYogaExercises[idx];
@@ -174,128 +175,144 @@ export default function ExerciseList() {
     setExercises(getExercisesForDay(dayNumber));
   }, [dayNumber]);
 
-  // Organize into rounds
   const rounds = [
-    exercises.filter((_, i) => i % 2 === 0),
-    exercises.filter((_, i) => i % 2 === 1)
+    exercises.filter((_, i) => i < Math.ceil(exercises.length / 2)),
+    exercises.filter((_, i) => i >= Math.ceil(exercises.length / 2))
   ];
 
-  // Get phase name
-  const getPhase = (day: number) => {
-    if (day <= 7) return { name: 'Foundation', color: 'text-green-600', bg: 'bg-green-50' };
-    if (day <= 15) return { name: 'Strengthening', color: 'text-blue-600', bg: 'bg-blue-50' };
-    if (day <= 25) return { name: 'Performance', color: 'text-purple-600', bg: 'bg-purple-50' };
-    return { name: 'Stabilization', color: 'text-gold-600', bg: 'bg-yellow-50' };
+  const formatDuration = (duration: string) => {
+    return `${duration} mins`;
   };
 
-  const phase = getPhase(dayNumber);
-
   return (
-    <div className="w-full bg-gray-50 min-h-screen pb-28">
-      {/* HEADER */}
-      <div className="sticky top-0 z-40 bg-white border-b border-gray-200 px-4 py-4 shadow-sm">
-        <div className="flex items-center gap-3">
-          <button
+    <div className="min-h-screen bg-white">
+      {/* Clean Header */}
+      <div className="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-gray-100">
+        <div className="px-5 py-4 flex items-center gap-4">
+          <motion.button
             onClick={() => setLocation('/days')}
-            className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+            whileTap={{ scale: 0.95 }}
+            className="w-10 h-10 flex items-center justify-center rounded-full bg-gray-50 hover:bg-gray-100 transition-colors"
             data-testid="button-back-days"
           >
-            <ChevronLeft className="w-6 h-6 text-gray-700" />
-          </button>
+            <ChevronLeft className="w-5 h-5 text-gray-600" />
+          </motion.button>
           <div className="flex-1">
-            <div className="flex items-center gap-2">
-              <h1 className="text-2xl font-bold text-gray-900">Day {dayNumber}</h1>
-              <span className={`text-xs font-medium px-2 py-1 rounded-full ${phase.bg} ${phase.color}`}>
-                {phase.name}
-              </span>
-            </div>
-            <p className="text-xs text-gray-600">{exercises.length} exercises • {rounds[0].length + rounds[1].length} total</p>
+            <h1 className="text-xl font-semibold text-gray-900 tracking-tight">Day {dayNumber}</h1>
+            <p className="text-sm text-gray-500 font-medium">{exercises.length} exercises</p>
           </div>
         </div>
       </div>
 
-      <div className="p-4 space-y-6">
+      {/* Scrollable Content */}
+      <div className="px-5 py-6 pb-32 space-y-8">
         {rounds.map((round, roundIdx) => (
           round.length > 0 && (
-            <motion.div 
-              key={roundIdx} 
-              className="space-y-3"
+            <motion.section 
+              key={roundIdx}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: roundIdx * 0.1 }}
+              transition={{ delay: roundIdx * 0.15, duration: 0.4 }}
+              className="space-y-4"
             >
-              <h2 className="text-sm font-bold text-blue-600 uppercase tracking-wide border-l-4 border-blue-600 pl-3 flex items-center gap-2">
-                <span>Round {roundIdx + 1}</span>
-                <span className="text-xs font-normal text-gray-500">({round.length} exercises)</span>
-              </h2>
+              {/* Section Title */}
+              <div className="flex items-center gap-3">
+                <div className="w-1 h-5 bg-[#2962ff] rounded-full" />
+                <h2 className="text-xs font-bold tracking-widest text-[#2962ff] uppercase">
+                  Round {roundIdx + 1} ({round.length} Exercises)
+                </h2>
+              </div>
 
-              {round.map((exercise, idx) => (
-                <motion.button
-                  key={exercise.id + idx}
-                  onClick={() => setLocation(`/exercise-player?day=${dayNumber}&exercise=${exercise.id}&name=${encodeURIComponent(exercise.name)}&type=${exercise.type}`)}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: (roundIdx * round.length + idx) * 0.05 }}
-                  whileHover={{ scale: 1.02, y: -2 }}
-                  whileTap={{ scale: 0.98 }}
-                  className="w-full bg-white border border-gray-200 rounded-xl p-4 flex items-center gap-4 hover:border-blue-400 hover:shadow-md transition-all duration-200"
-                  data-testid={`card-exercise-${exercise.id}`}
-                >
-                  {/* LEFT: EXERCISE ICON */}
-                  <div className="flex-shrink-0 w-16 h-16 bg-gradient-to-br from-blue-100 to-blue-50 rounded-lg flex items-center justify-center text-3xl border border-blue-200 shadow-sm">
-                    {exercise.icon}
-                  </div>
+              {/* Exercise Cards */}
+              <div className="space-y-3">
+                {round.map((exercise, idx) => (
+                  <motion.div
+                    key={exercise.id + idx}
+                    initial={{ opacity: 0, x: -10 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: roundIdx * 0.1 + idx * 0.05, duration: 0.3 }}
+                  >
+                    <motion.button
+                      onClick={() => setLocation(`/exercise-player?day=${dayNumber}&exercise=${exercise.id}&name=${encodeURIComponent(exercise.name)}&type=${exercise.type}`)}
+                      whileHover={{ y: -2 }}
+                      whileTap={{ scale: 0.98 }}
+                      className="w-full bg-white rounded-2xl p-4 flex items-center gap-4 shadow-[0_2px_12px_rgba(0,0,0,0.06)] hover:shadow-[0_4px_20px_rgba(0,0,0,0.1)] transition-all duration-300 border border-gray-100"
+                      data-testid={`card-exercise-${exercise.id}`}
+                    >
+                      {/* Left: Square Icon */}
+                      <div className="flex-shrink-0 w-12 h-12 bg-gray-50 rounded-xl flex items-center justify-center text-2xl">
+                        {exercise.icon}
+                      </div>
 
-                  {/* MIDDLE: EXERCISE NAME & TYPE */}
-                  <div className="flex-1 text-left">
-                    <p className="text-base font-bold text-gray-900">{exercise.name}</p>
-                    <p className="text-xs text-gray-500 capitalize mt-1 flex items-center gap-1">
-                      <span className={`w-2 h-2 rounded-full ${
-                        exercise.type === 'kegel' ? 'bg-purple-500' : 
-                        exercise.type === 'breathing' ? 'bg-blue-500' : 'bg-green-500'
-                      }`}></span>
-                      {exercise.type}
-                    </p>
-                  </div>
+                      {/* Middle: Name & Category */}
+                      <div className="flex-1 min-w-0 text-left">
+                        <p className="text-[15px] font-semibold text-gray-900 truncate leading-tight">
+                          {exercise.name}
+                        </p>
+                        <div className="flex items-center gap-1.5 mt-1">
+                          <span className={`w-2 h-2 rounded-full ${categoryColors[exercise.type].dot}`} />
+                          <span className={`text-xs font-medium ${categoryColors[exercise.type].text}`}>
+                            {categoryLabels[exercise.type]}
+                          </span>
+                        </div>
+                      </div>
 
-                  {/* RIGHT: TIMER */}
-                  <div className="flex-shrink-0 text-right bg-blue-50 px-3 py-2 rounded-lg border border-blue-200">
-                    <p className="text-lg font-bold text-blue-600">{exercise.duration}</p>
-                    <p className="text-xs text-gray-600">mins</p>
-                  </div>
+                      {/* Right: Duration Badge */}
+                      <div className="flex-shrink-0 bg-gray-100 px-3 py-1.5 rounded-full">
+                        <span className="text-xs font-semibold text-gray-700">
+                          {formatDuration(exercise.duration)}
+                        </span>
+                      </div>
 
-                  {/* Play indicator */}
-                  <div className="flex-shrink-0 w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center">
-                    <span className="text-white text-sm">▶</span>
-                  </div>
-                </motion.button>
-              ))}
-            </motion.div>
+                      {/* Far Right: Play Button */}
+                      <motion.div 
+                        whileHover={{ scale: 1.1 }}
+                        whileTap={{ scale: 0.9 }}
+                        className="flex-shrink-0 w-10 h-10 bg-[#2962ff] rounded-full flex items-center justify-center shadow-lg shadow-blue-500/30"
+                      >
+                        <Play className="w-4 h-4 text-white fill-white ml-0.5" />
+                      </motion.div>
+                    </motion.button>
+                  </motion.div>
+                ))}
+              </div>
+            </motion.section>
           )
         ))}
 
-        {/* EXERCISE SUMMARY */}
-        <div className="bg-gradient-to-br from-blue-50 to-white rounded-xl p-4 border border-blue-100">
-          <h3 className="text-sm font-bold text-blue-900 mb-3">Today's Focus</h3>
-          <div className="grid grid-cols-3 gap-3 text-center">
-            <div className="bg-white rounded-lg p-3 border border-purple-100">
-              <p className="text-2xl font-bold text-purple-600">{exercises.filter(e => e.type === 'kegel').length}</p>
-              <p className="text-xs text-gray-600">Kegel</p>
+        {/* Exercise Summary */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.4, duration: 0.4 }}
+          className="bg-gradient-to-br from-gray-50 to-white rounded-2xl p-5 border border-gray-100"
+        >
+          <h3 className="text-xs font-bold tracking-widest text-gray-400 uppercase mb-4">Today's Breakdown</h3>
+          <div className="flex justify-between">
+            <div className="text-center">
+              <div className="w-14 h-14 mx-auto bg-purple-50 rounded-2xl flex items-center justify-center mb-2">
+                <span className="text-2xl font-bold text-purple-600">{exercises.filter(e => e.type === 'kegel').length}</span>
+              </div>
+              <span className="text-xs font-medium text-gray-500">Kegel</span>
             </div>
-            <div className="bg-white rounded-lg p-3 border border-blue-100">
-              <p className="text-2xl font-bold text-blue-600">{exercises.filter(e => e.type === 'breathing').length}</p>
-              <p className="text-xs text-gray-600">Breathing</p>
+            <div className="text-center">
+              <div className="w-14 h-14 mx-auto bg-sky-50 rounded-2xl flex items-center justify-center mb-2">
+                <span className="text-2xl font-bold text-sky-600">{exercises.filter(e => e.type === 'breathing').length}</span>
+              </div>
+              <span className="text-xs font-medium text-gray-500">Breathing</span>
             </div>
-            <div className="bg-white rounded-lg p-3 border border-green-100">
-              <p className="text-2xl font-bold text-green-600">{exercises.filter(e => e.type === 'yoga').length}</p>
-              <p className="text-xs text-gray-600">Yoga</p>
+            <div className="text-center">
+              <div className="w-14 h-14 mx-auto bg-emerald-50 rounded-2xl flex items-center justify-center mb-2">
+                <span className="text-2xl font-bold text-emerald-600">{exercises.filter(e => e.type === 'yoga').length}</span>
+              </div>
+              <span className="text-xs font-medium text-gray-500">Yoga</span>
             </div>
           </div>
-        </div>
+        </motion.div>
       </div>
 
-      {/* START BUTTON */}
-      <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 p-4 shadow-2xl">
+      {/* Sticky Bottom CTA */}
+      <div className="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-sm border-t border-gray-100 p-5 pb-8">
         <motion.button
           onClick={() => {
             const first = exercises[0];
@@ -305,12 +322,10 @@ export default function ExerciseList() {
           }}
           whileHover={{ scale: 1.02 }}
           whileTap={{ scale: 0.98 }}
-          className="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-bold py-4 rounded-xl text-lg transition-all shadow-lg flex items-center justify-center gap-2"
+          className="w-full bg-[#2962ff] hover:bg-[#1e4bd8] text-white font-semibold py-4 rounded-full text-base tracking-wide transition-all shadow-xl shadow-blue-500/25"
           data-testid="button-start-workout"
         >
-          <span className="text-2xl">🎬</span>
-          <span>START WORKOUT</span>
-          <span className="text-sm opacity-80">({exercises.length} exercises)</span>
+          START WORKOUT
         </motion.button>
       </div>
     </div>
