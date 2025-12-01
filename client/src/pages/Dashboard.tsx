@@ -143,7 +143,6 @@ export default function Dashboard() {
               </Button>
             </div>
           </Card>
-        </motion.div>
 
         {/* AI INTELLIGENCE HUB */}
         <motion.div 
@@ -163,7 +162,6 @@ export default function Dashboard() {
               View Report
             </Button>
           </div>
-        </motion.div>
 
         {/* QUICK GRID */}
         <motion.div 
@@ -186,9 +184,7 @@ export default function Dashboard() {
                 <item.icon size={24} className="text-white" />
               </div>
               <p className="font-semibold text-white group-hover:text-white">{item.label}</p>
-            </motion.button>
           ))}
-        </motion.div>
 
         {/* TIP OF THE DAY */}
         <motion.div 
@@ -204,7 +200,6 @@ export default function Dashboard() {
               <p className="text-white font-medium">Consistency is key to progress. Complete your daily routine even when motivation is low.</p>
             </div>
           </div>
-        </motion.div>
       </div>
     </div>
   );

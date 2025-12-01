@@ -22,7 +22,6 @@ export default function ConditionSelection() {
       >
         <h1 className="text-3xl font-bold text-white mb-3">What's your goal?</h1>
         <p className="text-muted-foreground">Select the area you want to improve. We'll build a custom plan for you.</p>
-      </motion.div>
 
       <div className="flex-1 space-y-6 flex flex-col justify-center">
         {/* ED Option */}
@@ -51,7 +50,6 @@ export default function ConditionSelection() {
               </div>
             </div>
           </Card>
-        </motion.div>
 
         {/* PE Option */}
         <motion.div
@@ -79,7 +77,6 @@ export default function ConditionSelection() {
               </div>
             </div>
           </Card>
-        </motion.div>
       </div>
       
       <p className="text-xs text-center text-muted-foreground/50 mt-8">

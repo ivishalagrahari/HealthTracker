@@ -95,7 +95,6 @@ export default function PlanPage() {
           >
             <Play size={24} fill="white" />
             <span className="text-lg">START YOUR 30-DAY WORKOUT</span>
-          </motion.button>
         </div>
       )}
 

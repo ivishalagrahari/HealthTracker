@@ -122,7 +122,6 @@ export default function Progress() {
             <line x1="50" y1="50" x2="80" y2="80" stroke="#F2B43B" strokeWidth="0.5" />
           </svg>
         </div>
-      </motion.div>
 
       <div className="px-6 py-8 space-y-8">
         {/* HERO CHART */}
@@ -172,7 +171,6 @@ export default function Progress() {
               </LineChart>
             </ResponsiveContainer>
           </div>
-        </motion.div>
 
         {/* METRICS GRID - CONDITION SPECIFIC */}
         <motion.div
@@ -362,7 +360,6 @@ export default function Progress() {
           </div>
             </>
           )}
-        </motion.div>
 
         {/* COMPLIANCE SECTION */}
         <motion.div
@@ -390,7 +387,6 @@ export default function Progress() {
                       data-testid={`day-completion-${day}`}
                     >
                       {idx < 6 ? '✓' : day[0]}
-                    </motion.div>
                   ))}
                 </div>
 
@@ -442,7 +438,6 @@ export default function Progress() {
               </div>
             </div>
           </div>
-        </motion.div>
 
         {/* IMPROVEMENT TIMELINE */}
         <motion.div
@@ -472,10 +467,8 @@ export default function Progress() {
                   <p className="text-white font-semibold">{event.title}</p>
                   <p className="text-xs text-[#B0C4DE]">{event.date}</p>
                 </div>
-              </motion.div>
             ))}
           </div>
-        </motion.div>
 
         {/* AI INSIGHTS PANEL */}
         <motion.div
@@ -500,11 +493,9 @@ export default function Progress() {
                 >
                   <div className="text-[#F2B43B] font-bold text-lg flex-shrink-0">•</div>
                   <p className="text-[#B0C4DE] text-sm leading-relaxed">{insight}</p>
-                </motion.div>
               ))}
             </div>
           </div>
-        </motion.div>
 
         {/* RECOMMENDATIONS */}
         <motion.div
@@ -531,10 +522,8 @@ export default function Progress() {
                   </div>
                 </div>
                 <ChevronRight size={20} className="text-[#B0C4DE] group-hover:text-[#F2B43B] transition-colors" />
-              </motion.div>
             ))}
           </div>
-        </motion.div>
 
         {/* Bottom Info */}
         <motion.div
@@ -545,7 +534,6 @@ export default function Progress() {
           <p className="text-sm text-[#88A0BB]">
             💡 Data updates daily. Keep consistent with your routine for best results.
           </p>
-        </motion.div>
       </div>
     </div>
   );

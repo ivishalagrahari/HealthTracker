@@ -137,7 +137,6 @@ export default function Questionnaire() {
                 );
               })}
             </div>
-          </motion.div>
         </AnimatePresence>
       </div>
     </div>

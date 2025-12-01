@@ -149,7 +149,6 @@ export default function Profile() {
             />
           </div>
           <p className="text-xs text-[#88A0BB] mt-3 text-center">Click the upload button to change your photo</p>
-        </motion.div>
 
         {/* Form Section */}
         <motion.div
@@ -199,7 +198,6 @@ export default function Profile() {
             />
             <p className="text-xs text-[#88A0BB] mt-2">{formData.bio.length}/150 characters</p>
           </div>
-        </motion.div>
 
         {/* Save Button */}
         <motion.button
@@ -211,7 +209,6 @@ export default function Profile() {
         >
           <Save size={20} />
           {saving ? 'Saving...' : 'Save Profile'}
-        </motion.button>
       </div>
     </div>
   );

@@ -213,7 +213,6 @@ export default function Meditation() {
             <div className={`w-32 h-32 rounded-full bg-gradient-to-br ${selectedMeditation.color} to-transparent flex items-center justify-center text-7xl shadow-2xl`}>
               {selectedMeditation.icon}
             </div>
-          </motion.div>
 
           {/* Title & Description */}
           <div className="text-center space-y-3">
@@ -356,7 +355,6 @@ export default function Meditation() {
                 </div>
               </div>
             </div>
-          </motion.button>
         ))}
       </div>
 

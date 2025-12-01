@@ -289,7 +289,6 @@ export default function ExerciseList() {
             data-testid="button-back-days"
           >
             <ChevronLeft className="w-5 h-5 text-white" />
-          </motion.button>
           <div className="flex-1">
             <h1 className="text-xl font-semibold text-white tracking-tight">Day {dayNumber}</h1>
             <p className="text-sm text-[#B0C4DE] font-medium">{exercises.length} exercises</p>
@@ -365,8 +364,6 @@ export default function ExerciseList() {
                         className="flex-shrink-0 w-10 h-10 bg-[#2962ff] rounded-full flex items-center justify-center shadow-lg shadow-blue-500/30"
                       >
                         <Play className="w-4 h-4 text-white fill-white ml-0.5" />
-                      </motion.div>
-                    </motion.button>
                   </div>
                 ))}
               </div>
@@ -417,7 +414,6 @@ export default function ExerciseList() {
           data-testid="button-start-workout"
         >
           START WORKOUT
-        </motion.button>
       </div>
     </div>
   );

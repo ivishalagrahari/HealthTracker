@@ -698,7 +698,6 @@ export default function Articles() {
                 </span>
               </div>
             </Card>
-          </motion.div>
         ))}
       </div>
     </div>

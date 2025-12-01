@@ -96,7 +96,6 @@ export default function Exercises() {
             animate={{ scale: 1, opacity: 1 }}
           >
             {activeExercise.image}
-          </motion.div>
 
           <h2 className="text-3xl font-bold text-white mb-4">{activeExercise.title}</h2>
 
@@ -196,7 +195,6 @@ export default function Exercises() {
             </Button>
           </div>
         </Card>
-      </motion.div>
     );
   }
 
@@ -254,11 +252,9 @@ export default function Exercises() {
                     <Play size={24} className="text-[#F2B43B]" />
                   </div>
                 </Card>
-              </motion.button>
             );
           })}
         </div>
       </div>
-    </motion.div>
   );
 }

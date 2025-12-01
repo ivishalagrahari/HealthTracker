@@ -37,7 +37,6 @@ export default function Landing() {
           <p className="text-lg text-muted-foreground font-medium">
             Your Personalized Male Performance Booster
           </p>
-        </motion.div>
 
         <motion.div 
           className="w-full space-y-4"
@@ -54,7 +53,6 @@ export default function Landing() {
             By continuing, you agree to our Terms of Service and Privacy Policy.
             Private & Secure.
           </p>
-        </motion.div>
       </div>
     </div>
   );

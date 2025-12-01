@@ -51,7 +51,6 @@ export default function Analysis() {
         />
         {/* Glowing Effect behind circle */}
         <div className="absolute inset-0 bg-primary/20 blur-3xl -z-10 rounded-full transform scale-90 animate-pulse" />
-      </motion.div>
 
       <h2 className="text-2xl font-bold text-white mb-2">{status}</h2>
       <p className="text-muted-foreground max-w-xs mx-auto">
@@ -77,6 +76,5 @@ function AnalysisItem({ icon: Icon, label, delay }: { icon: any, label: string, 
         <Icon size={20} />
       </div>
       <span className="text-xs text-muted-foreground font-medium">{label}</span>
-    </motion.div>
   );
 }

@@ -277,10 +277,8 @@ export default function Videos() {
                     <h3 className="text-lg font-bold text-white group-hover:text-[#F2B43B] transition-colors">{video.title}</h3>
                     <p className="text-sm text-[#B0C4DE] mt-1">{video.description}</p>
                   </div>
-                </motion.button>
               ))}
             </div>
-          </motion.div>
         ))}
       </div>
     </div>

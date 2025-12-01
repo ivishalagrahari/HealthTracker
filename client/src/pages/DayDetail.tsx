@@ -159,7 +159,6 @@ export default function DayDetail() {
                   </h3>
                   <p className="text-sm font-bold text-blue-600 mt-1">{ex.duration}</p>
                 </div>
-              </motion.div>
             ))}
           </div>
         )}
@@ -186,7 +185,6 @@ export default function DayDetail() {
                   </h3>
                   <p className="text-sm font-bold text-blue-600 mt-1">{ex.duration}</p>
                 </div>
-              </motion.div>
             ))}
           </div>
         )}
@@ -215,7 +213,6 @@ export default function DayDetail() {
                 <h3 className="text-sm font-bold text-gray-800">{food.name}</h3>
                 <p className="text-xs text-gray-600">{food.benefit}</p>
               </div>
-            </motion.div>
           ))}
         </div>
 

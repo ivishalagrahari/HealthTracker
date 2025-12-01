@@ -133,7 +133,6 @@ export default function HelpCenter() {
               <h3 className="font-bold text-white text-sm">Email Support</h3>
               <p className="text-xs text-[#B0C4DE] mt-2">Response within 24 hours</p>
             </Card>
-          </motion.button>
 
           <motion.button
             whileTap={{ scale: 0.95 }}
@@ -149,7 +148,6 @@ export default function HelpCenter() {
               <h3 className="font-bold text-white text-sm">Live Chat</h3>
               <p className="text-xs text-[#B0C4DE] mt-2">9am - 6pm IST</p>
             </Card>
-          </motion.button>
         </div>
 
         {/* FAQs */}
@@ -189,12 +187,10 @@ export default function HelpCenter() {
                           <div className="px-4 pb-4 text-sm text-[#B0C4DE] border-t border-[#F2B43B]/20 pt-3">
                             {faq.answer}
                           </div>
-                        </motion.div>
                       )}
                     </AnimatePresence>
                   </Card>
                 </button>
-              </motion.div>
             ))}
           </div>
         </div>
@@ -276,8 +272,6 @@ export default function HelpCenter() {
                   </Button>
                 </div>
               </form>
-            </motion.div>
-          </motion.div>
         )}
       </AnimatePresence>
 
@@ -324,7 +318,6 @@ export default function HelpCenter() {
                     >
                       {msg.text}
                     </div>
-                  </motion.div>
                 ))}
               </div>
 
@@ -347,8 +340,6 @@ export default function HelpCenter() {
                   <Send size={16} />
                 </Button>
               </form>
-            </motion.div>
-          </motion.div>
         )}
       </AnimatePresence>
     </div>

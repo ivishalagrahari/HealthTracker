@@ -135,7 +135,6 @@ export default function Payment() {
               >
                 <span className="text-xl block mb-1">{method.icon}</span>
                 {method.label}
-              </motion.button>
             ))}
           </div>
         </div>
@@ -199,7 +198,6 @@ export default function Payment() {
                   />
                 </div>
               </div>
-            </motion.div>
           )}
 
           {/* Google Pay */}
@@ -213,7 +211,6 @@ export default function Payment() {
                   Secure & Fast
                 </div>
               </div>
-            </motion.div>
           )}
 
           {/* PhonePe */}
@@ -227,7 +224,6 @@ export default function Payment() {
                   Mobile Payment
                 </div>
               </div>
-            </motion.div>
           )}
 
           {/* PayPal */}
@@ -241,7 +237,6 @@ export default function Payment() {
                   Buyer Protection
                 </div>
               </div>
-            </motion.div>
           )}
 
           {/* UPI */}
@@ -260,7 +255,6 @@ export default function Payment() {
               <div className="bg-card/50 border border-border/50 rounded-lg p-3 text-xs text-muted-foreground">
                 <p>UPI payment will open your default UPI app to complete the transaction</p>
               </div>
-            </motion.div>
           )}
 
           {/* Security Badge */}

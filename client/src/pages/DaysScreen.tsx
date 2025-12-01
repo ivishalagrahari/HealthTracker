@@ -79,7 +79,6 @@ export default function DaysScreen() {
             data-testid="button-back-plan"
           >
             <ChevronLeft className="w-5 h-5 text-white" />
-          </motion.button>
           <div className="flex-1 text-center">
             <h1 className="text-xl font-semibold text-white tracking-tight">30-Day Program</h1>
             <p className="text-sm text-[#B0C4DE] font-medium">Day {currentDay} of 30</p>
@@ -91,7 +90,6 @@ export default function DaysScreen() {
             data-testid="button-home-nav"
           >
             <Home className="w-5 h-5 text-white" />
-          </motion.button>
         </div>
       </div>
 
@@ -164,7 +162,6 @@ export default function DaysScreen() {
                 <span className={`text-sm font-bold ${isCurrent ? 'text-white' : ''}`}>
                   {day}
                 </span>
-              </motion.button>
             );
           })}
         </div>
@@ -203,7 +200,6 @@ export default function DaysScreen() {
           data-testid="button-continue-workout"
         >
           CONTINUE DAY {currentDay}
-        </motion.button>
       </div>
     </div>
   );

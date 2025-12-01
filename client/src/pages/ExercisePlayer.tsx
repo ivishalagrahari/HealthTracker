@@ -286,7 +286,6 @@ export default function ExercisePlayer() {
                     className="w-20 h-20 bg-[#2962ff] rounded-full flex items-center justify-center shadow-xl shadow-blue-500/50"
                   >
                     <span className="text-4xl ml-1">▶</span>
-                  </motion.div>
                 </button>
               )}
             </>
@@ -318,7 +317,6 @@ export default function ExercisePlayer() {
             transition={{ duration: 0.5, repeat: isCompleted ? 1 : 0 }}
           >
             {formatTime(timeLeft)}
-          </motion.div>
 
           {/* COMPLETION STATUS */}
           {isCompleted && (
@@ -328,7 +326,6 @@ export default function ExercisePlayer() {
               <div className="text-6xl animate-bounce">✅</div>
               <p className="text-xl font-bold text-green-600">Excellent Work!</p>
               <p className="text-sm text-white/80">Exercise completed</p>
-            </motion.div>
           )}
         </div>
 
@@ -379,7 +376,6 @@ export default function ExercisePlayer() {
             data-testid="button-play-pause"
           >
             {isPlaying ? '⏸ PAUSE EXERCISE' : '▶ PLAY EXERCISE'}
-          </motion.button>
         )}
 
         {/* NEXT BUTTON */}
@@ -392,7 +388,6 @@ export default function ExercisePlayer() {
             data-testid="button-next-exercise"
           >
             ➜ NEXT EXERCISE
-          </motion.button>
         )}
       </div>
     </div>

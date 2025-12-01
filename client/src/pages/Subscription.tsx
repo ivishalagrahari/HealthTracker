@@ -47,7 +47,6 @@ export default function Subscription() {
         <p className="text-lg text-[#B0C4DE] max-w-md mx-auto">
           Join thousands achieving real results with our personalized program
         </p>
-      </motion.div>
 
       {/* PRICING CARDS */}
       <motion.div variants={itemVariants} className="px-6 mb-12">
@@ -120,7 +119,6 @@ export default function Subscription() {
                 Secure Payment • Cancel Anytime
               </div>
             </div>
-          </motion.div>
 
           {/* FREE PLAN - ALTERNATIVE */}
           <motion.div
@@ -163,9 +161,7 @@ export default function Subscription() {
                 Upgrade to Pro to unlock full features
               </div>
             </div>
-          </motion.div>
         </div>
-      </motion.div>
 
       {/* BENEFITS GRID */}
       <motion.div variants={itemVariants} className="px-6 mb-12">
@@ -194,7 +190,6 @@ export default function Subscription() {
             />
           </div>
         </div>
-      </motion.div>
 
       {/* TESTIMONIALS */}
       <motion.div variants={itemVariants} className="px-6 mb-12">
@@ -218,7 +213,6 @@ export default function Subscription() {
             />
           </div>
         </div>
-      </motion.div>
 
       {/* FAQ */}
       <motion.div variants={itemVariants} className="px-6 pb-12">
@@ -243,8 +237,6 @@ export default function Subscription() {
             />
           </div>
         </div>
-      </motion.div>
-    </motion.div>
   );
 }
 
@@ -261,7 +253,6 @@ function ProFeatureItem({ text, white }: { text: string; white?: boolean }) {
       <span className={`text-sm font-medium ${white ? 'text-white' : 'text-white'}`}>
         {text}
       </span>
-    </motion.div>
   );
 }
 
@@ -287,7 +278,6 @@ function BenefitCard({ icon, title, description }: { icon: React.ReactNode; titl
       <div className="mb-3">{icon}</div>
       <h4 className="font-bold text-white mb-2">{title}</h4>
       <p className="text-sm text-[#88A0BB]">{description}</p>
-    </motion.div>
   );
 }
 
@@ -300,7 +290,6 @@ function TestimonialCard({ rating, text, author }: { rating: string; text: strin
       <div className="text-[#F2B43B] font-bold mb-2">{rating}</div>
       <p className="text-white font-medium mb-3">{text}</p>
       <p className="text-sm text-[#88A0BB]">— {author}</p>
-    </motion.div>
   );
 }
 
@@ -316,15 +305,11 @@ function FAQItem({ question, answer }: { question: string; answer: string }) {
         <h5 className="font-bold text-white text-left">{question}</h5>
         <motion.div animate={{ rotate: open ? 180 : 0 }}>
           ▼
-        </motion.div>
-      </motion.button>
       <motion.div
         animate={{ opacity: open ? 1 : 0, height: open ? 'auto' : 0 }}
         transition={{ duration: 0.3 }}
         className="overflow-hidden"
       >
         <p className="text-[#88A0BB] mt-3">{answer}</p>
-      </motion.div>
-    </motion.div>
   );
 }
