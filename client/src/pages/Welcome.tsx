@@ -21,10 +21,7 @@ export default function Welcome() {
 
       {/* Content */}
       <div className="relative z-20 flex flex-col items-center text-center space-y-8 w-full max-w-md">
-        <motion.div 
-          transition={{ duration: 0.8 }}
-          className="flex flex-col items-center"
-        >
+        <div className="flex flex-col items-center">
           <div className="w-24 h-24 rounded-2xl bg-background/10 backdrop-blur-md border border-primary/20 flex items-center justify-center mb-6 shadow-[0_0_30px_rgba(242,180,59,0.15)]">
              <img src={logo} alt="PrimeMen Logo" className="w-16 h-16 object-contain drop-shadow-lg" />
           </div>
@@ -36,9 +33,7 @@ export default function Welcome() {
             Your Personalized Male Performance Booster
           </p>
 
-        <motion.div 
-          className="w-full space-y-4"
-        >
+        <div className="w-full space-y-4">
           <Button 
             size="lg" 
             className="w-full h-14 text-lg font-semibold bg-primary text-primary-foreground hover:bg-primary/90 shadow-[0_0_20px_rgba(242,180,59,0.3)] rounded-xl transition-all active:scale-95"
@@ -51,6 +46,8 @@ export default function Welcome() {
             By continuing, you agree to our Terms of Service and Privacy Policy.
             Private & Secure.
           </p>
+        </div>
+        </div>
       </div>
     </div>
   );
