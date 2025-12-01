@@ -63,7 +63,7 @@ export default function Subscription() {
                 disabled={isLoading}
                 className={`w-full h-14 text-lg font-bold rounded-xl transition-all ${
                   selectedPlan === 'pro'
-                    ? 'bg-white/5 text-[#1A66FF] hover:bg-blue-50 shadow-xl'
+                    ? 'bg-white text-[#0A1A2F] hover:bg-gray-100 shadow-xl'
                     : 'bg-gradient-to-r from-[#1A66FF] to-[#0E4B91] text-white hover:shadow-lg'
                 }`}
                 onClick={handleSubscribe}
@@ -105,7 +105,7 @@ export default function Subscription() {
 
               <Button 
                 size="lg"
-                className="w-full h-14 text-lg font-bold rounded-xl bg-white/5 border-2 border-white/20 text-[#1A66FF] hover:border-[#1A66FF] hover:bg-white/5"
+                className="w-full h-14 text-lg font-bold rounded-xl bg-white/10 border-2 border-white/30 text-white hover:border-[#1A66FF] hover:bg-white/20"
                 onClick={() => setLocation('/dashboard')}
               >
                 Start Free Trial
