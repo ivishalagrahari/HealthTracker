@@ -179,6 +179,17 @@ const getExerciseImage = (type: 'kegel' | 'breathing' | 'yoga', name?: string): 
   return images[type] || kegelImage1;
 };
 
+// Get exercise video URL based on type
+const getExerciseVideo = (type: 'kegel' | 'breathing' | 'yoga'): string => {
+  // Video sources for different exercise types
+  const videos: Record<string, string> = {
+    kegel: 'https://commondatastorage.googleapis.com/gtv-videos-library/sample/BigBuckBunny.mp4',
+    breathing: 'https://commondatastorage.googleapis.com/gtv-videos-library/sample/ElephantsDream.mp4',
+    yoga: 'https://commondatastorage.googleapis.com/gtv-videos-library/sample/ForBiggerBlazes.mp4',
+  };
+  return videos[type] || videos.kegel;
+};
+
 export default function ExerciseList() {
   const [, setLocation] = useLocation();
   const dayNumber = parseInt(new URLSearchParams(window.location.search).get('day') || '1');
@@ -321,12 +332,17 @@ export default function ExerciseList() {
                       className="w-full bg-gradient-to-b from-[#0A1A2F] via-[#0D2847] to-[#0A1A2F] rounded-2xl p-4 flex items-center gap-4 shadow-[0_2px_12px_rgba(0,0,0,0.06)] hover:shadow-[0_4px_20px_rgba(0,0,0,0.1)] transition-all duration-300 border border-gray-100"
                       data-testid={`card-exercise-${exercise.id}`}
                     >
-                      {/* Left: Exercise Image */}
-                      <img 
-                        src={getExerciseImage(exercise.type, exercise.name)}
-                        alt={exercise.name}
-                        className="flex-shrink-0 w-12 h-12 rounded-xl object-cover"
-                      />
+                      {/* Left: Exercise Video Animation */}
+                      <div className="flex-shrink-0 w-12 h-12 rounded-xl overflow-hidden bg-gray-900 flex items-center justify-center">
+                        <video 
+                          src={getExerciseVideo(exercise.type)}
+                          autoPlay
+                          muted
+                          loop
+                          playsInline
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
 
                       {/* Middle: Name & Category */}
                       <div className="flex-1 min-w-0 text-left">
