@@ -226,9 +226,9 @@ export default function ExercisePlayer() {
   };
 
   return (
-    <div className="w-full bg-white min-h-screen pb-28">
+    <div className="w-full bg-gradient-to-b from-[#0A1A2F] via-[#0D2847] to-[#0A1A2F] min-h-screen pb-28">
       {/* HEADER */}
-      <div className="sticky top-0 z-40 bg-white border-b border-gray-200 px-4 py-3 flex items-center gap-3 shadow-sm">
+      <div className="sticky top-0 z-40 bg-gradient-to-b from-[#0A1A2F] via-[#0D2847] to-[#0A1A2F] border-b border-gray-200 px-4 py-3 flex items-center gap-3 shadow-sm">
         <button
           onClick={() => setLocation(`/exercise-list?day=${dayNumber}`)}
           className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
