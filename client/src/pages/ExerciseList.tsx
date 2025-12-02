@@ -284,15 +284,12 @@ export default function ExerciseList() {
                     className="w-full bg-gradient-to-b from-[#0A1A2F] via-[#0D2847] to-[#0A1A2F] rounded-2xl p-4 flex items-center gap-4 shadow-[0_2px_12px_rgba(0,0,0,0.06)] hover:shadow-[0_4px_20px_rgba(0,0,0,0.1)] transition-all duration-300 border border-white/10"
                     data-testid={`card-exercise-${exercise.id}`}
                   >
-                    <div className="flex-shrink-0 w-12 h-12 rounded-xl overflow-hidden bg-gray-900 flex items-center justify-center relative group">
+                    <div className="flex-shrink-0 w-12 h-12 rounded-xl overflow-hidden bg-gray-900 flex items-center justify-center">
                       <img 
                         src={getExerciseImage(exercise.type, exercise.name)}
                         alt={exercise.name}
                         className="w-full h-full object-cover"
                       />
-                      <div className="absolute inset-0 bg-black/30 group-hover:bg-black/50 transition-all flex items-center justify-center">
-                        <Play className="w-4 h-4 text-white fill-white" />
-                      </div>
                     </div>
 
                     <div className="flex-1 min-w-0 text-left">
