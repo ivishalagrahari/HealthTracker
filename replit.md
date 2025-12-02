@@ -76,38 +76,42 @@ Mobile-first web app for men's sexual health (ED/PE) with personalized 30-day im
 
 ## Meditation Feature
 
-### 6 Guided Meditation Sessions:
-1. **Quick Calm** (5 min) - Breathing & Grounding
+### 6 Ambient Meditation Sessions:
+1. **Quick Calm** (3 min) - Breathing & Grounding
    - Perfect for immediate stress relief
-   - Focused breathing technique
+   - Calming ambient soundscape
    
-2. **Deep Relaxation** (15 min) - Full Body Relaxation
-   - Body scan + breathing + visualization
+2. **Deep Relaxation** (10 min) - Full Body Relaxation
+   - Body awareness + ambient tones
    - Complete stress relief
    
-3. **Focus & Energy** (10 min) - Mental Clarity
-   - Energizing meditation
+3. **Focus & Energy** (8 min) - Mental Clarity
+   - Energizing ambient music
    - Boosts concentration
    
-4. **Sleep Preparation** (20 min) - Sleep & Rest
-   - Deep guided sleep preparation
+4. **Sleep Preparation** (12 min) - Sleep & Rest
+   - Gentle, soothing sounds
    - Improves sleep quality
    
-5. **Stress Relief** (13 min) - Tension Release
+5. **Stress Relief** (6 min) - Tension Release
    - Release tension & manage cortisol
    - Restore inner peace
    
-6. **Confidence Boost** (12 min) - Mental Strength
-   - Build self-confidence
+6. **Confidence Boost** (9 min) - Mental Strength
+   - Uplifting ambient meditation
    - Emotional resilience
 
+### Audio Source:
+- Pixabay CDN (royalty-free, commercial use allowed)
+- No attribution required under Pixabay Content License
+
 ### Audio Player Features:
-✅ Real audio playback (MP3 files)
-✅ Play/Pause controls (large, easy tap target)
+✅ Real audio playback (MP3 files from Pixabay CDN)
+✅ Play/Pause controls with loading spinner
 ✅ Progress bar with time scrubbing
 ✅ Current/Total time display
 ✅ Reset button to restart meditation
-✅ Volume control
+✅ Auto-detects audio duration on load
 ✅ Beautiful gradient UI with icons
 ✅ Benefits & focus area info cards
 ✅ Tips for best results

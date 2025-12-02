@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
-import { ChevronLeft, Play, Pause, Volume2, RotateCcw, Zap } from 'lucide-react';
+import { ChevronLeft, Play, Pause, Volume2, RotateCcw, Zap, Loader2 } from 'lucide-react';
 import { useLocation } from 'wouter';
 
 interface Meditation {
@@ -16,23 +16,89 @@ interface Meditation {
 }
 
 const MEDITATIONS: Meditation[] = [
-  { id: 'quick-calm', title: 'Quick Calm', duration: 300, durationLabel: '5 min', description: 'A short guided meditation perfect for moments of high stress.', benefit: 'Reduces anxiety & increases focus', icon: '🧘‍♂️', color: 'from-[#F2B43B]', focusArea: 'Breathing & Grounding', audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3' },
-  { id: 'deep-relax', title: 'Deep Relaxation', duration: 900, durationLabel: '15 min', description: 'A comprehensive guided meditation combining body scan techniques.', benefit: 'Complete stress relief & better sleep', icon: '🌙', color: 'from-[#1A66FF]', focusArea: 'Full Body Relaxation', audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3' },
-  { id: 'focus-energy', title: 'Focus & Energy', duration: 600, durationLabel: '10 min', description: 'Energizing meditation to boost mental clarity.', benefit: 'Improves concentration & confidence', icon: '⚡', color: 'from-[#0E4B91]', focusArea: 'Mental Clarity', audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3' },
-  { id: 'sleep-prep', title: 'Sleep Preparation', duration: 1200, durationLabel: '20 min', description: 'Deep guided meditation designed for restful sleep.', benefit: 'Improves sleep quality & duration', icon: '😴', color: 'from-violet-500', focusArea: 'Sleep & Rest', audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3' },
-  { id: 'stress-relief', title: 'Stress Relief', duration: 800, durationLabel: '13 min', description: 'Targeted meditation to release tension.', benefit: 'Lowers stress hormones', icon: '🕉️', color: 'from-emerald-500', focusArea: 'Tension Release', audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3' },
-  { id: 'confidence-boost', title: 'Confidence Boost', duration: 700, durationLabel: '12 min', description: 'Build self-confidence and emotional resilience.', benefit: 'Increases self-assurance', icon: '💪', color: 'from-orange-500', focusArea: 'Mental Strength', audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3' },
+  { 
+    id: 'quick-calm', 
+    title: 'Quick Calm', 
+    duration: 180, 
+    durationLabel: '3 min', 
+    description: 'A short ambient meditation session perfect for moments of high stress. Close your eyes, breathe deeply, and let the calming music restore your peace.', 
+    benefit: 'Reduces anxiety & increases focus', 
+    icon: '🧘‍♂️', 
+    color: 'from-[#F2B43B]', 
+    focusArea: 'Breathing & Grounding', 
+    audioUrl: 'https://cdn.pixabay.com/audio/2024/10/08/audio_c2fcf2f5a7.mp3'
+  },
+  { 
+    id: 'deep-relax', 
+    title: 'Deep Relaxation', 
+    duration: 600, 
+    durationLabel: '10 min', 
+    description: 'A comprehensive ambient soundscape for deep relaxation. Let the gentle tones wash away tension as you practice body awareness.', 
+    benefit: 'Complete stress relief & better sleep', 
+    icon: '🌙', 
+    color: 'from-[#1A66FF]', 
+    focusArea: 'Full Body Relaxation', 
+    audioUrl: 'https://cdn.pixabay.com/audio/2024/09/10/audio_6e5d7d1912.mp3'
+  },
+  { 
+    id: 'focus-energy', 
+    title: 'Focus & Energy', 
+    duration: 480, 
+    durationLabel: '8 min', 
+    description: 'Energizing ambient music to boost mental clarity and presence. Perfect for starting your day with intention and focus.', 
+    benefit: 'Improves concentration & confidence', 
+    icon: '⚡', 
+    color: 'from-[#0E4B91]', 
+    focusArea: 'Mental Clarity', 
+    audioUrl: 'https://cdn.pixabay.com/audio/2024/11/14/audio_185c63dbe4.mp3'
+  },
+  { 
+    id: 'sleep-prep', 
+    title: 'Sleep Preparation', 
+    duration: 720, 
+    durationLabel: '12 min', 
+    description: 'Gentle, soothing ambient music designed to prepare your mind and body for restful, restorative sleep.', 
+    benefit: 'Improves sleep quality & duration', 
+    icon: '😴', 
+    color: 'from-violet-500', 
+    focusArea: 'Sleep & Rest', 
+    audioUrl: 'https://cdn.pixabay.com/audio/2024/08/08/audio_ad5bd67abb.mp3'
+  },
+  { 
+    id: 'stress-relief', 
+    title: 'Stress Relief', 
+    duration: 360, 
+    durationLabel: '6 min', 
+    description: 'Calming ambient session for tension release. Let go of physical and mental stress as the peaceful sounds guide you to serenity.', 
+    benefit: 'Lowers stress hormones', 
+    icon: '🕉️', 
+    color: 'from-emerald-500', 
+    focusArea: 'Tension Release', 
+    audioUrl: 'https://cdn.pixabay.com/audio/2024/07/30/audio_3c83fc0f21.mp3'
+  },
+  { 
+    id: 'confidence-boost', 
+    title: 'Confidence Boost', 
+    duration: 540, 
+    durationLabel: '9 min', 
+    description: 'Uplifting ambient meditation to build self-confidence, emotional resilience and inner strength through positive energy.', 
+    benefit: 'Increases self-assurance', 
+    icon: '💪', 
+    color: 'from-orange-500', 
+    focusArea: 'Mental Strength', 
+    audioUrl: 'https://cdn.pixabay.com/audio/2024/06/11/audio_4b5f3c8a47.mp3'
+  },
 ];
 
 export default function Meditation() {
   const [, setLocation] = useLocation();
   const [selectedMeditation, setSelectedMeditation] = useState<Meditation | null>(null);
-  const [playerState, setPlayerState] = useState({ isPlaying: false, currentTime: 0, duration: 0 });
+  const [playerState, setPlayerState] = useState({ isPlaying: false, currentTime: 0, duration: 0, isLoading: false });
   const audioRef = useRef<HTMLAudioElement>(null);
 
   useEffect(() => {
     if (selectedMeditation) {
-      setPlayerState(prev => ({ ...prev, duration: selectedMeditation.duration }));
+      setPlayerState({ isPlaying: false, currentTime: 0, duration: selectedMeditation.duration, isLoading: false });
     }
   }, [selectedMeditation]);
 
@@ -42,20 +108,43 @@ export default function Meditation() {
 
     const updateTime = () => setPlayerState(prev => ({ ...prev, currentTime: Math.floor(audio.currentTime) }));
     const handleEnded = () => setPlayerState(prev => ({ ...prev, isPlaying: false, currentTime: 0 }));
+    const handleLoadedMetadata = () => {
+      if (audio.duration && !isNaN(audio.duration)) {
+        setPlayerState(prev => ({ ...prev, duration: Math.floor(audio.duration), isLoading: false }));
+      }
+    };
+    const handleWaiting = () => setPlayerState(prev => ({ ...prev, isLoading: true }));
+    const handleCanPlay = () => setPlayerState(prev => ({ ...prev, isLoading: false }));
 
     audio.addEventListener('timeupdate', updateTime);
     audio.addEventListener('ended', handleEnded);
+    audio.addEventListener('loadedmetadata', handleLoadedMetadata);
+    audio.addEventListener('waiting', handleWaiting);
+    audio.addEventListener('canplay', handleCanPlay);
     return () => {
       audio.removeEventListener('timeupdate', updateTime);
       audio.removeEventListener('ended', handleEnded);
+      audio.removeEventListener('loadedmetadata', handleLoadedMetadata);
+      audio.removeEventListener('waiting', handleWaiting);
+      audio.removeEventListener('canplay', handleCanPlay);
     };
-  }, []);
+  }, [selectedMeditation]);
 
-  const togglePlay = () => {
+  const togglePlay = async () => {
     if (audioRef.current) {
-      if (playerState.isPlaying) audioRef.current.pause();
-      else audioRef.current.play();
-      setPlayerState(prev => ({ ...prev, isPlaying: !prev.isPlaying }));
+      if (playerState.isPlaying) {
+        audioRef.current.pause();
+        setPlayerState(prev => ({ ...prev, isPlaying: false }));
+      } else {
+        setPlayerState(prev => ({ ...prev, isLoading: true }));
+        try {
+          await audioRef.current.play();
+          setPlayerState(prev => ({ ...prev, isPlaying: true, isLoading: false }));
+        } catch (error) {
+          setPlayerState(prev => ({ ...prev, isLoading: false }));
+          console.error('Audio playback error:', error);
+        }
+      }
     }
   };
 
@@ -126,8 +215,15 @@ export default function Meditation() {
               <RotateCcw size={24} className="text-[#B0C4DE]" />
             </button>
 
-            <button onClick={togglePlay} className="w-24 h-24 rounded-full bg-gradient-to-br from-[#F2B43B] to-[#FFC857] flex items-center justify-center shadow-2xl hover:scale-105 transition-transform">
-              {playerState.isPlaying ? (
+            <button 
+              onClick={togglePlay} 
+              disabled={playerState.isLoading}
+              className="w-24 h-24 rounded-full bg-gradient-to-br from-[#F2B43B] to-[#FFC857] flex items-center justify-center shadow-2xl hover:scale-105 transition-transform disabled:opacity-70 disabled:cursor-not-allowed"
+              data-testid="button-play-meditation"
+            >
+              {playerState.isLoading ? (
+                <Loader2 size={48} className="text-[#0A1A2F] animate-spin" />
+              ) : playerState.isPlaying ? (
                 <Pause size={48} className="text-[#0A1A2F]" fill="currentColor" />
               ) : (
                 <Play size={48} className="text-[#0A1A2F] ml-2" fill="currentColor" />
@@ -161,7 +257,7 @@ export default function Meditation() {
           </div>
         </div>
 
-        <audio ref={audioRef} src={selectedMeditation.audioUrl} />
+        <audio ref={audioRef} src={selectedMeditation.audioUrl} preload="metadata" />
       </div>
     );
   }
@@ -183,6 +279,7 @@ export default function Meditation() {
             key={meditation.id}
             onClick={() => setSelectedMeditation(meditation)}
             className="w-full text-left group"
+            data-testid={`card-meditation-${meditation.id}`}
           >
             <div className={`relative overflow-hidden rounded-2xl bg-gradient-to-br ${meditation.color} to-transparent border border-white/10 group-hover:border-white/30 transition-all p-6`}>
               <div className="relative z-10 flex items-start justify-between">
