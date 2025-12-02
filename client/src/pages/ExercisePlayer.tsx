@@ -4,7 +4,33 @@ import { ChevronLeft, Sparkles } from 'lucide-react';
 import { useApp } from '@/lib/app-context';
 import { Button } from '@/components/ui/button';
 
+import kegelExerciseImage from '@assets/generated_images/kegel_pelvic_floor_exercise.png';
+import reverseKegelImage from '@assets/generated_images/reverse_kegel_relaxation_exercise.png';
+import breathingExerciseImage from '@assets/generated_images/breathing_diaphragm_exercise.png';
+import bridgePoseImage from '@assets/generated_images/bridge_pose_yoga_exercise.png';
+import childPoseImage from "@assets/generated_images/child's_pose_yoga_stretch.png";
+import warriorPoseImage from '@assets/generated_images/warrior_pose_yoga_exercise.png';
+
 const FREE_TRIAL_DAYS = 3;
+
+const getExerciseGuideImage = (exerciseName: string, exerciseType: string): string => {
+  if (exerciseType === 'kegel') {
+    if (exerciseName.toLowerCase().includes('reverse') || exerciseName.toLowerCase().includes('relaxation')) {
+      return reverseKegelImage;
+    }
+    return kegelExerciseImage;
+  }
+  if (exerciseType === 'breathing') {
+    return breathingExerciseImage;
+  }
+  if (exerciseType === 'yoga') {
+    if (exerciseName.toLowerCase().includes('bridge')) return bridgePoseImage;
+    if (exerciseName.toLowerCase().includes('child')) return childPoseImage;
+    if (exerciseName.toLowerCase().includes('warrior')) return warriorPoseImage;
+    return bridgePoseImage;
+  }
+  return kegelExerciseImage;
+};
 
 const getExerciseVideo = (exerciseName: string, exerciseType: string): string => {
   const videoMap: Record<string, Record<string, string>> = {
@@ -241,6 +267,21 @@ export default function ExercisePlayer() {
           </div>
         )}
 
+        {/* Exercise Guide Image - Anatomical Illustration */}
+        <div className="relative w-full rounded-2xl overflow-hidden bg-white shadow-lg">
+          <img 
+            src={getExerciseGuideImage(exercise.name, exercise.type)} 
+            alt={`${exercise.name} exercise guide`}
+            className="w-full h-auto object-contain"
+            data-testid="img-exercise-guide"
+          />
+          <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-4">
+            <p className="text-white font-bold text-lg">{exercise.name}</p>
+            <p className="text-white/70 text-sm">Follow the highlighted muscles</p>
+          </div>
+        </div>
+
+        {/* Video Player Section */}
         <div className="relative w-full rounded-2xl aspect-video bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 shadow-lg overflow-hidden">
           {!isSubscribed && dayNumber > FREE_TRIAL_DAYS ? (
             <div className="w-full h-full flex flex-col items-center justify-center gap-4 bg-gradient-to-br from-amber-900/50 to-gray-900">

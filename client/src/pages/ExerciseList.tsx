@@ -3,15 +3,15 @@ import { useLocation } from 'wouter';
 import { ChevronLeft, Play, Sparkles } from 'lucide-react';
 import { useApp } from '@/lib/app-context';
 import { Button } from '@/components/ui/button';
+import kegelImage1 from '@assets/generated_images/kegel_pelvic_floor_exercise.png';
+import kegelImage2 from '@assets/generated_images/reverse_kegel_relaxation_exercise.png';
+import breathingImage1 from '@assets/generated_images/breathing_diaphragm_exercise.png';
+import breathingImage2 from '@assets/generated_images/breathing_diaphragm_exercise.png';
+import yogaImage1 from "@assets/generated_images/child's_pose_yoga_stretch.png";
+import yogaImage2 from '@assets/generated_images/warrior_pose_yoga_exercise.png';
+import yogaImage3 from '@assets/generated_images/bridge_pose_yoga_exercise.png';
 
 const FREE_TRIAL_DAYS = 3;
-import kegelImage1 from '@assets/generated_images/kegel_exercise_-_pelvic_floor.png';
-import kegelImage2 from '@assets/generated_images/advanced_kegel_exercise.png';
-import breathingImage1 from '@assets/generated_images/breathing_exercise_-_deep_breath.png';
-import breathingImage2 from '@assets/generated_images/deep_breathing_technique.png';
-import yogaImage1 from '@assets/generated_images/yoga_exercise_-_downward_dog.png';
-import yogaImage2 from '@assets/generated_images/warrior_pose_ii_-_standing_power.png';
-import yogaImage3 from '@assets/generated_images/bridge_pose_-_core_strength.png';
 
 interface Exercise {
   id: string;
