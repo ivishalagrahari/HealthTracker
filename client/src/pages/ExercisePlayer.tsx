@@ -33,75 +33,13 @@ const getExerciseGuideImage = (exerciseName: string, exerciseType: string): stri
 };
 
 const getExerciseVideo = (exerciseName: string, exerciseType: string): string => {
-  const videoMap: Record<string, Record<string, string>> = {
-    'kegel': {
-      'Pelvic Floor Clench': 'https://media.istockphoto.com/id/1386632143/video/abstract-blue-gradient-flowing-background-seamless-loop.mp4',
-      'Pelvic Floor Awareness': 'https://media.istockphoto.com/id/1386632143/video/abstract-blue-gradient-flowing-background-seamless-loop.mp4',
-      'Gentle Floor Clench': 'https://media.istockphoto.com/id/1386632143/video/abstract-blue-gradient-flowing-background-seamless-loop.mp4',
-      'Light Quick Pulses': 'https://media.istockphoto.com/id/1386632143/video/abstract-blue-gradient-flowing-background-seamless-loop.mp4',
-      'Quick Pulses': 'https://media.istockphoto.com/id/1386632143/video/abstract-blue-gradient-flowing-background-seamless-loop.mp4',
-      'Hold & Release': 'https://media.istockphoto.com/id/1386632143/video/abstract-blue-gradient-flowing-background-seamless-loop.mp4',
-      'Elevator Kegels': 'https://media.istockphoto.com/id/1386632143/video/abstract-blue-gradient-flowing-background-seamless-loop.mp4',
-      'Progressive Holds': 'https://media.istockphoto.com/id/1386632143/video/abstract-blue-gradient-flowing-background-seamless-loop.mp4',
-      'Power Kegels': 'https://media.istockphoto.com/id/1386632143/video/abstract-blue-gradient-flowing-background-seamless-loop.mp4',
-      'Sustained Contraction': 'https://media.istockphoto.com/id/1386632143/video/abstract-blue-gradient-flowing-background-seamless-loop.mp4',
-      'Rapid Fire Protocol': 'https://media.istockphoto.com/id/1386632143/video/abstract-blue-gradient-flowing-background-seamless-loop.mp4',
-      'Reverse Kegel Basics': 'https://media.istockphoto.com/id/1386632143/video/abstract-blue-gradient-flowing-background-seamless-loop.mp4',
-      'Pelvic Floor Relaxation': 'https://media.istockphoto.com/id/1386632143/video/abstract-blue-gradient-flowing-background-seamless-loop.mp4',
-      'Deep Relaxation Hold': 'https://media.istockphoto.com/id/1386632143/video/abstract-blue-gradient-flowing-background-seamless-loop.mp4',
-    },
-    'breathing': {
-      'Box Breathing': 'https://media.istockphoto.com/id/1407556751/video/4k-animation-of-blue-and-purple-particle-flow-background.mp4',
-      '4-7-8 Breathing': 'https://media.istockphoto.com/id/1407556751/video/4k-animation-of-blue-and-purple-particle-flow-background.mp4',
-      'Diaphragm Breathing': 'https://media.istockphoto.com/id/1407556751/video/4k-animation-of-blue-and-purple-particle-flow-background.mp4',
-      'Rhythmic Breathing': 'https://media.istockphoto.com/id/1407556751/video/4k-animation-of-blue-and-purple-particle-flow-background.mp4',
-      'Deep Ocean Breath': 'https://media.istockphoto.com/id/1407556751/video/4k-animation-of-blue-and-purple-particle-flow-background.mp4',
-      'Alternate Nostril Breathing': 'https://media.istockphoto.com/id/1407556751/video/4k-animation-of-blue-and-purple-particle-flow-background.mp4',
-      'Kapalbhati Pranayama': 'https://media.istockphoto.com/id/1407556751/video/4k-animation-of-blue-and-purple-particle-flow-background.mp4',
-      'Bhastrika Breathing': 'https://media.istockphoto.com/id/1407556751/video/4k-animation-of-blue-and-purple-particle-flow-background.mp4',
-      'Breath of Fire': 'https://media.istockphoto.com/id/1407556751/video/4k-animation-of-blue-and-purple-particle-flow-background.mp4',
-      'Grounding Breath': 'https://media.istockphoto.com/id/1407556751/video/4k-animation-of-blue-and-purple-particle-flow-background.mp4',
-      'Progressive Relaxation Breath': 'https://media.istockphoto.com/id/1407556751/video/4k-animation-of-blue-and-purple-particle-flow-background.mp4',
-      'Calming Wave Breath': 'https://media.istockphoto.com/id/1407556751/video/4k-animation-of-blue-and-purple-particle-flow-background.mp4',
-      'Arousal Control Breath': 'https://media.istockphoto.com/id/1407556751/video/4k-animation-of-blue-and-purple-particle-flow-background.mp4',
-    },
-    'yoga': {
-      "Celebate's Pose": 'https://media.istockphoto.com/id/1461435671/video/4k-soft-green-abstract-flowing-particles-motion-background.mp4',
-      'Head-to-Knee Forward Bend': 'https://media.istockphoto.com/id/1461435671/video/4k-soft-green-abstract-flowing-particles-motion-background.mp4',
-      'Kapalbhati Pranayama': 'https://media.istockphoto.com/id/1461435671/video/4k-soft-green-abstract-flowing-particles-motion-background.mp4',
-      'Thunderbolt Pose': 'https://media.istockphoto.com/id/1461435671/video/4k-soft-green-abstract-flowing-particles-motion-background.mp4',
-      'Hero Pose': 'https://media.istockphoto.com/id/1461435671/video/4k-soft-green-abstract-flowing-particles-motion-background.mp4',
-      "Child's Pose": 'https://media.istockphoto.com/id/1461435671/video/4k-soft-green-abstract-flowing-particles-motion-background.mp4',
-      'Downward Dog': 'https://media.istockphoto.com/id/1461435671/video/4k-soft-green-abstract-flowing-particles-motion-background.mp4',
-      'Mountain Pose': 'https://media.istockphoto.com/id/1461435671/video/4k-soft-green-abstract-flowing-particles-motion-background.mp4',
-      'Warrior Pose I': 'https://media.istockphoto.com/id/1461435671/video/4k-soft-green-abstract-flowing-particles-motion-background.mp4',
-      'Warrior Pose II': 'https://media.istockphoto.com/id/1461435671/video/4k-soft-green-abstract-flowing-particles-motion-background.mp4',
-      'Cat-Cow Pose': 'https://media.istockphoto.com/id/1461435671/video/4k-soft-green-abstract-flowing-particles-motion-background.mp4',
-      'Bridge Pose': 'https://media.istockphoto.com/id/1461435671/video/4k-soft-green-abstract-flowing-particles-motion-background.mp4',
-      'Legs Up The Wall': 'https://media.istockphoto.com/id/1461435671/video/4k-soft-green-abstract-flowing-particles-motion-background.mp4',
-      'Shoulder Stand': 'https://media.istockphoto.com/id/1461435671/video/4k-soft-green-abstract-flowing-particles-motion-background.mp4',
-      'Bound Angle Pose': 'https://media.istockphoto.com/id/1461435671/video/4k-soft-green-abstract-flowing-particles-motion-background.mp4',
-      'Garland Pose': 'https://media.istockphoto.com/id/1461435671/video/4k-soft-green-abstract-flowing-particles-motion-background.mp4',
-      'Corpse Pose': 'https://media.istockphoto.com/id/1461435671/video/4k-soft-green-abstract-flowing-particles-motion-background.mp4',
-      'Forward Fold': 'https://media.istockphoto.com/id/1461435671/video/4k-soft-green-abstract-flowing-particles-motion-background.mp4',
-      'Plank Pose': 'https://media.istockphoto.com/id/1461435671/video/4k-soft-green-abstract-flowing-particles-motion-background.mp4',
-      'Boat Pose': 'https://media.istockphoto.com/id/1461435671/video/4k-soft-green-abstract-flowing-particles-motion-background.mp4',
-      'Chair Pose': 'https://media.istockphoto.com/id/1461435671/video/4k-soft-green-abstract-flowing-particles-motion-background.mp4',
-      'Pigeon Pose': 'https://media.istockphoto.com/id/1461435671/video/4k-soft-green-abstract-flowing-particles-motion-background.mp4',
-      'Seated Forward Bend': 'https://media.istockphoto.com/id/1461435671/video/4k-soft-green-abstract-flowing-particles-motion-background.mp4',
-      'Supine Twist': 'https://media.istockphoto.com/id/1461435671/video/4k-soft-green-abstract-flowing-particles-motion-background.mp4',
-      'Sun Salutation A': 'https://media.istockphoto.com/id/1461435671/video/4k-soft-green-abstract-flowing-particles-motion-background.mp4',
-      'Triangle Pose': 'https://media.istockphoto.com/id/1461435671/video/4k-soft-green-abstract-flowing-particles-motion-background.mp4',
-    }
+  const videos: Record<string, string> = {
+    'kegel': 'https://videos.pexels.com/video-files/3571264/3571264-hd_1920_1080_30fps.mp4',
+    'breathing': 'https://videos.pexels.com/video-files/856973/856973-hd_1920_1080_30fps.mp4',
+    'yoga': 'https://videos.pexels.com/video-files/3209828/3209828-hd_1920_1080_25fps.mp4',
   };
   
-  const defaultVideos: Record<string, string> = {
-    'kegel': 'https://media.istockphoto.com/id/1386632143/video/abstract-blue-gradient-flowing-background-seamless-loop.mp4',
-    'breathing': 'https://media.istockphoto.com/id/1407556751/video/4k-animation-of-blue-and-purple-particle-flow-background.mp4',
-    'yoga': 'https://media.istockphoto.com/id/1461435671/video/4k-soft-green-abstract-flowing-particles-motion-background.mp4',
-  };
-  
-  return videoMap[exerciseType]?.[exerciseName] || defaultVideos[exerciseType] || defaultVideos['yoga'];
+  return videos[exerciseType] || videos['yoga'];
 };
 
 const exerciseDatabase: any = {
