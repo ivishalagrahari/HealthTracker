@@ -1,9 +1,11 @@
 import { useState, useEffect } from 'react';
 import { useLocation } from 'wouter';
-import { ChevronLeft, Play, Lock } from 'lucide-react';
+import { ChevronLeft, Play, Lock, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { PlanDisplay } from '@/components/PlanDisplay';
 import { useApp } from '@/lib/app-context';
+
+const FREE_TRIAL_DAYS = 3;
 
 export default function PlanPage() {
   const { isSubscribed } = useApp();
@@ -58,47 +60,72 @@ export default function PlanPage() {
         </div>
       </div>
 
-      {/* FREE TRIAL LOCK MESSAGE */}
+      {/* FREE TRIAL BANNER */}
       {!isSubscribed && (
-        <div className="mx-6 mt-6 p-6 rounded-2xl bg-gradient-to-br from-amber-50 to-orange-50 border-2 border-amber-200">
-          <div className="flex items-start gap-4">
-            <div className="w-12 h-12 flex items-center justify-center bg-amber-200 rounded-full flex-shrink-0">
-              <Lock size={24} className="text-amber-700" />
-            </div>
+        <div className="mx-6 mt-6 p-4 rounded-xl bg-gradient-to-r from-amber-500/20 to-orange-500/20 border border-amber-500/30">
+          <div className="flex items-center gap-3">
+            <Sparkles className="w-6 h-6 text-amber-400 flex-shrink-0" />
             <div className="flex-1">
-              <h3 className="font-bold text-amber-900 mb-2 text-lg">Pro Feature</h3>
-              <p className="text-amber-800 text-sm mb-4">
-                The 30-Day Personalized Plan is available with PrimeMen Pro subscription.
+              <h3 className="font-bold text-white text-sm">Free Trial Active</h3>
+              <p className="text-amber-200/80 text-xs mt-0.5">
+                Days 1-{FREE_TRIAL_DAYS} unlocked • Upgrade for full access
               </p>
-              <Button
-                onClick={() => setLocation('/subscription')}
-                className="w-full bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-700 hover:to-orange-700 text-white font-bold py-2 rounded-lg"
-              >
-                Upgrade to Pro
-              </Button>
             </div>
+            <Button
+              onClick={() => setLocation('/subscription')}
+              className="bg-amber-500 hover:bg-amber-600 text-white text-xs px-3 py-1.5 h-auto rounded-lg font-medium"
+              data-testid="button-upgrade-plan"
+            >
+              Upgrade
+            </Button>
           </div>
         </div>
       )}
 
-      {/* START WORKOUT BUTTON - Only visible for subscribers */}
-      {isSubscribed && (
-        <div className="px-6 pt-6 pb-4">
-          <button
-            onClick={() => setLocation('/days')}
-            className="w-full bg-gradient-to-r from-[#1A66FF] to-[#0E4B91] hover:from-[#0E4B91] hover:to-[#0A1A2F] text-white font-bold py-5 rounded-xl shadow-lg transition-all flex items-center justify-center gap-3"
-            data-testid="button-start-workout-plan"
-          >
-            <Play size={24} fill="white" />
-            <span className="text-lg">START YOUR 30-DAY WORKOUT</span>
-          </button>
-        </div>
-      )}
+      {/* START WORKOUT BUTTON - Visible for all users */}
+      <div className="px-6 pt-6 pb-4">
+        <button
+          onClick={() => setLocation('/days')}
+          className="w-full bg-gradient-to-r from-[#1A66FF] to-[#0E4B91] hover:from-[#0E4B91] hover:to-[#0A1A2F] text-white font-bold py-5 rounded-xl shadow-lg transition-all flex items-center justify-center gap-3"
+          data-testid="button-start-workout-plan"
+        >
+          <Play size={24} fill="white" />
+          <span className="text-lg">{isSubscribed ? 'START YOUR 30-DAY WORKOUT' : 'TRY FREE EXERCISES'}</span>
+        </button>
+      </div>
 
       {/* PLAN CONTENT - Only visible for subscribers */}
       {isSubscribed && (
         <div className="px-6 pt-2">
           <PlanDisplay currentDay={currentDay} />
+        </div>
+      )}
+      
+      {/* Limited Preview for Free Users */}
+      {!isSubscribed && (
+        <div className="px-6 pt-4">
+          <div className="bg-white/5 border border-white/10 rounded-xl p-5">
+            <h3 className="text-white font-bold text-lg mb-3">What You'll Get</h3>
+            <div className="space-y-3">
+              {[
+                { phase: 'Foundation', days: '1-7', desc: 'Build awareness & basic strength' },
+                { phase: 'Strengthen', days: '8-15', desc: 'Progressive training routines' },
+                { phase: 'Performance', days: '16-25', desc: 'Advanced techniques & endurance' },
+                { phase: 'Stabilize', days: '26-30', desc: 'Maintain & optimize results' },
+              ].map((item, i) => (
+                <div key={i} className="flex items-center gap-3 p-3 bg-white/5 rounded-lg">
+                  <div className={`w-10 h-10 rounded-full flex items-center justify-center ${i === 0 ? 'bg-emerald-500/20 text-emerald-400' : 'bg-white/10 text-white/50'}`}>
+                    {i + 1}
+                  </div>
+                  <div className="flex-1">
+                    <p className="text-white font-medium text-sm">{item.phase} <span className="text-white/50 text-xs ml-1">(Day {item.days})</span></p>
+                    <p className="text-white/60 text-xs">{item.desc}</p>
+                  </div>
+                  {i > 0 && <Sparkles className="w-4 h-4 text-amber-400" />}
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       )}
     </div>

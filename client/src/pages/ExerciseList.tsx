@@ -1,6 +1,10 @@
 import { useState, useEffect } from 'react';
 import { useLocation } from 'wouter';
-import { ChevronLeft, Play } from 'lucide-react';
+import { ChevronLeft, Play, Sparkles } from 'lucide-react';
+import { useApp } from '@/lib/app-context';
+import { Button } from '@/components/ui/button';
+
+const FREE_TRIAL_DAYS = 3;
 import kegelImage1 from '@assets/generated_images/kegel_exercise_-_pelvic_floor.png';
 import kegelImage2 from '@assets/generated_images/advanced_kegel_exercise.png';
 import breathingImage1 from '@assets/generated_images/breathing_exercise_-_deep_breath.png';
@@ -158,9 +162,12 @@ const getExerciseImage = (type: 'kegel' | 'breathing' | 'yoga', name?: string): 
 };
 
 export default function ExerciseList() {
+  const { isSubscribed } = useApp();
   const [, setLocation] = useLocation();
   const dayNumber = parseInt(new URLSearchParams(window.location.search).get('day') || '1');
   const [exercises, setExercises] = useState<Exercise[]>([]);
+  
+  const isPremiumDay = !isSubscribed && dayNumber > FREE_TRIAL_DAYS;
 
   useEffect(() => {
     const getExercisesForDay = (day: number) => {
@@ -213,6 +220,32 @@ export default function ExerciseList() {
   ];
 
   const formatDuration = (duration: string) => `${duration} mins`;
+
+  if (isPremiumDay) {
+    return (
+      <div className="min-h-screen bg-gradient-to-b from-[#0A1A2F] via-[#0D2847] to-[#0A1A2F] flex flex-col items-center justify-center px-6 py-12">
+        <div className="w-20 h-20 bg-amber-500/20 rounded-full flex items-center justify-center mb-6">
+          <Sparkles size={40} className="text-amber-400" />
+        </div>
+        <h1 className="text-2xl font-bold text-white mb-3 text-center">Day {dayNumber} is Premium</h1>
+        <p className="text-[#B0C4DE] text-center mb-8 max-w-sm">
+          Your free trial includes Days 1-{FREE_TRIAL_DAYS}. Upgrade to unlock all 30 days.
+        </p>
+        <Button
+          onClick={() => setLocation('/subscription')}
+          className="w-full max-w-sm bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-bold py-4 rounded-xl mb-4"
+        >
+          Upgrade to Pro
+        </Button>
+        <Button
+          onClick={() => setLocation('/days')}
+          className="w-full max-w-sm bg-white/10 border border-white/20 text-white font-bold py-4 rounded-xl hover:bg-white/20"
+        >
+          Back to Days
+        </Button>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-[#0A1A2F] via-[#0D2847] to-[#0A1A2F]">

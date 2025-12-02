@@ -1,8 +1,10 @@
 import { useState, useEffect, useRef } from 'react';
 import { useLocation } from 'wouter';
-import { ChevronLeft } from 'lucide-react';
+import { ChevronLeft, Sparkles } from 'lucide-react';
 import { useApp } from '@/lib/app-context';
 import { Button } from '@/components/ui/button';
+
+const FREE_TRIAL_DAYS = 3;
 
 const getExerciseVideo = (exerciseName: string, exerciseType: string): string => {
   const videoMap: Record<string, Record<string, string>> = {
@@ -223,17 +225,35 @@ export default function ExercisePlayer() {
       </div>
 
       <div className="p-4 space-y-6">
+        {/* Free Trial Banner for non-subscribers within trial days */}
+        {!isSubscribed && dayNumber <= FREE_TRIAL_DAYS && (
+          <div className="mb-4 p-3 rounded-xl bg-gradient-to-r from-amber-500/20 to-orange-500/20 border border-amber-500/30">
+            <div className="flex items-center gap-2">
+              <Sparkles className="w-4 h-4 text-amber-400" />
+              <span className="text-amber-200 text-sm">Free Trial Day {dayNumber}</span>
+              <Button
+                onClick={() => setLocation('/subscription')}
+                className="ml-auto bg-amber-500 hover:bg-amber-600 text-white text-xs px-2 py-1 h-auto rounded-lg"
+              >
+                Upgrade
+              </Button>
+            </div>
+          </div>
+        )}
+
         <div className="relative w-full rounded-2xl aspect-video bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 shadow-lg overflow-hidden">
-          {!isSubscribed ? (
-            <div className="w-full h-full flex flex-col items-center justify-center gap-4 bg-gradient-to-br from-red-900 to-gray-900">
-              <div className="text-6xl">🔒</div>
+          {!isSubscribed && dayNumber > FREE_TRIAL_DAYS ? (
+            <div className="w-full h-full flex flex-col items-center justify-center gap-4 bg-gradient-to-br from-amber-900/50 to-gray-900">
+              <div className="w-16 h-16 bg-amber-500/20 rounded-full flex items-center justify-center">
+                <Sparkles className="w-8 h-8 text-amber-400" />
+              </div>
               <div className="text-center px-6">
-                <p className="text-white font-bold text-lg mb-2">Videos Locked</p>
-                <p className="text-gray-300 text-sm mb-6">Upgrade to PrimeMen Pro to play exercise videos</p>
+                <p className="text-white font-bold text-lg mb-2">Premium Content</p>
+                <p className="text-gray-300 text-sm mb-6">Day {dayNumber} exercises require PrimeMen Pro</p>
               </div>
               <Button
                 onClick={() => setLocation('/subscription')}
-                className="px-8 py-3 bg-blue-600 text-white font-bold rounded-lg hover:bg-blue-700 transition-colors"
+                className="px-8 py-3 bg-amber-500 text-white font-bold rounded-lg hover:bg-amber-600 transition-colors"
               >
                 Upgrade to Pro
               </Button>

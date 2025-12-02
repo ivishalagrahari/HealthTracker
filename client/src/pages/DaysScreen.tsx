@@ -1,8 +1,10 @@
 import { useLocation } from 'wouter';
 import { useState, useEffect } from 'react';
-import { ChevronLeft, Home, Check, Lock, Target, LockIcon } from 'lucide-react';
+import { ChevronLeft, Home, Check, Lock, Target, LockIcon, Sparkles } from 'lucide-react';
 import { useApp } from '@/lib/app-context';
 import { Button } from '@/components/ui/button';
+
+const FREE_TRIAL_DAYS = 3;
 
 export default function DaysScreen() {
   const { isSubscribed } = useApp();
@@ -28,6 +30,7 @@ export default function DaysScreen() {
 
   const getStatus = (day: number) => {
     if (completedDays.includes(day)) return 'completed';
+    if (!isSubscribed && day > FREE_TRIAL_DAYS) return 'premium';
     if (day < currentDay) return 'available';
     if (day === currentDay) return 'current';
     return 'locked';
@@ -39,32 +42,6 @@ export default function DaysScreen() {
     if (day <= 25) return { name: 'Performance', color: 'text-purple-600' };
     return { name: 'Stabilize', color: 'text-amber-600' };
   };
-
-  if (!isSubscribed) {
-    return (
-      <div className="min-h-screen bg-gradient-to-b from-white to-gray-50 flex flex-col items-center justify-center px-6 py-12">
-        <div className="w-20 h-20 bg-amber-100 rounded-full flex items-center justify-center mb-6">
-          <LockIcon size={40} className="text-amber-600" />
-        </div>
-        <h1 className="text-3xl font-bold text-gray-900 mb-3 text-center">30-Day Plan Locked</h1>
-        <p className="text-gray-600 text-center mb-8 max-w-sm">
-          The personalized 30-day workout program is exclusive to PrimeMen Pro members.
-        </p>
-        <Button
-          onClick={() => setLocation('/subscription')}
-          className="w-full max-w-sm bg-gradient-to-r from-[#1A66FF] to-[#0E4B91] hover:from-[#0E4B91] hover:to-[#0A1A2F] text-white font-bold py-4 rounded-xl mb-4"
-        >
-          Upgrade to Pro
-        </Button>
-        <Button
-          onClick={() => setLocation('/dashboard')}
-          className="w-full max-w-sm bg-white border-2 border-gray-200 text-gray-700 font-bold py-4 rounded-xl hover:border-gray-300"
-        >
-          Back to Dashboard
-        </Button>
-      </div>
-    );
-  }
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-[#0A1A2F] via-[#0D2847] to-[#0A1A2F]">
@@ -114,6 +91,26 @@ export default function DaysScreen() {
         </div>
       </div>
 
+      {/* Free Trial Banner */}
+      {!isSubscribed && (
+        <div className="mx-5 mt-4 p-4 rounded-xl bg-gradient-to-r from-amber-500/20 to-orange-500/20 border border-amber-500/30">
+          <div className="flex items-center gap-3">
+            <Sparkles className="w-5 h-5 text-amber-400 flex-shrink-0" />
+            <div className="flex-1">
+              <p className="text-white text-sm font-medium">Free Trial: Days 1-{FREE_TRIAL_DAYS} Unlocked</p>
+              <p className="text-amber-200/80 text-xs mt-0.5">Upgrade to Pro for full 30-day access</p>
+            </div>
+            <Button
+              onClick={() => setLocation('/subscription')}
+              className="bg-amber-500 hover:bg-amber-600 text-white text-xs px-3 py-1.5 h-auto rounded-lg font-medium"
+              data-testid="button-upgrade-banner"
+            >
+              Upgrade
+            </Button>
+          </div>
+        </div>
+      )}
+
       {/* Days Grid */}
       <div className="px-5 py-6 pb-32">
         <div className="grid grid-cols-5 sm:grid-cols-6 md:grid-cols-10 gap-3">
@@ -121,17 +118,27 @@ export default function DaysScreen() {
             const day = index + 1;
             const status = getStatus(day);
             const isLocked = status === 'locked';
+            const isPremium = status === 'premium';
             const isCompleted = status === 'completed';
             const isCurrent = status === 'current';
+            const isDisabled = isLocked || isPremium;
 
             return (
               <button
                 key={day}
-                onClick={() => !isLocked && setLocation(`/exercise-list?day=${day}`)}
+                onClick={() => {
+                  if (isPremium) {
+                    setLocation('/subscription');
+                  } else if (!isLocked) {
+                    setLocation(`/exercise-list?day=${day}`);
+                  }
+                }}
                 disabled={isLocked}
                 className={`
                   relative aspect-square rounded-2xl flex flex-col items-center justify-center transition-all duration-300
-                  ${isLocked 
+                  ${isPremium
+                    ? 'bg-gradient-to-br from-amber-500/20 to-orange-500/20 border border-amber-500/40 text-amber-400'
+                    : isLocked 
                     ? 'bg-gray-50 text-gray-300' 
                     : isCompleted
                     ? 'bg-emerald-50 text-emerald-600 shadow-md shadow-emerald-100'
@@ -148,6 +155,8 @@ export default function DaysScreen() {
                     <Check className="w-4 h-4" strokeWidth={3} />
                   ) : isCurrent ? (
                     <Target className="w-4 h-4" />
+                  ) : isPremium ? (
+                    <Sparkles className="w-3 h-3" />
                   ) : isLocked ? (
                     <Lock className="w-3 h-3" />
                   ) : (
@@ -190,13 +199,24 @@ export default function DaysScreen() {
 
       {/* Sticky Bottom CTA */}
       <div className="fixed bottom-0 left-0 right-0 bg-gradient-to-b from-[#0A1A2F] via-[#0D2847] to-[#0A1A2F]/95 backdrop-blur-sm border-t border-white/10 p-5 pb-8">
-        <button
-          onClick={() => setLocation(`/exercise-list?day=${currentDay}`)}
-          className="w-full bg-[#2962ff] hover:bg-[#1e4bd8] text-white font-semibold py-4 rounded-full text-base tracking-wide transition-all shadow-xl shadow-blue-500/25"
-          data-testid="button-continue-workout"
-        >
-          CONTINUE DAY {currentDay}
-        </button>
+        {!isSubscribed && currentDay > FREE_TRIAL_DAYS ? (
+          <button
+            onClick={() => setLocation('/subscription')}
+            className="w-full bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-semibold py-4 rounded-full text-base tracking-wide transition-all shadow-xl shadow-amber-500/25 flex items-center justify-center gap-2"
+            data-testid="button-upgrade-cta"
+          >
+            <Sparkles className="w-5 h-5" />
+            UPGRADE FOR FULL ACCESS
+          </button>
+        ) : (
+          <button
+            onClick={() => setLocation(`/exercise-list?day=${Math.min(currentDay, isSubscribed ? 30 : FREE_TRIAL_DAYS)}`)}
+            className="w-full bg-[#2962ff] hover:bg-[#1e4bd8] text-white font-semibold py-4 rounded-full text-base tracking-wide transition-all shadow-xl shadow-blue-500/25"
+            data-testid="button-continue-workout"
+          >
+            CONTINUE DAY {Math.min(currentDay, isSubscribed ? 30 : FREE_TRIAL_DAYS)}
+          </button>
+        )}
       </div>
     </div>
   );
