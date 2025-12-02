@@ -11,6 +11,10 @@ import bridgePoseImage from '@assets/generated_images/bridge_pose_yoga_exercise.
 import childPoseImage from "@assets/generated_images/child's_pose_yoga_stretch.png";
 import warriorPoseImage from '@assets/generated_images/warrior_pose_yoga_exercise.png';
 
+import kegelVideo from '@assets/generated_videos/kegel_exercise_instruction_video.mp4';
+import breathingVideo from '@assets/generated_videos/breathing_exercise_instruction_video.mp4';
+import yogaVideo from '@assets/generated_videos/cat-cow_yoga_instruction_video.mp4';
+
 const FREE_TRIAL_DAYS = 3;
 
 const getExerciseGuideImage = (exerciseName: string, exerciseType: string): string => {
@@ -34,9 +38,9 @@ const getExerciseGuideImage = (exerciseName: string, exerciseType: string): stri
 
 const getExerciseVideo = (exerciseName: string, exerciseType: string): string => {
   const videos: Record<string, string> = {
-    'kegel': 'https://videos.pexels.com/video-files/3571264/3571264-hd_1920_1080_30fps.mp4',
-    'breathing': 'https://videos.pexels.com/video-files/856973/856973-hd_1920_1080_30fps.mp4',
-    'yoga': 'https://videos.pexels.com/video-files/3209828/3209828-hd_1920_1080_25fps.mp4',
+    'kegel': kegelVideo,
+    'breathing': breathingVideo,
+    'yoga': yogaVideo,
   };
   
   return videos[exerciseType] || videos['yoga'];
