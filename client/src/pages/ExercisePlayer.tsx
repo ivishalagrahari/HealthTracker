@@ -11,7 +11,9 @@ import bridgePoseImage from '@assets/generated_images/bridge_pose_yoga_exercise.
 import childPoseImage from "@assets/generated_images/child's_pose_yoga_stretch.png";
 import warriorPoseImage from '@assets/generated_images/warrior_pose_yoga_exercise.png';
 
-import kegelVideo from '@assets/generated_videos/kegel_exercise_instruction_video.mp4';
+import kegelVideo from '@assets/generated_videos/pelvic_floor_clench_exercise.mp4';
+import reverseKegelVideo from '@assets/generated_videos/reverse_kegel_relaxation_exercise.mp4';
+import bridgePoseVideo from '@assets/generated_videos/bridge_pose_pelvic_exercise.mp4';
 import breathingVideo from '@assets/generated_videos/breathing_exercise_instruction_video.mp4';
 import yogaVideo from '@assets/generated_videos/cat-cow_yoga_instruction_video.mp4';
 
@@ -37,13 +39,30 @@ const getExerciseGuideImage = (exerciseName: string, exerciseType: string): stri
 };
 
 const getExerciseVideo = (exerciseName: string, exerciseType: string): string => {
-  const videos: Record<string, string> = {
-    'kegel': kegelVideo,
-    'breathing': breathingVideo,
-    'yoga': yogaVideo,
-  };
+  const lowerName = exerciseName.toLowerCase();
   
-  return videos[exerciseType] || videos['yoga'];
+  if (exerciseType === 'kegel') {
+    if (lowerName.includes('reverse') || lowerName.includes('relaxation')) {
+      return reverseKegelVideo;
+    }
+    if (lowerName.includes('bridge')) {
+      return bridgePoseVideo;
+    }
+    return kegelVideo;
+  }
+  
+  if (exerciseType === 'breathing') {
+    return breathingVideo;
+  }
+  
+  if (exerciseType === 'yoga') {
+    if (lowerName.includes('bridge')) {
+      return bridgePoseVideo;
+    }
+    return yogaVideo;
+  }
+  
+  return kegelVideo;
 };
 
 const exerciseDatabase: any = {
@@ -208,20 +227,6 @@ export default function ExercisePlayer() {
             </div>
           </div>
         )}
-
-        {/* Exercise Guide Image - Anatomical Illustration */}
-        <div className="relative w-full rounded-2xl overflow-hidden bg-white shadow-lg">
-          <img 
-            src={getExerciseGuideImage(exercise.name, exercise.type)} 
-            alt={`${exercise.name} exercise guide`}
-            className="w-full h-auto object-contain"
-            data-testid="img-exercise-guide"
-          />
-          <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-4">
-            <p className="text-white font-bold text-lg">{exercise.name}</p>
-            <p className="text-white/70 text-sm">Follow the highlighted muscles</p>
-          </div>
-        </div>
 
         {/* Video Player Section */}
         <div className="relative w-full rounded-2xl aspect-video bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 shadow-lg overflow-hidden">
