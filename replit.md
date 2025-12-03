@@ -225,48 +225,81 @@ Mobile-first web app for men's sexual health (ED/PE) with personalized 30-day im
 - **Storage:** Expo Secure Store
 - **Build:** EAS Build for Android/iOS
 
-## React Native Mobile App Structure (Dec 3, 2025)
+## React Native Mobile App (Dec 3, 2025) - PLAY STORE READY ✅
+
+### Mobile App Features:
+✅ **Medical Aesthetic** - Navy Blue (#1e40af) + White + Green (#10b981) theme
+✅ **5-Tab Navigation** - Plan, Library, Community, Chat, Profile
+✅ **Enhanced Onboarding** - 8 questions covering age, severity, lifestyle, goals
+✅ **AI Doctor Chat** - Anonymous health Q&A with free message limits
+✅ **Anonymous Community** - Posts filtered by ED/PE/SUCCESS/ASK_DOCTOR
+✅ **Educational Library** - Premium-locked tutorials and guides
+✅ **Gamification** - Streaks, badges, achievements, confidence score
+✅ **Privacy Features** - Passcode lock, discreet mode
+✅ **Dual Subscription** - Monthly ₹99 / Quarterly ₹199 (Razorpay ready)
+✅ **Medical Disclaimer** - Play Store compliant consent screen
+✅ **FREE_TRIAL_DAYS = 3** - First 3 days accessible to non-subscribers
 
 ### Directory Structure:
 ```
 mobile/
-├── App.tsx                     # App entry point
-├── app.json                   # Expo configuration
-├── package.json               # Dependencies
-├── eas.json                   # EAS Build config
+├── App.tsx                        # App entry with providers
+├── app.json                       # Expo & Play Store config
+├── package.json                   # Dependencies
+├── eas.json                       # EAS Build profiles
 ├── src/
 │   ├── lib/
-│   │   ├── api.ts             # API client with auth
-│   │   ├── app-context.tsx    # Global state provider
-│   │   └── theme.ts           # Design tokens
+│   │   ├── api.ts                 # API client with auth
+│   │   ├── app-context.tsx        # Global state + FREE_TRIAL
+│   │   └── theme.ts               # Medical color palette
 │   ├── navigation/
-│   │   └── AppNavigator.tsx   # Stack + Tab navigation
+│   │   └── AppNavigator.tsx       # Stack + 5-Tab navigation
 │   └── screens/
-│       ├── LandingScreen.tsx      # Welcome/onboarding
+│       ├── LandingScreen.tsx      # Welcome with disclaimer
+│       ├── DisclaimerScreen.tsx   # Medical disclaimer (Play Store)
 │       ├── ConditionScreen.tsx    # ED/PE selection
-│       ├── QuestionnaireScreen.tsx # Assessment questions
-│       ├── AnalysisScreen.tsx     # Plan generation
-│       ├── DashboardScreen.tsx    # Main dashboard
-│       ├── PlanScreen.tsx         # 30-day plan overview
-│       ├── DaysScreen.tsx         # Day selection grid
+│       ├── QuestionnaireScreen.tsx # 8-question assessment
+│       ├── AnalysisScreen.tsx     # Animated plan generation
+│       ├── DashboardScreen.tsx    # Home with stats
+│       ├── PlanScreen.tsx         # 30-day program overview
+│       ├── DaysScreen.tsx         # Day grid (3 free, rest locked)
 │       ├── ExerciseListScreen.tsx # Daily exercises
 │       ├── ExercisePlayerScreen.tsx # Video player
-│       ├── MeditationScreen.tsx   # Audio meditations
-│       ├── ProgressScreen.tsx     # Analytics
-│       ├── ProfileScreen.tsx      # User settings
-│       └── SubscriptionScreen.tsx # Pro upgrade
+│       ├── MeditationScreen.tsx   # 6 audio sessions
+│       ├── ProgressScreen.tsx     # Analytics + badges
+│       ├── ChatScreen.tsx         # AI Doctor chat
+│       ├── CommunityScreen.tsx    # Anonymous forum
+│       ├── LibraryScreen.tsx      # Premium articles
+│       ├── ProfileScreen.tsx      # Settings + discreet mode
+│       ├── PasscodeScreen.tsx     # Privacy lock
+│       └── SubscriptionScreen.tsx # ₹99/₹199 plans
 └── assets/                        # Icons & splash
 ```
 
 ### Building for Play Store:
 1. Install EAS CLI: `npm install -g eas-cli`
-2. Configure: `eas build:configure`
-3. Build APK: `eas build --platform android --profile preview`
-4. Build AAB: `eas build --platform android --profile production`
+2. Login to Expo: `eas login`
+3. Configure project: `eas build:configure`
+4. Build APK (testing): `eas build --platform android --profile preview`
+5. Build AAB (production): `eas build --platform android --profile production`
+
+### Razorpay Integration:
+- Add `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET` to environment
+- SubscriptionScreen has placeholders for Razorpay checkout
+- Plans: Monthly (₹99/month), Quarterly (₹199/quarter - ₹66/month)
+
+### Play Store Compliance:
+- Medical disclaimer on first launch
+- Age restriction: 18+ only
+- Privacy policy link in profile
+- Terms of service link in profile
+- Discreet app icon option
+- Data encryption notice
 
 ### API Configuration:
 - Update `apiUrl` in `app.json` → `expo.extra.apiUrl`
 - Mobile app connects to same backend as web app
+- Backend must handle mobile auth tokens
 
 ## User Preferences
 - Ultra-premium medical aesthetic preferred
