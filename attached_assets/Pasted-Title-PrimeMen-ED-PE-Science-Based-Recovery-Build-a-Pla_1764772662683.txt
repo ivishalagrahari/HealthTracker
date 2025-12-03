@@ -1,0 +1,179 @@
+Title: PrimeMen – ED & PE Science-Based Recovery
+
+Build a Play Store-ready mobile app called PrimeMen, focused on helping men improve Erectile Dysfunction (ED) and Premature Ejaculation (PE) through a personalized 30-day recovery program.
+
+📌 Core Features
+
+1️⃣ User Onboarding Questionnaire
+
+Age group
+
+Issues: ED / PE / Both
+
+Severity scale sliders (1–10)
+
+Medical history optional
+
+Lifestyle: smoking, alcohol, stress, exercise frequency
+
+Goals: control, duration, erection strength, confidence
+
+⭐ Output: personalized 30-day plan
+
+2️⃣ Personalized 30-Day Plan
+Daily tasks based on condition:
+
+Kegel + Pelvic Floor exercises (video & GIF)
+
+Yoga poses for performance
+
+Breathing & anxiety reduction
+
+Stop-start & squeeze techniques (for PE)
+
+Food & nutrition recommendations
+
+Hydration + supplement guidance
+
+Progress tracking & weekly reports
+
+Daily streak reward badges
+
+Plan automatically adjusts based on user progress feedback.
+
+3️⃣ Educational Library
+
+ED & PE causes explained
+
+Technique tutorials
+
+Lifestyle and nutrition guidance
+
+Tracking sexual performance improvements
+
+4️⃣ Live Chat – AI Doctor Assistant
+
+Anonymous chat
+
+Answers about ED, PE, exercises, plan
+
+Encouraging behavior coaching
+
+Safety warnings if needed (high BP, diabetes)
+
+5️⃣ Anonymous Community
+
+Post questions & experiences
+
+Comment + react system
+
+Filters: ED / PE / Success Stories / Ask Doctor
+
+Moderation required for safety
+
+Usernames auto-generated → Ex: “Strong_Phoenix_123”
+
+6️⃣ Gamification
+
+Daily streaks
+
+Achievement badges
+
+Weekly confidence score
+
+7️⃣ Privacy Features
+
+Discreet app icon (simple logo)
+
+Logout instantly button
+
+Passcode / biometric lock
+
+No explicit content
+
+💰 Subscription System & Pricing
+
+Free Access:
+
+Limited exercises (3 Kegels + 1 breathing + 1 yoga)
+
+Community read-only
+
+Limited AI chat responses
+
+Premium Access (Full Access):
+
+Plan	Duration	Price (INR)	Benefits
+Monthly	1 Month	₹99	Full personalized plan, all exercises, full library, live chat, community access, progress tracking
+Quarterly	3 Months	₹199	Full access + savings (~33% off monthly), same benefits
+
+Paywall Screen Text Example:
+
+Unlock Your Prime Performance
+Access your personalized 30-day plan & full support.
+• Full exercise library
+• Live AI doctor chat
+• Nutrition & yoga guides
+• Weekly progress insights
+• Private community posts
+
+Choose your plan:
+
+₹199 / 3 Months (Most Popular – Save 33%)
+
+₹99 / 1 Month
+
+Payment via Google Play Billing
+Cancel anytime
+
+🎨 UI Design Requirements
+
+Clean, private, medical feel
+
+Color palette: Navy Blue + White + Green accents
+
+Masculine typography
+
+Home tabs:
+
+Plan
+
+Library
+
+Community
+
+Chat
+
+Profile
+
+Daily tasks displayed like:
+
+🔹 Kegel Exercise – Play Video
+🔹 Breathing – 5 minutes
+🔹 Nutrition Tip – High-Nitrate Foods
+
+🔐 Safety & Compliance
+
+Medical disclaimer page
+
+All communication encrypted
+
+GDPR + Google policy compliant
+
+Technical Requirements
+
+Native Android or cross-platform build
+
+Publish-ready APK / AAB
+
+Cloud backend for:
+
+Authentication
+
+Progress data
+
+Subscription status
+
+App Store Description
+
+PrimeMen is a science-backed coaching program for men dealing with Erectile Dysfunction (ED) and Premature Ejaculation (PE). Build confidence, control, and performance through expert-designed exercise routines, nutrition guides, and daily progress tracking — completely private and secure. Subscribe monthly or quarterly to unlock the full program.

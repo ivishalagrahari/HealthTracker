@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import * as SecureStore from 'expo-secure-store';
 import { authApi, userApi, User, DayProgress } from './api';
 
 interface AppContextType {
@@ -7,28 +8,50 @@ interface AppContextType {
   isAuthenticated: boolean;
   currentDay: number;
   completedDays: number[];
+  streak: number;
+  badges: string[];
+  confidenceScore: number;
   isSubscribed: boolean;
-  condition: 'ED' | 'PE' | null;
+  subscriptionPlan: 'monthly' | 'quarterly' | null;
+  condition: 'ED' | 'PE' | 'BOTH' | null;
+  isAppLocked: boolean;
+  passcodeEnabled: boolean;
   refreshUser: () => Promise<void>;
   refreshProgress: () => Promise<void>;
   setUser: (user: User | null) => void;
+  setAppLocked: (locked: boolean) => void;
+  setPasscodeEnabled: (enabled: boolean) => void;
+  unlockApp: (passcode: string) => Promise<boolean>;
+  setPasscode: (passcode: string) => Promise<void>;
 }
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
 
-const FREE_TRIAL_DAYS = 3;
+export const FREE_TRIAL_EXERCISES = {
+  kegel: 3,
+  breathing: 1,
+  yoga: 1,
+};
 
 export function AppProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [currentDay, setCurrentDay] = useState(1);
   const [completedDays, setCompletedDays] = useState<number[]>([]);
+  const [streak, setStreak] = useState(0);
+  const [badges, setBadges] = useState<string[]>([]);
+  const [confidenceScore, setConfidenceScore] = useState(0);
+  const [isAppLocked, setAppLocked] = useState(false);
+  const [passcodeEnabled, setPasscodeEnabled] = useState(false);
 
   const refreshUser = async () => {
     const result = await authApi.getUser();
     if (result.data) {
       setUser(result.data);
       setCompletedDays(result.data.completedDays || []);
+      setStreak(result.data.streak || 0);
+      setBadges(result.data.badges || []);
+      setConfidenceScore(result.data.confidenceScore || 0);
     }
   };
 
@@ -37,12 +60,34 @@ export function AppProvider({ children }: { children: ReactNode }) {
     if (result.data) {
       setCurrentDay(result.data.currentDay);
       setCompletedDays(result.data.completedDays);
+      setStreak(result.data.streak || 0);
     }
+  };
+
+  const unlockApp = async (passcode: string): Promise<boolean> => {
+    const savedPasscode = await SecureStore.getItemAsync('appPasscode');
+    if (savedPasscode === passcode) {
+      setAppLocked(false);
+      return true;
+    }
+    return false;
+  };
+
+  const setPasscode = async (passcode: string): Promise<void> => {
+    await SecureStore.setItemAsync('appPasscode', passcode);
+    setPasscodeEnabled(true);
   };
 
   useEffect(() => {
     const init = async () => {
       setIsLoading(true);
+      
+      const savedPasscode = await SecureStore.getItemAsync('appPasscode');
+      if (savedPasscode) {
+        setPasscodeEnabled(true);
+        setAppLocked(true);
+      }
+      
       await refreshUser();
       await refreshProgress();
       setIsLoading(false);
@@ -56,11 +101,21 @@ export function AppProvider({ children }: { children: ReactNode }) {
     isAuthenticated: !!user,
     currentDay,
     completedDays,
+    streak,
+    badges,
+    confidenceScore,
     isSubscribed: user?.isSubscribed || false,
+    subscriptionPlan: user?.subscriptionPlan || null,
     condition: user?.condition || null,
+    isAppLocked,
+    passcodeEnabled,
     refreshUser,
     refreshProgress,
     setUser,
+    setAppLocked,
+    setPasscodeEnabled,
+    unlockApp,
+    setPasscode,
   };
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
@@ -74,4 +129,11 @@ export function useApp() {
   return context;
 }
 
-export { FREE_TRIAL_DAYS };
+export function generateAnonymousUsername(): string {
+  const adjectives = ['Strong', 'Brave', 'Focused', 'Calm', 'Wise', 'Bold', 'Swift', 'Steady'];
+  const nouns = ['Phoenix', 'Eagle', 'Lion', 'Wolf', 'Tiger', 'Hawk', 'Bear', 'Falcon'];
+  const number = Math.floor(Math.random() * 999) + 1;
+  const adj = adjectives[Math.floor(Math.random() * adjectives.length)];
+  const noun = nouns[Math.floor(Math.random() * nouns.length)];
+  return `${adj}_${noun}_${number}`;
+}
