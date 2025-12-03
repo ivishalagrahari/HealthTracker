@@ -207,12 +207,66 @@ Mobile-first web app for men's sexual health (ED/PE) with personalized 30-day im
 - Reliable video sources for all exercise types
 
 ## Tech Stack
+
+### Web App (client/)
 - **Frontend:** React 19, TypeScript, Tailwind CSS v4, Framer Motion, Wouter
 - **Backend:** Express.js, TypeScript, Drizzle ORM
 - **Database:** PostgreSQL (Neon-backed)
 - **Auth:** Replit Auth (OpenID Connect)
 - **UI Components:** Radix UI, Lucide icons
 - **Audio:** HTML5 Audio API with MP3 playback
+
+### React Native Mobile App (mobile/)
+- **Framework:** React Native with Expo SDK 51
+- **Navigation:** React Navigation (Native Stack + Bottom Tabs)
+- **State:** React Query + Context API
+- **Video/Audio:** Expo AV
+- **UI:** Expo Linear Gradient, Ionicons
+- **Storage:** Expo Secure Store
+- **Build:** EAS Build for Android/iOS
+
+## React Native Mobile App Structure (Dec 3, 2025)
+
+### Directory Structure:
+```
+mobile/
+├── App.tsx                     # App entry point
+├── app.json                   # Expo configuration
+├── package.json               # Dependencies
+├── eas.json                   # EAS Build config
+├── src/
+│   ├── lib/
+│   │   ├── api.ts             # API client with auth
+│   │   ├── app-context.tsx    # Global state provider
+│   │   └── theme.ts           # Design tokens
+│   ├── navigation/
+│   │   └── AppNavigator.tsx   # Stack + Tab navigation
+│   └── screens/
+│       ├── LandingScreen.tsx      # Welcome/onboarding
+│       ├── ConditionScreen.tsx    # ED/PE selection
+│       ├── QuestionnaireScreen.tsx # Assessment questions
+│       ├── AnalysisScreen.tsx     # Plan generation
+│       ├── DashboardScreen.tsx    # Main dashboard
+│       ├── PlanScreen.tsx         # 30-day plan overview
+│       ├── DaysScreen.tsx         # Day selection grid
+│       ├── ExerciseListScreen.tsx # Daily exercises
+│       ├── ExercisePlayerScreen.tsx # Video player
+│       ├── MeditationScreen.tsx   # Audio meditations
+│       ├── ProgressScreen.tsx     # Analytics
+│       ├── ProfileScreen.tsx      # User settings
+│       └── SubscriptionScreen.tsx # Pro upgrade
+└── assets/                        # Icons & splash
+```
+
+### Building for Play Store:
+1. Install EAS CLI: `npm install -g eas-cli`
+2. Configure: `eas build:configure`
+3. Build APK: `eas build --platform android --profile preview`
+4. Build AAB: `eas build --platform android --profile production`
+
+### API Configuration:
+- Update `apiUrl` in `app.json` → `expo.extra.apiUrl`
+- Mobile app connects to same backend as web app
 
 ## User Preferences
 - Ultra-premium medical aesthetic preferred

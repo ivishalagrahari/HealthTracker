@@ -1,0 +1,39 @@
+{
+  "expo": {
+    "name": "PrimeMen Health",
+    "slug": "primemen-health",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0A1A2F"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.primemen.health"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#0A1A2F"
+      },
+      "package": "com.primemen.health"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "scheme": "primemen",
+    "plugins": [
+      "expo-secure-store"
+    ],
+    "extra": {
+      "apiUrl": "https://your-replit-app.replit.app"
+    }
+  }
+}
