@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "PrimeMen Health",
+    "name": "PrimeMen",
     "slug": "primemen-health",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -9,21 +9,31 @@
     "splash": {
       "image": "./assets/splash.png",
       "resizeMode": "contain",
-      "backgroundColor": "#0A1A2F"
+      "backgroundColor": "#0A1628"
     },
     "assetBundlePatterns": [
       "**/*"
     ],
     "ios": {
       "supportsTablet": false,
-      "bundleIdentifier": "com.primemen.health"
+      "bundleIdentifier": "com.primemen.health",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Allow PrimeMen to access your camera for profile photos.",
+        "NSPhotoLibraryUsageDescription": "Allow PrimeMen to access your photos for profile customization."
+      }
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#0A1A2F"
+        "backgroundColor": "#0A1628"
       },
-      "package": "com.primemen.health"
+      "package": "com.primemen.health",
+      "versionCode": 1,
+      "permissions": [
+        "INTERNET",
+        "VIBRATE"
+      ],
+      "googleServicesFile": "./google-services.json"
     },
     "web": {
       "favicon": "./assets/favicon.png"
@@ -33,7 +43,17 @@
       "expo-secure-store"
     ],
     "extra": {
-      "apiUrl": "https://13dcad4e-c025-4ed2-9d1e-d0bd17cb9d4c-00-1zymwwp73l297.picard.replit.dev"
+      "apiUrl": "https://13dcad4e-c025-4ed2-9d1e-d0bd17cb9d4c-00-1zymwwp73l297.picard.replit.dev",
+      "eas": {
+        "projectId": "primemen-health"
+      }
+    },
+    "owner": "primemen",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "fallbackToCacheTimeout": 0
     }
   }
 }

@@ -1,18 +1,19 @@
-import React from 'react';
-import { View, Text, ScrollView, TouchableOpacity, StyleSheet, Alert } from 'react-native';
+import React, { useState } from 'react';
+import { View, Text, ScrollView, TouchableOpacity, StyleSheet, Alert, Switch } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Ionicons } from '@expo/vector-icons';
 import { colors, spacing, fontSize, borderRadius } from '../lib/theme';
-import { useApp, FREE_TRIAL_DAYS } from '../lib/app-context';
+import { useApp } from '../lib/app-context';
 import { RootStackParamList } from '../navigation/AppNavigator';
 
 type NavigationProp = NativeStackNavigationProp<RootStackParamList>;
 
 export default function ProfileScreen() {
   const navigation = useNavigation<NavigationProp>();
-  const { user, isSubscribed, setUser } = useApp();
+  const { user, isSubscribed, subscriptionPlan, streak, badges, passcodeEnabled, setUser } = useApp();
+  const [notificationsEnabled, setNotificationsEnabled] = useState(true);
 
   const handleLogout = () => {
     Alert.alert(
@@ -29,12 +30,45 @@ export default function ProfileScreen() {
     );
   };
 
-  const menuItems = [
-    { icon: 'person-outline', label: 'Edit Profile', action: () => {} },
-    { icon: 'notifications-outline', label: 'Notifications', action: () => {} },
-    { icon: 'shield-checkmark-outline', label: 'Privacy', action: () => {} },
-    { icon: 'help-circle-outline', label: 'Help & Support', action: () => {} },
-    { icon: 'document-text-outline', label: 'Terms of Service', action: () => {} },
+  const handleSetPasscode = () => {
+    navigation.navigate('Passcode', { mode: 'set' });
+  };
+
+  const menuSections = [
+    {
+      title: 'Account',
+      items: [
+        { icon: 'person-outline', label: 'Edit Profile', action: () => {} },
+        { 
+          icon: 'notifications-outline', 
+          label: 'Daily Reminders', 
+          toggle: true,
+          value: notificationsEnabled,
+          onToggle: setNotificationsEnabled,
+        },
+      ],
+    },
+    {
+      title: 'Privacy & Security',
+      items: [
+        { 
+          icon: 'lock-closed-outline', 
+          label: 'App Passcode', 
+          action: handleSetPasscode,
+          badge: passcodeEnabled ? 'ON' : 'OFF',
+        },
+        { icon: 'eye-off-outline', label: 'Discreet Mode', action: () => {} },
+        { icon: 'shield-checkmark-outline', label: 'Privacy Settings', action: () => {} },
+      ],
+    },
+    {
+      title: 'Support',
+      items: [
+        { icon: 'help-circle-outline', label: 'Help & FAQ', action: () => {} },
+        { icon: 'document-text-outline', label: 'Terms of Service', action: () => {} },
+        { icon: 'information-circle-outline', label: 'Medical Disclaimer', action: () => {} },
+      ],
+    },
   ];
 
   return (
@@ -54,12 +88,25 @@ export default function ProfileScreen() {
             </Text>
           </View>
           <Text style={styles.userName}>{user?.name || 'User'}</Text>
-          <Text style={styles.userEmail}>{user?.username || ''}</Text>
+          
+          <View style={styles.statsRow}>
+            <View style={styles.statItem}>
+              <Text style={styles.statValue}>{streak}</Text>
+              <Text style={styles.statLabel}>Day Streak</Text>
+            </View>
+            <View style={styles.statDivider} />
+            <View style={styles.statItem}>
+              <Text style={styles.statValue}>{badges.length}</Text>
+              <Text style={styles.statLabel}>Badges</Text>
+            </View>
+          </View>
           
           {isSubscribed ? (
             <View style={styles.proBadge}>
-              <Ionicons name="star" size={14} color={colors.accent} />
-              <Text style={styles.proText}>PRO Member</Text>
+              <Ionicons name="star" size={14} color={colors.gold} />
+              <Text style={styles.proText}>
+                {subscriptionPlan === 'quarterly' ? '3-Month' : 'Monthly'} Pro
+              </Text>
             </View>
           ) : (
             <TouchableOpacity 
@@ -71,41 +118,62 @@ export default function ProfileScreen() {
           )}
         </View>
 
-        {!isSubscribed && (
-          <View style={styles.trialCard}>
-            <Ionicons name="time-outline" size={24} color={colors.accent} />
-            <View style={styles.trialContent}>
-              <Text style={styles.trialTitle}>Free Trial Active</Text>
-              <Text style={styles.trialText}>
-                Days 1-{FREE_TRIAL_DAYS} unlocked. Upgrade for full access.
-              </Text>
-            </View>
+        {badges.length > 0 && (
+          <View style={styles.badgesSection}>
+            <Text style={styles.sectionTitle}>Achievements</Text>
+            <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+              {badges.map((badge, index) => (
+                <View key={index} style={styles.badgeItem}>
+                  <Ionicons name="trophy" size={24} color={colors.gold} />
+                  <Text style={styles.badgeText}>{badge}</Text>
+                </View>
+              ))}
+            </ScrollView>
           </View>
         )}
 
-        <View style={styles.menuCard}>
-          {menuItems.map((item, index) => (
-            <TouchableOpacity
-              key={index}
-              style={[
-                styles.menuItem,
-                index < menuItems.length - 1 && styles.menuItemBorder
-              ]}
-              onPress={item.action}
-            >
-              <Ionicons name={item.icon as any} size={22} color={colors.textSecondary} />
-              <Text style={styles.menuLabel}>{item.label}</Text>
-              <Ionicons name="chevron-forward" size={20} color={colors.textTertiary} />
-            </TouchableOpacity>
-          ))}
-        </View>
+        {menuSections.map((section, sectionIndex) => (
+          <View key={sectionIndex} style={styles.menuSection}>
+            <Text style={styles.sectionTitle}>{section.title}</Text>
+            <View style={styles.menuCard}>
+              {section.items.map((item, index) => (
+                <TouchableOpacity
+                  key={index}
+                  style={[
+                    styles.menuItem,
+                    index < section.items.length - 1 && styles.menuItemBorder,
+                  ]}
+                  onPress={item.action}
+                  disabled={item.toggle}
+                >
+                  <Ionicons name={item.icon as any} size={22} color={colors.textSecondary} />
+                  <Text style={styles.menuLabel}>{item.label}</Text>
+                  {item.toggle ? (
+                    <Switch
+                      value={item.value}
+                      onValueChange={item.onToggle}
+                      trackColor={{ false: colors.surface, true: colors.accent }}
+                      thumbColor={colors.textPrimary}
+                    />
+                  ) : item.badge ? (
+                    <View style={styles.menuBadge}>
+                      <Text style={styles.menuBadgeText}>{item.badge}</Text>
+                    </View>
+                  ) : (
+                    <Ionicons name="chevron-forward" size={20} color={colors.textTertiary} />
+                  )}
+                </TouchableOpacity>
+              ))}
+            </View>
+          </View>
+        ))}
 
         <TouchableOpacity style={styles.logoutButton} onPress={handleLogout}>
           <Ionicons name="log-out-outline" size={22} color={colors.error} />
           <Text style={styles.logoutText}>Log Out</Text>
         </TouchableOpacity>
 
-        <Text style={styles.version}>Version 1.0.0</Text>
+        <Text style={styles.version}>PrimeMen v1.0.0</Text>
       </ScrollView>
     </LinearGradient>
   );
@@ -116,7 +184,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   header: {
-    paddingTop: 70,
+    paddingTop: 60,
     paddingHorizontal: spacing.lg,
     paddingBottom: spacing.md,
   },
@@ -156,12 +224,30 @@ const styles = StyleSheet.create({
     fontSize: fontSize.xl,
     fontWeight: 'bold',
     color: colors.textPrimary,
-    marginBottom: spacing.xs,
-  },
-  userEmail: {
-    fontSize: fontSize.sm,
-    color: colors.textSecondary,
     marginBottom: spacing.md,
+  },
+  statsRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: spacing.md,
+  },
+  statItem: {
+    alignItems: 'center',
+    paddingHorizontal: spacing.xl,
+  },
+  statDivider: {
+    width: 1,
+    height: 30,
+    backgroundColor: colors.cardBorder,
+  },
+  statValue: {
+    fontSize: fontSize['2xl'],
+    fontWeight: 'bold',
+    color: colors.accent,
+  },
+  statLabel: {
+    fontSize: fontSize.xs,
+    color: colors.textSecondary,
   },
   proBadge: {
     flexDirection: 'row',
@@ -175,10 +261,10 @@ const styles = StyleSheet.create({
   proText: {
     fontSize: fontSize.sm,
     fontWeight: '600',
-    color: colors.accent,
+    color: colors.gold,
   },
   upgradeButton: {
-    backgroundColor: colors.primary,
+    backgroundColor: colors.accent,
     paddingHorizontal: spacing.lg,
     paddingVertical: spacing.sm,
     borderRadius: borderRadius.full,
@@ -188,34 +274,37 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     color: colors.textPrimary,
   },
-  trialCard: {
-    flexDirection: 'row',
-    backgroundColor: 'rgba(242, 180, 59, 0.15)',
-    borderRadius: borderRadius.lg,
-    borderWidth: 1,
-    borderColor: 'rgba(242, 180, 59, 0.3)',
-    padding: spacing.md,
+  badgesSection: {
     marginBottom: spacing.lg,
-    gap: spacing.md,
   },
-  trialContent: {
-    flex: 1,
-  },
-  trialTitle: {
+  sectionTitle: {
     fontSize: fontSize.sm,
     fontWeight: 'bold',
-    color: colors.accent,
+    color: colors.textSecondary,
+    textTransform: 'uppercase',
+    letterSpacing: 1,
+    marginBottom: spacing.sm,
   },
-  trialText: {
+  badgeItem: {
+    alignItems: 'center',
+    backgroundColor: colors.surface,
+    padding: spacing.md,
+    borderRadius: borderRadius.lg,
+    marginRight: spacing.sm,
+    gap: spacing.xs,
+  },
+  badgeText: {
     fontSize: fontSize.xs,
     color: colors.textSecondary,
+  },
+  menuSection: {
+    marginBottom: spacing.lg,
   },
   menuCard: {
     backgroundColor: colors.cardBackground,
     borderRadius: borderRadius.lg,
     borderWidth: 1,
     borderColor: colors.cardBorder,
-    marginBottom: spacing.lg,
   },
   menuItem: {
     flexDirection: 'row',
@@ -232,11 +321,22 @@ const styles = StyleSheet.create({
     fontSize: fontSize.base,
     color: colors.textPrimary,
   },
+  menuBadge: {
+    backgroundColor: colors.accent,
+    paddingHorizontal: spacing.sm,
+    paddingVertical: 2,
+    borderRadius: borderRadius.sm,
+  },
+  menuBadgeText: {
+    fontSize: fontSize.xs,
+    fontWeight: 'bold',
+    color: colors.backgroundStart,
+  },
   logoutButton: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: 'rgba(239, 68, 68, 0.1)',
+    backgroundColor: 'rgba(244, 67, 54, 0.1)',
     borderRadius: borderRadius.lg,
     padding: spacing.md,
     gap: spacing.sm,

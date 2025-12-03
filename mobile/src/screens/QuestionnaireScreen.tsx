@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, Text, ScrollView, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity, StyleSheet, TextInput } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useNavigation, useRoute, RouteProp } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
@@ -11,22 +11,69 @@ import { RootStackParamList } from '../navigation/AppNavigator';
 type NavigationProp = NativeStackNavigationProp<RootStackParamList>;
 type RouteProps = RouteProp<RootStackParamList, 'Questionnaire'>;
 
-const edQuestions = [
-  { id: 'severity', question: 'How would you describe your symptoms?', options: ['Mild', 'Moderate', 'Severe'] },
-  { id: 'pelvicFloor', question: 'Rate your pelvic floor strength', options: ['Weak', 'Moderate', 'Strong'] },
-  { id: 'stressLevel', question: 'What is your stress level?', options: ['Low', 'Medium', 'High'] },
-  { id: 'sleepQuality', question: 'How is your sleep quality?', options: ['Poor', 'Okay', 'Great'] },
-  { id: 'exerciseHistory', question: 'Do you exercise regularly?', options: ['None', 'Some', 'Regular'] },
-  { id: 'morningErections', question: 'Do you have morning erections?', options: ['Rarely', 'Sometimes', 'Often'] },
-];
+interface Question {
+  id: string;
+  question: string;
+  type: 'choice' | 'slider' | 'multi';
+  options?: string[];
+  min?: number;
+  max?: number;
+  labels?: { min: string; max: string };
+}
 
-const peQuestions = [
-  { id: 'severity', question: 'How would you describe your symptoms?', options: ['Mild', 'Moderate', 'Severe'] },
-  { id: 'pelvicFloor', question: 'Rate your pelvic floor strength', options: ['Weak', 'Moderate', 'Strong'] },
-  { id: 'stressLevel', question: 'What is your stress level?', options: ['Low', 'Medium', 'High'] },
-  { id: 'sleepQuality', question: 'How is your sleep quality?', options: ['Poor', 'Okay', 'Great'] },
-  { id: 'exerciseHistory', question: 'Do you exercise regularly?', options: ['None', 'Some', 'Regular'] },
-  { id: 'duration', question: 'Average duration concern?', options: ['Very Short', 'Short', 'Moderate'] },
+const questions: Question[] = [
+  {
+    id: 'ageGroup',
+    question: 'What is your age group?',
+    type: 'choice',
+    options: ['18-25', '26-35', '36-45', '46-55', '55+'],
+  },
+  {
+    id: 'severity',
+    question: 'How severe are your symptoms?',
+    type: 'slider',
+    min: 1,
+    max: 10,
+    labels: { min: 'Mild', max: 'Severe' },
+  },
+  {
+    id: 'duration',
+    question: 'How long have you experienced this?',
+    type: 'choice',
+    options: ['Less than 6 months', '6-12 months', '1-2 years', 'More than 2 years'],
+  },
+  {
+    id: 'lifestyle',
+    question: 'Select all that apply to you:',
+    type: 'multi',
+    options: ['Smoking', 'Regular alcohol', 'High stress job', 'Sedentary lifestyle', 'Poor sleep', 'None of these'],
+  },
+  {
+    id: 'exercise',
+    question: 'How often do you exercise?',
+    type: 'choice',
+    options: ['Never', '1-2 times/week', '3-4 times/week', '5+ times/week'],
+  },
+  {
+    id: 'goals',
+    question: 'What are your main goals?',
+    type: 'multi',
+    options: ['Better control', 'Longer duration', 'Stronger erections', 'More confidence', 'Reduce anxiety'],
+  },
+  {
+    id: 'stressLevel',
+    question: 'Rate your daily stress level:',
+    type: 'slider',
+    min: 1,
+    max: 10,
+    labels: { min: 'Low stress', max: 'High stress' },
+  },
+  {
+    id: 'sleepQuality',
+    question: 'How would you rate your sleep quality?',
+    type: 'choice',
+    options: ['Poor', 'Fair', 'Good', 'Excellent'],
+  },
 ];
 
 export default function QuestionnaireScreen() {
@@ -34,17 +81,20 @@ export default function QuestionnaireScreen() {
   const route = useRoute<RouteProps>();
   const { condition } = route.params;
   
-  const questions = condition === 'ED' ? edQuestions : peQuestions;
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [answers, setAnswers] = useState<Record<string, string>>({});
+  const [answers, setAnswers] = useState<Record<string, any>>({});
+  const [sliderValue, setSliderValue] = useState(5);
+  const [multiSelect, setMultiSelect] = useState<string[]>([]);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const currentQuestion = questions[currentIndex];
   const progress = ((currentIndex + 1) / questions.length) * 100;
 
-  const handleAnswer = async (answer: string) => {
+  const handleAnswer = async (answer: any) => {
     const newAnswers = { ...answers, [currentQuestion.id]: answer };
     setAnswers(newAnswers);
+    setSliderValue(5);
+    setMultiSelect([]);
 
     if (currentIndex < questions.length - 1) {
       setCurrentIndex(currentIndex + 1);
@@ -61,6 +111,19 @@ export default function QuestionnaireScreen() {
     }
   };
 
+  const handleMultiToggle = (option: string) => {
+    if (option === 'None of these') {
+      setMultiSelect(['None of these']);
+    } else {
+      const filtered = multiSelect.filter(o => o !== 'None of these');
+      if (filtered.includes(option)) {
+        setMultiSelect(filtered.filter(o => o !== option));
+      } else {
+        setMultiSelect([...filtered, option]);
+      }
+    }
+  };
+
   const handleBack = () => {
     if (currentIndex > 0) {
       setCurrentIndex(currentIndex - 1);
@@ -68,6 +131,94 @@ export default function QuestionnaireScreen() {
       navigation.goBack();
     }
   };
+
+  const renderSlider = () => (
+    <View style={styles.sliderContainer}>
+      <View style={styles.sliderTrack}>
+        {[...Array(10)].map((_, i) => (
+          <TouchableOpacity
+            key={i}
+            style={[
+              styles.sliderDot,
+              sliderValue >= i + 1 && styles.sliderDotActive,
+            ]}
+            onPress={() => setSliderValue(i + 1)}
+          />
+        ))}
+      </View>
+      <View style={styles.sliderLabels}>
+        <Text style={styles.sliderLabel}>{currentQuestion.labels?.min}</Text>
+        <Text style={styles.sliderValue}>{sliderValue}</Text>
+        <Text style={styles.sliderLabel}>{currentQuestion.labels?.max}</Text>
+      </View>
+      <TouchableOpacity
+        style={styles.confirmButton}
+        onPress={() => handleAnswer(sliderValue)}
+      >
+        <Text style={styles.confirmButtonText}>Continue</Text>
+      </TouchableOpacity>
+    </View>
+  );
+
+  const renderMultiSelect = () => (
+    <View style={styles.options}>
+      {currentQuestion.options?.map((option, index) => (
+        <TouchableOpacity
+          key={index}
+          style={[
+            styles.multiOption,
+            multiSelect.includes(option) && styles.multiOptionSelected,
+          ]}
+          onPress={() => handleMultiToggle(option)}
+        >
+          <Ionicons
+            name={multiSelect.includes(option) ? 'checkbox' : 'square-outline'}
+            size={24}
+            color={multiSelect.includes(option) ? colors.accent : colors.textSecondary}
+          />
+          <Text style={[
+            styles.optionText,
+            multiSelect.includes(option) && styles.optionTextSelected,
+          ]}>
+            {option}
+          </Text>
+        </TouchableOpacity>
+      ))}
+      <TouchableOpacity
+        style={[styles.confirmButton, multiSelect.length === 0 && styles.confirmButtonDisabled]}
+        onPress={() => handleAnswer(multiSelect)}
+        disabled={multiSelect.length === 0}
+      >
+        <Text style={styles.confirmButtonText}>Continue</Text>
+      </TouchableOpacity>
+    </View>
+  );
+
+  const renderChoices = () => (
+    <View style={styles.options}>
+      {currentQuestion.options?.map((option, index) => (
+        <TouchableOpacity
+          key={index}
+          style={[
+            styles.optionCard,
+            answers[currentQuestion.id] === option && styles.optionSelected,
+          ]}
+          onPress={() => handleAnswer(option)}
+          disabled={isSubmitting}
+        >
+          <Text style={[
+            styles.optionText,
+            answers[currentQuestion.id] === option && styles.optionTextSelected,
+          ]}>
+            {option}
+          </Text>
+          {answers[currentQuestion.id] === option && (
+            <Ionicons name="checkmark-circle" size={24} color={colors.accent} />
+          )}
+        </TouchableOpacity>
+      ))}
+    </View>
+  );
 
   return (
     <LinearGradient
@@ -89,32 +240,23 @@ export default function QuestionnaireScreen() {
       </View>
 
       <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
+        <View style={styles.conditionBadge}>
+          <Text style={styles.conditionText}>
+            {condition === 'ED' ? 'Erectile Dysfunction' : condition === 'PE' ? 'Premature Ejaculation' : 'ED & PE'}
+          </Text>
+        </View>
+
         <Text style={styles.question}>{currentQuestion.question}</Text>
 
-        <View style={styles.options}>
-          {currentQuestion.options.map((option, index) => (
-            <TouchableOpacity
-              key={index}
-              style={[
-                styles.optionCard,
-                answers[currentQuestion.id] === option && styles.optionSelected
-              ]}
-              onPress={() => handleAnswer(option)}
-              disabled={isSubmitting}
-            >
-              <Text style={[
-                styles.optionText,
-                answers[currentQuestion.id] === option && styles.optionTextSelected
-              ]}>
-                {option}
-              </Text>
-              {answers[currentQuestion.id] === option && (
-                <Ionicons name="checkmark-circle" size={24} color={colors.primary} />
-              )}
-            </TouchableOpacity>
-          ))}
-        </View>
+        {currentQuestion.type === 'choice' && renderChoices()}
+        {currentQuestion.type === 'slider' && renderSlider()}
+        {currentQuestion.type === 'multi' && renderMultiSelect()}
       </ScrollView>
+
+      <View style={styles.disclaimer}>
+        <Ionicons name="shield-checkmark" size={16} color={colors.accent} />
+        <Text style={styles.disclaimerText}>Your answers are private and encrypted</Text>
+      </View>
     </LinearGradient>
   );
 }
@@ -141,15 +283,15 @@ const styles = StyleSheet.create({
     gap: spacing.xs,
   },
   progressBar: {
-    height: 4,
+    height: 6,
     backgroundColor: 'rgba(255, 255, 255, 0.1)',
-    borderRadius: 2,
+    borderRadius: 3,
     overflow: 'hidden',
   },
   progressFill: {
     height: '100%',
-    backgroundColor: colors.primary,
-    borderRadius: 2,
+    backgroundColor: colors.accent,
+    borderRadius: 3,
   },
   progressText: {
     fontSize: fontSize.xs,
@@ -158,16 +300,30 @@ const styles = StyleSheet.create({
   content: {
     flex: 1,
     paddingHorizontal: spacing.lg,
-    paddingTop: spacing.xl,
+    paddingTop: spacing.md,
+  },
+  conditionBadge: {
+    alignSelf: 'flex-start',
+    backgroundColor: colors.surface,
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.xs,
+    borderRadius: borderRadius.full,
+    marginBottom: spacing.lg,
+  },
+  conditionText: {
+    fontSize: fontSize.xs,
+    color: colors.accent,
+    fontWeight: '600',
   },
   question: {
     fontSize: fontSize['2xl'],
     fontWeight: 'bold',
     color: colors.textPrimary,
     marginBottom: spacing.xl,
+    lineHeight: 34,
   },
   options: {
-    gap: spacing.md,
+    gap: spacing.sm,
   },
   optionCard: {
     flexDirection: 'row',
@@ -180,8 +336,8 @@ const styles = StyleSheet.create({
     padding: spacing.lg,
   },
   optionSelected: {
-    borderColor: colors.primary,
-    backgroundColor: 'rgba(41, 98, 255, 0.1)',
+    borderColor: colors.accent,
+    backgroundColor: 'rgba(76, 175, 80, 0.1)',
   },
   optionText: {
     fontSize: fontSize.lg,
@@ -189,6 +345,82 @@ const styles = StyleSheet.create({
     color: colors.textPrimary,
   },
   optionTextSelected: {
-    color: colors.primary,
+    color: colors.accent,
+  },
+  multiOption: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: colors.cardBackground,
+    borderRadius: borderRadius.lg,
+    borderWidth: 2,
+    borderColor: colors.cardBorder,
+    padding: spacing.md,
+    gap: spacing.md,
+  },
+  multiOptionSelected: {
+    borderColor: colors.accent,
+    backgroundColor: 'rgba(76, 175, 80, 0.1)',
+  },
+  sliderContainer: {
+    gap: spacing.lg,
+  },
+  sliderTrack: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingHorizontal: spacing.sm,
+  },
+  sliderDot: {
+    width: 28,
+    height: 28,
+    borderRadius: 14,
+    backgroundColor: colors.surface,
+    borderWidth: 2,
+    borderColor: colors.cardBorder,
+  },
+  sliderDotActive: {
+    backgroundColor: colors.accent,
+    borderColor: colors.accent,
+  },
+  sliderLabels: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  sliderLabel: {
+    fontSize: fontSize.sm,
+    color: colors.textTertiary,
+  },
+  sliderValue: {
+    fontSize: fontSize['2xl'],
+    fontWeight: 'bold',
+    color: colors.accent,
+  },
+  confirmButton: {
+    backgroundColor: colors.accent,
+    borderRadius: borderRadius.full,
+    paddingVertical: spacing.md,
+    alignItems: 'center',
+    marginTop: spacing.md,
+  },
+  confirmButtonDisabled: {
+    opacity: 0.5,
+  },
+  confirmButtonText: {
+    fontSize: fontSize.base,
+    fontWeight: 'bold',
+    color: colors.backgroundStart,
+  },
+  disclaimer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: spacing.xs,
+    paddingVertical: spacing.lg,
+    borderTopWidth: 1,
+    borderTopColor: colors.cardBorder,
+  },
+  disclaimerText: {
+    fontSize: fontSize.xs,
+    color: colors.textTertiary,
   },
 });

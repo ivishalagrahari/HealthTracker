@@ -1,18 +1,29 @@
-import React from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, Dimensions } from 'react-native';
+import React, { useState } from 'react';
+import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Ionicons } from '@expo/vector-icons';
 import { colors, spacing, fontSize, borderRadius } from '../lib/theme';
 import { RootStackParamList } from '../navigation/AppNavigator';
-
-const { width } = Dimensions.get('window');
+import DisclaimerScreen from './DisclaimerScreen';
 
 type NavigationProp = NativeStackNavigationProp<RootStackParamList, 'Landing'>;
 
 export default function LandingScreen() {
   const navigation = useNavigation<NavigationProp>();
+  const [showDisclaimer, setShowDisclaimer] = useState(false);
+
+  if (showDisclaimer) {
+    return (
+      <DisclaimerScreen
+        onAccept={() => {
+          setShowDisclaimer(false);
+          navigation.navigate('Condition');
+        }}
+      />
+    );
+  }
 
   return (
     <LinearGradient
@@ -20,39 +31,59 @@ export default function LandingScreen() {
       style={styles.container}
     >
       <View style={styles.content}>
-        <View style={styles.logoContainer}>
-          <View style={styles.iconCircle}>
-            <Ionicons name="fitness" size={48} color={colors.primary} />
+        <View style={styles.logoSection}>
+          <View style={styles.logoContainer}>
+            <Ionicons name="shield-checkmark" size={48} color={colors.accent} />
           </View>
-          <Text style={styles.title}>PrimeMen</Text>
-          <Text style={styles.subtitle}>Health</Text>
+          <Text style={styles.appName}>PrimeMen</Text>
+          <Text style={styles.tagline}>Science-Based Recovery</Text>
         </View>
 
         <View style={styles.features}>
-          <View style={styles.featureRow}>
-            <Ionicons name="checkmark-circle" size={24} color={colors.success} />
-            <Text style={styles.featureText}>Personalized 30-day programs</Text>
+          <View style={styles.featureItem}>
+            <View style={styles.featureIcon}>
+              <Ionicons name="calendar" size={24} color={colors.primaryLight} />
+            </View>
+            <View style={styles.featureText}>
+              <Text style={styles.featureTitle}>30-Day Personalized Plan</Text>
+              <Text style={styles.featureDesc}>Custom program based on your goals</Text>
+            </View>
           </View>
-          <View style={styles.featureRow}>
-            <Ionicons name="checkmark-circle" size={24} color={colors.success} />
-            <Text style={styles.featureText}>Expert-designed exercises</Text>
+          
+          <View style={styles.featureItem}>
+            <View style={styles.featureIcon}>
+              <Ionicons name="fitness" size={24} color={colors.accent} />
+            </View>
+            <View style={styles.featureText}>
+              <Text style={styles.featureTitle}>Expert-Designed Exercises</Text>
+              <Text style={styles.featureDesc}>Kegels, yoga, breathing techniques</Text>
+            </View>
           </View>
-          <View style={styles.featureRow}>
-            <Ionicons name="checkmark-circle" size={24} color={colors.success} />
-            <Text style={styles.featureText}>Video instructions</Text>
-          </View>
-          <View style={styles.featureRow}>
-            <Ionicons name="checkmark-circle" size={24} color={colors.success} />
-            <Text style={styles.featureText}>Progress tracking & analytics</Text>
+          
+          <View style={styles.featureItem}>
+            <View style={styles.featureIcon}>
+              <Ionicons name="lock-closed" size={24} color={colors.gold} />
+            </View>
+            <View style={styles.featureText}>
+              <Text style={styles.featureTitle}>100% Private & Secure</Text>
+              <Text style={styles.featureDesc}>Encrypted data, discreet app</Text>
+            </View>
           </View>
         </View>
 
+        <View style={styles.ageVerification}>
+          <Ionicons name="person-circle" size={20} color={colors.textSecondary} />
+          <Text style={styles.ageText}>This app is for adults 18 years and older</Text>
+        </View>
+      </View>
+
+      <View style={styles.footer}>
         <TouchableOpacity
-          style={styles.primaryButton}
-          onPress={() => navigation.navigate('Condition')}
+          style={styles.startButton}
+          onPress={() => setShowDisclaimer(true)}
         >
           <LinearGradient
-            colors={[colors.primary, colors.primaryDark]}
+            colors={[colors.accent, '#3d9140']}
             style={styles.buttonGradient}
           >
             <Text style={styles.buttonText}>Get Started</Text>
@@ -60,8 +91,11 @@ export default function LandingScreen() {
           </LinearGradient>
         </TouchableOpacity>
 
-        <Text style={styles.disclaimer}>
-          Take control of your health with our science-backed program
+        <Text style={styles.terms}>
+          By continuing, you agree to our{' '}
+          <Text style={styles.link}>Terms of Service</Text>
+          {' '}and{' '}
+          <Text style={styles.link}>Privacy Policy</Text>
         </Text>
       </View>
     </LinearGradient>
@@ -74,59 +108,92 @@ const styles = StyleSheet.create({
   },
   content: {
     flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
     paddingHorizontal: spacing.lg,
+    paddingTop: 100,
   },
-  logoContainer: {
+  logoSection: {
     alignItems: 'center',
     marginBottom: spacing.xxl,
   },
-  iconCircle: {
+  logoContainer: {
     width: 100,
     height: 100,
     borderRadius: 50,
-    backgroundColor: 'rgba(41, 98, 255, 0.2)',
+    backgroundColor: 'rgba(76, 175, 80, 0.2)',
     justifyContent: 'center',
     alignItems: 'center',
-    marginBottom: spacing.md,
+    marginBottom: spacing.lg,
   },
-  title: {
+  appName: {
     fontSize: fontSize['4xl'],
     fontWeight: 'bold',
     color: colors.textPrimary,
+    marginBottom: spacing.xs,
   },
-  subtitle: {
-    fontSize: fontSize['2xl'],
-    fontWeight: '600',
-    color: colors.primary,
-  },
-  features: {
-    width: '100%',
-    marginBottom: spacing.xxl,
-  },
-  featureRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginBottom: spacing.md,
-  },
-  featureText: {
-    marginLeft: spacing.sm,
-    fontSize: fontSize.base,
+  tagline: {
+    fontSize: fontSize.lg,
     color: colors.textSecondary,
   },
-  primaryButton: {
-    width: '100%',
+  features: {
+    gap: spacing.lg,
+    marginBottom: spacing.xl,
+  },
+  featureItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: colors.cardBackground,
+    borderRadius: borderRadius.lg,
+    borderWidth: 1,
+    borderColor: colors.cardBorder,
+    padding: spacing.md,
+    gap: spacing.md,
+  },
+  featureIcon: {
+    width: 48,
+    height: 48,
+    borderRadius: 24,
+    backgroundColor: 'rgba(255, 255, 255, 0.1)',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  featureText: {
+    flex: 1,
+  },
+  featureTitle: {
+    fontSize: fontSize.base,
+    fontWeight: '600',
+    color: colors.textPrimary,
+    marginBottom: spacing.xs,
+  },
+  featureDesc: {
+    fontSize: fontSize.sm,
+    color: colors.textSecondary,
+  },
+  ageVerification: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: spacing.sm,
+    marginTop: spacing.lg,
+  },
+  ageText: {
+    fontSize: fontSize.sm,
+    color: colors.textSecondary,
+  },
+  footer: {
+    padding: spacing.lg,
+    paddingBottom: spacing.xxl,
+  },
+  startButton: {
     borderRadius: borderRadius.full,
     overflow: 'hidden',
-    marginBottom: spacing.lg,
+    marginBottom: spacing.md,
   },
   buttonGradient: {
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
-    paddingVertical: spacing.md,
-    paddingHorizontal: spacing.xl,
+    paddingVertical: spacing.lg,
     gap: spacing.sm,
   },
   buttonText: {
@@ -134,9 +201,14 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     color: colors.textPrimary,
   },
-  disclaimer: {
-    fontSize: fontSize.sm,
+  terms: {
+    fontSize: fontSize.xs,
     color: colors.textTertiary,
     textAlign: 'center',
+    lineHeight: 18,
+  },
+  link: {
+    color: colors.accent,
+    textDecorationLine: 'underline',
   },
 });

@@ -27,6 +27,8 @@ interface AppContextType {
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
 
+export const FREE_TRIAL_DAYS = 3;
+
 export const FREE_TRIAL_EXERCISES = {
   kegel: 3,
   breathing: 1,

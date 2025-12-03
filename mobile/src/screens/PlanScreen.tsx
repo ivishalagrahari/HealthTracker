@@ -5,14 +5,21 @@ import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Ionicons } from '@expo/vector-icons';
 import { colors, spacing, fontSize, borderRadius } from '../lib/theme';
-import { useApp, FREE_TRIAL_DAYS } from '../lib/app-context';
+import { useApp } from '../lib/app-context';
 import { RootStackParamList } from '../navigation/AppNavigator';
 
 type NavigationProp = NativeStackNavigationProp<RootStackParamList>;
 
+const dailyTasks = [
+  { icon: 'fitness', label: 'Kegel Exercise', type: 'kegel', duration: '5 min', color: colors.kegel.dot },
+  { icon: 'cloud', label: 'Breathing Exercise', type: 'breathing', duration: '3 min', color: colors.breathing.dot },
+  { icon: 'body', label: 'Yoga Pose', type: 'yoga', duration: '8 min', color: colors.yoga.dot },
+  { icon: 'nutrition', label: 'Nutrition Tip', type: 'nutrition', duration: 'Read', color: colors.nutrition.dot },
+];
+
 export default function PlanScreen() {
   const navigation = useNavigation<NavigationProp>();
-  const { currentDay, completedDays, isSubscribed, condition } = useApp();
+  const { currentDay, completedDays, isSubscribed, condition, streak } = useApp();
 
   const phases = [
     { name: 'Foundation', days: '1-7', description: 'Build awareness and basic strength' },
@@ -35,10 +42,16 @@ export default function PlanScreen() {
     >
       <ScrollView style={styles.scrollView} showsVerticalScrollIndicator={false}>
         <View style={styles.header}>
-          <Text style={styles.title}>Your 30-Day Plan</Text>
-          <Text style={styles.subtitle}>
-            Personalized for {condition === 'ED' ? 'Erectile Function' : 'Duration Control'}
-          </Text>
+          <View>
+            <Text style={styles.title}>Your Plan</Text>
+            <Text style={styles.subtitle}>
+              {condition === 'ED' ? 'Erectile Function' : condition === 'PE' ? 'Duration Control' : 'Complete'} Program
+            </Text>
+          </View>
+          <View style={styles.streakBadge}>
+            <Ionicons name="flame" size={18} color={colors.warning} />
+            <Text style={styles.streakText}>{streak}</Text>
+          </View>
         </View>
 
         {!isSubscribed && (
@@ -46,20 +59,22 @@ export default function PlanScreen() {
             style={styles.upgradeBanner}
             onPress={() => navigation.navigate('Subscription')}
           >
-            <Ionicons name="lock-closed" size={20} color={colors.accent} />
+            <View style={styles.upgradeIcon}>
+              <Ionicons name="diamond" size={20} color={colors.gold} />
+            </View>
             <View style={styles.upgradeContent}>
-              <Text style={styles.upgradeTitle}>Free Trial Active</Text>
+              <Text style={styles.upgradeTitle}>Limited Access</Text>
               <Text style={styles.upgradeText}>
-                Days 1-{FREE_TRIAL_DAYS} unlocked • Upgrade for all 30 days
+                Upgrade to unlock all exercises & features
               </Text>
             </View>
-            <Ionicons name="chevron-forward" size={20} color={colors.accent} />
+            <Ionicons name="chevron-forward" size={20} color={colors.gold} />
           </TouchableOpacity>
         )}
 
-        <View style={styles.progressSection}>
+        <View style={styles.progressCard}>
           <View style={styles.progressHeader}>
-            <Text style={styles.progressTitle}>Overall Progress</Text>
+            <Text style={styles.progressLabel}>Day {currentDay} of 30</Text>
             <Text style={styles.progressPercent}>
               {Math.round((completedDays.length / 30) * 100)}%
             </Text>
@@ -73,8 +88,30 @@ export default function PlanScreen() {
             />
           </View>
           <Text style={styles.progressSubtext}>
-            {completedDays.length} of 30 days completed
+            {completedDays.length} days completed • {30 - completedDays.length} remaining
           </Text>
+        </View>
+
+        <Text style={styles.sectionTitle}>Today's Tasks</Text>
+        <View style={styles.tasksContainer}>
+          {dailyTasks.map((task, index) => (
+            <TouchableOpacity 
+              key={index} 
+              style={styles.taskCard}
+              onPress={() => navigation.navigate('Days')}
+            >
+              <View style={[styles.taskIcon, { backgroundColor: task.color + '30' }]}>
+                <Ionicons name={task.icon as any} size={22} color={task.color} />
+              </View>
+              <View style={styles.taskContent}>
+                <Text style={styles.taskLabel}>{task.label}</Text>
+                <Text style={styles.taskDuration}>{task.duration}</Text>
+              </View>
+              <View style={styles.playButton}>
+                <Ionicons name="play" size={14} color={colors.textPrimary} />
+              </View>
+            </TouchableOpacity>
+          ))}
         </View>
 
         <Text style={styles.sectionTitle}>Program Phases</Text>
@@ -88,7 +125,7 @@ export default function PlanScreen() {
           >
             <View style={styles.phaseIndicator}>
               {getCurrentPhase() > index ? (
-                <Ionicons name="checkmark-circle" size={24} color={colors.success} />
+                <Ionicons name="checkmark-circle" size={24} color={colors.accent} />
               ) : getCurrentPhase() === index ? (
                 <View style={styles.currentDot} />
               ) : (
@@ -108,10 +145,10 @@ export default function PlanScreen() {
           onPress={() => navigation.navigate('Days')}
         >
           <LinearGradient
-            colors={[colors.primary, colors.primaryDark]}
+            colors={[colors.accent, '#3d9140']}
             style={styles.buttonGradient}
           >
-            <Text style={styles.buttonText}>START YOUR 30-DAY WORKOUT</Text>
+            <Text style={styles.buttonText}>START DAY {currentDay}</Text>
             <Ionicons name="arrow-forward" size={20} color={colors.textPrimary} />
           </LinearGradient>
         </TouchableOpacity>
@@ -129,6 +166,9 @@ const styles = StyleSheet.create({
     paddingTop: 60,
   },
   header: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'flex-start',
     paddingHorizontal: spacing.lg,
     marginBottom: spacing.lg,
   },
@@ -142,6 +182,20 @@ const styles = StyleSheet.create({
     fontSize: fontSize.base,
     color: colors.textSecondary,
   },
+  streakBadge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: 'rgba(255, 152, 0, 0.2)',
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.sm,
+    borderRadius: borderRadius.full,
+    gap: spacing.xs,
+  },
+  streakText: {
+    fontSize: fontSize.lg,
+    fontWeight: 'bold',
+    color: colors.warning,
+  },
   upgradeBanner: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -152,7 +206,15 @@ const styles = StyleSheet.create({
     padding: spacing.md,
     borderRadius: borderRadius.lg,
     marginBottom: spacing.lg,
-    gap: spacing.sm,
+    gap: spacing.md,
+  },
+  upgradeIcon: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    backgroundColor: 'rgba(242, 180, 59, 0.2)',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   upgradeContent: {
     flex: 1,
@@ -160,13 +222,13 @@ const styles = StyleSheet.create({
   upgradeTitle: {
     fontSize: fontSize.sm,
     fontWeight: 'bold',
-    color: colors.accent,
+    color: colors.gold,
   },
   upgradeText: {
     fontSize: fontSize.xs,
     color: colors.textSecondary,
   },
-  progressSection: {
+  progressCard: {
     marginHorizontal: spacing.lg,
     backgroundColor: colors.cardBackground,
     borderRadius: borderRadius.lg,
@@ -180,7 +242,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     marginBottom: spacing.sm,
   },
-  progressTitle: {
+  progressLabel: {
     fontSize: fontSize.base,
     fontWeight: '600',
     color: colors.textPrimary,
@@ -188,7 +250,7 @@ const styles = StyleSheet.create({
   progressPercent: {
     fontSize: fontSize.base,
     fontWeight: 'bold',
-    color: colors.primary,
+    color: colors.accent,
   },
   progressBar: {
     height: 8,
@@ -199,7 +261,7 @@ const styles = StyleSheet.create({
   },
   progressFill: {
     height: '100%',
-    backgroundColor: colors.primary,
+    backgroundColor: colors.accent,
     borderRadius: 4,
   },
   progressSubtext: {
@@ -213,6 +275,48 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.lg,
     marginBottom: spacing.md,
   },
+  tasksContainer: {
+    paddingHorizontal: spacing.lg,
+    marginBottom: spacing.lg,
+  },
+  taskCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: colors.cardBackground,
+    borderRadius: borderRadius.lg,
+    borderWidth: 1,
+    borderColor: colors.cardBorder,
+    padding: spacing.md,
+    marginBottom: spacing.sm,
+    gap: spacing.md,
+  },
+  taskIcon: {
+    width: 44,
+    height: 44,
+    borderRadius: borderRadius.md,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  taskContent: {
+    flex: 1,
+  },
+  taskLabel: {
+    fontSize: fontSize.base,
+    fontWeight: '600',
+    color: colors.textPrimary,
+  },
+  taskDuration: {
+    fontSize: fontSize.xs,
+    color: colors.textSecondary,
+  },
+  playButton: {
+    width: 32,
+    height: 32,
+    borderRadius: 16,
+    backgroundColor: colors.accent,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
   phaseCard: {
     flexDirection: 'row',
     marginHorizontal: spacing.lg,
@@ -224,8 +328,8 @@ const styles = StyleSheet.create({
     marginBottom: spacing.sm,
   },
   phaseCardActive: {
-    borderColor: colors.primary,
-    backgroundColor: 'rgba(41, 98, 255, 0.1)',
+    borderColor: colors.accent,
+    backgroundColor: 'rgba(76, 175, 80, 0.1)',
   },
   phaseIndicator: {
     width: 32,
@@ -236,7 +340,7 @@ const styles = StyleSheet.create({
     width: 16,
     height: 16,
     borderRadius: 8,
-    backgroundColor: colors.primary,
+    backgroundColor: colors.accent,
   },
   futureDot: {
     width: 16,
@@ -256,7 +360,7 @@ const styles = StyleSheet.create({
   },
   phaseDays: {
     fontSize: fontSize.sm,
-    color: colors.primary,
+    color: colors.accent,
     marginVertical: spacing.xs,
   },
   phaseDescription: {
@@ -268,12 +372,13 @@ const styles = StyleSheet.create({
     marginVertical: spacing.xl,
     borderRadius: borderRadius.full,
     overflow: 'hidden',
+    marginBottom: 100,
   },
   buttonGradient: {
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
-    paddingVertical: spacing.md,
+    paddingVertical: spacing.lg,
     gap: spacing.sm,
   },
   buttonText: {
