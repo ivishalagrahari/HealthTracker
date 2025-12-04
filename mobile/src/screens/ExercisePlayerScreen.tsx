@@ -15,10 +15,94 @@ type RouteProps = RouteProp<RootStackParamList, 'ExercisePlayer'>;
 
 const { width } = Dimensions.get('window');
 
+const exerciseVideos: Record<string, Record<string, string>> = {
+  kegel: {
+    'Pelvic Floor Awareness': 'https://videos.pexels.com/video-files/4325389/4325389-hd_1920_1080_25fps.mp4',
+    'Pelvic Floor Clench': 'https://videos.pexels.com/video-files/4536388/4536388-hd_1920_1080_25fps.mp4',
+    'Quick Pulses': 'https://videos.pexels.com/video-files/4536391/4536391-hd_1920_1080_25fps.mp4',
+    'Hold & Release': 'https://videos.pexels.com/video-files/4536385/4536385-hd_1920_1080_25fps.mp4',
+    'Elevator Kegels': 'https://videos.pexels.com/video-files/4536388/4536388-hd_1920_1080_25fps.mp4',
+    'Power Kegels': 'https://videos.pexels.com/video-files/4325389/4325389-hd_1920_1080_25fps.mp4',
+    default: 'https://videos.pexels.com/video-files/4536388/4536388-hd_1920_1080_25fps.mp4',
+  },
+  breathing: {
+    'Box Breathing': 'https://videos.pexels.com/video-files/3571264/3571264-hd_1920_1080_30fps.mp4',
+    '4-7-8 Breathing': 'https://videos.pexels.com/video-files/3571264/3571264-hd_1920_1080_30fps.mp4',
+    'Diaphragm Breathing': 'https://videos.pexels.com/video-files/3571264/3571264-hd_1920_1080_30fps.mp4',
+    'Deep Ocean Breath': 'https://videos.pexels.com/video-files/1409899/1409899-hd_1920_1080_25fps.mp4',
+    default: 'https://videos.pexels.com/video-files/3571264/3571264-hd_1920_1080_30fps.mp4',
+  },
+  yoga: {
+    "Child's Pose": 'https://videos.pexels.com/video-files/4325401/4325401-hd_1920_1080_25fps.mp4',
+    'Bridge Pose': 'https://videos.pexels.com/video-files/4325393/4325393-hd_1920_1080_25fps.mp4',
+    'Cat-Cow Pose': 'https://videos.pexels.com/video-files/4325401/4325401-hd_1920_1080_25fps.mp4',
+    'Warrior Pose I': 'https://videos.pexels.com/video-files/4325393/4325393-hd_1920_1080_25fps.mp4',
+    'Downward Dog': 'https://videos.pexels.com/video-files/4325401/4325401-hd_1920_1080_25fps.mp4',
+    default: 'https://videos.pexels.com/video-files/4325401/4325401-hd_1920_1080_25fps.mp4',
+  },
+};
+
 const exerciseBenefits: Record<string, string[]> = {
   kegel: ['Strengthens pelvic floor', 'Improves control', 'Increases endurance'],
   breathing: ['Reduces anxiety', 'Improves focus', 'Calms nervous system'],
   yoga: ['Increases flexibility', 'Improves blood flow', 'Reduces stress'],
+};
+
+const exerciseInstructions: Record<string, Record<string, string[]>> = {
+  kegel: {
+    'Pelvic Floor Awareness': [
+      'Lie on your back with knees bent',
+      'Breathe deeply and relax your body',
+      'Focus on identifying your pelvic floor muscles',
+      'Gently squeeze as if stopping urine flow',
+    ],
+    'Pelvic Floor Clench': [
+      'Squeeze your pelvic floor muscles',
+      'Hold for 3-5 seconds',
+      'Release slowly and rest',
+      'Repeat 10 times',
+    ],
+    'Quick Pulses': [
+      'Quickly contract pelvic floor muscles',
+      'Release immediately',
+      'Repeat rapidly 10 times',
+      'Rest for 5 seconds, then repeat',
+    ],
+    'Hold & Release': [
+      'Contract pelvic muscles firmly',
+      'Hold for 5-10 seconds',
+      'Release slowly over 5 seconds',
+      'Rest and repeat 8 times',
+    ],
+    'Elevator Kegels': [
+      'Imagine your pelvic floor as an elevator',
+      'Contract upward in 3 stages',
+      'Hold at top for 3 seconds',
+      'Release down in 3 stages',
+    ],
+    'Power Kegels': [
+      'Contract muscles as hard as possible',
+      'Hold for 10 seconds',
+      'Release completely',
+      'Rest 10 seconds, repeat 5 times',
+    ],
+  },
+  breathing: {
+    default: [
+      'Find a comfortable position',
+      'Breathe in slowly through your nose',
+      'Hold briefly at the top',
+      'Exhale slowly through your mouth',
+    ],
+  },
+  yoga: {
+    default: [
+      'Move into the pose slowly',
+      'Hold for 30-60 seconds',
+      'Breathe deeply throughout',
+      'Release gently',
+    ],
+  },
 };
 
 export default function ExercisePlayerScreen() {
@@ -34,6 +118,18 @@ export default function ExercisePlayerScreen() {
   const [isCompleted, setIsCompleted] = useState(false);
 
   const duration = 30;
+
+  const getVideoUrl = () => {
+    const typeVideos = exerciseVideos[type];
+    if (!typeVideos) return exerciseVideos.kegel.default;
+    return typeVideos[name] || typeVideos.default;
+  };
+
+  const getInstructions = () => {
+    const typeInstructions = exerciseInstructions[type];
+    if (!typeInstructions) return [];
+    return typeInstructions[name] || typeInstructions.default || [];
+  };
 
   useEffect(() => {
     let interval: NodeJS.Timeout;
@@ -110,7 +206,7 @@ export default function ExercisePlayerScreen() {
           <Video
             ref={videoRef}
             style={styles.video}
-            source={{ uri: 'https://videos.pexels.com/video-files/3571264/3571264-hd_1920_1080_30fps.mp4' }}
+            source={{ uri: getVideoUrl() }}
             resizeMode={ResizeMode.COVER}
             isLooping
             shouldPlay={false}
@@ -156,6 +252,20 @@ export default function ExercisePlayerScreen() {
             </View>
           ))}
         </View>
+
+        {getInstructions().length > 0 && (
+          <View style={styles.instructionsCard}>
+            <Text style={styles.instructionsTitle}>How To Do It</Text>
+            {getInstructions().map((instruction, index) => (
+              <View key={index} style={styles.instructionRow}>
+                <View style={styles.stepNumber}>
+                  <Text style={styles.stepNumberText}>{index + 1}</Text>
+                </View>
+                <Text style={styles.instructionText}>{instruction}</Text>
+              </View>
+            ))}
+          </View>
+        )}
 
         {!isCompleted ? (
           <TouchableOpacity
@@ -321,6 +431,45 @@ const styles = StyleSheet.create({
   benefitText: {
     fontSize: fontSize.sm,
     color: colors.textSecondary,
+  },
+  instructionsCard: {
+    backgroundColor: 'rgba(30, 64, 175, 0.15)',
+    borderRadius: borderRadius.lg,
+    borderWidth: 1,
+    borderColor: 'rgba(30, 64, 175, 0.3)',
+    padding: spacing.md,
+    marginBottom: spacing.lg,
+  },
+  instructionsTitle: {
+    fontSize: fontSize.sm,
+    fontWeight: 'bold',
+    color: colors.primaryLight,
+    marginBottom: spacing.sm,
+  },
+  instructionRow: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: spacing.sm,
+    marginBottom: spacing.sm,
+  },
+  stepNumber: {
+    width: 24,
+    height: 24,
+    borderRadius: 12,
+    backgroundColor: colors.primary,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  stepNumberText: {
+    fontSize: fontSize.xs,
+    fontWeight: 'bold',
+    color: colors.textPrimary,
+  },
+  instructionText: {
+    flex: 1,
+    fontSize: fontSize.sm,
+    color: colors.textSecondary,
+    lineHeight: 20,
   },
   actionButton: {
     borderRadius: borderRadius.full,
