@@ -33,12 +33,12 @@ const exerciseVideos: Record<string, Record<string, string>> = {
     default: 'https://videos.pexels.com/video-files/3571264/3571264-hd_1920_1080_30fps.mp4',
   },
   yoga: {
-    "Child's Pose": 'https://videos.pexels.com/video-files/4325401/4325401-hd_1920_1080_25fps.mp4',
-    'Bridge Pose': 'https://videos.pexels.com/video-files/4325393/4325393-hd_1920_1080_25fps.mp4',
-    'Cat-Cow Pose': 'https://videos.pexels.com/video-files/4325401/4325401-hd_1920_1080_25fps.mp4',
-    'Warrior Pose I': 'https://videos.pexels.com/video-files/4325393/4325393-hd_1920_1080_25fps.mp4',
-    'Downward Dog': 'https://videos.pexels.com/video-files/4325401/4325401-hd_1920_1080_25fps.mp4',
-    default: 'https://videos.pexels.com/video-files/4325401/4325401-hd_1920_1080_25fps.mp4',
+    "Child's Pose": 'https://videos.pexels.com/video-files/3209211/3209211-uhd_2560_1440_25fps.mp4',
+    'Bridge Pose': 'https://videos.pexels.com/video-files/4536391/4536391-hd_1920_1080_25fps.mp4',
+    'Cat-Cow Pose': 'https://videos.pexels.com/video-files/4536385/4536385-hd_1920_1080_25fps.mp4',
+    'Warrior Pose I': 'https://videos.pexels.com/video-files/4536388/4536388-hd_1920_1080_25fps.mp4',
+    'Downward Dog': 'https://videos.pexels.com/video-files/4325389/4325389-hd_1920_1080_25fps.mp4',
+    default: 'https://videos.pexels.com/video-files/3209211/3209211-uhd_2560_1440_25fps.mp4',
   },
 };
 
@@ -96,6 +96,36 @@ const exerciseInstructions: Record<string, Record<string, string[]>> = {
     ],
   },
   yoga: {
+    "Child's Pose": [
+      'Kneel on the floor with toes together',
+      'Sit back on your heels',
+      'Extend arms forward and lower chest to thighs',
+      'Rest forehead on the floor and breathe deeply',
+    ],
+    'Bridge Pose': [
+      'Lie on your back with knees bent',
+      'Place feet hip-width apart, flat on floor',
+      'Press feet down and lift hips toward ceiling',
+      'Hold and squeeze glutes, then lower slowly',
+    ],
+    'Cat-Cow Pose': [
+      'Start on hands and knees (tabletop position)',
+      'Inhale: drop belly, lift chest and tailbone (Cow)',
+      'Exhale: round spine, tuck chin to chest (Cat)',
+      'Flow between poses with each breath',
+    ],
+    'Warrior Pose I': [
+      'Stand with feet 3-4 feet apart',
+      'Turn right foot out 90 degrees',
+      'Bend right knee over ankle',
+      'Raise arms overhead, hold and breathe',
+    ],
+    'Downward Dog': [
+      'Start on hands and knees',
+      'Lift hips up and back, straighten legs',
+      'Press palms flat, spread fingers wide',
+      'Relax head between arms, hold 30 seconds',
+    ],
     default: [
       'Move into the pose slowly',
       'Hold for 30-60 seconds',
