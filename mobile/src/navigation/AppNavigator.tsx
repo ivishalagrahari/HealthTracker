@@ -6,7 +6,6 @@ import { Ionicons } from '@expo/vector-icons';
 import { colors } from '../lib/theme';
 import { useApp } from '../lib/app-context';
 
-import LandingScreen from '../screens/LandingScreen';
 import ConditionScreen from '../screens/ConditionScreen';
 import QuestionnaireScreen from '../screens/QuestionnaireScreen';
 import AnalysisScreen from '../screens/AnalysisScreen';
@@ -25,7 +24,6 @@ import SubscriptionScreen from '../screens/SubscriptionScreen';
 import PasscodeScreen from '../screens/PasscodeScreen';
 
 export type RootStackParamList = {
-  Landing: undefined;
   Condition: undefined;
   Questionnaire: { condition: 'ED' | 'PE' | 'BOTH' };
   Analysis: undefined;
@@ -129,7 +127,6 @@ export default function AppNavigator() {
       >
         {!isAuthenticated ? (
           <>
-            <Stack.Screen name="Landing" component={LandingScreen} />
             <Stack.Screen name="Condition" component={ConditionScreen} />
             <Stack.Screen name="Questionnaire" component={QuestionnaireScreen} />
             <Stack.Screen name="Analysis" component={AnalysisScreen} />
