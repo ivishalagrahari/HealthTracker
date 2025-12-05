@@ -1,8 +1,46 @@
-import { useState, useRef } from 'react';
+import { useState } from 'react';
 import { Button } from '@/components/ui/button';
-import { Play, Pause, ChevronLeft } from 'lucide-react';
+import { Play, ChevronLeft } from 'lucide-react';
 
 const VIDEO_SECTIONS = {
+  kegel: {
+    title: '💪 Kegel Exercises',
+    description: 'Pelvic floor strengthening routines',
+    videos: [
+      {
+        id: 'kegel1',
+        title: 'Kegel Exercises for Men - Complete Guide',
+        duration: '8:42',
+        youtubeId: 'LGhKnvdYTlc',
+        thumbnail: 'https://img.youtube.com/vi/LGhKnvdYTlc/maxresdefault.jpg',
+        description: 'Complete guide to male Kegel exercises for pelvic floor strength.'
+      },
+      {
+        id: 'kegel2',
+        title: 'Pelvic Floor Exercises for Men',
+        duration: '10:15',
+        youtubeId: '6n1foQqnFP8',
+        thumbnail: 'https://img.youtube.com/vi/6n1foQqnFP8/maxresdefault.jpg',
+        description: 'Step-by-step pelvic floor training routine for beginners.'
+      },
+      {
+        id: 'kegel3',
+        title: 'Male Pelvic Floor Workout',
+        duration: '12:30',
+        youtubeId: 'ao-IVtPZkmg',
+        thumbnail: 'https://img.youtube.com/vi/ao-IVtPZkmg/maxresdefault.jpg',
+        description: 'Advanced Kegel routine for building endurance and control.'
+      },
+      {
+        id: 'kegel4',
+        title: 'Quick 5-Minute Kegel Routine',
+        duration: '5:20',
+        youtubeId: 'QvT5FwZ-rPQ',
+        thumbnail: 'https://img.youtube.com/vi/QvT5FwZ-rPQ/maxresdefault.jpg',
+        description: 'Fast daily Kegel exercise you can do anywhere, anytime.'
+      },
+    ]
+  },
   yoga: {
     title: '🧘 Yoga for Flexibility',
     description: 'Improve flexibility and reduce tension',
@@ -11,55 +49,25 @@ const VIDEO_SECTIONS = {
         id: 'yoga1',
         title: 'Sun Salutation Flow',
         duration: '12:00',
-        videoUrl: 'https://videos.pexels.com/video-files/3571264/3571264-uhd_2560_1440_30fps.mp4',
-        thumbnail: 'https://images.pexels.com/videos/3571264/free-video-3571264.jpg?auto=compress&cs=tinysrgb&w=600',
+        youtubeId: 'Vxl5jUltHBo',
+        thumbnail: 'https://img.youtube.com/vi/Vxl5jUltHBo/maxresdefault.jpg',
         description: 'Complete sun salutation sequence to improve flexibility and strength.'
       },
       {
         id: 'yoga2',
-        title: 'Hip Opening Poses',
+        title: 'Hip Opening Yoga Poses',
         duration: '15:00',
-        videoUrl: 'https://videos.pexels.com/video-files/4536435/4536435-uhd_2560_1440_25fps.mp4',
-        thumbnail: 'https://images.pexels.com/videos/4536435/pexels-photo-4536435.jpeg?auto=compress&cs=tinysrgb&w=600',
+        youtubeId: 'NxC3pINxEHY',
+        thumbnail: 'https://img.youtube.com/vi/NxC3pINxEHY/maxresdefault.jpg',
         description: 'Deep hip opening poses for pelvic health and flexibility.'
       },
       {
         id: 'yoga3',
-        title: 'Restorative Yoga',
+        title: 'Restorative Yoga for Relaxation',
         duration: '10:00',
-        videoUrl: 'https://videos.pexels.com/video-files/4534695/4534695-uhd_2560_1440_25fps.mp4',
-        thumbnail: 'https://images.pexels.com/videos/4534695/pexels-photo-4534695.jpeg?auto=compress&cs=tinysrgb&w=600',
-        description: 'Gentle restorative poses for recovery and relaxation.'
-      },
-    ]
-  },
-  kegel: {
-    title: '💪 Kegel Exercises',
-    description: 'Pelvic floor strengthening routines',
-    videos: [
-      {
-        id: 'kegel1',
-        title: 'Kegel Basics: Finding the Muscle',
-        duration: '5:30',
-        videoUrl: 'https://videos.pexels.com/video-files/4536173/4536173-uhd_2560_1440_25fps.mp4',
-        thumbnail: 'https://images.pexels.com/videos/4536173/pexels-photo-4536173.jpeg?auto=compress&cs=tinysrgb&w=600',
-        description: 'Learn how to identify and engage your pelvic floor muscles correctly.'
-      },
-      {
-        id: 'kegel2',
-        title: 'Progressive Kegel Protocol',
-        duration: '8:00',
-        videoUrl: 'https://videos.pexels.com/video-files/4536171/4536171-uhd_2560_1440_25fps.mp4',
-        thumbnail: 'https://images.pexels.com/videos/4536171/pexels-photo-4536171.jpeg?auto=compress&cs=tinysrgb&w=600',
-        description: 'Advanced Kegel routine with increasing intensity levels.'
-      },
-      {
-        id: 'kegel3',
-        title: 'Kegel Endurance Training',
-        duration: '10:00',
-        videoUrl: 'https://videos.pexels.com/video-files/4536157/4536157-uhd_2560_1440_25fps.mp4',
-        thumbnail: 'https://images.pexels.com/videos/4536157/pexels-photo-4536157.jpeg?auto=compress&cs=tinysrgb&w=600',
-        description: 'Build endurance and strength in your pelvic floor muscles.'
+        youtubeId: 'sTANio_2E0Q',
+        thumbnail: 'https://img.youtube.com/vi/sTANio_2E0Q/maxresdefault.jpg',
+        description: 'Gentle restorative poses for recovery and deep relaxation.'
       },
     ]
   },
@@ -71,24 +79,24 @@ const VIDEO_SECTIONS = {
         id: 'breath1',
         title: 'Deep Diaphragmatic Breathing',
         duration: '8:00',
-        videoUrl: 'https://videos.pexels.com/video-files/3209828/3209828-uhd_2560_1440_25fps.mp4',
-        thumbnail: 'https://images.pexels.com/videos/3209828/free-video-3209828.jpg?auto=compress&cs=tinysrgb&w=600',
+        youtubeId: 'odADwWzHR24',
+        thumbnail: 'https://img.youtube.com/vi/odADwWzHR24/maxresdefault.jpg',
         description: 'Master the art of deep belly breathing for relaxation and control.'
       },
       {
         id: 'breath2',
         title: 'Box Breathing Technique',
         duration: '6:00',
-        videoUrl: 'https://videos.pexels.com/video-files/4534203/4534203-uhd_2560_1440_25fps.mp4',
-        thumbnail: 'https://images.pexels.com/videos/4534203/pexels-photo-4534203.jpeg?auto=compress&cs=tinysrgb&w=600',
+        youtubeId: 'tEmt1Znux58',
+        thumbnail: 'https://img.youtube.com/vi/tEmt1Znux58/maxresdefault.jpg',
         description: 'Learn the 4-4-4-4 box breathing method for instant calm.'
       },
       {
         id: 'breath3',
         title: 'Alternate Nostril Breathing',
         duration: '7:00',
-        videoUrl: 'https://videos.pexels.com/video-files/4536391/4536391-uhd_2560_1440_25fps.mp4',
-        thumbnail: 'https://images.pexels.com/videos/4536391/pexels-photo-4536391.jpeg?auto=compress&cs=tinysrgb&w=600',
+        youtubeId: '8VwufJrUhic',
+        thumbnail: 'https://img.youtube.com/vi/8VwufJrUhic/maxresdefault.jpg',
         description: 'Nadi Shodhana pranayama for balance and mental clarity.'
       },
     ]
@@ -101,20 +109,6 @@ interface VideoPlayerProps {
 }
 
 function VideoPlayer({ video, onBack }: VideoPlayerProps) {
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const [isPlaying, setIsPlaying] = useState(false);
-
-  const togglePlay = () => {
-    if (videoRef.current) {
-      if (isPlaying) {
-        videoRef.current.pause();
-      } else {
-        videoRef.current.play();
-      }
-      setIsPlaying(!isPlaying);
-    }
-  };
-
   return (
     <div className="min-h-screen bg-gradient-to-b from-[#0A1A2F] via-[#0D2847] to-[#0A1A2F] pb-24">
       <div className="sticky top-0 z-20 bg-[#0A1A2F]/95 backdrop-blur-sm border-b border-[#F2B43B]/20 px-6 py-4 flex items-center gap-4">
@@ -128,29 +122,14 @@ function VideoPlayer({ video, onBack }: VideoPlayerProps) {
         <h1 className="text-lg font-bold text-white flex-1 truncate">{video.title}</h1>
       </div>
 
-      <div className="relative aspect-video bg-black m-6 rounded-2xl overflow-hidden group">
-        <video
-          ref={videoRef}
-          src={video.videoUrl}
-          poster={video.thumbnail}
-          className="w-full h-full object-cover"
-          onPlay={() => setIsPlaying(true)}
-          onPause={() => setIsPlaying(false)}
-          controls
-          playsInline
+      <div className="relative aspect-video bg-black m-6 rounded-2xl overflow-hidden">
+        <iframe
+          src={`https://www.youtube.com/embed/${video.youtubeId}?rel=0&modestbranding=1`}
+          title={video.title}
+          className="w-full h-full"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowFullScreen
         />
-
-        {!isPlaying && (
-          <button
-            onClick={togglePlay}
-            className="absolute inset-0 flex items-center justify-center bg-black/30"
-            data-testid={`button-play-video-${video.id}`}
-          >
-            <div className="w-24 h-24 rounded-full bg-[#F2B43B]/90 flex items-center justify-center shadow-2xl">
-              <Play size={48} className="text-[#0A1A2F] ml-2" fill="currentColor" />
-            </div>
-          </button>
-        )}
       </div>
 
       <div className="px-6 space-y-4">
@@ -168,15 +147,6 @@ function VideoPlayer({ video, onBack }: VideoPlayerProps) {
             <li>• Consistency is key to seeing improvements</li>
           </ul>
         </div>
-
-        <Button
-          onClick={togglePlay}
-          className="w-full h-12 bg-gradient-to-r from-[#F2B43B] to-[#FFC857] hover:from-[#E5A82A] hover:to-[#FFB741] text-[#0A1A2F] font-bold rounded-xl"
-          data-testid="button-start-video"
-        >
-          <Play size={20} className="mr-2" />
-          {isPlaying ? 'Now Playing' : 'Start Watching'}
-        </Button>
       </div>
     </div>
   );
@@ -222,16 +192,23 @@ export default function Videos() {
                       src={video.thumbnail} 
                       alt={video.title}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                      onError={(e) => {
+                        (e.target as HTMLImageElement).src = `https://img.youtube.com/vi/${video.youtubeId}/hqdefault.jpg`;
+                      }}
                     />
 
                     <div className="absolute inset-0 bg-black/30 group-hover:bg-black/40 flex items-center justify-center transition-colors">
-                      <div className="w-16 h-16 rounded-full bg-[#F2B43B]/90 flex items-center justify-center shadow-lg">
-                        <Play size={28} className="text-[#0A1A2F] ml-1" fill="currentColor" />
+                      <div className="w-16 h-16 rounded-full bg-[#FF0000] flex items-center justify-center shadow-lg">
+                        <Play size={28} className="text-white ml-1" fill="currentColor" />
                       </div>
                     </div>
 
                     <div className="absolute top-3 right-3 px-2 py-1 bg-[#F2B43B] text-[#0A1A2F] text-xs font-bold rounded-full">
                       {video.duration}
+                    </div>
+
+                    <div className="absolute bottom-3 left-3 px-2 py-1 bg-[#FF0000] text-white text-xs font-bold rounded">
+                      YouTube
                     </div>
                   </div>
 
