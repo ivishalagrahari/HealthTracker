@@ -31,43 +31,27 @@ export default function SubscriptionScreen() {
   const handleSubscribe = async () => {
     setIsProcessing(true);
     
-    try {
-      const orderResult = await paymentApi.createOrder(selectedPlan);
-      
-      if (orderResult.error) {
-        Alert.alert('Error', orderResult.error);
-        return;
-      }
-
-      Alert.alert(
-        'Payment',
-        `Subscribe for ₹${SUBSCRIPTION_PLANS[selectedPlan].price}/${SUBSCRIPTION_PLANS[selectedPlan].duration}?`,
-        [
-          { text: 'Cancel', style: 'cancel' },
-          {
-            text: 'Subscribe',
-            onPress: async () => {
-              if (condition) {
-                await completeOnboarding(condition);
-              } else {
-                await refreshUser();
-              }
+    Alert.alert(
+      'Subscribe',
+      `Subscribe for ₹${SUBSCRIPTION_PLANS[selectedPlan].price}/${SUBSCRIPTION_PLANS[selectedPlan].duration}?`,
+      [
+        { text: 'Cancel', style: 'cancel', onPress: () => setIsProcessing(false) },
+        {
+          text: 'Subscribe',
+          onPress: async () => {
+            if (condition) {
+              await completeOnboarding(condition);
             }
+            setIsProcessing(false);
           }
-        ]
-      );
-    } catch (error) {
-      Alert.alert('Error', 'Failed to process payment. Please try again.');
-    } finally {
-      setIsProcessing(false);
-    }
+        }
+      ]
+    );
   };
 
   const handleStartFreeTrial = async () => {
     if (condition) {
       await completeOnboarding(condition);
-    } else {
-      await refreshUser();
     }
   };
 

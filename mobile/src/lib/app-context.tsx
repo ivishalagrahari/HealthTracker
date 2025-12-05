@@ -1,6 +1,17 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import * as SecureStore from 'expo-secure-store';
-import { authApi, userApi, User, DayProgress } from './api';
+
+export interface User {
+  id: string;
+  name: string;
+  condition: 'ED' | 'PE' | 'BOTH' | null;
+  isSubscribed: boolean;
+  subscriptionPlan: 'monthly' | 'quarterly' | null;
+  completedDays: number[];
+  streak: number;
+  badges: string[];
+  confidenceScore: number;
+}
 
 interface AppContextType {
   user: User | null;
@@ -21,6 +32,7 @@ interface AppContextType {
   setUser: (user: User | null) => void;
   setCondition: (condition: 'ED' | 'PE' | 'BOTH') => void;
   completeOnboarding: (condition: 'ED' | 'PE' | 'BOTH') => Promise<void>;
+  completeDay: (day: number) => Promise<void>;
   setAppLocked: (locked: boolean) => void;
   setPasscodeEnabled: (enabled: boolean) => void;
   unlockApp: (passcode: string) => Promise<boolean>;
@@ -37,6 +49,15 @@ export const FREE_TRIAL_EXERCISES = {
   yoga: 1,
 };
 
+export function generateAnonymousUsername(): string {
+  const adjectives = ['Strong', 'Brave', 'Focused', 'Calm', 'Wise', 'Bold', 'Swift', 'Steady'];
+  const nouns = ['Phoenix', 'Eagle', 'Lion', 'Wolf', 'Tiger', 'Hawk', 'Bear', 'Falcon'];
+  const number = Math.floor(Math.random() * 999) + 1;
+  const adj = adjectives[Math.floor(Math.random() * adjectives.length)];
+  const noun = nouns[Math.floor(Math.random() * nouns.length)];
+  return `${adj}_${noun}_${number}`;
+}
+
 export function AppProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -49,17 +70,39 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [passcodeEnabled, setPasscodeEnabled] = useState(false);
   const [localCondition, setLocalCondition] = useState<'ED' | 'PE' | 'BOTH' | null>(null);
 
+  const saveUserData = async (userData: User) => {
+    await SecureStore.setItemAsync('userData', JSON.stringify(userData));
+  };
+
+  const loadUserData = async (): Promise<User | null> => {
+    const data = await SecureStore.getItemAsync('userData');
+    if (data) {
+      return JSON.parse(data);
+    }
+    return null;
+  };
+
   const refreshUser = async () => {
-    const result = await authApi.getUser();
-    if (result.data) {
-      setUser(result.data);
-      setCompletedDays(result.data.completedDays || []);
-      setStreak(result.data.streak || 0);
-      setBadges(result.data.badges || []);
-      setConfidenceScore(result.data.confidenceScore || 0);
-      if (result.data.condition) {
-        setLocalCondition(result.data.condition);
+    const savedUser = await loadUserData();
+    if (savedUser) {
+      setUser(savedUser);
+      setCompletedDays(savedUser.completedDays || []);
+      setStreak(savedUser.streak || 0);
+      setBadges(savedUser.badges || []);
+      setConfidenceScore(savedUser.confidenceScore || 0);
+      if (savedUser.condition) {
+        setLocalCondition(savedUser.condition);
       }
+    }
+  };
+
+  const refreshProgress = async () => {
+    const savedUser = await loadUserData();
+    if (savedUser) {
+      const completedCount = savedUser.completedDays?.length || 0;
+      setCurrentDay(completedCount + 1);
+      setCompletedDays(savedUser.completedDays || []);
+      setStreak(savedUser.streak || 0);
     }
   };
 
@@ -68,8 +111,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
   };
 
   const completeOnboarding = async (condition: 'ED' | 'PE' | 'BOTH') => {
-    const tempUser: User = {
-      id: 'temp-' + Date.now(),
+    const newUser: User = {
+      id: 'user-' + Date.now(),
       name: generateAnonymousUsername(),
       condition: condition,
       isSubscribed: false,
@@ -79,18 +122,38 @@ export function AppProvider({ children }: { children: ReactNode }) {
       badges: [],
       confidenceScore: 0,
     };
-    setUser(tempUser);
+    setUser(newUser);
     setLocalCondition(condition);
-    await SecureStore.setItemAsync('userCondition', condition);
+    setCurrentDay(1);
+    setCompletedDays([]);
+    await saveUserData(newUser);
   };
 
-  const refreshProgress = async () => {
-    const result = await userApi.getCurrentDay();
-    if (result.data) {
-      setCurrentDay(result.data.currentDay);
-      setCompletedDays(result.data.completedDays);
-      setStreak(result.data.streak || 0);
+  const completeDay = async (day: number) => {
+    if (!user) return;
+    
+    const newCompletedDays = [...completedDays];
+    if (!newCompletedDays.includes(day)) {
+      newCompletedDays.push(day);
     }
+    
+    const newStreak = streak + 1;
+    const newConfidence = Math.min(100, confidenceScore + 3);
+    
+    const updatedUser: User = {
+      ...user,
+      completedDays: newCompletedDays,
+      streak: newStreak,
+      confidenceScore: newConfidence,
+    };
+    
+    setUser(updatedUser);
+    setCompletedDays(newCompletedDays);
+    setStreak(newStreak);
+    setConfidenceScore(newConfidence);
+    setCurrentDay(newCompletedDays.length + 1);
+    
+    await saveUserData(updatedUser);
   };
 
   const unlockApp = async (passcode: string): Promise<boolean> => {
@@ -117,25 +180,17 @@ export function AppProvider({ children }: { children: ReactNode }) {
         setAppLocked(true);
       }
 
-      const savedCondition = await SecureStore.getItemAsync('userCondition');
-      if (savedCondition) {
-        setLocalCondition(savedCondition as 'ED' | 'PE' | 'BOTH');
-        const tempUser: User = {
-          id: 'local-user',
-          name: generateAnonymousUsername(),
-          condition: savedCondition as 'ED' | 'PE' | 'BOTH',
-          isSubscribed: false,
-          subscriptionPlan: null,
-          completedDays: [],
-          streak: 0,
-          badges: [],
-          confidenceScore: 0,
-        };
-        setUser(tempUser);
+      const savedUser = await loadUserData();
+      if (savedUser) {
+        setUser(savedUser);
+        setLocalCondition(savedUser.condition);
+        setCompletedDays(savedUser.completedDays || []);
+        setStreak(savedUser.streak || 0);
+        setBadges(savedUser.badges || []);
+        setConfidenceScore(savedUser.confidenceScore || 0);
+        setCurrentDay((savedUser.completedDays?.length || 0) + 1);
       }
       
-      await refreshUser();
-      await refreshProgress();
       setIsLoading(false);
     };
     init();
@@ -160,6 +215,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setUser,
     setCondition,
     completeOnboarding,
+    completeDay,
     setAppLocked,
     setPasscodeEnabled,
     unlockApp,
@@ -175,13 +231,4 @@ export function useApp() {
     throw new Error('useApp must be used within an AppProvider');
   }
   return context;
-}
-
-export function generateAnonymousUsername(): string {
-  const adjectives = ['Strong', 'Brave', 'Focused', 'Calm', 'Wise', 'Bold', 'Swift', 'Steady'];
-  const nouns = ['Phoenix', 'Eagle', 'Lion', 'Wolf', 'Tiger', 'Hawk', 'Bear', 'Falcon'];
-  const number = Math.floor(Math.random() * 999) + 1;
-  const adj = adjectives[Math.floor(Math.random() * adjectives.length)];
-  const noun = nouns[Math.floor(Math.random() * nouns.length)];
-  return `${adj}_${noun}_${number}`;
 }

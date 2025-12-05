@@ -5,6 +5,7 @@ import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Ionicons } from '@expo/vector-icons';
 import { colors, spacing, fontSize, borderRadius } from '../lib/theme';
+import { useApp } from '../lib/app-context';
 import { RootStackParamList } from '../navigation/AppNavigator';
 import DisclaimerScreen from './DisclaimerScreen';
 
@@ -12,6 +13,7 @@ type NavigationProp = NativeStackNavigationProp<RootStackParamList, 'Condition'>
 
 export default function ConditionScreen() {
   const navigation = useNavigation<NavigationProp>();
+  const { setCondition } = useApp();
   const [showDisclaimer, setShowDisclaimer] = useState(true);
   const fadeAnim = useState(new Animated.Value(0))[0];
   const slideAnim = useState(new Animated.Value(30))[0];
@@ -34,6 +36,7 @@ export default function ConditionScreen() {
   }, [showDisclaimer]);
 
   const selectCondition = (condition: 'ED' | 'PE' | 'BOTH') => {
+    setCondition(condition);
     navigation.navigate('Questionnaire', { condition });
   };
 
