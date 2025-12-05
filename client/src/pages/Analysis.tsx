@@ -15,8 +15,7 @@ export default function Analysis() {
       setPercentage((prev) => {
         if (prev >= 100) {
           clearInterval(interval);
-          completeOnboarding();
-          setTimeout(() => setLocation('/dashboard'), 500);
+          setTimeout(() => setLocation('/subscription'), 500);
           return 100;
         }
         return prev + 1;
@@ -27,7 +26,7 @@ export default function Analysis() {
     setTimeout(() => setStatus("Creating custom plan..."), 3000);
 
     return () => clearInterval(interval);
-  }, [setLocation, completeOnboarding]);
+  }, [setLocation]);
 
   return (
     <div className="min-h-screen bg-background flex flex-col items-center justify-center p-8 text-center relative overflow-hidden">
