@@ -26,7 +26,7 @@ import PasscodeScreen from '../screens/PasscodeScreen';
 export type RootStackParamList = {
   Condition: undefined;
   Questionnaire: { condition: 'ED' | 'PE' | 'BOTH' };
-  Analysis: undefined;
+  Analysis: { condition: 'ED' | 'PE' | 'BOTH' };
   MainTabs: undefined;
   Days: undefined;
   ExerciseList: { day: number };

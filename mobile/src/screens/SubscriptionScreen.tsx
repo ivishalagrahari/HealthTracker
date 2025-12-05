@@ -24,7 +24,7 @@ const features = [
 
 export default function SubscriptionScreen() {
   const navigation = useNavigation<NavigationProp>();
-  const { refreshUser } = useApp();
+  const { refreshUser, completeOnboarding, condition } = useApp();
   const [selectedPlan, setSelectedPlan] = useState<'monthly' | 'quarterly'>('quarterly');
   const [isProcessing, setIsProcessing] = useState(false);
 
@@ -47,11 +47,11 @@ export default function SubscriptionScreen() {
           {
             text: 'Subscribe',
             onPress: async () => {
-              await refreshUser();
-              navigation.reset({
-                index: 0,
-                routes: [{ name: 'MainTabs' }],
-              });
+              if (condition) {
+                await completeOnboarding(condition);
+              } else {
+                await refreshUser();
+              }
             }
           }
         ]
@@ -64,11 +64,11 @@ export default function SubscriptionScreen() {
   };
 
   const handleStartFreeTrial = async () => {
-    await refreshUser();
-    navigation.reset({
-      index: 0,
-      routes: [{ name: 'MainTabs' }],
-    });
+    if (condition) {
+      await completeOnboarding(condition);
+    } else {
+      await refreshUser();
+    }
   };
 
   return (

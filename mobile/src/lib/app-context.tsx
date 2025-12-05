@@ -19,6 +19,8 @@ interface AppContextType {
   refreshUser: () => Promise<void>;
   refreshProgress: () => Promise<void>;
   setUser: (user: User | null) => void;
+  setCondition: (condition: 'ED' | 'PE' | 'BOTH') => void;
+  completeOnboarding: (condition: 'ED' | 'PE' | 'BOTH') => Promise<void>;
   setAppLocked: (locked: boolean) => void;
   setPasscodeEnabled: (enabled: boolean) => void;
   unlockApp: (passcode: string) => Promise<boolean>;
@@ -45,6 +47,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [confidenceScore, setConfidenceScore] = useState(0);
   const [isAppLocked, setAppLocked] = useState(false);
   const [passcodeEnabled, setPasscodeEnabled] = useState(false);
+  const [localCondition, setLocalCondition] = useState<'ED' | 'PE' | 'BOTH' | null>(null);
 
   const refreshUser = async () => {
     const result = await authApi.getUser();
@@ -54,7 +57,31 @@ export function AppProvider({ children }: { children: ReactNode }) {
       setStreak(result.data.streak || 0);
       setBadges(result.data.badges || []);
       setConfidenceScore(result.data.confidenceScore || 0);
+      if (result.data.condition) {
+        setLocalCondition(result.data.condition);
+      }
     }
+  };
+
+  const setCondition = (condition: 'ED' | 'PE' | 'BOTH') => {
+    setLocalCondition(condition);
+  };
+
+  const completeOnboarding = async (condition: 'ED' | 'PE' | 'BOTH') => {
+    const tempUser: User = {
+      id: 'temp-' + Date.now(),
+      name: generateAnonymousUsername(),
+      condition: condition,
+      isSubscribed: false,
+      subscriptionPlan: null,
+      completedDays: [],
+      streak: 0,
+      badges: [],
+      confidenceScore: 0,
+    };
+    setUser(tempUser);
+    setLocalCondition(condition);
+    await SecureStore.setItemAsync('userCondition', condition);
   };
 
   const refreshProgress = async () => {
@@ -89,6 +116,23 @@ export function AppProvider({ children }: { children: ReactNode }) {
         setPasscodeEnabled(true);
         setAppLocked(true);
       }
+
+      const savedCondition = await SecureStore.getItemAsync('userCondition');
+      if (savedCondition) {
+        setLocalCondition(savedCondition as 'ED' | 'PE' | 'BOTH');
+        const tempUser: User = {
+          id: 'local-user',
+          name: generateAnonymousUsername(),
+          condition: savedCondition as 'ED' | 'PE' | 'BOTH',
+          isSubscribed: false,
+          subscriptionPlan: null,
+          completedDays: [],
+          streak: 0,
+          badges: [],
+          confidenceScore: 0,
+        };
+        setUser(tempUser);
+      }
       
       await refreshUser();
       await refreshProgress();
@@ -108,12 +152,14 @@ export function AppProvider({ children }: { children: ReactNode }) {
     confidenceScore,
     isSubscribed: user?.isSubscribed || false,
     subscriptionPlan: user?.subscriptionPlan || null,
-    condition: user?.condition || null,
+    condition: localCondition || user?.condition || null,
     isAppLocked,
     passcodeEnabled,
     refreshUser,
     refreshProgress,
     setUser,
+    setCondition,
+    completeOnboarding,
     setAppLocked,
     setPasscodeEnabled,
     unlockApp,

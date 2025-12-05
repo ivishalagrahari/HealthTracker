@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { View, Text, StyleSheet, Animated } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation, useRoute, RouteProp } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Ionicons } from '@expo/vector-icons';
 import { colors, spacing, fontSize, borderRadius } from '../lib/theme';
@@ -9,6 +9,7 @@ import { useApp } from '../lib/app-context';
 import { RootStackParamList } from '../navigation/AppNavigator';
 
 type NavigationProp = NativeStackNavigationProp<RootStackParamList>;
+type RouteProps = RouteProp<RootStackParamList, 'Analysis'>;
 
 const analysiSteps = [
   { text: 'Analyzing your responses...', icon: 'analytics' },
@@ -20,7 +21,9 @@ const analysiSteps = [
 
 export default function AnalysisScreen() {
   const navigation = useNavigation<NavigationProp>();
-  const { refreshUser } = useApp();
+  const route = useRoute<RouteProps>();
+  const { completeOnboarding } = useApp();
+  const { condition } = route.params;
   const [currentStep, setCurrentStep] = useState(0);
   const [fadeAnim] = useState(new Animated.Value(0));
 
@@ -44,11 +47,7 @@ export default function AnalysisScreen() {
     }, 1500);
 
     const timeout = setTimeout(async () => {
-      await refreshUser();
-      navigation.reset({
-        index: 0,
-        routes: [{ name: 'MainTabs' }],
-      });
+      await completeOnboarding(condition);
     }, analysiSteps.length * 1500 + 500);
 
     return () => {

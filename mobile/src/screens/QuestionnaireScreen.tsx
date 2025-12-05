@@ -102,7 +102,7 @@ export default function QuestionnaireScreen() {
       setIsSubmitting(true);
       try {
         await assessmentApi.submit({ condition, answers: newAnswers });
-        navigation.navigate('Analysis');
+        navigation.navigate('Analysis', { condition });
       } catch (error) {
         console.error('Failed to submit assessment:', error);
       } finally {
