@@ -2,9 +2,11 @@ import { useEffect, useState } from 'react';
 import { useLocation } from 'wouter';
 import { CircularProgressbar, buildStyles } from 'react-circular-progressbar';
 import { Brain, Activity, ShieldCheck } from 'lucide-react';
+import { useApp } from '@/lib/app-context';
 
 export default function Analysis() {
   const [, setLocation] = useLocation();
+  const { completeOnboarding } = useApp();
   const [percentage, setPercentage] = useState(0);
   const [status, setStatus] = useState("Analyzing answers...");
 
@@ -13,7 +15,8 @@ export default function Analysis() {
       setPercentage((prev) => {
         if (prev >= 100) {
           clearInterval(interval);
-          setTimeout(() => setLocation('/subscription'), 500);
+          completeOnboarding();
+          setTimeout(() => setLocation('/dashboard'), 500);
           return 100;
         }
         return prev + 1;
@@ -24,7 +27,7 @@ export default function Analysis() {
     setTimeout(() => setStatus("Creating custom plan..."), 3000);
 
     return () => clearInterval(interval);
-  }, [setLocation]);
+  }, [setLocation, completeOnboarding]);
 
   return (
     <div className="min-h-screen bg-background flex flex-col items-center justify-center p-8 text-center relative overflow-hidden">

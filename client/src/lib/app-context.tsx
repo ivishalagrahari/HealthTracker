@@ -1,10 +1,5 @@
 import React, { createContext, useContext, useState, ReactNode, useEffect } from 'react';
 import { useAuth } from '@/hooks/useAuth';
-import { useMutation } from '@tanstack/react-query';
-import { apiRequest } from './queryClient';
-import { useToast } from '@/hooks/use-toast';
-import { isUnauthorizedError } from './authUtils';
-import type { User } from '@shared/schema';
 
 type Condition = 'ED' | 'PE' | null;
 
@@ -18,20 +13,23 @@ interface AppState {
   userName: string;
   submitAssessment: () => Promise<void>;
   updateSubscription: (subscribed: boolean) => Promise<void>;
+  completeOnboarding: () => void;
+  currentDay: number;
+  completedDays: number[];
+  completeDay: (day: number) => void;
 }
 
 const AppContext = createContext<AppState | undefined>(undefined);
 
 export function AppProvider({ children }: { children: ReactNode }) {
-  const { user } = useAuth();
-  const { toast } = useToast();
+  const { user, createUser, updateUser, completeDay: authCompleteDay } = useAuth();
   
   const [condition, setCondition] = useState<Condition>(null);
   const [answers, setAnswers] = useState<Record<number, any>>({});
 
   useEffect(() => {
     if (user) {
-      setCondition((user as any).condition || null);
+      setCondition(user.condition || null);
     }
   }, [user]);
 
@@ -41,51 +39,27 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const submitAssessment = async () => {
     if (!condition) return;
-    
-    try {
-      await apiRequest('POST', '/api/assessments', {
-        condition,
-        answers,
-      });
+    localStorage.setItem('primemen_answers', JSON.stringify({ condition, answers }));
+  };
 
-      await apiRequest('PATCH', '/api/user/profile', { condition });
-    } catch (error: any) {
-      if (isUnauthorizedError(error)) {
-        toast({
-          title: "Session expired",
-          description: "Please log in again",
-          variant: "destructive",
-        });
-        setTimeout(() => {
-          window.location.href = "/api/login";
-        }, 500);
-      }
+  const completeOnboarding = () => {
+    if (condition) {
+      createUser(condition);
     }
   };
 
   const updateSubscription = async (subscribed: boolean) => {
-    try {
-      const data: any = { isSubscribed: subscribed };
-      if (subscribed) {
-        data.subscriptionDate = new Date();
-      }
-      await apiRequest('PATCH', '/api/user/profile', data);
-    } catch (error: any) {
-      if (isUnauthorizedError(error)) {
-        toast({
-          title: "Session expired",
-          description: "Please log in again",
-          variant: "destructive",
-        });
-        setTimeout(() => {
-          window.location.href = "/api/login";
-        }, 500);
-      }
-    }
+    updateUser({ isSubscribed: subscribed });
   };
 
-  const isSubscribed = (user as any)?.isSubscribed || false;
-  const userName = (user as any)?.name || 'User';
+  const completeDay = (day: number) => {
+    authCompleteDay(day);
+  };
+
+  const isSubscribed = user?.isSubscribed || false;
+  const userName = user?.name || 'User';
+  const currentDay = user?.currentDay || 1;
+  const completedDays = user?.completedDays || [];
 
   return (
     <AppContext.Provider value={{ 
@@ -94,10 +68,14 @@ export function AppProvider({ children }: { children: ReactNode }) {
       answers, 
       setAnswer, 
       isSubscribed,
-      setSubscribed: (s: boolean) => {},
+      setSubscribed: (s: boolean) => updateUser({ isSubscribed: s }),
       userName,
       submitAssessment,
       updateSubscription,
+      completeOnboarding,
+      currentDay,
+      completedDays,
+      completeDay,
     }}>
       {children}
     </AppContext.Provider>

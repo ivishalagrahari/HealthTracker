@@ -1,86 +1,41 @@
 import { useApp } from '@/lib/app-context';
 import { useLocation } from 'wouter';
 import { Button } from '@/components/ui/button';
-import { Check, Shield, Lock, Zap, TrendingUp, Award, Clock, Heart, LogIn } from 'lucide-react';
-import { useState, useEffect } from 'react';
-import { useAuth } from '@/hooks/useAuth';
+import { Check, Shield, Lock, Zap, TrendingUp, Award, Clock, Heart } from 'lucide-react';
+import { useState } from 'react';
 
 export default function Subscription() {
-  const { updateSubscription } = useApp();
-  const { user, isLoading: authLoading, isAuthenticated } = useAuth();
+  const { updateSubscription, completeOnboarding, condition } = useApp();
   const [, setLocation] = useLocation();
   const [isLoading, setIsLoading] = useState(false);
   const [selectedPlan, setSelectedPlan] = useState('pro');
-  const [pendingAction, setPendingAction] = useState<'pro' | 'free' | null>(null);
 
-  const handleFreeTrial = async () => {
+  const handleSubscribe = async () => {
+    setIsLoading(true);
     try {
+      if (condition) {
+        completeOnboarding();
+      }
+      await updateSubscription(true);
+      setLocation('/dashboard');
+    } catch (error) {
+      console.error('Error subscribing:', error);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleStartFreeTrial = async () => {
+    try {
+      if (condition) {
+        completeOnboarding();
+      }
       await updateSubscription(false);
       setLocation('/dashboard');
     } catch (error) {
       console.error('Error starting free trial:', error);
       setLocation('/dashboard');
     }
-  };
-
-  const executeAction = (plan: 'pro' | 'free') => {
-    if (plan === 'pro') {
-      setLocation('/payment');
-    } else {
-      handleFreeTrial();
-    }
-  };
-
-  useEffect(() => {
-    if (authLoading) return;
-
-    try {
-      const storedIntent = localStorage.getItem('subscription_intent');
-      if (storedIntent && isAuthenticated) {
-        localStorage.removeItem('subscription_intent');
-        const intent = JSON.parse(storedIntent);
-        if (intent.plan === 'pro' || intent.plan === 'free') {
-          executeAction(intent.plan);
-          return;
-        }
-      }
-    } catch (error) {
-      console.error('Error parsing subscription intent:', error);
-      localStorage.removeItem('subscription_intent');
-    }
-
-    if (pendingAction) {
-      if (isAuthenticated) {
-        executeAction(pendingAction);
-      } else {
-        localStorage.setItem('subscription_intent', JSON.stringify({ plan: pendingAction }));
-        window.location.href = '/api/login';
-      }
-      setPendingAction(null);
-    }
-  }, [isAuthenticated, authLoading, pendingAction]);
-
-  const requireAuthAndAction = (plan: 'pro' | 'free') => {
-    if (authLoading) {
-      setPendingAction(plan);
-      return;
-    }
-    
-    if (!isAuthenticated) {
-      localStorage.setItem('subscription_intent', JSON.stringify({ plan }));
-      window.location.href = '/api/login';
-      return;
-    }
-    
-    executeAction(plan);
-  };
-
-  const handleSubscribe = () => {
-    requireAuthAndAction('pro');
-  };
-
-  const handleStartFreeTrial = () => {
-    requireAuthAndAction('free');
   };
 
   return (
