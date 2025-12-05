@@ -48,7 +48,10 @@ export default function SubscriptionScreen() {
             text: 'Subscribe',
             onPress: async () => {
               await refreshUser();
-              navigation.goBack();
+              navigation.reset({
+                index: 0,
+                routes: [{ name: 'MainTabs' }],
+              });
             }
           }
         ]
@@ -58,6 +61,14 @@ export default function SubscriptionScreen() {
     } finally {
       setIsProcessing(false);
     }
+  };
+
+  const handleStartFreeTrial = async () => {
+    await refreshUser();
+    navigation.reset({
+      index: 0,
+      routes: [{ name: 'MainTabs' }],
+    });
   };
 
   return (
@@ -162,6 +173,14 @@ export default function SubscriptionScreen() {
               {isProcessing ? 'Processing...' : `Subscribe for ₹${SUBSCRIPTION_PLANS[selectedPlan].price}`}
             </Text>
           </LinearGradient>
+        </TouchableOpacity>
+
+        <TouchableOpacity
+          style={styles.freeTrialButton}
+          onPress={handleStartFreeTrial}
+        >
+          <Text style={styles.freeTrialText}>Start 3-Day Free Trial</Text>
+          <Ionicons name="arrow-forward" size={18} color={colors.textSecondary} />
         </TouchableOpacity>
 
         <View style={styles.paymentInfo}>
@@ -339,6 +358,19 @@ const styles = StyleSheet.create({
     fontSize: fontSize.lg,
     fontWeight: 'bold',
     color: colors.textPrimary,
+  },
+  freeTrialButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: spacing.md,
+    gap: spacing.xs,
+    marginBottom: spacing.md,
+  },
+  freeTrialText: {
+    fontSize: fontSize.base,
+    color: colors.textSecondary,
+    fontWeight: '600',
   },
   paymentInfo: {
     flexDirection: 'row',
