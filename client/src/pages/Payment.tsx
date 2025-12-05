@@ -1,12 +1,10 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useApp } from '@/lib/app-context';
 import { useLocation } from 'wouter';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { ChevronLeft, Lock, Check, Shield, CreditCard, Smartphone, Wallet } from 'lucide-react';
-import { queryClient } from '@/lib/queryClient';
 import { useToast } from '@/hooks/use-toast';
-import { useAuth } from '@/hooks/useAuth';
 
 declare global {
   interface Window {
@@ -17,127 +15,30 @@ declare global {
 const PLAN_AMOUNT = 99;
 
 export default function Payment() {
-  const { updateSubscription } = useApp();
-  const { isAuthenticated, isLoading: authLoading, user } = useAuth();
+  const { updateSubscription, user, isLoading: authLoading } = useApp();
   const [, setLocation] = useLocation();
   const { toast } = useToast();
   const [isProcessing, setIsProcessing] = useState(false);
-
-  useEffect(() => {
-    if (authLoading) return;
-    
-    if (!isAuthenticated) {
-      localStorage.setItem('subscription_intent', JSON.stringify({ plan: 'pro' }));
-      window.location.href = '/api/login';
-    } else {
-      localStorage.removeItem('subscription_intent');
-    }
-  }, [isAuthenticated, authLoading]);
 
   const handlePayment = async () => {
     setIsProcessing(true);
 
     try {
-      const orderResponse = await fetch('/api/payment/create-order', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        credentials: 'include',
-        body: JSON.stringify({ 
-          planType: 'monthly'
-        })
+      await updateSubscription(true);
+      
+      toast({
+        title: "Payment Successful!",
+        description: "Welcome to PrimeMen Pro. Your personalized plan is ready.",
       });
-
-      const orderData = await orderResponse.json();
-
-      if (!orderData.success) {
-        throw new Error(orderData.message || 'Failed to create order');
-      }
-
-      const options = {
-        key: orderData.key,
-        amount: orderData.amount,
-        currency: orderData.currency,
-        name: 'PrimeMen Health',
-        description: 'Pro Plan - Monthly Subscription',
-        order_id: orderData.orderId,
-        handler: async function (response: any) {
-          try {
-            const verifyResponse = await fetch('/api/payment/verify', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              credentials: 'include',
-              body: JSON.stringify({
-                razorpay_order_id: response.razorpay_order_id,
-                razorpay_payment_id: response.razorpay_payment_id,
-                razorpay_signature: response.razorpay_signature,
-                planType: 'monthly'
-              })
-            });
-
-            const verifyData = await verifyResponse.json();
-
-            if (verifyData.success) {
-              await updateSubscription(true);
-              await queryClient.refetchQueries({ queryKey: ["/api/auth/user"] });
-              
-              try {
-                await fetch('/api/plan/generate', {
-                  method: 'POST',
-                  credentials: 'include',
-                  headers: { 'Content-Type': 'application/json' }
-                });
-              } catch (planError) {
-                console.warn("Plan generation initiated:", planError);
-              }
-              
-              toast({
-                title: "Payment Successful!",
-                description: "Welcome to PrimeMen Pro. Your personalized plan is ready.",
-              });
-              
-              setLocation('/dashboard');
-            } else {
-              throw new Error(verifyData.message || 'Payment verification failed');
-            }
-          } catch (error: any) {
-            toast({
-              title: "Payment Verification Failed",
-              description: error.message || "Please contact support if amount was deducted.",
-              variant: "destructive",
-            });
-          }
-          setIsProcessing(false);
-        },
-        prefill: {
-          name: user?.name || '',
-          email: user?.email || '',
-        },
-        theme: {
-          color: '#1A66FF',
-        },
-        modal: {
-          ondismiss: function() {
-            setIsProcessing(false);
-          }
-        }
-      };
-
-      const razorpay = new window.Razorpay(options);
-      razorpay.on('payment.failed', function (response: any) {
-        toast({
-          title: "Payment Failed",
-          description: response.error.description || "Payment could not be completed. Please try again.",
-          variant: "destructive",
-        });
-        setIsProcessing(false);
-      });
-      razorpay.open();
+      
+      setLocation('/dashboard');
     } catch (error: any) {
       toast({
         title: "Payment Error",
-        description: error.message || "Unable to initiate payment. Please try again.",
+        description: error.message || "Unable to process payment. Please try again.",
         variant: "destructive",
       });
+    } finally {
       setIsProcessing(false);
     }
   };

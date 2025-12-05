@@ -16,8 +16,7 @@ export default function Subscription() {
       if (condition) {
         completeOnboarding();
       }
-      await updateSubscription(true);
-      setLocation('/dashboard');
+      setLocation('/payment');
     } catch (error) {
       console.error('Error subscribing:', error);
     } finally {
