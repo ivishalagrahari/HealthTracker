@@ -5,8 +5,6 @@ import { Toaster } from "@/components/ui/toaster";
 import { AppProvider, useApp } from "@/lib/app-context";
 import { Layout } from "@/components/Layout";
 import NotFound from "@/pages/not-found";
-import { useLocation } from "wouter";
-import { AnimatePresence, motion } from "framer-motion";
 
 // Pages
 import Landing from "@/pages/Landing";
@@ -34,7 +32,6 @@ import Privacy from "@/pages/Privacy";
 
 function Router() {
   const { isAuthenticated, isLoading } = useApp();
-  const [location] = useLocation();
 
   if (isLoading) {
     return (
@@ -46,141 +43,121 @@ function Router() {
 
   if (!isAuthenticated) {
     return (
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={location}
-          initial={{ opacity: 0, scale: 0.98 }}
-          animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0, scale: 0.98 }}
-          transition={{ duration: 0.4, ease: "easeInOut" }}
-        >
-          <Switch>
-            <Route path="/" component={Landing} />
-            <Route path="/condition" component={ConditionSelection} />
-            <Route path="/questionnaire" component={Questionnaire} />
-            <Route path="/analysis" component={Analysis} />
-            <Route path="/subscription" component={Subscription} />
-            <Route path="/payment" component={Payment} />
-            <Route path="/privacy" component={Privacy} />
-            <Route component={NotFound} />
-          </Switch>
-        </motion.div>
-      </AnimatePresence>
+      <Switch>
+        <Route path="/" component={Landing} />
+        <Route path="/condition" component={ConditionSelection} />
+        <Route path="/questionnaire" component={Questionnaire} />
+        <Route path="/analysis" component={Analysis} />
+        <Route path="/subscription" component={Subscription} />
+        <Route path="/payment" component={Payment} />
+        <Route path="/privacy" component={Privacy} />
+        <Route component={NotFound} />
+      </Switch>
     );
   }
 
   return (
-    <AnimatePresence mode="wait">
-      <motion.div
-        key={location}
-        initial={{ opacity: 0, scale: 0.98 }}
-        animate={{ opacity: 1, scale: 1 }}
-        exit={{ opacity: 0, scale: 0.98 }}
-        transition={{ duration: 0.4, ease: "easeInOut" }}
-      >
-        <Switch>
-          <Route path="/" component={ConditionSelection} />
-          <Route path="/condition" component={ConditionSelection} />
-          <Route path="/questionnaire" component={Questionnaire} />
-          <Route path="/analysis" component={Analysis} />
-          <Route path="/subscription" component={Subscription} />
-          <Route path="/payment" component={Payment} />
-          
-          <Route path="/dashboard" component={() => (
-            <Layout showNav={true}>
-              <Dashboard />
-            </Layout>
-          )} />
+    <Switch>
+      <Route path="/" component={ConditionSelection} />
+      <Route path="/condition" component={ConditionSelection} />
+      <Route path="/questionnaire" component={Questionnaire} />
+      <Route path="/analysis" component={Analysis} />
+      <Route path="/subscription" component={Subscription} />
+      <Route path="/payment" component={Payment} />
+      
+      <Route path="/dashboard" component={() => (
+        <Layout showNav={true}>
+          <Dashboard />
+        </Layout>
+      )} />
 
-          <Route path="/plan" component={() => (
-            <Layout showNav={true}>
-              <PlanPage />
-            </Layout>
-          )} />
+      <Route path="/plan" component={() => (
+        <Layout showNav={true}>
+          <PlanPage />
+        </Layout>
+      )} />
 
-          <Route path="/day" component={() => (
-            <Layout showNav={false}>
-              <DayDetail />
-            </Layout>
-          )} />
+      <Route path="/day" component={() => (
+        <Layout showNav={false}>
+          <DayDetail />
+        </Layout>
+      )} />
 
-          <Route path="/days" component={() => (
-            <Layout showNav={false}>
-              <DaysScreen />
-            </Layout>
-          )} />
+      <Route path="/days" component={() => (
+        <Layout showNav={false}>
+          <DaysScreen />
+        </Layout>
+      )} />
 
-          <Route path="/exercise-list" component={() => (
-            <Layout showNav={false}>
-              <ExerciseList />
-            </Layout>
-          )} />
+      <Route path="/exercise-list" component={() => (
+        <Layout showNav={false}>
+          <ExerciseList />
+        </Layout>
+      )} />
 
-          <Route path="/exercise-player" component={() => (
-            <Layout showNav={false}>
-              <ExercisePlayer />
-            </Layout>
-          )} />
+      <Route path="/exercise-player" component={() => (
+        <Layout showNav={false}>
+          <ExercisePlayer />
+        </Layout>
+      )} />
 
-          <Route path="/progress" component={() => (
-            <Layout showNav={true}>
-              <Progress />
-            </Layout>
-          )} />
-          
-          <Route path="/exercises" component={() => (
-            <Layout showNav={true}>
-              <Exercises />
-            </Layout>
-          )} />
+      <Route path="/progress" component={() => (
+        <Layout showNav={true}>
+          <Progress />
+        </Layout>
+      )} />
+      
+      <Route path="/exercises" component={() => (
+        <Layout showNav={true}>
+          <Exercises />
+        </Layout>
+      )} />
 
-          <Route path="/meal-plan" component={() => (
-            <Layout showNav={true}>
-              <MealPlan />
-            </Layout>
-          )} />
+      <Route path="/meal-plan" component={() => (
+        <Layout showNav={true}>
+          <MealPlan />
+        </Layout>
+      )} />
 
-          <Route path="/videos" component={() => (
-            <Layout showNav={true}>
-              <Videos />
-            </Layout>
-          )} />
+      <Route path="/videos" component={() => (
+        <Layout showNav={true}>
+          <Videos />
+        </Layout>
+      )} />
 
-          <Route path="/meditation" component={() => (
-            <Layout showNav={true}>
-              <Meditation />
-            </Layout>
-          )} />
+      <Route path="/meditation" component={() => (
+        <Layout showNav={true}>
+          <Meditation />
+        </Layout>
+      )} />
 
-          <Route path="/articles" component={() => (
-            <Layout showNav={true}>
-              <Articles />
-            </Layout>
-          )} />
+      <Route path="/articles" component={() => (
+        <Layout showNav={true}>
+          <Articles />
+        </Layout>
+      )} />
 
-          <Route path="/settings" component={() => (
-            <Layout showNav={true}>
-              <Settings />
-            </Layout>
-          )} />
+      <Route path="/settings" component={() => (
+        <Layout showNav={true}>
+          <Settings />
+        </Layout>
+      )} />
 
-          <Route path="/profile" component={() => (
-            <Layout showNav={false}>
-              <Profile />
-            </Layout>
-          )} />
+      <Route path="/profile" component={() => (
+        <Layout showNav={false}>
+          <Profile />
+        </Layout>
+      )} />
 
-          <Route path="/help" component={() => (
-            <Layout showNav={true}>
-              <HelpCenter />
-            </Layout>
-          )} />
+      <Route path="/help" component={() => (
+        <Layout showNav={true}>
+          <HelpCenter />
+        </Layout>
+      )} />
 
-          <Route path="/privacy" component={Privacy} />
-          <Route component={NotFound} />
-        </Switch>
-      </motion.div>
-    </AnimatePresence>
+      <Route path="/privacy" component={Privacy} />
+      <Route component={NotFound} />
+    </Switch>
   );
 }
 
