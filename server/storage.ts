@@ -54,6 +54,7 @@ export interface IStorage {
   // Daily mood operations
   submitDailyMood(mood: InsertDailyMood): Promise<DailyMood>;
   getTodayMood(userId: string): Promise<DailyMood | undefined>;
+  getMoodHistory(userId: string, days?: number): Promise<DailyMood[]>;
 
   // Personalized plan operations
   createPersonalizedPlan(plan: InsertPersonalizedPlan): Promise<PersonalizedPlan>;
@@ -208,13 +209,34 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getTodayMood(userId: string): Promise<DailyMood | undefined> {
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const tomorrow = new Date(today);
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    
     const [mood] = await db
       .select()
       .from(dailyMood)
       .where(eq(dailyMood.userId, userId))
       .orderBy(desc(dailyMood.date))
       .limit(1);
-    return mood;
+    
+    if (mood && new Date(mood.date) >= today && new Date(mood.date) < tomorrow) {
+      return mood;
+    }
+    return undefined;
+  }
+
+  async getMoodHistory(userId: string, days: number = 30): Promise<DailyMood[]> {
+    const cutoffDate = new Date();
+    cutoffDate.setDate(cutoffDate.getDate() - days);
+    
+    return await db
+      .select()
+      .from(dailyMood)
+      .where(eq(dailyMood.userId, userId))
+      .orderBy(desc(dailyMood.date))
+      .limit(days);
   }
 
   // Personalized plan operations

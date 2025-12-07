@@ -300,6 +300,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  app.get('/api/daily-mood/history', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const days = parseInt(req.query.days as string) || 30;
+      const history = await storage.getMoodHistory(userId, days);
+      res.json(history);
+    } catch (error) {
+      console.error("Error fetching mood history:", error);
+      res.status(500).json({ message: "Failed to fetch mood history" });
+    }
+  });
+
   // Personalized plan routes
   app.post('/api/plan/generate', isAuthenticated, async (req: any, res) => {
     try {

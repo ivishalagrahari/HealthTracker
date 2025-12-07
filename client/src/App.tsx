@@ -29,6 +29,7 @@ import Settings from "@/pages/Settings";
 import Profile from "@/pages/Profile";
 import HelpCenter from "@/pages/HelpCenter";
 import Privacy from "@/pages/Privacy";
+import MoodTracker from "@/pages/MoodTracker";
 
 function Router() {
   const { isAuthenticated, isLoading } = useApp();
@@ -152,6 +153,12 @@ function Router() {
       <Route path="/help" component={() => (
         <Layout showNav={true}>
           <HelpCenter />
+        </Layout>
+      )} />
+
+      <Route path="/mood" component={() => (
+        <Layout showNav={true}>
+          <MoodTracker />
         </Layout>
       )} />
 

@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useLocation } from 'wouter';
-import { Activity, Brain, Play, BookOpen, BarChart3, ChevronRight, Sparkles, Wind, Apple, TrendingUp, Zap } from 'lucide-react';
+import { Activity, Brain, Play, BookOpen, BarChart3, Sparkles, Wind, Apple, TrendingUp, Heart } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { useAuth } from '@/hooks/useAuth';
@@ -126,6 +126,22 @@ export default function Dashboard() {
               </div>
               <Button onClick={() => setLocation('/meditation')} className="bg-purple-500 hover:bg-purple-600 text-white font-bold px-5 py-2 rounded-lg">
                 Start
+              </Button>
+            </div>
+          </Card>
+
+          {/* MOOD TRACKER CARD */}
+          <Card className="bg-white border-gray-100 shadow-sm overflow-hidden">
+            <div className="p-4 flex items-center gap-4">
+              <div className="p-3 bg-pink-100 rounded-xl flex-shrink-0">
+                <Heart size={24} className="text-pink-600" />
+              </div>
+              <div className="flex-1">
+                <h3 className="text-base font-bold text-gray-900">Mood Tracker</h3>
+                <p className="text-sm text-gray-500">Log your emotional well-being</p>
+              </div>
+              <Button onClick={() => setLocation('/mood')} className="bg-pink-500 hover:bg-pink-600 text-white font-bold px-5 py-2 rounded-lg" data-testid="button-mood-tracker">
+                Log
               </Button>
             </div>
           </Card>
