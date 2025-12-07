@@ -32,42 +32,42 @@ export default function PlanPage() {
   }, []);
 
   return (
-    <div className="w-full bg-gradient-to-b from-[#0A1A2F] via-[#0D2847] to-[#0A1A2F] min-h-screen pb-24">
+    <div className="w-full bg-gray-50 min-h-screen pb-24">
       {/* HEADER */}
-      <div className="sticky top-0 z-20 bg-gradient-to-b from-[#0A1A2F] to-transparent backdrop-blur-sm border-b border-white/10 p-4">
+      <div className="sticky top-0 z-20 bg-white border-b border-gray-200 shadow-sm p-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
             <Button 
               variant="ghost" 
               size="icon"
               onClick={() => setLocation('/dashboard')}
-              className="text-[#B0C4DE] hover:text-white hover:bg-white/10"
+              className="text-gray-600 hover:text-gray-900 hover:bg-gray-100"
             >
               <ChevronLeft size={24} />
             </Button>
             <div className="flex items-center gap-2">
               <div className="text-2xl">🍌</div>
               <div>
-                <h1 className="text-xl font-bold text-white">Your 30-Day Plan</h1>
-                <p className="text-xs text-[#F2B43B] font-semibold">Personalized routine</p>
+                <h1 className="text-xl font-bold text-gray-900">Your 30-Day Plan</h1>
+                <p className="text-xs text-blue-600 font-semibold">Personalized routine</p>
               </div>
             </div>
           </div>
           <div className="text-right">
-            <p className="text-sm font-bold text-[#F2B43B]">{30 - currentDay + 1} days</p>
-            <p className="text-xs text-[#88A0BB]">remaining</p>
+            <p className="text-sm font-bold text-blue-600">{30 - currentDay + 1} days</p>
+            <p className="text-xs text-gray-500">remaining</p>
           </div>
         </div>
       </div>
 
       {/* FREE TRIAL BANNER */}
       {!isSubscribed && (
-        <div className="mx-6 mt-6 p-4 rounded-xl bg-gradient-to-r from-amber-500/20 to-orange-500/20 border border-amber-500/30">
+        <div className="mx-4 mt-4 p-4 rounded-xl bg-amber-50 border border-amber-200">
           <div className="flex items-center gap-3">
-            <Sparkles className="w-6 h-6 text-amber-400 flex-shrink-0" />
+            <Sparkles className="w-6 h-6 text-amber-500 flex-shrink-0" />
             <div className="flex-1">
-              <h3 className="font-bold text-white text-sm">Free Trial Active</h3>
-              <p className="text-amber-200/80 text-xs mt-0.5">
+              <h3 className="font-bold text-gray-900 text-sm">Free Trial Active</h3>
+              <p className="text-gray-600 text-xs mt-0.5">
                 Days 1-{FREE_TRIAL_DAYS} unlocked • Upgrade for full access
               </p>
             </div>
@@ -83,10 +83,10 @@ export default function PlanPage() {
       )}
 
       {/* START WORKOUT BUTTON - Visible for all users */}
-      <div className="px-6 pt-6 pb-4">
+      <div className="px-4 pt-6 pb-4">
         <button
           onClick={() => setLocation('/days')}
-          className="w-full bg-gradient-to-r from-[#1A66FF] to-[#0E4B91] hover:from-[#0E4B91] hover:to-[#0A1A2F] text-white font-bold py-5 rounded-xl shadow-lg transition-all flex items-center justify-center gap-3"
+          className="w-full bg-blue-500 hover:bg-blue-600 text-white font-bold py-5 rounded-xl shadow-lg transition-all flex items-center justify-center gap-3"
           data-testid="button-start-workout-plan"
         >
           <Play size={24} fill="white" />

@@ -149,27 +149,27 @@ export default function ExercisePlayer() {
   };
 
   return (
-    <div className="w-full bg-gradient-to-b from-[#0A1A2F] via-[#0D2847] to-[#0A1A2F] min-h-screen pb-28">
-      <div className="sticky top-0 z-40 bg-gradient-to-b from-[#0A1A2F] via-[#0D2847] to-[#0A1A2F] border-b border-white/10 px-4 py-3 flex items-center gap-3 shadow-sm">
+    <div className="w-full bg-gray-100 min-h-screen pb-28">
+      <div className="sticky top-0 z-40 bg-white border-b border-gray-200 shadow-sm px-4 py-3 flex items-center gap-3">
         <button
           onClick={() => setLocation(`/exercise-list?day=${dayNumber}`)}
-          className="p-2 hover:bg-white/10 rounded-lg transition-colors"
+          className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
           data-testid="button-back-exercises"
         >
-          <ChevronLeft className="w-6 h-6 text-white" />
+          <ChevronLeft className="w-6 h-6 text-gray-800" />
         </button>
         <div>
-          <h1 className="text-xl font-bold text-white">{exercise.name}</h1>
-          <p className="text-xs text-white/80">Day {dayNumber}</p>
+          <h1 className="text-lg font-bold text-gray-900">{exercise.name}</h1>
+          <p className="text-xs text-gray-500">Day {dayNumber}</p>
         </div>
       </div>
 
-      <div className="p-4 space-y-6">
+      <div className="p-4 space-y-4">
         {!isSubscribed && dayNumber <= FREE_TRIAL_DAYS && (
-          <div className="mb-4 p-3 rounded-xl bg-gradient-to-r from-amber-500/20 to-orange-500/20 border border-amber-500/30">
+          <div className="p-3 rounded-xl bg-amber-50 border border-amber-200">
             <div className="flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-amber-400" />
-              <span className="text-amber-200 text-sm">Free Trial Day {dayNumber}</span>
+              <Sparkles className="w-4 h-4 text-amber-500" />
+              <span className="text-amber-700 text-sm font-medium">Free Trial Day {dayNumber}</span>
               <Button
                 onClick={() => setLocation('/subscription')}
                 className="ml-auto bg-amber-500 hover:bg-amber-600 text-white text-xs px-2 py-1 h-auto rounded-lg"
@@ -180,15 +180,15 @@ export default function ExercisePlayer() {
           </div>
         )}
 
-        <div className="relative w-full rounded-2xl aspect-square bg-white shadow-lg overflow-hidden">
+        <div className="relative w-full rounded-2xl aspect-square bg-white shadow-sm overflow-hidden border border-gray-100">
           {!isSubscribed && dayNumber > FREE_TRIAL_DAYS ? (
-            <div className="w-full h-full flex flex-col items-center justify-center gap-4 bg-gradient-to-br from-amber-900/50 to-gray-900">
-              <div className="w-16 h-16 bg-amber-500/20 rounded-full flex items-center justify-center">
-                <Sparkles className="w-8 h-8 text-amber-400" />
+            <div className="w-full h-full flex flex-col items-center justify-center gap-4 bg-gray-50">
+              <div className="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center">
+                <Sparkles className="w-8 h-8 text-amber-500" />
               </div>
               <div className="text-center px-6">
-                <p className="text-white font-bold text-lg mb-2">Premium Content</p>
-                <p className="text-gray-300 text-sm mb-6">Day {dayNumber} exercises require PrimeMen Pro</p>
+                <p className="text-gray-900 font-bold text-lg mb-2">Premium Content</p>
+                <p className="text-gray-500 text-sm mb-6">Day {dayNumber} exercises require PrimeMen Pro</p>
               </div>
               <Button
                 onClick={() => setLocation('/subscription')}
@@ -207,63 +207,63 @@ export default function ExercisePlayer() {
           )}
         </div>
 
-        <div className="flex flex-col items-center gap-4 bg-gradient-to-b from-[#0D2847] to-[#0A1A2F] p-6 rounded-2xl border border-white/10">
+        <div className="flex flex-col items-center gap-4 bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
           <div className="w-full space-y-2">
             <div className="flex justify-between text-xs">
-              <span className="text-white/80">Progress</span>
-              <span className="text-white/80">{Math.round(progress)}%</span>
+              <span className="text-gray-500">Progress</span>
+              <span className="text-gray-500">{Math.round(progress)}%</span>
             </div>
-            <div className="w-full h-3 bg-gray-700 rounded-full overflow-hidden">
+            <div className="w-full h-3 bg-gray-200 rounded-full overflow-hidden">
               <div
-                className="h-full bg-gradient-to-r from-blue-500 to-blue-600 shadow-md transition-all duration-500"
+                className="h-full bg-blue-500 transition-all duration-500"
                 style={{ width: `${progress}%` }}
               />
             </div>
           </div>
 
-          <div className="text-7xl font-bold text-blue-400 font-mono">
+          <div className="text-6xl font-bold text-blue-600 font-mono">
             {formatTime(timeLeft)}
           </div>
 
           {isCompleted && (
             <div className="flex flex-col items-center gap-3 pt-4">
               <div className="text-6xl animate-bounce">✅</div>
-              <p className="text-xl font-bold text-green-400">Excellent Work!</p>
-              <p className="text-sm text-white/80">Exercise completed</p>
+              <p className="text-xl font-bold text-green-600">Excellent Work!</p>
+              <p className="text-sm text-gray-500">Exercise completed</p>
             </div>
           )}
         </div>
 
-        <div className="bg-gradient-to-br from-green-900/30 to-green-900/10 p-4 rounded-xl border border-green-500/20">
-          <h3 className="text-sm font-bold text-green-300 mb-3 flex items-center gap-2">
+        <div className="bg-green-50 p-4 rounded-xl border border-green-100">
+          <h3 className="text-sm font-bold text-green-700 mb-3 flex items-center gap-2">
             <span>✨</span> Benefits
           </h3>
           <div className="space-y-2">
             {exercise.benefits.map((benefit: string, idx: number) => (
               <div key={idx} className="flex items-start gap-2">
-                <span className="text-green-400 font-bold">•</span>
-                <span className="text-sm text-white/90">{benefit}</span>
+                <span className="text-green-600 font-bold">•</span>
+                <span className="text-sm text-gray-700">{benefit}</span>
               </div>
             ))}
           </div>
         </div>
 
-        <div className="bg-gradient-to-br from-blue-900/30 to-blue-900/10 p-4 rounded-xl border border-blue-500/20">
-          <h3 className="text-sm font-bold text-blue-300 mb-3 flex items-center gap-2">
+        <div className="bg-blue-50 p-4 rounded-xl border border-blue-100">
+          <h3 className="text-sm font-bold text-blue-700 mb-3 flex items-center gap-2">
             <span>📝</span> Instructions
           </h3>
-          <div className="text-sm text-white/90 space-y-2">
-            <p className="flex items-start gap-2"><span>✓</span> <span>Follow along with the animation</span></p>
-            <p className="flex items-start gap-2"><span>✓</span> <span>Focus on proper form</span></p>
-            <p className="flex items-start gap-2"><span>✓</span> <span>Breathe naturally throughout</span></p>
-            <p className="flex items-start gap-2"><span>✓</span> <span>Stop if you feel any discomfort</span></p>
+          <div className="text-sm text-gray-700 space-y-2">
+            <p className="flex items-start gap-2"><span className="text-blue-600">✓</span> <span>Follow along with the animation</span></p>
+            <p className="flex items-start gap-2"><span className="text-blue-600">✓</span> <span>Focus on proper form</span></p>
+            <p className="flex items-start gap-2"><span className="text-blue-600">✓</span> <span>Breathe naturally throughout</span></p>
+            <p className="flex items-start gap-2"><span className="text-blue-600">✓</span> <span>Stop if you feel any discomfort</span></p>
           </div>
         </div>
 
         {!isCompleted && (
           <button
             onClick={() => setIsPlaying(!isPlaying)}
-            className="w-full py-4 rounded-full font-bold text-lg bg-[#2962ff] hover:bg-[#1e4bd8] text-white transition-colors shadow-xl shadow-blue-500/25 flex items-center justify-center gap-2"
+            className="w-full py-4 rounded-xl font-bold text-lg bg-blue-500 hover:bg-blue-600 text-white transition-colors shadow-lg flex items-center justify-center gap-2"
             data-testid="button-toggle-play"
           >
             {isPlaying ? (
@@ -283,7 +283,7 @@ export default function ExercisePlayer() {
         {isCompleted && (
           <button
             onClick={() => setLocation(`/exercise-list?day=${dayNumber}`)}
-            className="w-full py-4 rounded-full font-bold text-lg bg-green-600 hover:bg-green-700 text-white transition-colors"
+            className="w-full py-4 rounded-xl font-bold text-lg bg-green-500 hover:bg-green-600 text-white transition-colors"
             data-testid="button-back-to-list"
           >
             BACK TO EXERCISES

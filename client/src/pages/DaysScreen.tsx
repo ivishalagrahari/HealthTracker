@@ -44,33 +44,33 @@ export default function DaysScreen() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[#0A1A2F] via-[#0D2847] to-[#0A1A2F]">
+    <div className="min-h-screen bg-gray-50">
       {/* Clean Header */}
-      <div className="sticky top-0 z-50 bg-gradient-to-b from-[#0A1A2F] to-transparent backdrop-blur-sm border-b border-white/10">
-        <div className="px-5 py-4 flex items-center gap-4">
+      <div className="sticky top-0 z-50 bg-white border-b border-gray-200 shadow-sm">
+        <div className="px-4 py-3 flex items-center gap-4">
           <button
             onClick={() => setLocation('/plan')}
-            className="w-10 h-10 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 transition-colors"
+            className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
             data-testid="button-back-plan"
           >
-            <ChevronLeft className="w-5 h-5 text-white" />
+            <ChevronLeft className="w-6 h-6 text-gray-800" />
           </button>
           <div className="flex-1 text-center">
-            <h1 className="text-xl font-semibold text-white tracking-tight">30-Day Program</h1>
-            <p className="text-sm text-[#B0C4DE] font-medium">Day {currentDay} of 30</p>
+            <h1 className="text-xl font-bold text-gray-900">30-Day Program</h1>
+            <p className="text-sm text-gray-500">Day {currentDay} of 30</p>
           </div>
           <button
             onClick={() => setLocation('/dashboard')}
-            className="w-10 h-10 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 transition-colors"
+            className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
             data-testid="button-home-nav"
           >
-            <Home className="w-5 h-5 text-white" />
+            <Home className="w-5 h-5 text-gray-600" />
           </button>
         </div>
       </div>
 
       {/* Phase Indicator */}
-      <div className="px-5 py-4 border-b border-white/10">
+      <div className="px-4 py-4 bg-white border-b border-gray-100">
         <div className="flex justify-between text-center">
           {[
             { range: '1-7', name: 'Foundation', active: currentDay <= 7 },
@@ -79,13 +79,13 @@ export default function DaysScreen() {
             { range: '26-30', name: 'Stabilize', active: currentDay > 25 },
           ].map((phase, idx) => (
             <div key={phase.range} className="flex-1">
-              <div className={`text-xs font-semibold ${phase.active ? 'text-[#F2B43B]' : 'text-white/40'}`}>
+              <div className={`text-xs font-semibold ${phase.active ? 'text-blue-600' : 'text-gray-400'}`}>
                 {phase.name}
               </div>
-              <div className={`text-[10px] mt-0.5 ${phase.active ? 'text-[#B0C4DE]' : 'text-white/30'}`}>
+              <div className={`text-[10px] mt-0.5 ${phase.active ? 'text-gray-600' : 'text-gray-400'}`}>
                 Day {phase.range}
               </div>
-              <div className={`mt-2 h-1 rounded-full mx-2 ${phase.active ? 'bg-[#F2B43B]' : 'bg-white/20'}`} />
+              <div className={`mt-2 h-1 rounded-full mx-2 ${phase.active ? 'bg-blue-500' : 'bg-gray-200'}`} />
             </div>
           ))}
         </div>
@@ -93,12 +93,12 @@ export default function DaysScreen() {
 
       {/* Free Trial Banner */}
       {!isSubscribed && (
-        <div className="mx-5 mt-4 p-4 rounded-xl bg-gradient-to-r from-amber-500/20 to-orange-500/20 border border-amber-500/30">
+        <div className="mx-4 mt-4 p-4 rounded-xl bg-amber-50 border border-amber-200">
           <div className="flex items-center gap-3">
-            <Sparkles className="w-5 h-5 text-amber-400 flex-shrink-0" />
+            <Sparkles className="w-5 h-5 text-amber-500 flex-shrink-0" />
             <div className="flex-1">
-              <p className="text-white text-sm font-medium">Free Trial: Days 1-{FREE_TRIAL_DAYS} Unlocked</p>
-              <p className="text-amber-200/80 text-xs mt-0.5">Upgrade to Pro for full 30-day access</p>
+              <p className="text-gray-900 text-sm font-medium">Free Trial: Days 1-{FREE_TRIAL_DAYS} Unlocked</p>
+              <p className="text-gray-600 text-xs mt-0.5">Upgrade to Pro for full 30-day access</p>
             </div>
             <Button
               onClick={() => setLocation('/subscription')}
@@ -174,18 +174,18 @@ export default function DaysScreen() {
         </div>
 
         {/* Progress Card */}
-        <div className="mt-8 bg-gradient-to-br from-white/5 to-white/10 rounded-2xl p-5 border border-white/10">
+        <div className="mt-6 bg-white rounded-2xl p-5 shadow-sm border border-gray-100">
           <div className="flex items-center justify-between mb-3">
-            <h3 className="text-xs font-bold tracking-widest text-[#B0C4DE] uppercase">Your Progress</h3>
-            <span className="text-sm font-bold text-[#F2B43B]">{completedDays.length}/30 days</span>
+            <h3 className="text-xs font-bold tracking-widest text-gray-500 uppercase">Your Progress</h3>
+            <span className="text-sm font-bold text-blue-600">{completedDays.length}/30 days</span>
           </div>
-          <div className="w-full h-2 bg-white/10 rounded-full overflow-hidden">
+          <div className="w-full h-2 bg-gray-200 rounded-full overflow-hidden">
             <div
-              className="h-full bg-gradient-to-r from-[#2962ff] to-[#448aff] rounded-full"
+              className="h-full bg-blue-500 rounded-full"
               style={{ width: `${(completedDays.length / 30) * 100}%` }}
             />
           </div>
-          <p className="text-xs text-[#B0C4DE] mt-3 text-center">
+          <p className="text-xs text-gray-500 mt-3 text-center">
             {completedDays.length === 0 
               ? "Start your journey today!" 
               : completedDays.length < 10 
@@ -198,11 +198,11 @@ export default function DaysScreen() {
       </div>
 
       {/* Sticky Bottom CTA */}
-      <div className="fixed bottom-0 left-0 right-0 bg-gradient-to-b from-[#0A1A2F] via-[#0D2847] to-[#0A1A2F]/95 backdrop-blur-sm border-t border-white/10 p-5 pb-8">
+      <div className="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-sm border-t border-gray-200 p-4 pb-6">
         {!isSubscribed && currentDay > FREE_TRIAL_DAYS ? (
           <button
             onClick={() => setLocation('/subscription')}
-            className="w-full bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-semibold py-4 rounded-full text-base tracking-wide transition-all shadow-xl shadow-amber-500/25 flex items-center justify-center gap-2"
+            className="w-full bg-amber-500 hover:bg-amber-600 text-white font-bold py-4 rounded-xl text-base transition-all shadow-lg flex items-center justify-center gap-2"
             data-testid="button-upgrade-cta"
           >
             <Sparkles className="w-5 h-5" />
@@ -211,7 +211,7 @@ export default function DaysScreen() {
         ) : (
           <button
             onClick={() => setLocation(`/exercise-list?day=${Math.min(currentDay, isSubscribed ? 30 : FREE_TRIAL_DAYS)}`)}
-            className="w-full bg-[#2962ff] hover:bg-[#1e4bd8] text-white font-semibold py-4 rounded-full text-base tracking-wide transition-all shadow-xl shadow-blue-500/25"
+            className="w-full bg-blue-500 hover:bg-blue-600 text-white font-bold py-4 rounded-xl text-base transition-all shadow-lg"
             data-testid="button-continue-workout"
           >
             CONTINUE DAY {Math.min(currentDay, isSubscribed ? 30 : FREE_TRIAL_DAYS)}
