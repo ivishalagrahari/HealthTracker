@@ -4,11 +4,20 @@ import { ChevronLeft, Play, Sparkles } from 'lucide-react';
 import { useApp } from '@/lib/app-context';
 import { Button } from '@/components/ui/button';
 
-import gif1 from '@assets/From_KlickPin_CF_8_Exercises_to_Target_Your_Lower_Tummy___Plan_1765138264498.gif';
-import gif2 from '@assets/From_KlickPin_CF_11_ejercicios_de_peso_corporal_para_desarroll_1765138264501.gif';
-import gif3 from '@assets/From_KlickPin_CF_19_Sit-Up_Variations_to_Spice_Up_Your_Core_Wo_1765138264503.gif';
-import gif4 from '@assets/From_KlickPin_CF_19_Sit-Up_Variations_to_Spice_Up_Your_Core_Wo_1765138264504.gif';
-import gif5 from '@assets/From_KlickPin_CF_19_Sit-Up_Variations_to_Spice_Up_Your_Core_Wo_1765138264505.gif';
+import kegelGif1 from '@assets/From_KlickPin_CF_Butterfly_Hip_Thrust___Ejercicio_para_crecer__1765138831045.gif';
+import kegelGif2 from '@assets/396eb8e10ae03320e718152d6a743206_1765138890455.gif';
+import kegelGif3 from '@assets/From_KlickPin_CF_Sumo_Squat_vs_Regular_Squat___Best_body_weigh_1765138831050.gif';
+import kegelGif4 from '@assets/From_KlickPin_CF_Bear_Crawl_Squat_in_2025___Hiit_workout_Fat_b_1765138831043.gif';
+
+import breathingGif1 from '@assets/From_KlickPin_CF_exercise___Abs_workout_Workout_Core_workout_1765138831046.gif';
+import breathingGif2 from '@assets/From_KlickPin_CF_GQs_Ultimate_Guide_to_Getting_Shredded_Abs____1765138831048.gif';
+import breathingGif3 from '@assets/From_KlickPin_CF_8_Exercises_to_Target_Your_Lower_Tummy___Plan_1765138264498.gif';
+
+import yogaGif1 from '@assets/From_KlickPin_CF_11_ejercicios_de_peso_corporal_para_desarroll_1765138264501.gif';
+import yogaGif2 from '@assets/From_KlickPin_CF_19_Sit-Up_Variations_to_Spice_Up_Your_Core_Wo_1765138264503.gif';
+import yogaGif3 from '@assets/From_KlickPin_CF_19_Sit-Up_Variations_to_Spice_Up_Your_Core_Wo_1765138264504.gif';
+import yogaGif4 from '@assets/From_KlickPin_CF_19_Sit-Up_Variations_to_Spice_Up_Your_Core_Wo_1765138264505.gif';
+import yogaGif5 from '@assets/From_KlickPin_CF_Jumping_jacks___Rutinas_de_entrenamiento_Ejer_1765138831050.gif';
 
 const FREE_TRIAL_DAYS = 3;
 
@@ -106,11 +115,19 @@ const categoryLabels = {
   yoga: 'Yoga',
 };
 
-const exerciseGifs = [gif1, gif2, gif3, gif4, gif5];
+const kegelGifs = [kegelGif1, kegelGif2, kegelGif3, kegelGif4];
+const breathingGifs = [breathingGif1, breathingGif2, breathingGif3];
+const yogaGifs = [yogaGif1, yogaGif2, yogaGif3, yogaGif4, yogaGif5];
 
 const getExerciseImage = (type: 'kegel' | 'breathing' | 'yoga', name?: string, index?: number): string => {
-  const gifIndex = (index || 0) % exerciseGifs.length;
-  return exerciseGifs[gifIndex];
+  const idx = index || 0;
+  if (type === 'kegel') {
+    return kegelGifs[idx % kegelGifs.length];
+  } else if (type === 'breathing') {
+    return breathingGifs[idx % breathingGifs.length];
+  } else {
+    return yogaGifs[idx % yogaGifs.length];
+  }
 };
 
 export default function ExerciseList() {
