@@ -1,68 +1,21 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import { useLocation } from 'wouter';
-import { ChevronLeft, Sparkles } from 'lucide-react';
+import { ChevronLeft, Sparkles, Play, Pause } from 'lucide-react';
 import { useApp } from '@/lib/app-context';
 import { Button } from '@/components/ui/button';
 
-import kegelExerciseImage from '@assets/generated_images/kegel_pelvic_floor_exercise.png';
-import reverseKegelImage from '@assets/generated_images/reverse_kegel_relaxation_exercise.png';
-import breathingExerciseImage from '@assets/generated_images/breathing_diaphragm_exercise.png';
-import bridgePoseImage from '@assets/generated_images/bridge_pose_yoga_exercise.png';
-import childPoseImage from "@assets/generated_images/child's_pose_yoga_stretch.png";
-import warriorPoseImage from '@assets/generated_images/warrior_pose_yoga_exercise.png';
+import gif1 from '@assets/From_KlickPin_CF_8_Exercises_to_Target_Your_Lower_Tummy___Plan_1765138264498.gif';
+import gif2 from '@assets/From_KlickPin_CF_11_ejercicios_de_peso_corporal_para_desarroll_1765138264501.gif';
+import gif3 from '@assets/From_KlickPin_CF_19_Sit-Up_Variations_to_Spice_Up_Your_Core_Wo_1765138264503.gif';
+import gif4 from '@assets/From_KlickPin_CF_19_Sit-Up_Variations_to_Spice_Up_Your_Core_Wo_1765138264504.gif';
+import gif5 from '@assets/From_KlickPin_CF_19_Sit-Up_Variations_to_Spice_Up_Your_Core_Wo_1765138264505.gif';
 
-import kegelVideo from '@assets/generated_videos/pelvic_floor_clench_exercise.mp4';
-import reverseKegelVideo from '@assets/generated_videos/reverse_kegel_relaxation_exercise.mp4';
-import bridgePoseVideo from '@assets/generated_videos/bridge_pose_pelvic_exercise.mp4';
-import breathingVideo from '@assets/generated_videos/breathing_exercise_instruction_video.mp4';
-import yogaVideo from '@assets/generated_videos/cat-cow_yoga_instruction_video.mp4';
+const exerciseGifs = [gif1, gif2, gif3, gif4, gif5];
 
 const FREE_TRIAL_DAYS = 3;
 
-const getExerciseGuideImage = (exerciseName: string, exerciseType: string): string => {
-  if (exerciseType === 'kegel') {
-    if (exerciseName.toLowerCase().includes('reverse') || exerciseName.toLowerCase().includes('relaxation')) {
-      return reverseKegelImage;
-    }
-    return kegelExerciseImage;
-  }
-  if (exerciseType === 'breathing') {
-    return breathingExerciseImage;
-  }
-  if (exerciseType === 'yoga') {
-    if (exerciseName.toLowerCase().includes('bridge')) return bridgePoseImage;
-    if (exerciseName.toLowerCase().includes('child')) return childPoseImage;
-    if (exerciseName.toLowerCase().includes('warrior')) return warriorPoseImage;
-    return bridgePoseImage;
-  }
-  return kegelExerciseImage;
-};
-
-const getExerciseVideo = (exerciseName: string, exerciseType: string): string => {
-  const lowerName = exerciseName.toLowerCase();
-  
-  if (exerciseType === 'kegel') {
-    if (lowerName.includes('reverse') || lowerName.includes('relaxation')) {
-      return reverseKegelVideo;
-    }
-    if (lowerName.includes('bridge')) {
-      return bridgePoseVideo;
-    }
-    return kegelVideo;
-  }
-  
-  if (exerciseType === 'breathing') {
-    return breathingVideo;
-  }
-  
-  if (exerciseType === 'yoga') {
-    if (lowerName.includes('bridge')) {
-      return bridgePoseVideo;
-    }
-    return yogaVideo;
-  }
-  
-  return kegelVideo;
+const getExerciseGif = (index: number): string => {
+  return exerciseGifs[index % exerciseGifs.length];
 };
 
 const exerciseDatabase: any = {
@@ -124,24 +77,24 @@ const exerciseDatabase: any = {
 export default function ExercisePlayer() {
   const { isSubscribed } = useApp();
   const [, setLocation] = useLocation();
-  const videoRef = useRef<HTMLVideoElement>(null);
   
   const params = new URLSearchParams(window.location.search);
   const dayNumber = parseInt(params.get('day') || '1');
   const exerciseId = params.get('exercise') || 'kegel-0';
   const urlExerciseName = params.get('name') || '';
   const urlExerciseType = (params.get('type') || 'kegel') as 'kegel' | 'breathing' | 'yoga';
+  const exerciseIdx = parseInt(params.get('idx') || '0');
   
   const exerciseData = exerciseDatabase[exerciseId] || { 
     name: decodeURIComponent(urlExerciseName) || 'Exercise', 
     type: urlExerciseType, 
     duration: '00:30', 
-    benefits: ['Follow along with the video', 'Focus on proper form', 'Breathe naturally'] 
+    benefits: ['Follow along with the animation', 'Focus on proper form', 'Breathe naturally'] 
   };
   
   const exercise = {
     ...exerciseData,
-    videoUrl: getExerciseVideo(exerciseData.name, exerciseData.type)
+    gifUrl: getExerciseGif(exerciseIdx)
   };
   
   const totalSeconds = parseInt(exercise.duration.split(':')[0]) * 60 + parseInt(exercise.duration.split(':')[1]);
@@ -157,20 +110,6 @@ export default function ExercisePlayer() {
   }, [exerciseId, totalSeconds]);
 
   useEffect(() => {
-    if (videoRef.current && isPlaying && !isCompleted) {
-      videoRef.current.play().catch((err) => {
-        console.log('Could not play video:', err);
-      });
-    } else if (videoRef.current && !isPlaying) {
-      videoRef.current.pause();
-    }
-  }, [isPlaying, isCompleted]);
-
-  const handlePlayClick = () => {
-    setIsPlaying(true);
-  };
-
-  useEffect(() => {
     if (!isPlaying || isCompleted) return;
 
     const timer = setTimeout(() => {
@@ -179,9 +118,6 @@ export default function ExercisePlayer() {
       } else {
         setIsCompleted(true);
         setIsPlaying(false);
-        if (videoRef.current) {
-          videoRef.current.pause();
-        }
       }
     }, 1000);
 
@@ -212,7 +148,6 @@ export default function ExercisePlayer() {
       </div>
 
       <div className="p-4 space-y-6">
-        {/* Free Trial Banner for non-subscribers within trial days */}
         {!isSubscribed && dayNumber <= FREE_TRIAL_DAYS && (
           <div className="mb-4 p-3 rounded-xl bg-gradient-to-r from-amber-500/20 to-orange-500/20 border border-amber-500/30">
             <div className="flex items-center gap-2">
@@ -228,8 +163,7 @@ export default function ExercisePlayer() {
           </div>
         )}
 
-        {/* Video Player Section */}
-        <div className="relative w-full rounded-2xl aspect-video bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 shadow-lg overflow-hidden">
+        <div className="relative w-full rounded-2xl aspect-square bg-white shadow-lg overflow-hidden">
           {!isSubscribed && dayNumber > FREE_TRIAL_DAYS ? (
             <div className="w-full h-full flex flex-col items-center justify-center gap-4 bg-gradient-to-br from-amber-900/50 to-gray-900">
               <div className="w-16 h-16 bg-amber-500/20 rounded-full flex items-center justify-center">
@@ -247,31 +181,12 @@ export default function ExercisePlayer() {
               </Button>
             </div>
           ) : (
-            <>
-              <video
-                ref={videoRef}
-                className="w-full h-full object-cover"
-                loop
-                playsInline
-                muted
-                crossOrigin="anonymous"
-                data-testid="video-player"
-              >
-                <source src={exercise.videoUrl} type="video/mp4" />
-                Your browser does not support the video tag.
-              </video>
-              {!isPlaying && !isCompleted && (
-                <button
-                  onClick={handlePlayClick}
-                  className="absolute inset-0 flex items-center justify-center bg-black/30 hover:bg-black/40 transition-colors"
-                  data-testid="button-play-video"
-                >
-                  <div className="w-20 h-20 bg-[#2962ff] rounded-full flex items-center justify-center shadow-xl shadow-blue-500/50">
-                    <span className="text-4xl ml-1">▶</span>
-                  </div>
-                </button>
-              )}
-            </>
+            <img 
+              src={exercise.gifUrl} 
+              alt={exercise.name}
+              className="w-full h-full object-contain"
+              data-testid="exercise-gif"
+            />
           )}
         </div>
 
@@ -321,6 +236,7 @@ export default function ExercisePlayer() {
             <span>📝</span> Instructions
           </h3>
           <div className="text-sm text-white/90 space-y-2">
+            <p className="flex items-start gap-2"><span>✓</span> <span>Follow along with the animation</span></p>
             <p className="flex items-start gap-2"><span>✓</span> <span>Focus on proper form</span></p>
             <p className="flex items-start gap-2"><span>✓</span> <span>Breathe naturally throughout</span></p>
             <p className="flex items-start gap-2"><span>✓</span> <span>Stop if you feel any discomfort</span></p>
@@ -329,20 +245,21 @@ export default function ExercisePlayer() {
 
         {!isCompleted && (
           <button
-            onClick={() => {
-              setIsPlaying(!isPlaying);
-              if (videoRef.current) {
-                if (!isPlaying) {
-                  videoRef.current.play().catch(() => {});
-                } else {
-                  videoRef.current.pause();
-                }
-              }
-            }}
-            className="w-full py-4 rounded-full font-bold text-lg bg-[#2962ff] hover:bg-[#1e4bd8] text-white transition-colors shadow-xl shadow-blue-500/25"
+            onClick={() => setIsPlaying(!isPlaying)}
+            className="w-full py-4 rounded-full font-bold text-lg bg-[#2962ff] hover:bg-[#1e4bd8] text-white transition-colors shadow-xl shadow-blue-500/25 flex items-center justify-center gap-2"
             data-testid="button-toggle-play"
           >
-            {isPlaying ? 'PAUSE' : 'START EXERCISE'}
+            {isPlaying ? (
+              <>
+                <Pause className="w-6 h-6" />
+                PAUSE
+              </>
+            ) : (
+              <>
+                <Play className="w-6 h-6" />
+                {timeLeft === totalSeconds ? 'START EXERCISE' : 'RESUME'}
+              </>
+            )}
           </button>
         )}
 

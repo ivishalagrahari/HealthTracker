@@ -3,13 +3,12 @@ import { useLocation } from 'wouter';
 import { ChevronLeft, Play, Sparkles } from 'lucide-react';
 import { useApp } from '@/lib/app-context';
 import { Button } from '@/components/ui/button';
-import kegelImage1 from '@assets/generated_images/kegel_pelvic_floor_exercise.png';
-import kegelImage2 from '@assets/generated_images/reverse_kegel_relaxation_exercise.png';
-import breathingImage1 from '@assets/generated_images/breathing_diaphragm_exercise.png';
-import breathingImage2 from '@assets/generated_images/breathing_diaphragm_exercise.png';
-import yogaImage1 from "@assets/generated_images/child's_pose_yoga_stretch.png";
-import yogaImage2 from '@assets/generated_images/warrior_pose_yoga_exercise.png';
-import yogaImage3 from '@assets/generated_images/bridge_pose_yoga_exercise.png';
+
+import gif1 from '@assets/From_KlickPin_CF_8_Exercises_to_Target_Your_Lower_Tummy___Plan_1765138264498.gif';
+import gif2 from '@assets/From_KlickPin_CF_11_ejercicios_de_peso_corporal_para_desarroll_1765138264501.gif';
+import gif3 from '@assets/From_KlickPin_CF_19_Sit-Up_Variations_to_Spice_Up_Your_Core_Wo_1765138264503.gif';
+import gif4 from '@assets/From_KlickPin_CF_19_Sit-Up_Variations_to_Spice_Up_Your_Core_Wo_1765138264504.gif';
+import gif5 from '@assets/From_KlickPin_CF_19_Sit-Up_Variations_to_Spice_Up_Your_Core_Wo_1765138264505.gif';
 
 const FREE_TRIAL_DAYS = 3;
 
@@ -107,58 +106,11 @@ const categoryLabels = {
   yoga: 'Yoga',
 };
 
-const getExerciseImage = (type: 'kegel' | 'breathing' | 'yoga', name?: string): string => {
-  const kegelMap: Record<string, string> = {
-    "Basic Kegel Contraction": kegelImage1,
-    "Quick Flicks": kegelImage1,
-    "Slow Squeeze": kegelImage1,
-    "Endurance Hold": kegelImage1,
-    "Advanced Kegel": kegelImage2,
-    "Reverse Kegel": kegelImage2,
-    "Kegel with Pulse": kegelImage2,
-    "Power Kegel": kegelImage2,
-  };
+const exerciseGifs = [gif1, gif2, gif3, gif4, gif5];
 
-  const breathingMap: Record<string, string> = {
-    "Deep Breathing": breathingImage1,
-    "Box Breathing": breathingImage1,
-    "Grounding Breath": breathingImage1,
-    "Nasal Breathing": breathingImage1,
-    "Arousal Control Breathing": breathingImage2,
-    "Extended Exhale": breathingImage2,
-    "Alternate Nostril": breathingImage2,
-    "Power Breathing": breathingImage2,
-  };
-
-  const yogaPoseMap: Record<string, string> = {
-    "Downward Dog": yogaImage1,
-    "Head-to-Knee Forward Bend": yogaImage1,
-    "Forward Fold": yogaImage1,
-    "Seated Forward Bend": yogaImage1,
-    "Child's Pose": yogaImage1,
-    "Warrior Pose I": yogaImage2,
-    "Warrior Pose II": yogaImage2,
-    "Mountain Pose": yogaImage2,
-    "Chair Pose": yogaImage2,
-    "Plank Pose": yogaImage2,
-    "Hero Pose": yogaImage2,
-    "Bridge Pose": yogaImage3,
-    "Boat Pose": yogaImage3,
-    "Celebate's Pose": yogaImage3,
-    "Thunderbolt Pose": yogaImage3,
-    "Bound Angle Pose": yogaImage3,
-  };
-
-  if (type === 'kegel' && name && kegelMap[name]) return kegelMap[name];
-  if (type === 'breathing' && name && breathingMap[name]) return breathingMap[name];
-  if (type === 'yoga' && name && yogaPoseMap[name]) return yogaPoseMap[name];
-
-  const images: Record<string, string> = {
-    kegel: kegelImage1,
-    breathing: breathingImage1,
-    yoga: yogaImage1,
-  };
-  return images[type] || kegelImage1;
+const getExerciseImage = (type: 'kegel' | 'breathing' | 'yoga', name?: string, index?: number): string => {
+  const gifIndex = (index || 0) % exerciseGifs.length;
+  return exerciseGifs[gifIndex];
 };
 
 export default function ExerciseList() {
@@ -280,15 +232,15 @@ export default function ExerciseList() {
                 {round.map((exercise, idx) => (
                   <button
                     key={exercise.id + idx}
-                    onClick={() => setLocation(`/exercise-player?day=${dayNumber}&exercise=${exercise.id}&name=${encodeURIComponent(exercise.name)}&type=${exercise.type}`)}
+                    onClick={() => setLocation(`/exercise-player?day=${dayNumber}&exercise=${exercise.id}&name=${encodeURIComponent(exercise.name)}&type=${exercise.type}&idx=${idx}`)}
                     className="w-full bg-gradient-to-b from-[#0A1A2F] via-[#0D2847] to-[#0A1A2F] rounded-2xl p-4 flex items-center gap-4 shadow-[0_2px_12px_rgba(0,0,0,0.06)] hover:shadow-[0_4px_20px_rgba(0,0,0,0.1)] transition-all duration-300 border border-white/10"
                     data-testid={`card-exercise-${exercise.id}`}
                   >
-                    <div className="flex-shrink-0 w-12 h-12 rounded-xl overflow-hidden bg-gray-900 flex items-center justify-center">
+                    <div className="flex-shrink-0 w-16 h-16 rounded-xl overflow-hidden bg-white flex items-center justify-center">
                       <img 
-                        src={getExerciseImage(exercise.type, exercise.name)}
+                        src={getExerciseImage(exercise.type, exercise.name, idx)}
                         alt={exercise.name}
-                        className="w-full h-full object-cover"
+                        className="w-full h-full object-contain"
                       />
                     </div>
 
