@@ -9,103 +9,87 @@ const VIDEO_SECTIONS = {
     videos: [
       {
         id: 'kegel1',
-        title: 'Core Activation Basics',
-        duration: '0:30',
-        videoUrl: 'https://videos.pexels.com/video-files/4536173/4536173-hd_1920_1080_25fps.mp4',
-        thumbnail: 'https://images.pexels.com/videos/4536173/pexels-photo-4536173.jpeg?auto=compress&cs=tinysrgb&w=600',
-        description: 'Learn to activate and engage your core muscles for pelvic floor strength.'
+        title: 'Core Plank Hold',
+        duration: '0:15',
+        videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-man-doing-push-ups-in-a-gym-23-large.mp4',
+        thumbnail: 'https://assets.mixkit.co/videos/preview/mixkit-man-doing-push-ups-in-a-gym-23-large.mp4',
+        description: 'Strengthen your core and pelvic floor with proper plank technique.'
       },
       {
         id: 'kegel2',
-        title: 'Bridge Exercise for Strength',
-        duration: '0:45',
-        videoUrl: 'https://videos.pexels.com/video-files/4536171/4536171-hd_1920_1080_25fps.mp4',
-        thumbnail: 'https://images.pexels.com/videos/4536171/pexels-photo-4536171.jpeg?auto=compress&cs=tinysrgb&w=600',
-        description: 'Hip bridges to strengthen glutes and pelvic floor muscles.'
+        title: 'Bridge Exercise',
+        duration: '0:20',
+        videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-young-man-training-in-a-gym-42858-large.mp4',
+        thumbnail: 'https://assets.mixkit.co/videos/preview/mixkit-young-man-training-in-a-gym-42858-large.mp4',
+        description: 'Hip bridges to activate glutes and pelvic floor muscles.'
       },
       {
         id: 'kegel3',
-        title: 'Plank Hold Training',
-        duration: '0:40',
-        videoUrl: 'https://videos.pexels.com/video-files/4536157/4536157-hd_1920_1080_25fps.mp4',
-        thumbnail: 'https://images.pexels.com/videos/4536157/pexels-photo-4536157.jpeg?auto=compress&cs=tinysrgb&w=600',
-        description: 'Build core endurance with proper plank technique.'
-      },
-      {
-        id: 'kegel4',
-        title: 'Lower Body Activation',
-        duration: '0:35',
-        videoUrl: 'https://videos.pexels.com/video-files/4536435/4536435-hd_1920_1080_25fps.mp4',
-        thumbnail: 'https://images.pexels.com/videos/4536435/pexels-photo-4536435.jpeg?auto=compress&cs=tinysrgb&w=600',
-        description: 'Activate lower body muscles to support pelvic health.'
+        title: 'Core Activation',
+        duration: '0:18',
+        videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-man-training-on-the-floor-in-a-gym-23532-large.mp4',
+        thumbnail: 'https://assets.mixkit.co/videos/preview/mixkit-man-training-on-the-floor-in-a-gym-23532-large.mp4',
+        description: 'Learn to engage and strengthen your deep core muscles.'
       },
     ]
   },
   yoga: {
-    title: '🧘 Yoga for Flexibility',
+    title: '🧘 Yoga & Stretching',
     description: 'Improve flexibility and blood circulation',
     videos: [
       {
         id: 'yoga1',
         title: 'Morning Yoga Flow',
-        duration: '0:50',
-        videoUrl: 'https://videos.pexels.com/video-files/3571264/3571264-hd_1920_1080_30fps.mp4',
-        thumbnail: 'https://images.pexels.com/videos/3571264/free-video-3571264.jpg?auto=compress&cs=tinysrgb&w=600',
-        description: 'Gentle morning yoga to increase flexibility and energy.'
+        duration: '0:22',
+        videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-woman-doing-yoga-at-sunset-1172-large.mp4',
+        thumbnail: 'https://assets.mixkit.co/videos/preview/mixkit-woman-doing-yoga-at-sunset-1172-large.mp4',
+        description: 'Gentle yoga flow to increase flexibility and energy.'
       },
       {
         id: 'yoga2',
-        title: 'Seated Stretches',
-        duration: '0:45',
-        videoUrl: 'https://videos.pexels.com/video-files/4534695/4534695-hd_1920_1080_25fps.mp4',
-        thumbnail: 'https://images.pexels.com/videos/4534695/pexels-photo-4534695.jpeg?auto=compress&cs=tinysrgb&w=600',
-        description: 'Seated yoga stretches for hip flexibility and relaxation.'
+        title: 'Stretching Routine',
+        duration: '0:19',
+        videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-girl-stretching-her-legs-in-a-gym-7495-large.mp4',
+        thumbnail: 'https://assets.mixkit.co/videos/preview/mixkit-girl-stretching-her-legs-in-a-gym-7495-large.mp4',
+        description: 'Full body stretches for improved flexibility.'
       },
       {
         id: 'yoga3',
-        title: 'Standing Balance Poses',
-        duration: '0:55',
-        videoUrl: 'https://videos.pexels.com/video-files/4536391/4536391-hd_1920_1080_25fps.mp4',
-        thumbnail: 'https://images.pexels.com/videos/4536391/pexels-photo-4536391.jpeg?auto=compress&cs=tinysrgb&w=600',
-        description: 'Improve balance and core stability with standing poses.'
-      },
-      {
-        id: 'yoga4',
-        title: 'Hip Opening Sequence',
-        duration: '1:00',
-        videoUrl: 'https://videos.pexels.com/video-files/4536269/4536269-hd_1920_1080_25fps.mp4',
-        thumbnail: 'https://images.pexels.com/videos/4536269/pexels-photo-4536269.jpeg?auto=compress&cs=tinysrgb&w=600',
+        title: 'Hip Opening Poses',
+        duration: '0:25',
+        videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-woman-doing-yoga-by-the-pool-1111-large.mp4',
+        thumbnail: 'https://assets.mixkit.co/videos/preview/mixkit-woman-doing-yoga-by-the-pool-1111-large.mp4',
         description: 'Deep hip stretches to improve pelvic mobility.'
       },
     ]
   },
   breathing: {
-    title: '🫁 Breathing Exercises',
+    title: '🫁 Breathing & Meditation',
     description: 'Relaxation and stress reduction techniques',
     videos: [
       {
         id: 'breath1',
-        title: 'Deep Breathing Practice',
-        duration: '0:40',
-        videoUrl: 'https://videos.pexels.com/video-files/3209828/3209828-hd_1920_1080_25fps.mp4',
-        thumbnail: 'https://images.pexels.com/videos/3209828/free-video-3209828.jpg?auto=compress&cs=tinysrgb&w=600',
-        description: 'Practice deep diaphragmatic breathing for calm and focus.'
+        title: 'Meditation Practice',
+        duration: '0:30',
+        videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-man-meditating-at-the-beach-1946-large.mp4',
+        thumbnail: 'https://assets.mixkit.co/videos/preview/mixkit-man-meditating-at-the-beach-1946-large.mp4',
+        description: 'Mindful breathing and meditation for stress relief.'
       },
       {
         id: 'breath2',
-        title: 'Meditation Breathing',
-        duration: '0:50',
-        videoUrl: 'https://videos.pexels.com/video-files/4534203/4534203-hd_1920_1080_25fps.mp4',
-        thumbnail: 'https://images.pexels.com/videos/4534203/pexels-photo-4534203.jpeg?auto=compress&cs=tinysrgb&w=600',
-        description: 'Mindful breathing technique for meditation practice.'
+        title: 'Deep Relaxation',
+        duration: '0:25',
+        videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-woman-meditating-on-the-beach-4826-large.mp4',
+        thumbnail: 'https://assets.mixkit.co/videos/preview/mixkit-woman-meditating-on-the-beach-4826-large.mp4',
+        description: 'Calming breathwork for deep relaxation.'
       },
       {
         id: 'breath3',
-        title: 'Relaxation Breathing',
-        duration: '0:45',
-        videoUrl: 'https://videos.pexels.com/video-files/4536327/4536327-hd_1920_1080_25fps.mp4',
-        thumbnail: 'https://images.pexels.com/videos/4536327/pexels-photo-4536327.jpeg?auto=compress&cs=tinysrgb&w=600',
-        description: 'Calming breath work for stress relief and relaxation.'
+        title: 'Nature Meditation',
+        duration: '0:28',
+        videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-man-meditating-on-a-rock-next-to-waterfall-32809-large.mp4',
+        thumbnail: 'https://assets.mixkit.co/videos/preview/mixkit-man-meditating-on-a-rock-next-to-waterfall-32809-large.mp4',
+        description: 'Connect with nature through mindful breathing.'
       },
     ]
   },
@@ -115,27 +99,27 @@ const VIDEO_SECTIONS = {
     videos: [
       {
         id: 'strength1',
-        title: 'Bodyweight Squats',
-        duration: '0:35',
-        videoUrl: 'https://videos.pexels.com/video-files/4536267/4536267-hd_1920_1080_25fps.mp4',
-        thumbnail: 'https://images.pexels.com/videos/4536267/pexels-photo-4536267.jpeg?auto=compress&cs=tinysrgb&w=600',
-        description: 'Proper squat form for leg strength and testosterone boost.'
+        title: 'Dumbbell Training',
+        duration: '0:20',
+        videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-man-doing-exercises-with-dumbbells-in-a-gym-23519-large.mp4',
+        thumbnail: 'https://assets.mixkit.co/videos/preview/mixkit-man-doing-exercises-with-dumbbells-in-a-gym-23519-large.mp4',
+        description: 'Build strength with proper dumbbell technique.'
       },
       {
         id: 'strength2',
-        title: 'Push-Up Training',
-        duration: '0:40',
-        videoUrl: 'https://videos.pexels.com/video-files/4536279/4536279-hd_1920_1080_25fps.mp4',
-        thumbnail: 'https://images.pexels.com/videos/4536279/pexels-photo-4536279.jpeg?auto=compress&cs=tinysrgb&w=600',
-        description: 'Build upper body strength with proper push-up technique.'
+        title: 'Gym Workout',
+        duration: '0:22',
+        videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-man-training-on-a-weight-machine-in-a-gym-23520-large.mp4',
+        thumbnail: 'https://assets.mixkit.co/videos/preview/mixkit-man-training-on-a-weight-machine-in-a-gym-23520-large.mp4',
+        description: 'Full gym workout for overall fitness.'
       },
       {
         id: 'strength3',
-        title: 'Full Body Circuit',
-        duration: '1:00',
-        videoUrl: 'https://videos.pexels.com/video-files/4536281/4536281-hd_1920_1080_25fps.mp4',
-        thumbnail: 'https://images.pexels.com/videos/4536281/pexels-photo-4536281.jpeg?auto=compress&cs=tinysrgb&w=600',
-        description: 'Complete workout circuit for overall fitness and energy.'
+        title: 'Cardio Training',
+        duration: '0:18',
+        videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-man-running-on-a-treadmill-in-a-gym-23517-large.mp4',
+        thumbnail: 'https://assets.mixkit.co/videos/preview/mixkit-man-running-on-a-treadmill-in-a-gym-23517-large.mp4',
+        description: 'Cardiovascular exercise for heart health.'
       },
     ]
   },
@@ -149,7 +133,7 @@ interface VideoPlayerProps {
 function VideoPlayer({ video, onBack }: VideoPlayerProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
-  const [showControls, setShowControls] = useState(true);
+  const [showPlayButton, setShowPlayButton] = useState(true);
 
   const togglePlay = () => {
     if (videoRef.current) {
@@ -157,9 +141,7 @@ function VideoPlayer({ video, onBack }: VideoPlayerProps) {
         videoRef.current.pause();
       } else {
         videoRef.current.play();
-        setShowControls(false);
       }
-      setIsPlaying(!isPlaying);
     }
   };
 
@@ -176,34 +158,28 @@ function VideoPlayer({ video, onBack }: VideoPlayerProps) {
         <h1 className="text-lg font-bold text-white flex-1 truncate">{video.title}</h1>
       </div>
 
-      <div 
-        className="relative aspect-video bg-black m-6 rounded-2xl overflow-hidden"
-        onClick={() => setShowControls(!showControls)}
-      >
+      <div className="relative aspect-video bg-black m-6 rounded-2xl overflow-hidden">
         <video
           ref={videoRef}
           src={video.videoUrl}
-          poster={video.thumbnail}
           className="w-full h-full object-cover"
-          onPlay={() => setIsPlaying(true)}
-          onPause={() => { setIsPlaying(false); setShowControls(true); }}
-          onEnded={() => { setIsPlaying(false); setShowControls(true); }}
+          onPlay={() => { setIsPlaying(true); setShowPlayButton(false); }}
+          onPause={() => { setIsPlaying(false); setShowPlayButton(true); }}
+          onEnded={() => { setIsPlaying(false); setShowPlayButton(true); }}
+          onClick={togglePlay}
           playsInline
           loop
+          preload="auto"
         />
 
-        {showControls && (
+        {showPlayButton && (
           <button
-            onClick={(e) => { e.stopPropagation(); togglePlay(); }}
-            className="absolute inset-0 flex items-center justify-center bg-black/30"
+            onClick={togglePlay}
+            className="absolute inset-0 flex items-center justify-center bg-black/40"
             data-testid={`button-play-video-${video.id}`}
           >
             <div className="w-20 h-20 rounded-full bg-[#F2B43B] flex items-center justify-center shadow-2xl transform hover:scale-110 transition-transform">
-              {isPlaying ? (
-                <Pause size={40} className="text-[#0A1A2F]" fill="currentColor" />
-              ) : (
-                <Play size={40} className="text-[#0A1A2F] ml-1" fill="currentColor" />
-              )}
+              <Play size={40} className="text-[#0A1A2F] ml-1" fill="currentColor" />
             </div>
           </button>
         )}
@@ -273,11 +249,12 @@ export default function Videos() {
                   className="group text-left"
                   data-testid={`button-video-${video.id}`}
                 >
-                  <div className="relative aspect-video rounded-xl overflow-hidden border border-[#F2B43B]/30 group-hover:border-[#F2B43B]/60 transition-all">
-                    <img 
-                      src={video.thumbnail} 
-                      alt={video.title}
+                  <div className="relative aspect-video rounded-xl overflow-hidden border border-[#F2B43B]/30 group-hover:border-[#F2B43B]/60 transition-all bg-[#0D2847]">
+                    <video 
+                      src={video.videoUrl}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                      muted
+                      preload="metadata"
                     />
 
                     <div className="absolute inset-0 bg-black/30 group-hover:bg-black/20 flex items-center justify-center transition-colors">
