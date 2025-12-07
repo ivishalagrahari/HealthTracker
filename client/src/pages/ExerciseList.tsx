@@ -217,70 +217,57 @@ export default function ExerciseList() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[#0A1A2F] via-[#0D2847] to-[#0A1A2F]">
-      <div className="sticky top-0 z-50 bg-gradient-to-b from-[#0A1A2F] via-[#0D2847] to-[#0A1A2F]/95 backdrop-blur-sm border-b border-white/10">
-        <div className="px-5 py-4 flex items-center gap-4">
+    <div className="min-h-screen bg-gray-100">
+      <div className="sticky top-0 z-50 bg-white border-b border-gray-200 shadow-sm">
+        <div className="px-4 py-3 flex items-center gap-3">
           <button
             onClick={() => setLocation('/days')}
-            className="w-10 h-10 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 transition-colors"
+            className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
             data-testid="button-back-days"
           >
-            <ChevronLeft className="w-5 h-5 text-white" />
+            <ChevronLeft className="w-6 h-6 text-gray-800" />
           </button>
-          <div className="flex-1">
-            <h1 className="text-xl font-semibold text-white tracking-tight">Day {dayNumber}</h1>
-            <p className="text-sm text-[#B0C4DE] font-medium">{exercises.length} exercises</p>
-          </div>
+          <h1 className="text-xl font-bold text-gray-900">Day{dayNumber}</h1>
         </div>
       </div>
 
-      <div className="px-5 py-6 pb-32 space-y-8">
+      <div className="px-4 py-4 pb-32 space-y-6">
         {rounds.map((round, roundIdx) => (
           round.length > 0 && (
-            <section key={roundIdx} className="space-y-4">
-              <div className="flex items-center gap-3">
-                <div className="w-1 h-5 bg-[#2962ff] rounded-full" />
-                <h2 className="text-xs font-bold tracking-widest text-[#2962ff] uppercase">
-                  Round {roundIdx + 1} ({round.length} Exercises)
+            <section key={roundIdx} className="space-y-3">
+              <div className="flex items-center gap-2">
+                <div className="w-1 h-5 bg-blue-500 rounded-full" />
+                <h2 className="text-base font-bold text-blue-600">
+                  Round {roundIdx + 1}
                 </h2>
               </div>
 
-              <div className="space-y-3">
+              <div className="space-y-2">
                 {round.map((exercise, idx) => (
                   <button
                     key={exercise.id + idx}
                     onClick={() => setLocation(`/exercise-player?day=${dayNumber}&exercise=${exercise.id}&name=${encodeURIComponent(exercise.name)}&type=${exercise.type}&idx=${idx}`)}
-                    className="w-full bg-gradient-to-b from-[#0A1A2F] via-[#0D2847] to-[#0A1A2F] rounded-2xl p-4 flex items-center gap-4 shadow-[0_2px_12px_rgba(0,0,0,0.06)] hover:shadow-[0_4px_20px_rgba(0,0,0,0.1)] transition-all duration-300 border border-white/10"
+                    className="w-full bg-white rounded-xl p-3 flex items-center gap-3 shadow-sm hover:shadow-md transition-all duration-200 border border-gray-100"
                     data-testid={`card-exercise-${exercise.id}`}
                   >
-                    <div className="flex-shrink-0 w-16 h-16 rounded-xl overflow-hidden bg-white flex items-center justify-center">
+                    <div className="flex-shrink-0 w-20 h-16 rounded-lg overflow-hidden bg-blue-50">
                       <img 
                         src={getExerciseImage(exercise.type, exercise.name, idx)}
                         alt={exercise.name}
-                        className="w-full h-full object-contain"
+                        className="w-full h-full object-cover"
                       />
                     </div>
 
-                    <div className="flex-1 min-w-0 text-left">
-                      <p className="text-[15px] font-semibold text-white truncate leading-tight">
+                    <div className="flex-1 min-w-0 text-center">
+                      <p className="text-sm font-bold text-gray-900 uppercase leading-tight">
                         {exercise.name}
                       </p>
-                      <div className="flex items-center gap-1.5 mt-1">
-                        <span className={`w-2 h-2 rounded-full ${categoryColors[exercise.type].dot}`} />
-                        <span className={`text-xs font-medium ${categoryColors[exercise.type].text}`}>
-                          {categoryLabels[exercise.type]}
-                        </span>
-                      </div>
-                    </div>
-
-                    <div className="flex-shrink-0 bg-white/10 px-3 py-1.5 rounded-full">
-                      <span className="text-xs font-semibold text-[#B0C4DE]">
-                        {formatDuration(exercise.duration)}
-                      </span>
-                    </div>
-
-                    <div className="flex-shrink-0 w-10 h-10 bg-[#2962ff] rounded-full flex items-center justify-center shadow-lg shadow-blue-500/30">
-                      <Play className="w-4 h-4 text-white fill-white ml-0.5" />
+                      <p className="text-xs text-gray-500 mt-0.5">
+                        ({categoryLabels[exercise.type]})
+                      </p>
+                      <p className="text-base font-bold text-blue-500 mt-1">
+                        {exercise.duration}
+                      </p>
                     </div>
                   </button>
                 ))}
@@ -288,33 +275,9 @@ export default function ExerciseList() {
             </section>
           )
         ))}
-
-        <div className="bg-white/5 rounded-2xl p-5 border border-white/10">
-          <h3 className="text-xs font-bold tracking-widest text-[#B0C4DE] uppercase mb-4">Today's Breakdown</h3>
-          <div className="flex justify-between">
-            <div className="text-center">
-              <div className="w-14 h-14 mx-auto bg-purple-500/20 rounded-2xl flex items-center justify-center mb-2">
-                <span className="text-2xl font-bold text-purple-300">{exercises.filter(e => e.type === 'kegel').length}</span>
-              </div>
-              <span className="text-xs font-medium text-[#B0C4DE]">Kegel</span>
-            </div>
-            <div className="text-center">
-              <div className="w-14 h-14 mx-auto bg-sky-500/20 rounded-2xl flex items-center justify-center mb-2">
-                <span className="text-2xl font-bold text-sky-300">{exercises.filter(e => e.type === 'breathing').length}</span>
-              </div>
-              <span className="text-xs font-medium text-[#B0C4DE]">Breathing</span>
-            </div>
-            <div className="text-center">
-              <div className="w-14 h-14 mx-auto bg-emerald-500/20 rounded-2xl flex items-center justify-center mb-2">
-                <span className="text-2xl font-bold text-emerald-300">{exercises.filter(e => e.type === 'yoga').length}</span>
-              </div>
-              <span className="text-xs font-medium text-[#B0C4DE]">Yoga</span>
-            </div>
-          </div>
-        </div>
       </div>
 
-      <div className="fixed bottom-0 left-0 right-0 bg-gradient-to-b from-[#0A1A2F] via-[#0D2847] to-[#0A1A2F]/95 backdrop-blur-sm border-t border-white/10 p-5 pb-8">
+      <div className="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-sm border-t border-gray-200 p-4 pb-6">
         <button
           onClick={() => {
             const first = exercises[0];
@@ -322,10 +285,10 @@ export default function ExerciseList() {
               setLocation(`/exercise-player?day=${dayNumber}&exercise=${first.id}&name=${encodeURIComponent(first.name)}&type=${first.type}`);
             }
           }}
-          className="w-full bg-[#2962ff] hover:bg-[#1e4bd8] text-white font-semibold py-4 rounded-full text-base tracking-wide transition-all shadow-xl shadow-blue-500/25"
+          className="w-full bg-blue-500 hover:bg-blue-600 text-white font-bold py-4 rounded-xl text-lg tracking-wide transition-all shadow-lg"
           data-testid="button-start-workout"
         >
-          START WORKOUT
+          START
         </button>
       </div>
     </div>
