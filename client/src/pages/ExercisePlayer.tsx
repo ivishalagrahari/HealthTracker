@@ -4,27 +4,24 @@ import { ChevronLeft, Sparkles, Play, Pause } from 'lucide-react';
 import { useApp } from '@/lib/app-context';
 import { Button } from '@/components/ui/button';
 
-// Copyright-free exercise GIFs from Giphy (Public Domain / CC0 license)
-const kegelGifs = [
-  'https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExcDR6Y2R3OWVhNm1jcWJyMXV0ZzBqaW1iY2p3NHRxMnF5ZHp4cTBqeCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/l0HlNQ03J5JxX6lva/giphy.gif',
-  'https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExcjVtN3B0NnE4NWRxbGJxNXJ6eWt5cjl5cGN0dHRiOGNyZ2RnbmxqbSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/3oriNPdeu2W1aelciY/giphy.gif',
-  'https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExd2p5Z3A2cHJ3OHNxNHFjMnRoMjRqNWJxN2FtcW5mNGc1eGZyNnRxdyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/xT9DPpf0zTqRASyzTi/giphy.gif',
-  'https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNjNyZWN3Y3A4ZWRhMnNqbWxqNXFtcjNsYjNhNmFnYnJjMHB0N3l1YyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/l0Iy8OYsLjbFfEMVi/giphy.gif',
-];
+import kegelGif1 from '@assets/From_KlickPin_CF_Butterfly_Hip_Thrust___Ejercicio_para_crecer__1765138831045.gif';
+import kegelGif2 from '@assets/396eb8e10ae03320e718152d6a743206_1765138890455.gif';
+import kegelGif3 from '@assets/From_KlickPin_CF_Sumo_Squat_vs_Regular_Squat___Best_body_weigh_1765138831050.gif';
+import kegelGif4 from '@assets/From_KlickPin_CF_Bear_Crawl_Squat_in_2025___Hiit_workout_Fat_b_1765138831043.gif';
 
-const breathingGifs = [
-  'https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExaXV6OWNzZjlxNHk5dWMyaW1qbjVmMGRjcWNlNWQ4cWJnOHdrZmlkayZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/krP2NRkLqnKPS/giphy.gif',
-  'https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExYjM0cGZ1M2xiZTlhanV0OW9mbWN1N2FrMnBqMDd3YWlxZzF1a3ZjZCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/lS7GfvzSVhWOhJKlCb/giphy.gif',
-  'https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExcTRxaGdjM2ljMmU4MnZzOWUxcDF5cDlsMHhzOGpjdnFqNjJpYmx6eSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/xUPGcdeU3wSdyMPnaQ/giphy.gif',
-];
+import breathingGif1 from '@assets/From_KlickPin_CF_exercise___Abs_workout_Workout_Core_workout_1765138831046.gif';
+import breathingGif2 from '@assets/From_KlickPin_CF_GQs_Ultimate_Guide_to_Getting_Shredded_Abs____1765138831048.gif';
+import breathingGif3 from '@assets/From_KlickPin_CF_8_Exercises_to_Target_Your_Lower_Tummy___Plan_1765138264498.gif';
 
-const yogaGifs = [
-  'https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExaThzNzVvdTNjY2RxY2hxNjM1a3V2Z2N5eGFqOHRhNW5sdjVhcHlvbyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/xT9DPlAUKTl1GeZjC8/giphy.gif',
-  'https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExdXphenl1dWh4cXI1YXBiMXJ3NHBqcWZ2dDFnMXJhd3RpZXJrNWJyNSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/d7nd6bdypnYQpGepwL/giphy.gif',
-  'https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExdWpmbHU5aXZ6aWZ5aTVmcnVqcTVtdGZiOXV1bXZoZnBmcHdxcWk1eSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/l0MYDpc4QeyN2Dmqk/giphy.gif',
-  'https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExMmNqN3ZnbjRrc2xyMmhhdGR2NHkzNHNtbzh1cXN2cXYxNnNhOW9hbyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/3o7bugWc0q7mfvTLqM/giphy.gif',
-  'https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbDlpYm90NWZtdGN6YnRxYXRrMm04OTV2ZXFub2ZpMHp4cGd1Yng1NyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/l0HlPwMAzh13pcZ20/giphy.gif',
-];
+import yogaGif1 from '@assets/From_KlickPin_CF_11_ejercicios_de_peso_corporal_para_desarroll_1765138264501.gif';
+import yogaGif2 from '@assets/From_KlickPin_CF_19_Sit-Up_Variations_to_Spice_Up_Your_Core_Wo_1765138264503.gif';
+import yogaGif3 from '@assets/From_KlickPin_CF_19_Sit-Up_Variations_to_Spice_Up_Your_Core_Wo_1765138264504.gif';
+import yogaGif4 from '@assets/From_KlickPin_CF_19_Sit-Up_Variations_to_Spice_Up_Your_Core_Wo_1765138264505.gif';
+import yogaGif5 from '@assets/From_KlickPin_CF_Jumping_jacks___Rutinas_de_entrenamiento_Ejer_1765138831050.gif';
+
+const kegelGifs = [kegelGif1, kegelGif2, kegelGif3, kegelGif4];
+const breathingGifs = [breathingGif1, breathingGif2, breathingGif3];
+const yogaGifs = [yogaGif1, yogaGif2, yogaGif3, yogaGif4, yogaGif5];
 
 const FREE_TRIAL_DAYS = 3;
 
