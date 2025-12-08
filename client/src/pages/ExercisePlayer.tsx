@@ -180,7 +180,7 @@ export default function ExercisePlayer() {
           </div>
         )}
 
-        <div className="relative w-full rounded-2xl aspect-square bg-white shadow-sm overflow-hidden border border-gray-100">
+        <div className="relative w-full rounded-2xl aspect-square bg-gray-200 shadow-sm overflow-hidden border border-gray-200">
           {!isSubscribed && dayNumber > FREE_TRIAL_DAYS ? (
             <div className="w-full h-full flex flex-col items-center justify-center gap-4 bg-gray-50">
               <div className="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center">
