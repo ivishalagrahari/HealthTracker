@@ -1,300 +1,481 @@
-import { useState } from 'react';
-import { Apple, Utensils, Flame, ChevronDown, Clock, Leaf, Droplets, Zap, Heart } from 'lucide-react';
+import React, { useState, useMemo, useEffect } from 'react';
+import { Flame, ChevronDown, Clock, Leaf, Droplets, Zap, Heart, Calendar, ChevronLeft, ChevronRight, AlertCircle } from 'lucide-react';
+import { useApp } from '@/lib/app-context';
+import { useLocation } from 'wouter';
+import { Button } from '@/components/ui/button';
 
-const MEAL_PLANS = [
+interface Meal {
+  item: string;
+  calories: number;
+  protein: string;
+  icon: string;
+  description: string;
+}
+
+const ED_MEAL_TEMPLATES = [
   {
-    id: 1,
-    name: 'Power Breakfast',
-    time: '7:00 AM',
-    category: 'breakfast',
-    meals: [
-      { item: 'Greek Yogurt with Honey', calories: 150, protein: '15g', icon: '🥛', description: 'High protein, probiotics for gut health' },
-      { item: 'Mixed Berries & Granola', calories: 180, protein: '4g', icon: '🫐', description: 'Antioxidants & fiber boost' },
-      { item: 'Green Tea', calories: 0, protein: '0g', icon: '🍵', description: 'Metabolism booster, L-theanine for focus' }
+    breakfast: [
+      { item: 'Eggs with Spinach & Tomatoes', calories: 280, protein: '20g', icon: '🍳', description: 'Choline & nitrates boost blood flow' },
+      { item: 'Pomegranate Juice (1 glass)', calories: 120, protein: '0g', icon: '🍹', description: 'Increases nitric oxide by 30%' },
     ],
-    benefits: 'Boosts testosterone production & mental clarity',
-    tips: 'Eat within 1 hour of waking for optimal hormone balance'
-  },
-  {
-    id: 2,
-    name: 'Mid-Morning Fuel',
-    time: '10:00 AM',
-    category: 'snack',
-    meals: [
-      { item: 'Raw Almonds (handful)', calories: 160, protein: '6g', icon: '🥜', description: 'Zinc & healthy fats for hormone support' },
-      { item: 'Fresh Apple', calories: 95, protein: '0.5g', icon: '🍎', description: 'Natural energy, fiber for digestion' },
-      { item: 'Lemon Water', calories: 5, protein: '0g', icon: '🍋', description: 'Hydration & vitamin C' }
+    snack1: [
+      { item: 'Watermelon Slices', calories: 80, protein: '1g', icon: '🍉', description: 'Natural L-citrulline source' },
+      { item: 'Handful of Almonds', calories: 160, protein: '6g', icon: '🥜', description: 'Zinc & healthy fats' },
     ],
-    benefits: 'Maintains steady blood sugar & energy levels',
-    tips: 'Avoid processed snacks - they spike cortisol'
-  },
-  {
-    id: 3,
-    name: 'Performance Lunch',
-    time: '1:00 PM',
-    category: 'lunch',
-    meals: [
-      { item: 'Grilled Salmon Fillet', calories: 280, protein: '25g', icon: '🐟', description: 'Omega-3s improve blood flow & reduce inflammation' },
-      { item: 'Quinoa or Brown Rice', calories: 215, protein: '8g', icon: '🍚', description: 'Complex carbs for sustained energy' },
-      { item: 'Steamed Broccoli & Spinach', calories: 65, protein: '5g', icon: '🥦', description: 'Nitrates boost nitric oxide production' }
+    lunch: [
+      { item: 'Grilled Salmon with Quinoa', calories: 420, protein: '35g', icon: '🐟', description: 'Omega-3s reduce inflammation & improve blood flow' },
+      { item: 'Steamed Broccoli & Spinach', calories: 65, protein: '5g', icon: '🥦', description: 'Nitrates boost nitric oxide production' },
     ],
-    benefits: 'Supports muscle recovery, stamina & circulation',
-    tips: 'Salmon 3x/week significantly improves cardiovascular health'
-  },
-  {
-    id: 4,
-    name: 'Afternoon Power Snack',
-    time: '4:00 PM',
-    category: 'snack',
-    meals: [
+    snack2: [
       { item: 'Dark Chocolate (70%+)', calories: 170, protein: '2g', icon: '🍫', description: 'Flavonoids improve blood vessel function' },
-      { item: 'Banana', calories: 105, protein: '1g', icon: '🍌', description: 'Potassium for muscle function & energy' },
-      { item: 'Handful of Walnuts', calories: 185, protein: '4g', icon: '🌰', description: 'Arginine precursor for nitric oxide' }
+      { item: 'Brazil Nuts (3 pieces)', calories: 100, protein: '2g', icon: '🌰', description: 'Selenium for hormone balance' },
     ],
-    benefits: 'Improves blood flow, mood & afternoon energy',
-    tips: 'Dark chocolate before exercise enhances performance'
-  },
-  {
-    id: 5,
-    name: 'Recovery Dinner',
-    time: '7:00 PM',
-    category: 'dinner',
-    meals: [
-      { item: 'Grilled Chicken Breast', calories: 165, protein: '31g', icon: '🍗', description: 'Lean protein for overnight muscle repair' },
+    dinner: [
+      { item: 'Grass-fed Beef Steak', calories: 350, protein: '32g', icon: '🥩', description: 'Zinc & B12 for testosterone production' },
       { item: 'Roasted Sweet Potato', calories: 103, protein: '2g', icon: '🥔', description: 'Complex carbs & vitamin A' },
-      { item: 'Mixed Green Salad', calories: 45, protein: '2g', icon: '🥗', description: 'Micronutrients & fiber' }
+      { item: 'Mixed Green Salad', calories: 45, protein: '2g', icon: '🥗', description: 'Fiber & micronutrients' },
     ],
-    benefits: 'Light yet nutritious - supports overnight recovery',
-    tips: 'Finish dinner 3 hours before bed for better sleep'
+    evening: [
+      { item: 'Pumpkin Seeds', calories: 150, protein: '7g', icon: '🎃', description: 'Magnesium & zinc for overnight recovery' },
+      { item: 'Chamomile Tea', calories: 0, protein: '0g', icon: '🫖', description: 'Reduces cortisol for better sleep' },
+    ],
   },
   {
-    id: 6,
-    name: 'Night Recovery Snack',
-    time: '9:00 PM',
-    category: 'snack',
-    meals: [
-      { item: 'Cottage Cheese', calories: 110, protein: '14g', icon: '🧀', description: 'Casein protein for slow overnight release' },
-      { item: 'Pumpkin Seeds', calories: 150, protein: '7g', icon: '🎃', description: 'Zinc & magnesium for testosterone' },
-      { item: 'Chamomile Tea', calories: 0, protein: '0g', icon: '🫖', description: 'Relaxation & better sleep quality' }
+    breakfast: [
+      { item: 'Oatmeal with Berries & Walnuts', calories: 350, protein: '12g', icon: '🥣', description: 'L-arginine & antioxidants for circulation' },
+      { item: 'Beet Juice Shot', calories: 50, protein: '1g', icon: '🧃', description: 'Nitrates for blood flow' },
     ],
-    benefits: 'Supports deep sleep & overnight hormone production',
-    tips: 'Magnesium-rich foods before bed improve sleep quality'
-  }
+    snack1: [
+      { item: 'Celery Sticks with Almond Butter', calories: 180, protein: '6g', icon: '🥬', description: 'Nitrates & healthy fats' },
+      { item: 'Green Tea', calories: 0, protein: '0g', icon: '🍵', description: 'Antioxidants & L-theanine' },
+    ],
+    lunch: [
+      { item: 'Oysters (6 pieces)', calories: 170, protein: '16g', icon: '🦪', description: 'Highest zinc content for testosterone' },
+      { item: 'Brown Rice', calories: 215, protein: '5g', icon: '🍚', description: 'Complex carbs for sustained energy' },
+      { item: 'Asparagus', calories: 40, protein: '4g', icon: '🌿', description: 'Folate & vitamin E' },
+    ],
+    snack2: [
+      { item: 'Pomegranate Seeds', calories: 90, protein: '2g', icon: '🍎', description: 'Antioxidants for vascular health' },
+      { item: 'Mixed Nuts', calories: 180, protein: '6g', icon: '🥜', description: 'Arginine & zinc' },
+    ],
+    dinner: [
+      { item: 'Lamb Chops', calories: 300, protein: '24g', icon: '🍖', description: 'Iron & zinc for blood health' },
+      { item: 'Grilled Zucchini', calories: 35, protein: '2g', icon: '🥒', description: 'Low calorie, high nutrients' },
+      { item: 'Garlic Mashed Potatoes', calories: 180, protein: '3g', icon: '🥔', description: 'Garlic improves circulation' },
+    ],
+    evening: [
+      { item: 'Cottage Cheese', calories: 110, protein: '14g', icon: '🧀', description: 'Casein protein for overnight recovery' },
+      { item: 'Tart Cherry Juice', calories: 80, protein: '0g', icon: '🍒', description: 'Melatonin for better sleep' },
+    ],
+  },
+  {
+    breakfast: [
+      { item: 'Avocado Toast with Eggs', calories: 380, protein: '18g', icon: '🥑', description: 'Healthy fats for hormone production' },
+      { item: 'Fresh Orange Juice', calories: 110, protein: '2g', icon: '🍊', description: 'Vitamin C for blood vessel health' },
+    ],
+    snack1: [
+      { item: 'Greek Yogurt with Honey', calories: 180, protein: '15g', icon: '🥛', description: 'Probiotics & zinc' },
+      { item: 'Blueberries', calories: 60, protein: '1g', icon: '🫐', description: 'Antioxidants for vascular health' },
+    ],
+    lunch: [
+      { item: 'Tuna Steak', calories: 280, protein: '30g', icon: '🐟', description: 'Vitamin D & omega-3' },
+      { item: 'Quinoa Salad', calories: 220, protein: '8g', icon: '🥗', description: 'Complete protein & fiber' },
+      { item: 'Roasted Beets', calories: 75, protein: '3g', icon: '🍠', description: 'Nitrates for blood flow' },
+    ],
+    snack2: [
+      { item: 'Banana', calories: 105, protein: '1g', icon: '🍌', description: 'Potassium for muscle function' },
+      { item: 'Walnuts', calories: 185, protein: '4g', icon: '🌰', description: 'Omega-3 & arginine' },
+    ],
+    dinner: [
+      { item: 'Shrimp Stir-fry', calories: 320, protein: '28g', icon: '🦐', description: 'Zinc, iodine & protein' },
+      { item: 'Brown Rice Noodles', calories: 190, protein: '4g', icon: '🍜', description: 'Complex carbs' },
+      { item: 'Bok Choy', calories: 25, protein: '2g', icon: '🥬', description: 'Calcium & vitamins' },
+    ],
+    evening: [
+      { item: 'Pistachios', calories: 160, protein: '6g', icon: '🥜', description: 'Arginine for blood flow' },
+      { item: 'Warm Milk with Honey', calories: 120, protein: '8g', icon: '🥛', description: 'Tryptophan for sleep' },
+    ],
+  },
 ];
 
-const SUPERFOODS = [
-  { name: 'Oysters', benefit: 'Highest zinc content for testosterone', icon: '🦪' },
-  { name: 'Pomegranate', benefit: 'Increases nitric oxide by 30%', icon: '🍎' },
-  { name: 'Watermelon', benefit: 'Natural L-citrulline source', icon: '🍉' },
-  { name: 'Spinach', benefit: 'Nitrates boost blood flow', icon: '🥬' },
-  { name: 'Eggs', benefit: 'Complete protein & vitamin D', icon: '🥚' },
-  { name: 'Garlic', benefit: 'Improves circulation & heart health', icon: '🧄' },
+const PE_MEAL_TEMPLATES = [
+  {
+    breakfast: [
+      { item: 'Turkey Bacon & Scrambled Eggs', calories: 320, protein: '24g', icon: '🥓', description: 'Tryptophan for serotonin production' },
+      { item: 'Whole Grain Toast with Honey', calories: 180, protein: '5g', icon: '🍯', description: 'Complex carbs for steady energy' },
+    ],
+    snack1: [
+      { item: 'Banana', calories: 105, protein: '1g', icon: '🍌', description: 'Potassium & magnesium calm nervous system' },
+      { item: 'Cashews', calories: 160, protein: '5g', icon: '🥜', description: 'Zinc & magnesium for relaxation' },
+    ],
+    lunch: [
+      { item: 'Turkey Breast Sandwich', calories: 380, protein: '32g', icon: '🥪', description: 'Tryptophan-rich for serotonin' },
+      { item: 'Sweet Potato Fries (baked)', calories: 180, protein: '2g', icon: '🍟', description: 'Complex carbs for steady mood' },
+      { item: 'Side Salad', calories: 45, protein: '2g', icon: '🥗', description: 'Fiber & vitamins' },
+    ],
+    snack2: [
+      { item: 'Dark Chocolate', calories: 170, protein: '2g', icon: '🍫', description: 'Endorphin release & mood boost' },
+      { item: 'Green Tea', calories: 0, protein: '0g', icon: '🍵', description: 'L-theanine for calm focus' },
+    ],
+    dinner: [
+      { item: 'Grilled Chicken Breast', calories: 280, protein: '30g', icon: '🍗', description: 'Lean protein & B vitamins' },
+      { item: 'Mashed Sweet Potato', calories: 150, protein: '3g', icon: '🥔', description: 'Complex carbs for evening calm' },
+      { item: 'Steamed Green Beans', calories: 35, protein: '2g', icon: '🌱', description: 'Fiber & magnesium' },
+    ],
+    evening: [
+      { item: 'Warm Milk with Turmeric', calories: 140, protein: '8g', icon: '🥛', description: 'Tryptophan & anti-inflammatory' },
+      { item: 'Walnuts', calories: 180, protein: '4g', icon: '🌰', description: 'Natural melatonin for better sleep' },
+    ],
+  },
+  {
+    breakfast: [
+      { item: 'Oatmeal with Almonds & Banana', calories: 380, protein: '14g', icon: '🥣', description: 'Complex carbs & magnesium for calm' },
+      { item: 'Herbal Tea', calories: 0, protein: '0g', icon: '🫖', description: 'Calming nervous system' },
+    ],
+    snack1: [
+      { item: 'Greek Yogurt with Walnuts', calories: 220, protein: '15g', icon: '🥛', description: 'Omega-3 for nerve health' },
+      { item: 'Strawberries', calories: 50, protein: '1g', icon: '🍓', description: 'Vitamin C & antioxidants' },
+    ],
+    lunch: [
+      { item: 'Salmon with Brown Rice', calories: 450, protein: '32g', icon: '🐟', description: 'Omega-3 for nerve function & mood' },
+      { item: 'Steamed Spinach', calories: 40, protein: '5g', icon: '🥬', description: 'Magnesium for muscle relaxation' },
+    ],
+    snack2: [
+      { item: 'Sunflower Seeds', calories: 160, protein: '6g', icon: '🌻', description: 'Vitamin E for nerve health' },
+      { item: 'Chamomile Tea', calories: 0, protein: '0g', icon: '🫖', description: 'Natural calming effect' },
+    ],
+    dinner: [
+      { item: 'Baked Cod with Lemon', calories: 260, protein: '26g', icon: '🐟', description: 'Low-fat protein & omega-3' },
+      { item: 'Roasted Vegetables', calories: 120, protein: '3g', icon: '🥕', description: 'Fiber & vitamins' },
+      { item: 'Quinoa', calories: 180, protein: '7g', icon: '🍚', description: 'Complete protein & magnesium' },
+    ],
+    evening: [
+      { item: 'Cottage Cheese with Honey', calories: 140, protein: '14g', icon: '🧀', description: 'Slow-release protein' },
+      { item: 'Passionflower Tea', calories: 0, protein: '0g', icon: '🫖', description: 'Natural anxiety relief' },
+    ],
+  },
+  {
+    breakfast: [
+      { item: 'Whole Grain Pancakes with Berries', calories: 350, protein: '10g', icon: '🥞', description: 'Serotonin-boosting carbs' },
+      { item: 'Turkey Sausage', calories: 180, protein: '14g', icon: '🌭', description: 'Tryptophan for mood' },
+    ],
+    snack1: [
+      { item: 'Almonds & Dried Apricots', calories: 200, protein: '6g', icon: '🥜', description: 'Magnesium & potassium' },
+      { item: 'Lemon Water', calories: 5, protein: '0g', icon: '🍋', description: 'Hydration & vitamin C' },
+    ],
+    lunch: [
+      { item: 'Chicken & Quinoa Bowl', calories: 420, protein: '35g', icon: '🥗', description: 'Complete protein & B vitamins' },
+      { item: 'Avocado Slices', calories: 120, protein: '2g', icon: '🥑', description: 'Healthy fats for brain' },
+    ],
+    snack2: [
+      { item: 'Pumpkin Seeds', calories: 150, protein: '7g', icon: '🎃', description: 'Zinc & magnesium' },
+      { item: 'Green Tea', calories: 0, protein: '0g', icon: '🍵', description: 'L-theanine for focus' },
+    ],
+    dinner: [
+      { item: 'Turkey Meatballs', calories: 320, protein: '28g', icon: '🍝', description: 'Tryptophan for relaxation' },
+      { item: 'Whole Wheat Pasta', calories: 200, protein: '7g', icon: '🍝', description: 'Complex carbs for evening calm' },
+      { item: 'Marinara Sauce', calories: 70, protein: '2g', icon: '🍅', description: 'Lycopene & antioxidants' },
+    ],
+    evening: [
+      { item: 'Warm Almond Milk', calories: 80, protein: '2g', icon: '🥛', description: 'Magnesium for relaxation' },
+      { item: 'Lavender Honey', calories: 60, protein: '0g', icon: '🍯', description: 'Calming before sleep' },
+    ],
+  },
 ];
+
+const PHASES = [
+  { name: 'Foundation', days: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], color: 'blue', focus: 'Building nutritional foundation & eliminating harmful foods' },
+  { name: 'Build', days: [11, 12, 13, 14, 15, 16, 17, 18, 19, 20], color: 'green', focus: 'Optimizing nutrient intake for performance' },
+  { name: 'Mastery', days: [21, 22, 23, 24, 25, 26, 27, 28, 29, 30], color: 'purple', focus: 'Peak nutrition for maximum results' },
+];
+
+function getPhaseForDay(day: number) {
+  return PHASES.find(p => p.days.includes(day)) || PHASES[0];
+}
+
+function getDayMealPlan(condition: 'ED' | 'PE' | null, day: number) {
+  const templates = condition === 'PE' ? PE_MEAL_TEMPLATES : ED_MEAL_TEMPLATES;
+  const phase = getPhaseForDay(day);
+  
+  // Use different template combinations based on day and phase for more variety
+  const baseTemplate = (day - 1) % templates.length;
+  const altTemplate = (day) % templates.length;
+  
+  // Mix meals from different templates based on day for 30 unique days
+  const base = templates[baseTemplate];
+  const alt = templates[altTemplate];
+  
+  // Determine which sections to swap based on day number for variety
+  const swapBreakfast = day % 5 === 0;
+  const swapLunch = day % 3 === 0;
+  const swapDinner = day % 4 === 0;
+  
+  return {
+    breakfast: swapBreakfast ? alt.breakfast : base.breakfast,
+    snack1: day % 2 === 0 ? alt.snack1 : base.snack1,
+    lunch: swapLunch ? alt.lunch : base.lunch,
+    snack2: day % 2 === 1 ? alt.snack2 : base.snack2,
+    dinner: swapDinner ? alt.dinner : base.dinner,
+    evening: day % 3 === 0 ? alt.evening : base.evening,
+  };
+}
+
+function getPersonalizedTips(condition: 'ED' | 'PE' | null, day: number, stressLevel: number, sleepQuality: number): string[] {
+  const phase = getPhaseForDay(day);
+  const tips: string[] = [];
+  
+  if (condition === 'ED') {
+    tips.push('Focus on nitric oxide-boosting foods: beets, pomegranate, watermelon');
+    if (phase.name === 'Foundation') tips.push('Eliminate processed foods and reduce sugar intake');
+    if (phase.name === 'Build') tips.push('Increase zinc intake with oysters, pumpkin seeds, beef');
+    if (phase.name === 'Mastery') tips.push('Add pomegranate juice 30 min before exercise for max circulation');
+  } else {
+    tips.push('Focus on serotonin-boosting foods: turkey, bananas, complex carbs');
+    if (phase.name === 'Foundation') tips.push('Reduce caffeine intake, switch to green tea');
+    if (phase.name === 'Build') tips.push('Increase magnesium-rich foods for nerve calming');
+    if (phase.name === 'Mastery') tips.push('Evening magnesium supplements help with control');
+  }
+
+  if (stressLevel >= 2) {
+    tips.push('High stress: Add chamomile tea, reduce sugar, increase omega-3');
+  }
+  if (sleepQuality >= 2) {
+    tips.push('Sleep issues: Avoid eating 3 hours before bed, try tart cherry juice');
+  }
+
+  return tips;
+}
 
 export default function MealPlan() {
-  const [expandedMeal, setExpandedMeal] = useState<number | null>(null);
-  const [activeTab, setActiveTab] = useState<'meals' | 'superfoods'>('meals');
+  const [, setLocation] = useLocation();
+  const { condition, currentDay, completedDays } = useApp();
+  const [selectedDay, setSelectedDay] = useState(currentDay || 1);
+  const [expandedSection, setExpandedSection] = useState<string | null>('breakfast');
 
-  const totalDailyCalories = MEAL_PLANS.reduce((sum, plan) => 
-    sum + plan.meals.reduce((mealSum, meal) => mealSum + meal.calories, 0), 0
-  );
+  // Sync selectedDay with currentDay when it changes
+  useEffect(() => {
+    if (currentDay && currentDay !== selectedDay) {
+      setSelectedDay(currentDay);
+    }
+  }, [currentDay]);
 
-  const totalDailyProtein = MEAL_PLANS.reduce((sum, plan) => 
-    sum + plan.meals.reduce((mealSum, meal) => mealSum + parseInt(meal.protein), 0), 0
-  );
+  const { stressLevel, sleepQuality } = useMemo(() => {
+    try {
+      const data = localStorage.getItem('primemen_answers');
+      if (data) {
+        const parsed = JSON.parse(data);
+        const answers = parsed.answers || {};
+        // Question 7: Stress levels (edScore: 0=Very low, 1=Moderate, 2=High, 3=Extremely high)
+        // Question 16: Sleep quality (edScore: 0=Excellent, 1=Good, 2=Fair, 3=Poor)
+        const stress = answers[7]?.edScore ?? 1;
+        const sleep = answers[16]?.edScore ?? 1;
+        return { stressLevel: stress, sleepQuality: sleep };
+      }
+      return { stressLevel: 1, sleepQuality: 1 };
+    } catch {
+      return { stressLevel: 1, sleepQuality: 1 };
+    }
+  }, []);
+
+  const effectiveCondition = condition || 'ED';
+  const dayMeals = useMemo(() => getDayMealPlan(effectiveCondition, selectedDay), [effectiveCondition, selectedDay]);
+  const tips = useMemo(() => getPersonalizedTips(effectiveCondition, selectedDay, stressLevel, sleepQuality), [effectiveCondition, selectedDay, stressLevel, sleepQuality]);
+
+  const phase = getPhaseForDay(selectedDay);
+  
+  const allMeals = [
+    ...dayMeals.breakfast,
+    ...dayMeals.snack1,
+    ...dayMeals.lunch,
+    ...dayMeals.snack2,
+    ...dayMeals.dinner,
+    ...dayMeals.evening,
+  ];
+  
+  const totalCalories = allMeals.reduce((sum, m) => sum + m.calories, 0);
+  const totalProtein = allMeals.reduce((sum, m) => sum + parseInt(m.protein), 0);
+
+  const mealSections = [
+    { key: 'breakfast', title: 'Breakfast', time: '7:00 AM', meals: dayMeals.breakfast },
+    { key: 'snack1', title: 'Mid-Morning Snack', time: '10:00 AM', meals: dayMeals.snack1 },
+    { key: 'lunch', title: 'Lunch', time: '1:00 PM', meals: dayMeals.lunch },
+    { key: 'snack2', title: 'Afternoon Snack', time: '4:00 PM', meals: dayMeals.snack2 },
+    { key: 'dinner', title: 'Dinner', time: '7:00 PM', meals: dayMeals.dinner },
+    { key: 'evening', title: 'Evening Snack', time: '9:00 PM', meals: dayMeals.evening },
+  ];
+
+  const phaseColor = phase.color === 'blue' ? 'bg-blue-100 text-blue-700 border-blue-200' 
+    : phase.color === 'green' ? 'bg-green-100 text-green-700 border-green-200'
+    : 'bg-purple-100 text-purple-700 border-purple-200';
+
+  if (!condition) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center p-6">
+        <div className="text-center">
+          <div className="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <AlertCircle size={32} className="text-amber-600" />
+          </div>
+          <h2 className="text-xl font-bold text-foreground mb-2">Complete Assessment First</h2>
+          <p className="text-muted-foreground mb-6">
+            We need to understand your goals to create a personalized nutrition plan.
+          </p>
+          <Button onClick={() => setLocation('/assessment')} className="bg-primary text-white">
+            Start Assessment
+          </Button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-background pb-24">
-      <div className="bg-card border-b border-border px-5 py-6">
-        <h1 className="text-2xl font-bold text-foreground mb-1">Nutrition Plan</h1>
-        <p className="text-muted-foreground text-sm">Optimized diet for male performance</p>
+      <div className="bg-card border-b border-border px-5 py-4">
+        <div className="flex items-center justify-between mb-2">
+          <div>
+            <h1 className="text-xl font-bold text-foreground">Your Nutrition Plan</h1>
+            <p className="text-sm text-muted-foreground">
+              Personalized for {condition === 'PE' ? 'lasting longer' : 'erectile health'}
+            </p>
+          </div>
+          <div className={`px-3 py-1 rounded-full text-xs font-medium border ${phaseColor}`}>
+            {phase.name}
+          </div>
+        </div>
+      </div>
+
+      <div className="bg-card border-b border-border px-4 py-3">
+        <div className="flex items-center justify-between">
+          <button
+            onClick={() => setSelectedDay(Math.max(1, selectedDay - 1))}
+            disabled={selectedDay <= 1}
+            className="p-2 rounded-full bg-muted disabled:opacity-30"
+            data-testid="button-prev-day"
+          >
+            <ChevronLeft size={20} />
+          </button>
+          <div className="flex items-center gap-2">
+            <Calendar size={18} className="text-primary" />
+            <span className="font-semibold text-foreground">Day {selectedDay}</span>
+            <span className="text-muted-foreground">of 30</span>
+          </div>
+          <button
+            onClick={() => setSelectedDay(Math.min(30, selectedDay + 1))}
+            disabled={selectedDay >= 30}
+            className="p-2 rounded-full bg-muted disabled:opacity-30"
+            data-testid="button-next-day"
+          >
+            <ChevronRight size={20} />
+          </button>
+        </div>
       </div>
 
       <div className="px-4 py-4">
-        <div className="grid grid-cols-3 gap-3 mb-6">
-          <div className="bg-card border border-border rounded-xl p-4 text-center">
-            <div className="w-10 h-10 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-2">
-              <Flame size={20} className="text-orange-500" />
+        <div className="grid grid-cols-3 gap-3 mb-4">
+          <div className="bg-card border border-border rounded-xl p-3 text-center">
+            <div className="w-8 h-8 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-1">
+              <Flame size={16} className="text-orange-500" />
             </div>
-            <p className="text-xl font-bold text-foreground">{totalDailyCalories}</p>
+            <p className="text-lg font-bold text-foreground">{totalCalories}</p>
             <p className="text-xs text-muted-foreground">Calories</p>
           </div>
-          <div className="bg-card border border-border rounded-xl p-4 text-center">
-            <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-2">
-              <Zap size={20} className="text-blue-500" />
+          <div className="bg-card border border-border rounded-xl p-3 text-center">
+            <div className="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-1">
+              <Zap size={16} className="text-blue-500" />
             </div>
-            <p className="text-xl font-bold text-foreground">{totalDailyProtein}g</p>
+            <p className="text-lg font-bold text-foreground">{totalProtein}g</p>
             <p className="text-xs text-muted-foreground">Protein</p>
           </div>
-          <div className="bg-card border border-border rounded-xl p-4 text-center">
-            <div className="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-2">
-              <Utensils size={20} className="text-green-500" />
+          <div className="bg-card border border-border rounded-xl p-3 text-center">
+            <div className="w-8 h-8 bg-cyan-100 rounded-full flex items-center justify-center mx-auto mb-1">
+              <Droplets size={16} className="text-cyan-500" />
             </div>
-            <p className="text-xl font-bold text-foreground">6</p>
-            <p className="text-xs text-muted-foreground">Meals</p>
+            <p className="text-lg font-bold text-foreground">2L</p>
+            <p className="text-xs text-muted-foreground">Water</p>
           </div>
         </div>
 
-        <div className="flex gap-2 mb-4">
-          <button
-            onClick={() => setActiveTab('meals')}
-            className={`flex-1 py-3 rounded-xl font-medium transition-colors ${
-              activeTab === 'meals' 
-                ? 'bg-primary text-white' 
-                : 'bg-muted text-muted-foreground'
-            }`}
-            data-testid="tab-meals"
-          >
-            Daily Meals
-          </button>
-          <button
-            onClick={() => setActiveTab('superfoods')}
-            className={`flex-1 py-3 rounded-xl font-medium transition-colors ${
-              activeTab === 'superfoods' 
-                ? 'bg-primary text-white' 
-                : 'bg-muted text-muted-foreground'
-            }`}
-            data-testid="tab-superfoods"
-          >
-            Superfoods
-          </button>
-        </div>
+        {tips.length > 0 && (
+          <div className="bg-amber-50 border border-amber-200 rounded-xl p-3 mb-4">
+            <div className="flex items-start gap-2">
+              <Leaf size={16} className="text-amber-600 mt-0.5 flex-shrink-0" />
+              <div>
+                <p className="text-xs font-medium text-amber-700 mb-1">Today's Tips</p>
+                {tips.map((tip, idx) => (
+                  <p key={idx} className="text-sm text-amber-700">• {tip}</p>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
 
-        {activeTab === 'meals' && (
-          <div className="space-y-3">
-            {MEAL_PLANS.map((plan) => {
-              const isExpanded = expandedMeal === plan.id;
-              const mealCalories = plan.meals.reduce((sum, m) => sum + m.calories, 0);
-              const mealProtein = plan.meals.reduce((sum, m) => sum + parseInt(m.protein), 0);
+        <div className="space-y-3">
+          {mealSections.map((section) => {
+            const isExpanded = expandedSection === section.key;
+            const sectionCalories = section.meals.reduce((sum, m) => sum + m.calories, 0);
 
-              return (
-                <div
-                  key={plan.id}
-                  className="bg-card border border-border rounded-xl overflow-hidden"
-                  data-testid={`meal-card-${plan.id}`}
+            return (
+              <div
+                key={section.key}
+                className="bg-card border border-border rounded-xl overflow-hidden"
+                data-testid={`meal-section-${section.key}`}
+              >
+                <button
+                  onClick={() => setExpandedSection(isExpanded ? null : section.key)}
+                  className="w-full p-4 text-left"
                 >
-                  <button
-                    onClick={() => setExpandedMeal(isExpanded ? null : plan.id)}
-                    className="w-full p-4 text-left"
-                  >
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-3">
-                        <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center">
-                          <span className="text-2xl">{plan.meals[0].icon}</span>
-                        </div>
-                        <div>
-                          <h3 className="font-semibold text-foreground">{plan.name}</h3>
-                          <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                            <Clock size={14} />
-                            <span>{plan.time}</span>
-                            <span className="text-primary">•</span>
-                            <span>{mealCalories} cal</span>
-                          </div>
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-3">
+                      <div className="w-10 h-10 bg-primary/10 rounded-xl flex items-center justify-center">
+                        <span className="text-xl">{section.meals[0]?.icon}</span>
+                      </div>
+                      <div>
+                        <h3 className="font-semibold text-foreground">{section.title}</h3>
+                        <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                          <Clock size={14} />
+                          <span>{section.time}</span>
+                          <span className="text-primary">•</span>
+                          <span>{sectionCalories} cal</span>
                         </div>
                       </div>
-                      <ChevronDown 
-                        size={20} 
-                        className={`text-muted-foreground transition-transform ${isExpanded ? 'rotate-180' : ''}`} 
-                      />
                     </div>
-                  </button>
+                    <ChevronDown 
+                      size={20} 
+                      className={`text-muted-foreground transition-transform ${isExpanded ? 'rotate-180' : ''}`} 
+                    />
+                  </div>
+                </button>
 
-                  {isExpanded && (
-                    <div className="px-4 pb-4 border-t border-border pt-4">
-                      <div className="space-y-3 mb-4">
-                        {plan.meals.map((meal, idx) => (
-                          <div key={idx} className="flex items-start gap-3 bg-muted/50 rounded-xl p-3">
-                            <span className="text-2xl">{meal.icon}</span>
-                            <div className="flex-1">
-                              <div className="flex items-center justify-between">
-                                <p className="font-medium text-foreground">{meal.item}</p>
-                                <div className="text-right">
-                                  <p className="text-sm text-primary font-medium">{meal.calories} cal</p>
-                                  <p className="text-xs text-muted-foreground">{meal.protein} protein</p>
-                                </div>
-                              </div>
-                              <p className="text-xs text-muted-foreground mt-1">{meal.description}</p>
+                {isExpanded && (
+                  <div className="px-4 pb-4 border-t border-border pt-3 space-y-2">
+                    {section.meals.map((meal, idx) => (
+                      <div key={idx} className="flex items-start gap-3 bg-muted/50 rounded-xl p-3">
+                        <span className="text-2xl">{meal.icon}</span>
+                        <div className="flex-1">
+                          <div className="flex items-center justify-between">
+                            <p className="font-medium text-foreground">{meal.item}</p>
+                            <div className="text-right">
+                              <p className="text-sm text-primary font-medium">{meal.calories} cal</p>
+                              <p className="text-xs text-muted-foreground">{meal.protein} protein</p>
                             </div>
                           </div>
-                        ))}
+                          <p className="text-xs text-muted-foreground mt-1">{meal.description}</p>
+                        </div>
                       </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
 
-                      <div className="grid grid-cols-2 gap-3 mb-4">
-                        <div className="bg-orange-50 border border-orange-200 rounded-xl p-3">
-                          <p className="text-xs text-orange-600 mb-1">Total Calories</p>
-                          <p className="text-lg font-bold text-orange-600">{mealCalories}</p>
-                        </div>
-                        <div className="bg-blue-50 border border-blue-200 rounded-xl p-3">
-                          <p className="text-xs text-blue-600 mb-1">Total Protein</p>
-                          <p className="text-lg font-bold text-blue-600">{mealProtein}g</p>
-                        </div>
-                      </div>
-
-                      <div className="bg-green-50 border border-green-200 rounded-xl p-3 mb-3">
-                        <div className="flex items-start gap-2">
-                          <Heart size={16} className="text-green-600 mt-0.5" />
-                          <div>
-                            <p className="text-sm font-medium text-green-700">{plan.benefits}</p>
-                          </div>
-                        </div>
-                      </div>
-
-                      <div className="bg-amber-50 border border-amber-200 rounded-xl p-3">
-                        <div className="flex items-start gap-2">
-                          <Leaf size={16} className="text-amber-600 mt-0.5" />
-                          <div>
-                            <p className="text-xs text-amber-600 font-medium">Pro Tip</p>
-                            <p className="text-sm text-amber-700">{plan.tips}</p>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  )}
-                </div>
-              );
-            })}
+        <div className="bg-gradient-to-r from-blue-50 to-cyan-50 border border-blue-200 rounded-xl p-4 mt-4">
+          <div className="flex items-center gap-2 mb-2">
+            <Heart size={18} className="text-blue-600" />
+            <h3 className="font-semibold text-blue-800">{phase.name} Phase Focus</h3>
           </div>
-        )}
-
-        {activeTab === 'superfoods' && (
-          <div className="space-y-3">
-            <div className="bg-gradient-to-r from-green-50 to-emerald-50 border border-green-200 rounded-xl p-4 mb-4">
-              <div className="flex items-center gap-2 mb-2">
-                <Leaf size={20} className="text-green-600" />
-                <h3 className="font-semibold text-green-800">Performance Superfoods</h3>
-              </div>
-              <p className="text-sm text-green-700">
-                These foods are scientifically proven to support male health, improve blood flow, and boost natural hormone production.
-              </p>
-            </div>
-
-            {SUPERFOODS.map((food, idx) => (
-              <div 
-                key={idx} 
-                className="bg-card border border-border rounded-xl p-4 flex items-center gap-4"
-                data-testid={`superfood-${idx}`}
-              >
-                <div className="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center">
-                  <span className="text-3xl">{food.icon}</span>
-                </div>
-                <div>
-                  <h4 className="font-semibold text-foreground">{food.name}</h4>
-                  <p className="text-sm text-muted-foreground">{food.benefit}</p>
-                </div>
-              </div>
-            ))}
-
-            <div className="bg-blue-50 border border-blue-200 rounded-xl p-4 mt-4">
-              <div className="flex items-center gap-2 mb-2">
-                <Droplets size={20} className="text-blue-600" />
-                <h3 className="font-semibold text-blue-800">Hydration Reminder</h3>
-              </div>
-              <p className="text-sm text-blue-700">
-                Drink at least 8 glasses (2L) of water daily. Proper hydration is essential for blood flow and overall performance.
-              </p>
-            </div>
-          </div>
-        )}
+          <p className="text-sm text-blue-700">{phase.focus}</p>
+        </div>
       </div>
     </div>
   );
