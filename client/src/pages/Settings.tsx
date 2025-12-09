@@ -1,19 +1,24 @@
-import { useAuth } from '@/hooks/useAuth';
+import { useApp } from '@/lib/app-context';
 import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
-import { Bell, Shield, LogOut, HelpCircle, ChevronRight, User, Edit } from 'lucide-react';
+import { Bell, Shield, LogOut, HelpCircle, ChevronRight, Edit, RefreshCw } from 'lucide-react';
 import { Link, useLocation } from 'wouter';
 
 export default function Settings() {
-  const { user } = useAuth();
+  const { user, logout, isSubscribed } = useApp();
   const [, setLocation] = useLocation();
-  const userName = (user as any)?.name || 'User';
-  const userBio = (user as any)?.bio || '';
-  const userPhoto = (user as any)?.profilePhoto || '';
-  const isSubscribed = (user as any)?.isSubscribed || false;
+  const userName = user?.name || 'User';
+  const userBio = '';
+  const userPhoto = '';
 
   const handleLogout = () => {
-    window.location.href = "/api/logout";
+    logout();
+    setLocation('/');
+  };
+
+  const handleRetakeAssessment = () => {
+    logout();
+    setLocation('/assessment');
   };
 
   return (
@@ -48,6 +53,12 @@ export default function Settings() {
         <SettingsGroup title="Preferences">
           <SettingsItem icon={Bell} label="Notifications" action={<Switch defaultChecked />} />
           <SettingsItem icon={Shield} label="Privacy Mode" action={<Switch />} />
+        </SettingsGroup>
+
+        <SettingsGroup title="Assessment">
+          <div onClick={handleRetakeAssessment}>
+            <SettingsItem icon={RefreshCw} label="Retake Assessment" />
+          </div>
         </SettingsGroup>
 
         <SettingsGroup title="Support">
