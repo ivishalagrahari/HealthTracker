@@ -90,7 +90,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         id: 'user-' + Date.now(),
         name: generateUsername(),
         condition: finalCondition,
-        isSubscribed: false,
+        isSubscribed: true, // All features are free
         completedDays: [],
         currentDay: 1,
         streak: 0,

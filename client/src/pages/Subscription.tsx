@@ -1,22 +1,13 @@
 import { useApp } from '@/lib/app-context';
 import { useLocation } from 'wouter';
 import { Button } from '@/components/ui/button';
-import { Check, Zap, Crown } from 'lucide-react';
-import { useState } from 'react';
+import { Check, Gift, Sparkles } from 'lucide-react';
 
 export default function Subscription() {
   const { completeOnboarding, condition } = useApp();
   const [, setLocation] = useLocation();
-  const [selectedPlan, setSelectedPlan] = useState<'pro' | 'free'>('pro');
 
-  const handleSubscribe = async () => {
-    if (condition) {
-      completeOnboarding(condition);
-    }
-    setLocation('/payment');
-  };
-
-  const handleContinueFree = async () => {
+  const handleGetStarted = () => {
     if (condition) {
       completeOnboarding(condition);
     }
@@ -26,117 +17,66 @@ export default function Subscription() {
   return (
     <div className="min-h-screen bg-background pb-8">
       <div className="pt-10 px-6 pb-6 text-center">
-        <div className="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
-          <Crown size={32} className="text-primary" />
+        <div className="w-20 h-20 bg-gradient-to-br from-green-400 to-emerald-500 rounded-3xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+          <Gift size={40} className="text-white" />
         </div>
-        <h1 className="text-2xl font-bold text-foreground mb-2">Choose Your Plan</h1>
+        <h1 className="text-2xl font-bold text-foreground mb-2">Everything is FREE!</h1>
         <p className="text-muted-foreground">
-          Start your personalized improvement journey
+          All premium features included at no cost
         </p>
       </div>
 
-      <div className="px-6 space-y-4">
-        <div
-          className={`rounded-2xl p-5 border-2 cursor-pointer transition-all ${
-            selectedPlan === 'pro'
-              ? 'border-primary bg-primary/5'
-              : 'border-border bg-card'
-          }`}
-          onClick={() => setSelectedPlan('pro')}
-        >
-          <div className="flex items-center justify-between mb-4">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 bg-primary rounded-xl flex items-center justify-center">
-                <Zap size={20} className="text-white" />
-              </div>
-              <div>
-                <h3 className="font-bold text-foreground">Pro Plan</h3>
-                <p className="text-sm text-muted-foreground">Ad-free experience</p>
-              </div>
-            </div>
-            <div className="text-right">
-              <p className="text-2xl font-bold text-foreground">₹29</p>
-              <p className="text-xs text-muted-foreground">/month</p>
-            </div>
+      <div className="px-6">
+        <div className="rounded-2xl p-6 border-2 border-green-500 bg-gradient-to-br from-green-50 to-emerald-50">
+          <div className="flex items-center justify-center gap-2 mb-6">
+            <Sparkles size={24} className="text-green-600" />
+            <h3 className="text-xl font-bold text-green-700">Full Access Plan</h3>
+            <Sparkles size={24} className="text-green-600" />
           </div>
           
-          <div className="space-y-2">
+          <div className="text-center mb-6">
+            <p className="text-4xl font-bold text-green-600">₹0</p>
+            <p className="text-sm text-muted-foreground">Forever Free</p>
+          </div>
+          
+          <div className="space-y-3 mb-6">
             <FeatureRow text="Full 30-Day Personalized Plan" />
-            <FeatureRow text="50+ Exercise Videos" />
-            <FeatureRow text="6 Guided Meditations" />
-            <FeatureRow text="Progress Analytics" />
-            <FeatureRow text="No Advertisements" />
+            <FeatureRow text="50+ Exercise Videos with Guidance" />
+            <FeatureRow text="6 Guided Meditation Sessions" />
+            <FeatureRow text="AI Health Coach Chat" />
+            <FeatureRow text="Community Forum Access" />
+            <FeatureRow text="Complete Progress Analytics" />
+            <FeatureRow text="Mood Tracking & Insights" />
+            <FeatureRow text="Nutrition Recommendations" />
+            <FeatureRow text="Educational Articles" />
           </div>
 
-          {selectedPlan === 'pro' && (
-            <Button 
-              className="w-full mt-4 bg-primary text-white font-bold py-3 rounded-xl"
-              onClick={handleSubscribe}
-              data-testid="button-subscribe"
-            >
-              Subscribe Now
-            </Button>
-          )}
-        </div>
-
-        <div
-          className={`rounded-2xl p-5 border-2 cursor-pointer transition-all ${
-            selectedPlan === 'free'
-              ? 'border-primary bg-primary/5'
-              : 'border-border bg-card'
-          }`}
-          onClick={() => setSelectedPlan('free')}
-        >
-          <div className="flex items-center justify-between mb-4">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 bg-muted rounded-xl flex items-center justify-center">
-                <Crown size={20} className="text-muted-foreground" />
-              </div>
-              <div>
-                <h3 className="font-bold text-foreground">Free Plan</h3>
-                <p className="text-sm text-muted-foreground">With advertisements</p>
-              </div>
-            </div>
-            <div className="text-right">
-              <p className="text-2xl font-bold text-foreground">Free</p>
-              <p className="text-xs text-muted-foreground">Forever</p>
-            </div>
-          </div>
-          
-          <div className="space-y-2">
-            <FeatureRow text="Full 30-Day Plan" muted />
-            <FeatureRow text="All Exercise Videos" muted />
-            <FeatureRow text="Basic Progress Tracking" muted />
-            <FeatureRow text="Ads between exercises" muted />
-          </div>
-
-          {selectedPlan === 'free' && (
-            <Button 
-              variant="outline"
-              className="w-full mt-4 font-bold py-3 rounded-xl"
-              onClick={handleContinueFree}
-              data-testid="button-continue-free"
-            >
-              Continue with Ads
-            </Button>
-          )}
+          <Button 
+            className="w-full bg-gradient-to-r from-green-500 to-emerald-500 text-white font-bold py-4 rounded-xl text-lg shadow-lg hover:from-green-600 hover:to-emerald-600 transition-all"
+            onClick={handleGetStarted}
+            data-testid="button-get-started"
+          >
+            Get Started Free
+          </Button>
         </div>
       </div>
 
       <div className="px-6 mt-6">
         <p className="text-xs text-center text-muted-foreground">
-          Cancel anytime • Secure payment • 100% private
+          No credit card required • 100% private • Start improving today
         </p>
       </div>
     </div>
   );
 }
 
-function FeatureRow({ text, muted }: { text: string; muted?: boolean }) {
+function FeatureRow({ text }: { text: string }) {
   return (
-    <div className="flex items-center gap-2">
-      <Check size={16} className={muted ? 'text-muted-foreground' : 'text-primary'} />
-      <span className={`text-sm ${muted ? 'text-muted-foreground' : 'text-foreground'}`}>{text}</span>
+    <div className="flex items-center gap-3">
+      <div className="w-5 h-5 bg-green-500 rounded-full flex items-center justify-center flex-shrink-0">
+        <Check size={12} className="text-white" />
+      </div>
+      <span className="text-sm text-foreground font-medium">{text}</span>
     </div>
   );
 }
