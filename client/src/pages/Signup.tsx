@@ -1,12 +1,12 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useLocation, Link } from 'wouter';
 import { Button } from '@/components/ui/button';
-import { Eye, EyeOff, Mail, Lock, User, ArrowRight, Check } from 'lucide-react';
+import { Eye, EyeOff, Mail, Lock, User, ArrowRight, Check, Crown, Gift } from 'lucide-react';
 import { useApp } from '@/lib/app-context';
 
 export default function Signup() {
-  const [, setLocation] = useLocation();
-  const { signup } = useApp();
+  const [location, setLocation] = useLocation();
+  const { signup, setSubscribed } = useApp();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -15,6 +15,11 @@ export default function Signup() {
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [agreeTerms, setAgreeTerms] = useState(false);
+  
+  // Get plan from URL
+  const urlParams = new URLSearchParams(window.location.search);
+  const selectedPlan = urlParams.get('plan') || 'free';
+  const isPro = selectedPlan === 'pro';
 
   const passwordRequirements = [
     { text: 'At least 8 characters', met: password.length >= 8 },
@@ -48,11 +53,14 @@ export default function Signup() {
 
     setIsLoading(true);
     
-    // Simulate signup - in production this would call an API
     setTimeout(() => {
       const success = signup(name, email, password);
       if (success) {
-        setLocation('/assessment');
+        // Set subscription based on plan
+        if (isPro) {
+          setSubscribed(true);
+        }
+        setLocation('/dashboard');
       } else {
         setError('Email already exists');
       }
@@ -63,12 +71,24 @@ export default function Signup() {
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <div className="flex-1 flex flex-col justify-center px-6 py-8">
+        {/* Plan Badge */}
+        <div className="flex justify-center mb-4">
+          <div className={`inline-flex items-center gap-2 px-4 py-2 rounded-full ${
+            isPro ? 'bg-primary/10 text-primary' : 'bg-green-100 text-green-700'
+          }`}>
+            {isPro ? <Crown size={16} /> : <Gift size={16} />}
+            <span className="text-sm font-medium">
+              {isPro ? 'Pro Plan - ₹29/month' : 'Free Plan'}
+            </span>
+          </div>
+        </div>
+
         <div className="mb-6 text-center">
           <div className="w-16 h-16 bg-gradient-to-br from-primary to-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
             <span className="text-2xl font-bold text-white">PM</span>
           </div>
           <h1 className="text-2xl font-bold text-foreground">Create Account</h1>
-          <p className="text-muted-foreground mt-1">Start your health improvement journey</p>
+          <p className="text-muted-foreground mt-1">Complete your registration</p>
         </div>
 
         <form onSubmit={handleSignup} className="space-y-4">
@@ -182,14 +202,16 @@ export default function Signup() {
           <Button
             type="submit"
             disabled={isLoading}
-            className="w-full bg-primary text-white font-bold py-4 rounded-xl flex items-center justify-center gap-2"
+            className={`w-full font-bold py-4 rounded-xl flex items-center justify-center gap-2 ${
+              isPro ? 'bg-primary text-white' : 'bg-green-500 hover:bg-green-600 text-white'
+            }`}
             data-testid="button-signup"
           >
             {isLoading ? (
               <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
             ) : (
               <>
-                Create Account
+                {isPro ? 'Subscribe & Create Account' : 'Create Free Account'}
                 <ArrowRight size={20} />
               </>
             )}
@@ -203,6 +225,12 @@ export default function Signup() {
               Sign In
             </Link>
           </p>
+        </div>
+
+        <div className="mt-4 text-center">
+          <Link href="/subscription" className="text-sm text-muted-foreground hover:text-primary">
+            ← Change Plan
+          </Link>
         </div>
       </div>
     </div>

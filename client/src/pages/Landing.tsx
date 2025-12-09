@@ -36,7 +36,7 @@ export default function Landing() {
             <Button 
               size="lg" 
               className="w-full h-14 text-lg font-bold bg-primary text-white hover:bg-primary/90 rounded-xl shadow-lg flex items-center justify-center gap-2"
-              onClick={() => setLocation('/signup')}
+              onClick={() => setLocation('/assessment')}
               data-testid="button-get-started"
             >
               Get Started
