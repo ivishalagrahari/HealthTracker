@@ -365,8 +365,8 @@ export default function Assessment() {
                   <Moon className="w-5 h-5 text-indigo-600" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-foreground">Your Estimated Bedtime</h3>
-                  <p className="text-xs text-muted-foreground">Current intimate session duration</p>
+                  <h3 className="font-bold text-foreground">Hypothetical Bed Time</h3>
+                  <p className="text-xs text-muted-foreground">Predicted intimate session duration</p>
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-3">

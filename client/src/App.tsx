@@ -31,6 +31,8 @@ import HelpCenter from "@/pages/HelpCenter";
 import Privacy from "@/pages/Privacy";
 import MoodTracker from "@/pages/MoodTracker";
 import Assessment from "@/pages/Assessment";
+import AIChat from "@/pages/AIChat";
+import Community from "@/pages/Community";
 
 function Router() {
   const { isAuthenticated, isLoading } = useApp();
@@ -138,6 +140,18 @@ function Router() {
       <Route path="/meditation" component={() => (
         <Layout showNav={true}>
           <Meditation />
+        </Layout>
+      )} />
+
+      <Route path="/ai-chat" component={() => (
+        <Layout showNav={true}>
+          <AIChat />
+        </Layout>
+      )} />
+
+      <Route path="/community" component={() => (
+        <Layout showNav={true}>
+          <Community />
         </Layout>
       )} />
 
