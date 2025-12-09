@@ -23,7 +23,7 @@ interface AppState {
   userName: string;
   submitAssessment: () => Promise<void>;
   updateSubscription: (subscribed: boolean) => Promise<void>;
-  completeOnboarding: () => void;
+  completeOnboarding: (overrideCondition?: Condition) => void;
   currentDay: number;
   completedDays: number[];
   completeDay: (day: number) => void;
@@ -83,12 +83,13 @@ export function AppProvider({ children }: { children: ReactNode }) {
     localStorage.setItem('primemen_answers', JSON.stringify({ condition, answers }));
   };
 
-  const completeOnboarding = useCallback(() => {
-    if (condition) {
+  const completeOnboarding = useCallback((overrideCondition?: Condition) => {
+    const finalCondition = overrideCondition || condition;
+    if (finalCondition) {
       const newUser: LocalUser = {
         id: 'user-' + Date.now(),
         name: generateUsername(),
-        condition,
+        condition: finalCondition,
         isSubscribed: false,
         completedDays: [],
         currentDay: 1,
@@ -96,6 +97,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         confidenceScore: 0,
       };
       saveUser(newUser);
+      setCondition(finalCondition);
     }
   }, [condition, saveUser]);
 

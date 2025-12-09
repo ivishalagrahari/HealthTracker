@@ -29,10 +29,9 @@ export default function Subscription() {
       if (condition) {
         completeOnboarding();
       }
-      await updateSubscription(false);
       setLocation('/dashboard');
     } catch (error) {
-      console.error('Error starting free trial:', error);
+      console.error('Error starting free version:', error);
       setLocation('/dashboard');
     }
   };

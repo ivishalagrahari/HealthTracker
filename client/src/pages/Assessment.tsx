@@ -180,8 +180,7 @@ export default function Assessment() {
   const handleContinue = () => {
     const { edPercentage, pePercentage } = calculateResults();
     const primaryCondition = edPercentage > pePercentage ? 'ED' : 'PE';
-    setCondition(primaryCondition);
-    completeOnboarding();
+    completeOnboarding(primaryCondition);
     setLocation('/subscription');
   };
 
