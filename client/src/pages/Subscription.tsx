@@ -8,11 +8,13 @@ export default function Subscription() {
   const [selectedPlan, setSelectedPlan] = useState<'pro' | 'free'>('pro');
 
   const handleSubscribe = () => {
-    setLocation('/signup?plan=pro');
+    localStorage.setItem('primemen_selected_plan', 'pro');
+    setLocation('/signup');
   };
 
   const handleContinueFree = () => {
-    setLocation('/signup?plan=free');
+    localStorage.setItem('primemen_selected_plan', 'free');
+    setLocation('/signup');
   };
 
   return (

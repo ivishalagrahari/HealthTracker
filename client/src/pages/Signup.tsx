@@ -16,9 +16,8 @@ export default function Signup() {
   const [isLoading, setIsLoading] = useState(false);
   const [agreeTerms, setAgreeTerms] = useState(false);
   
-  // Get plan from URL
-  const urlParams = new URLSearchParams(window.location.search);
-  const selectedPlan = urlParams.get('plan') || 'free';
+  // Get plan from localStorage
+  const selectedPlan = localStorage.getItem('primemen_selected_plan') || 'free';
   const isPro = selectedPlan === 'pro';
 
   const passwordRequirements = [
