@@ -61,7 +61,12 @@ function Router() {
 
   return (
     <Switch>
-      <Route path="/" component={ConditionSelection} />
+      <Route path="/" component={() => (
+        <Layout showNav={true}>
+          <Dashboard />
+        </Layout>
+      )} />
+      <Route path="/assessment" component={Assessment} />
       <Route path="/condition" component={ConditionSelection} />
       <Route path="/questionnaire" component={Questionnaire} />
       <Route path="/analysis" component={Analysis} />
@@ -73,6 +78,8 @@ function Router() {
           <Dashboard />
         </Layout>
       )} />
+
+      <Route path="/landing" component={Landing} />
 
       <Route path="/plan" component={() => (
         <Layout showNav={true}>
