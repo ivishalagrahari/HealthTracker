@@ -1,7 +1,7 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useLocation, Link } from 'wouter';
 import { Button } from '@/components/ui/button';
-import { Eye, EyeOff, Mail, Lock, User, ArrowRight, Check, Crown, Gift } from 'lucide-react';
+import { Eye, EyeOff, Mail, Lock, User, ArrowRight, Check, Crown, Gift, ArrowLeft } from 'lucide-react';
 import { useApp } from '@/lib/app-context';
 
 export default function Signup() {
@@ -69,7 +69,19 @@ export default function Signup() {
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
-      <div className="flex-1 flex flex-col justify-center px-6 py-8">
+      {/* Back Button */}
+      <div className="px-4 pt-4">
+        <button 
+          onClick={() => setLocation('/subscription')}
+          className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors"
+          data-testid="button-back"
+        >
+          <ArrowLeft size={20} />
+          <span className="text-sm font-medium">Back</span>
+        </button>
+      </div>
+
+      <div className="flex-1 flex flex-col justify-center px-6 py-4">
         {/* Plan Badge */}
         <div className="flex justify-center mb-4">
           <div className={`inline-flex items-center gap-2 px-4 py-2 rounded-full ${

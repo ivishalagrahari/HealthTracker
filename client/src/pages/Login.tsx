@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useLocation, Link } from 'wouter';
 import { Button } from '@/components/ui/button';
-import { Eye, EyeOff, Mail, Lock, ArrowRight } from 'lucide-react';
+import { Eye, EyeOff, Mail, Lock, ArrowRight, ArrowLeft } from 'lucide-react';
 import { useApp } from '@/lib/app-context';
 
 export default function Login() {
@@ -37,7 +37,19 @@ export default function Login() {
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
-      <div className="flex-1 flex flex-col justify-center px-6 py-12">
+      {/* Back Button */}
+      <div className="px-4 pt-4">
+        <button 
+          onClick={() => setLocation('/')}
+          className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors"
+          data-testid="button-back"
+        >
+          <ArrowLeft size={20} />
+          <span className="text-sm font-medium">Back</span>
+        </button>
+      </div>
+
+      <div className="flex-1 flex flex-col justify-center px-6 py-8">
         <div className="mb-8 text-center">
           <div className="w-16 h-16 bg-gradient-to-br from-primary to-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
             <span className="text-2xl font-bold text-white">PM</span>

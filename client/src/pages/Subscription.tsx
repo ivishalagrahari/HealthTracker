@@ -1,6 +1,6 @@
 import { useLocation } from 'wouter';
 import { Button } from '@/components/ui/button';
-import { Check, Zap, Gift, Crown } from 'lucide-react';
+import { Check, Zap, Gift, Crown, ArrowLeft } from 'lucide-react';
 import { useState } from 'react';
 
 export default function Subscription() {
@@ -19,7 +19,19 @@ export default function Subscription() {
 
   return (
     <div className="min-h-screen bg-background pb-8">
-      <div className="pt-10 px-6 pb-6 text-center">
+      {/* Back Button */}
+      <div className="px-4 pt-4">
+        <button 
+          onClick={() => setLocation('/assessment')}
+          className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors"
+          data-testid="button-back"
+        >
+          <ArrowLeft size={20} />
+          <span className="text-sm font-medium">Back</span>
+        </button>
+      </div>
+      
+      <div className="pt-6 px-6 pb-6 text-center">
         <div className="w-16 h-16 bg-gradient-to-br from-primary to-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
           <Crown size={32} className="text-white" />
         </div>

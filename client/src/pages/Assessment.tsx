@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useLocation } from 'wouter';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
-import { ChevronLeft, Check, Clock, Activity, Moon } from 'lucide-react';
+import { ChevronLeft, Check, Clock, Activity, Moon, ArrowLeft } from 'lucide-react';
 import { CircularProgressbar, buildStyles } from 'react-circular-progressbar';
 import { useApp } from '@/lib/app-context';
 
