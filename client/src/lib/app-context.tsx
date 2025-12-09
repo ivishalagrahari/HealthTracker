@@ -31,6 +31,8 @@ interface AppState {
   isLoading: boolean;
   isAuthenticated: boolean;
   logout: () => void;
+  login: (email: string, password: string) => boolean;
+  signup: (name: string, email: string, password: string) => boolean;
 }
 
 const STORAGE_KEY = 'primemen_user';
@@ -127,6 +129,72 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setAnswers({});
   }, []);
 
+  const login = useCallback((email: string, password: string): boolean => {
+    // Check if user exists in localStorage (simple demo auth)
+    const savedUsers = localStorage.getItem('primemen_users');
+    if (savedUsers) {
+      const users = JSON.parse(savedUsers);
+      const foundUser = users.find((u: any) => u.email === email && u.password === password);
+      if (foundUser) {
+        const localUser: LocalUser = {
+          id: foundUser.id,
+          name: foundUser.name,
+          condition: foundUser.condition || null,
+          isSubscribed: foundUser.isSubscribed || false,
+          completedDays: foundUser.completedDays || [],
+          currentDay: foundUser.currentDay || 1,
+          streak: foundUser.streak || 0,
+          confidenceScore: foundUser.confidenceScore || 0,
+        };
+        saveUser(localUser);
+        setCondition(foundUser.condition || null);
+        return true;
+      }
+    }
+    return false;
+  }, [saveUser]);
+
+  const signup = useCallback((name: string, email: string, password: string): boolean => {
+    // Check if email already exists
+    const savedUsers = localStorage.getItem('primemen_users');
+    const users = savedUsers ? JSON.parse(savedUsers) : [];
+    
+    if (users.find((u: any) => u.email === email)) {
+      return false; // Email exists
+    }
+    
+    // Create new user
+    const newUserData = {
+      id: 'user-' + Date.now(),
+      email,
+      password,
+      name,
+      condition: null,
+      isSubscribed: false,
+      completedDays: [],
+      currentDay: 1,
+      streak: 0,
+      confidenceScore: 0,
+    };
+    
+    users.push(newUserData);
+    localStorage.setItem('primemen_users', JSON.stringify(users));
+    
+    // Auto-login after signup
+    const localUser: LocalUser = {
+      id: newUserData.id,
+      name: newUserData.name,
+      condition: null,
+      isSubscribed: false,
+      completedDays: [],
+      currentDay: 1,
+      streak: 0,
+      confidenceScore: 0,
+    };
+    saveUser(localUser);
+    return true;
+  }, [saveUser]);
+
   const isSubscribed = user?.isSubscribed || false;
   const userName = user?.name || 'User';
   const currentDay = user?.currentDay || 1;
@@ -152,6 +220,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
       isLoading,
       isAuthenticated,
       logout,
+      login,
+      signup,
     }}>
       {children}
     </AppContext.Provider>

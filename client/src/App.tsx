@@ -33,6 +33,8 @@ import MoodTracker from "@/pages/MoodTracker";
 import Assessment from "@/pages/Assessment";
 import AIChat from "@/pages/AIChat";
 import Community from "@/pages/Community";
+import Login from "@/pages/Login";
+import Signup from "@/pages/Signup";
 
 function Router() {
   const { isAuthenticated, isLoading } = useApp();
@@ -49,6 +51,8 @@ function Router() {
     return (
       <Switch>
         <Route path="/" component={Landing} />
+        <Route path="/login" component={Login} />
+        <Route path="/signup" component={Signup} />
         <Route path="/assessment" component={Assessment} />
         <Route path="/condition" component={ConditionSelection} />
         <Route path="/questionnaire" component={Questionnaire} />

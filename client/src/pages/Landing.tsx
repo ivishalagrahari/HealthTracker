@@ -1,14 +1,10 @@
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
-import { useLocation } from 'wouter';
-import { Shield, Zap, Heart } from 'lucide-react';
+import { useLocation, Link } from 'wouter';
+import { Shield, Zap, Heart, ArrowRight } from 'lucide-react';
 
 export default function Landing() {
   const [, setLocation] = useLocation();
-
-  const handleGetStarted = () => {
-    setLocation('/assessment');
-  };
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
@@ -19,8 +15,8 @@ export default function Landing() {
           transition={{ duration: 0.5 }}
           className="text-center max-w-md"
         >
-          <div className="w-20 h-20 bg-primary rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg">
-            <Zap size={40} className="text-white" />
+          <div className="w-20 h-20 bg-gradient-to-br from-primary to-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg">
+            <span className="text-3xl font-bold text-white">PM</span>
           </div>
           
           <h1 className="text-3xl font-bold text-foreground mb-3">
@@ -36,17 +32,33 @@ export default function Landing() {
             <FeatureItem icon={Heart} text="Science-Backed Exercises" />
           </div>
 
-          <Button 
-            size="lg" 
-            className="w-full h-14 text-lg font-bold bg-primary text-primary-foreground hover:bg-primary/90 rounded-xl shadow-lg"
-            onClick={handleGetStarted}
-            data-testid="button-get-started"
-          >
-            Get Started
-          </Button>
+          <div className="space-y-3">
+            <Button 
+              size="lg" 
+              className="w-full h-14 text-lg font-bold bg-primary text-white hover:bg-primary/90 rounded-xl shadow-lg flex items-center justify-center gap-2"
+              onClick={() => setLocation('/signup')}
+              data-testid="button-get-started"
+            >
+              Get Started
+              <ArrowRight size={20} />
+            </Button>
+            
+            <Button 
+              size="lg" 
+              variant="outline"
+              className="w-full h-14 text-lg font-medium rounded-xl"
+              onClick={() => setLocation('/login')}
+              data-testid="button-login"
+            >
+              I already have an account
+            </Button>
+          </div>
           
-          <p className="text-xs text-muted-foreground text-center mt-4 px-4">
-            By continuing, you agree to our Terms of Service and Privacy Policy
+          <p className="text-xs text-muted-foreground text-center mt-6 px-4">
+            By continuing, you agree to our{' '}
+            <Link href="/privacy" className="text-primary hover:underline">Terms of Service</Link>
+            {' '}and{' '}
+            <Link href="/privacy" className="text-primary hover:underline">Privacy Policy</Link>
           </p>
         </motion.div>
       </div>
