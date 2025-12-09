@@ -10,7 +10,7 @@ export default function Landing() {
   const { isAuthenticated } = useAuth();
 
   const handleGetStarted = () => {
-    setLocation('/condition');
+    setLocation('/assessment');
   };
 
   return (

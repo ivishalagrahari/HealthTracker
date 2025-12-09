@@ -30,6 +30,7 @@ import Profile from "@/pages/Profile";
 import HelpCenter from "@/pages/HelpCenter";
 import Privacy from "@/pages/Privacy";
 import MoodTracker from "@/pages/MoodTracker";
+import Assessment from "@/pages/Assessment";
 
 function Router() {
   const { isAuthenticated, isLoading } = useApp();
@@ -46,6 +47,7 @@ function Router() {
     return (
       <Switch>
         <Route path="/" component={Landing} />
+        <Route path="/assessment" component={Assessment} />
         <Route path="/condition" component={ConditionSelection} />
         <Route path="/questionnaire" component={Questionnaire} />
         <Route path="/analysis" component={Analysis} />
