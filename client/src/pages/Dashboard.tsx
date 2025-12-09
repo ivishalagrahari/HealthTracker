@@ -4,6 +4,7 @@ import { Activity, Brain, Play, BookOpen, BarChart3, Sparkles, Wind, Apple, Tren
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { useAuth } from '@/hooks/useAuth';
+import { AdBanner } from '@/components/AdBanner';
 
 export default function Dashboard() {
   const { user } = useAuth();
@@ -95,6 +96,9 @@ export default function Dashboard() {
             Your 30 Days Plan
           </Button>
         </div>
+
+        {/* AD BANNER FOR FREE USERS */}
+        <AdBanner />
 
         {/* MAIN CARDS */}
         <div className="space-y-3">

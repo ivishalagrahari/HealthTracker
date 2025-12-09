@@ -158,16 +158,21 @@ export default function Assessment() {
   const calculateResults = () => {
     let totalEdScore = 0;
     let totalPeScore = 0;
-    const maxEdScore = ASSESSMENT_QUESTIONS.length * 3;
-    const maxPeScore = ASSESSMENT_QUESTIONS.length * 3;
+
+    let maxEdScore = 0;
+    let maxPeScore = 0;
+    ASSESSMENT_QUESTIONS.forEach(q => {
+      maxEdScore += Math.max(...q.options.map(o => o.edScore));
+      maxPeScore += Math.max(...q.options.map(o => o.peScore));
+    });
 
     Object.values(answers).forEach(answer => {
       totalEdScore += answer.edScore;
       totalPeScore += answer.peScore;
     });
 
-    const edPercentage = Math.round((totalEdScore / maxEdScore) * 100);
-    const pePercentage = Math.round((totalPeScore / maxPeScore) * 100);
+    const edPercentage = maxEdScore > 0 ? Math.round((totalEdScore / maxEdScore) * 100) : 0;
+    const pePercentage = maxPeScore > 0 ? Math.round((totalPeScore / maxPeScore) * 100) : 0;
 
     return { edPercentage, pePercentage };
   };

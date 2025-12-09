@@ -77,7 +77,7 @@ export default function Subscription() {
               </div>
 
               <div className="flex items-baseline gap-1">
-                <span className="text-5xl font-bold">₹99</span>
+                <span className="text-5xl font-bold">₹29</span>
                 <span className={selectedPlan === 'pro' ? 'text-blue-100' : 'text-[#88A0BB]'}>/month</span>
               </div>
 
@@ -118,13 +118,13 @@ export default function Subscription() {
           >
             <div className="space-y-6 text-white">
               <div>
-                <h2 className="text-2xl font-bold mb-2">Free Trial</h2>
-                <p className="text-[#88A0BB]">Start your journey risk-free</p>
+                <h2 className="text-2xl font-bold mb-2">Free with Ads</h2>
+                <p className="text-[#88A0BB]">Access everything, ad-supported</p>
               </div>
 
               <div className="flex items-baseline gap-1">
                 <span className="text-5xl font-bold">Free</span>
-                <span className="text-[#88A0BB]">7 days included</span>
+                <span className="text-[#88A0BB]">Forever</span>
               </div>
 
               <Button 
@@ -133,17 +133,18 @@ export default function Subscription() {
                 onClick={handleStartFreeTrial}
                 data-testid="button-start-free-trial"
               >
-                Start Free Trial
+                Continue with Ads
               </Button>
 
               <div className="space-y-3 border-t border-white/20 pt-6">
-                <FreeFeatureItem text="Basic Exercise Plan" />
-                <FreeFeatureItem text="Limited Video Access" />
-                <FreeFeatureItem text="Basic Progress Tracking" />
+                <FreeFeatureItem text="Full 30-Day Exercise Plan" />
+                <FreeFeatureItem text="All Video Access" />
+                <FreeFeatureItem text="Progress Tracking" />
+                <FreeFeatureItem text="Ads between exercises" />
               </div>
 
               <div className="text-sm text-[#88A0BB] font-medium text-center">
-                Upgrade to Pro to unlock full features
+                Upgrade to Pro for ad-free experience
               </div>
             </div>
           </div>
@@ -210,8 +211,8 @@ export default function Subscription() {
               answer="Yes! Cancel anytime with no penalty. Your access continues until the end of your billing period."
             />
             <FAQItem 
-              question="Is there a free trial?"
-              answer="Yes, 7 days free to explore all Pro features. No credit card required to start."
+              question="Is there a free version?"
+              answer="Yes! The free version gives you full access to all features with occasional ads. Upgrade to Pro for an ad-free experience."
             />
             <FAQItem 
               question="How personalized is my plan?"
