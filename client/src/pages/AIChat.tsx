@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { Send, Bot, User } from 'lucide-react';
+import { Send, Bot, User, Crown, MessageCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useApp } from '@/lib/app-context';
+import { useLocation } from 'wouter';
 
 interface Message {
   id: number;
@@ -19,7 +20,8 @@ const SAMPLE_RESPONSES = [
 ];
 
 export default function AIChat() {
-  const { user, condition } = useApp();
+  const [, setLocation] = useLocation();
+  const { user, condition, isSubscribed, chatMessagesRemaining, useChatMessage } = useApp();
   const [messages, setMessages] = useState<Message[]>([
     {
       id: 1,
@@ -30,9 +32,21 @@ export default function AIChat() {
   ]);
   const [input, setInput] = useState('');
   const [isTyping, setIsTyping] = useState(false);
+  const [showLimitReached, setShowLimitReached] = useState(false);
 
   const handleSend = () => {
     if (!input.trim()) return;
+
+    if (!isSubscribed && chatMessagesRemaining <= 0) {
+      setShowLimitReached(true);
+      return;
+    }
+
+    const canSend = useChatMessage();
+    if (!canSend) {
+      setShowLimitReached(true);
+      return;
+    }
 
     const userMessage: Message = {
       id: messages.length + 1,
@@ -61,16 +75,32 @@ export default function AIChat() {
   return (
     <div className="min-h-screen bg-background flex flex-col pb-20">
       <div className="bg-card border-b border-border px-5 py-4">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 bg-primary rounded-full flex items-center justify-center">
-            <Bot size={20} className="text-white" />
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 bg-primary rounded-full flex items-center justify-center">
+              <Bot size={20} className="text-white" />
+            </div>
+            <div>
+              <h1 className="font-bold text-foreground">AI Health Coach</h1>
+              <p className="text-xs text-muted-foreground">Ask me anything about your plan</p>
+            </div>
           </div>
-          <div>
-            <h1 className="font-bold text-foreground">AI Health Coach</h1>
-            <p className="text-xs text-muted-foreground">Ask me anything about your plan</p>
-          </div>
+          {!isSubscribed && (
+            <div className="flex items-center gap-1 bg-blue-50 text-blue-700 px-3 py-1.5 rounded-full text-xs font-medium">
+              <MessageCircle size={14} />
+              {chatMessagesRemaining}/15 today
+            </div>
+          )}
         </div>
       </div>
+
+      {!isSubscribed && chatMessagesRemaining <= 5 && chatMessagesRemaining > 0 && (
+        <div className="bg-amber-50 border-b border-amber-200 px-4 py-2">
+          <p className="text-xs text-amber-700 text-center">
+            Only {chatMessagesRemaining} messages left today. Upgrade to Pro for unlimited access!
+          </p>
+        </div>
+      )}
 
       <div className="flex-1 overflow-y-auto px-4 py-4 space-y-4">
         {messages.map((message) => (
@@ -118,6 +148,37 @@ export default function AIChat() {
         )}
       </div>
 
+      {showLimitReached && (
+        <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+          <div className="bg-card rounded-2xl p-6 max-w-sm w-full text-center">
+            <div className="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4">
+              <MessageCircle size={32} className="text-amber-600" />
+            </div>
+            <h2 className="text-xl font-bold text-foreground mb-2">Daily Limit Reached</h2>
+            <p className="text-muted-foreground mb-6">
+              You've used all 15 free messages for today. Upgrade to Pro for unlimited AI chat access!
+            </p>
+            <div className="space-y-3">
+              <Button 
+                onClick={() => setLocation('/subscription')}
+                className="w-full bg-primary text-white"
+                data-testid="button-upgrade"
+              >
+                <Crown size={18} className="mr-2" />
+                Upgrade to Pro - ₹29/month
+              </Button>
+              <Button 
+                variant="outline"
+                onClick={() => setShowLimitReached(false)}
+                className="w-full"
+              >
+                Continue Tomorrow
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
+
       <div className="fixed bottom-16 left-0 right-0 bg-card border-t border-border px-4 py-3">
         <div className="flex gap-2 max-w-2xl mx-auto">
           <input
@@ -125,14 +186,15 @@ export default function AIChat() {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyPress={(e) => e.key === 'Enter' && handleSend()}
-            placeholder="Ask about your health plan..."
-            className="flex-1 bg-muted rounded-xl px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary"
+            placeholder={chatMessagesRemaining <= 0 && !isSubscribed ? "Daily limit reached..." : "Ask about your health plan..."}
+            disabled={chatMessagesRemaining <= 0 && !isSubscribed}
+            className="flex-1 bg-muted rounded-xl px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary disabled:opacity-50"
             data-testid="input-chat-message"
           />
           <Button 
             onClick={handleSend} 
             className="bg-primary text-white rounded-xl px-4"
-            disabled={!input.trim()}
+            disabled={!input.trim() || (chatMessagesRemaining <= 0 && !isSubscribed)}
             data-testid="button-send-message"
           >
             <Send size={20} />

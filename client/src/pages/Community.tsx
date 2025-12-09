@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { MessageSquare, ThumbsUp, Send, Plus, ArrowLeft, MoreHorizontal } from 'lucide-react';
+import { MessageSquare, ThumbsUp, Send, Plus, ArrowLeft, Crown, Clock, Zap } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useApp } from '@/lib/app-context';
+import { useLocation } from 'wouter';
 
 interface Comment {
   id: number;
@@ -188,7 +189,8 @@ const CATEGORIES = [
 ];
 
 export default function Community() {
-  const { user } = useApp();
+  const [, setLocation] = useLocation();
+  const { user, isSubscribed, forumPostsRemaining, useForumPost, hasForumPass, purchaseForumPass } = useApp();
   const [posts, setPosts] = useState<Post[]>(SAMPLE_POSTS);
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [showNewPost, setShowNewPost] = useState(false);
@@ -196,6 +198,8 @@ export default function Community() {
   const [newPostContent, setNewPostContent] = useState('');
   const [selectedPost, setSelectedPost] = useState<Post | null>(null);
   const [newComment, setNewComment] = useState('');
+  const [showLimitModal, setShowLimitModal] = useState(false);
+  const [showDayPassModal, setShowDayPassModal] = useState(false);
 
   const filteredPosts = selectedCategory === 'all' 
     ? posts 
@@ -223,6 +227,19 @@ export default function Community() {
 
   const handleNewPost = () => {
     if (!newPostTitle.trim() || !newPostContent.trim()) return;
+
+    if (!isSubscribed && !hasForumPass && forumPostsRemaining <= 0) {
+      setShowNewPost(false);
+      setShowLimitModal(true);
+      return;
+    }
+
+    const canPost = useForumPost();
+    if (!canPost) {
+      setShowNewPost(false);
+      setShowLimitModal(true);
+      return;
+    }
     
     const newPost: Post = {
       id: posts.length + 1,
@@ -274,6 +291,12 @@ export default function Community() {
     setNewComment('');
   };
 
+  const handlePurchaseDayPass = () => {
+    purchaseForumPass();
+    setShowDayPassModal(false);
+    setShowLimitModal(false);
+  };
+
   const getCategoryColor = (category: string) => {
     switch (category) {
       case 'success': return 'bg-green-100 text-green-700';
@@ -283,7 +306,6 @@ export default function Community() {
     }
   };
 
-  // Post Detail View
   if (selectedPost) {
     return (
       <div className="min-h-screen bg-background pb-24">
@@ -377,7 +399,6 @@ export default function Community() {
     );
   }
 
-  // Main Community View
   return (
     <div className="min-h-screen bg-background pb-24">
       <div className="bg-card border-b border-border px-5 py-4">
@@ -394,6 +415,30 @@ export default function Community() {
             <Plus size={18} className="mr-1" /> Post
           </Button>
         </div>
+
+        {!isSubscribed && !hasForumPass && (
+          <div className="bg-blue-50 border border-blue-200 rounded-xl p-3 mb-4 flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <MessageSquare size={18} className="text-blue-600" />
+              <span className="text-sm text-blue-700">{forumPostsRemaining}/3 posts today</span>
+            </div>
+            <button 
+              onClick={() => setShowDayPassModal(true)}
+              className="flex items-center gap-1 bg-amber-500 text-white px-3 py-1.5 rounded-lg text-xs font-medium"
+              data-testid="button-day-pass"
+            >
+              <Zap size={14} />
+              ₹9 Day Pass
+            </button>
+          </div>
+        )}
+
+        {hasForumPass && (
+          <div className="bg-green-50 border border-green-200 rounded-xl p-3 mb-4 flex items-center gap-2">
+            <Zap size={18} className="text-green-600" />
+            <span className="text-sm text-green-700 font-medium">Day Pass Active - Unlimited posting!</span>
+          </div>
+        )}
         
         <div className="flex gap-2 overflow-x-auto pb-2">
           {CATEGORIES.map(cat => (
@@ -447,6 +492,97 @@ export default function Community() {
                 data-testid="button-submit-post"
               >
                 <Send size={16} className="mr-2" /> Post
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {showLimitModal && (
+        <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+          <div className="bg-card rounded-2xl p-6 max-w-sm w-full text-center">
+            <div className="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4">
+              <MessageSquare size={32} className="text-amber-600" />
+            </div>
+            <h2 className="text-xl font-bold text-foreground mb-2">Daily Limit Reached</h2>
+            <p className="text-muted-foreground mb-6">
+              You've used your 3 free posts for today. Get more access:
+            </p>
+            <div className="space-y-3">
+              <button 
+                onClick={() => {
+                  setShowLimitModal(false);
+                  setShowDayPassModal(true);
+                }}
+                className="w-full bg-amber-500 text-white py-3 rounded-xl font-semibold flex items-center justify-center gap-2"
+                data-testid="button-buy-day-pass"
+              >
+                <Zap size={18} />
+                Get Day Pass - ₹9
+              </button>
+              <Button 
+                onClick={() => setLocation('/subscription')}
+                className="w-full bg-primary text-white"
+                data-testid="button-upgrade-pro"
+              >
+                <Crown size={18} className="mr-2" />
+                Upgrade to Pro - ₹29/month
+              </Button>
+              <Button 
+                variant="outline"
+                onClick={() => setShowLimitModal(false)}
+                className="w-full"
+              >
+                Continue Tomorrow
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {showDayPassModal && (
+        <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+          <div className="bg-card rounded-2xl p-6 max-w-sm w-full text-center">
+            <div className="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4">
+              <Zap size={32} className="text-amber-600" />
+            </div>
+            <h2 className="text-xl font-bold text-foreground mb-2">1-Day Forum Pass</h2>
+            <div className="text-3xl font-bold text-primary mb-2">₹9</div>
+            <p className="text-muted-foreground mb-6">
+              Get unlimited forum access for 24 hours!
+            </p>
+            <div className="bg-muted rounded-xl p-4 mb-6 text-left">
+              <div className="flex items-center gap-2 text-sm text-foreground mb-2">
+                <Clock size={16} className="text-primary" />
+                Valid for 24 hours from purchase
+              </div>
+              <div className="flex items-center gap-2 text-sm text-foreground mb-2">
+                <MessageSquare size={16} className="text-primary" />
+                Unlimited posts & comments
+              </div>
+              <div className="flex items-center gap-2 text-sm text-foreground">
+                <Zap size={16} className="text-primary" />
+                Instant activation
+              </div>
+            </div>
+            <div className="space-y-3">
+              <Button 
+                onClick={handlePurchaseDayPass}
+                className="w-full bg-amber-500 hover:bg-amber-600 text-white"
+                data-testid="button-confirm-day-pass"
+              >
+                <Zap size={18} className="mr-2" />
+                Buy Now - ₹9
+              </Button>
+              <p className="text-xs text-muted-foreground">
+                Demo mode: Payment will be processed via Razorpay in production
+              </p>
+              <Button 
+                variant="outline"
+                onClick={() => setShowDayPassModal(false)}
+                className="w-full"
+              >
+                Cancel
               </Button>
             </div>
           </div>

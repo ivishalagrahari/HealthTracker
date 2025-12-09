@@ -11,6 +11,11 @@ interface LocalUser {
   currentDay: number;
   streak: number;
   confidenceScore: number;
+  dailyChatCount: number;
+  chatResetDate: string;
+  forumPassExpiry: string | null;
+  dailyForumPosts: number;
+  forumResetDate: string;
 }
 
 interface AppState {
@@ -33,9 +38,17 @@ interface AppState {
   logout: () => void;
   login: (email: string, password: string) => boolean;
   signup: (name: string, email: string, password: string) => boolean;
+  chatMessagesRemaining: number;
+  useChatMessage: () => boolean;
+  forumPostsRemaining: number;
+  useForumPost: () => boolean;
+  hasForumPass: boolean;
+  purchaseForumPass: () => void;
 }
 
 const STORAGE_KEY = 'primemen_user';
+const FREE_CHAT_LIMIT = 15;
+const FREE_FORUM_LIMIT = 3;
 
 function generateUsername(): string {
   const adjectives = ['Strong', 'Brave', 'Focused', 'Calm', 'Wise', 'Bold', 'Swift', 'Steady'];
@@ -44,6 +57,10 @@ function generateUsername(): string {
   const adj = adjectives[Math.floor(Math.random() * adjectives.length)];
   const noun = nouns[Math.floor(Math.random() * nouns.length)];
   return `${adj}_${noun}_${number}`;
+}
+
+function getTodayString(): string {
+  return new Date().toISOString().split('T')[0];
 }
 
 const AppContext = createContext<AppState | undefined>(undefined);
@@ -60,8 +77,21 @@ export function AppProvider({ children }: { children: ReactNode }) {
         const saved = localStorage.getItem(STORAGE_KEY);
         if (saved) {
           const parsedUser = JSON.parse(saved);
+          const today = getTodayString();
+          if (parsedUser.chatResetDate !== today) {
+            parsedUser.dailyChatCount = 0;
+            parsedUser.chatResetDate = today;
+          }
+          if (parsedUser.forumResetDate !== today) {
+            parsedUser.dailyForumPosts = 0;
+            parsedUser.forumResetDate = today;
+          }
+          if (parsedUser.forumPassExpiry && new Date(parsedUser.forumPassExpiry) < new Date()) {
+            parsedUser.forumPassExpiry = null;
+          }
           setUser(parsedUser);
           setCondition(parsedUser.condition || null);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(parsedUser));
         }
       } catch (error) {
         console.error("Error loading user:", error);
@@ -74,6 +104,16 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const saveUser = useCallback((userData: LocalUser) => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(userData));
     setUser(userData);
+    
+    const savedUsers = localStorage.getItem('primemen_users');
+    if (savedUsers) {
+      const users = JSON.parse(savedUsers);
+      const userIndex = users.findIndex((u: any) => u.id === userData.id);
+      if (userIndex >= 0) {
+        users[userIndex] = { ...users[userIndex], ...userData };
+        localStorage.setItem('primemen_users', JSON.stringify(users));
+      }
+    }
   }, []);
 
   const setAnswer = (id: number, value: any) => {
@@ -88,15 +128,21 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const completeOnboarding = useCallback((overrideCondition?: Condition) => {
     const finalCondition = overrideCondition || condition;
     if (finalCondition) {
+      const today = getTodayString();
       const newUser: LocalUser = {
         id: 'user-' + Date.now(),
         name: generateUsername(),
         condition: finalCondition,
-        isSubscribed: false, // Free plan with ads by default
+        isSubscribed: false,
         completedDays: [],
         currentDay: 1,
         streak: 0,
         confidenceScore: 0,
+        dailyChatCount: 0,
+        chatResetDate: today,
+        forumPassExpiry: null,
+        dailyForumPosts: 0,
+        forumResetDate: today,
       };
       saveUser(newUser);
       setCondition(finalCondition);
@@ -130,12 +176,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const login = useCallback((email: string, password: string): boolean => {
-    // Check if user exists in localStorage (simple demo auth)
     const savedUsers = localStorage.getItem('primemen_users');
     if (savedUsers) {
       const users = JSON.parse(savedUsers);
       const foundUser = users.find((u: any) => u.email === email && u.password === password);
       if (foundUser) {
+        const today = getTodayString();
         const localUser: LocalUser = {
           id: foundUser.id,
           name: foundUser.name,
@@ -145,6 +191,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
           currentDay: foundUser.currentDay || 1,
           streak: foundUser.streak || 0,
           confidenceScore: foundUser.confidenceScore || 0,
+          dailyChatCount: foundUser.dailyChatCount || 0,
+          chatResetDate: foundUser.chatResetDate || today,
+          forumPassExpiry: foundUser.forumPassExpiry || null,
+          dailyForumPosts: foundUser.dailyForumPosts || 0,
+          forumResetDate: foundUser.forumResetDate || today,
         };
         saveUser(localUser);
         setCondition(foundUser.condition || null);
@@ -155,15 +206,14 @@ export function AppProvider({ children }: { children: ReactNode }) {
   }, [saveUser]);
 
   const signup = useCallback((name: string, email: string, password: string): boolean => {
-    // Check if email already exists
     const savedUsers = localStorage.getItem('primemen_users');
     const users = savedUsers ? JSON.parse(savedUsers) : [];
     
     if (users.find((u: any) => u.email === email)) {
-      return false; // Email exists
+      return false;
     }
     
-    // Create new user
+    const today = getTodayString();
     const newUserData = {
       id: 'user-' + Date.now(),
       email,
@@ -175,12 +225,16 @@ export function AppProvider({ children }: { children: ReactNode }) {
       currentDay: 1,
       streak: 0,
       confidenceScore: 0,
+      dailyChatCount: 0,
+      chatResetDate: today,
+      forumPassExpiry: null,
+      dailyForumPosts: 0,
+      forumResetDate: today,
     };
     
     users.push(newUserData);
     localStorage.setItem('primemen_users', JSON.stringify(users));
     
-    // Auto-login after signup
     const localUser: LocalUser = {
       id: newUserData.id,
       name: newUserData.name,
@@ -190,16 +244,88 @@ export function AppProvider({ children }: { children: ReactNode }) {
       currentDay: 1,
       streak: 0,
       confidenceScore: 0,
+      dailyChatCount: 0,
+      chatResetDate: today,
+      forumPassExpiry: null,
+      dailyForumPosts: 0,
+      forumResetDate: today,
     };
     saveUser(localUser);
     return true;
   }, [saveUser]);
+
+  const useChatMessage = useCallback((): boolean => {
+    if (!user) return false;
+    if (user.isSubscribed) return true;
+    
+    const today = getTodayString();
+    let currentCount = user.dailyChatCount;
+    let resetDate = user.chatResetDate;
+    
+    if (resetDate !== today) {
+      currentCount = 0;
+      resetDate = today;
+    }
+    
+    if (currentCount >= FREE_CHAT_LIMIT) return false;
+    
+    saveUser({
+      ...user,
+      dailyChatCount: currentCount + 1,
+      chatResetDate: resetDate,
+    });
+    return true;
+  }, [user, saveUser]);
+
+  const useForumPost = useCallback((): boolean => {
+    if (!user) return false;
+    if (user.isSubscribed) return true;
+    if (user.forumPassExpiry && new Date(user.forumPassExpiry) > new Date()) return true;
+    
+    const today = getTodayString();
+    let currentCount = user.dailyForumPosts;
+    let resetDate = user.forumResetDate;
+    
+    if (resetDate !== today) {
+      currentCount = 0;
+      resetDate = today;
+    }
+    
+    if (currentCount >= FREE_FORUM_LIMIT) return false;
+    
+    saveUser({
+      ...user,
+      dailyForumPosts: currentCount + 1,
+      forumResetDate: resetDate,
+    });
+    return true;
+  }, [user, saveUser]);
+
+  const purchaseForumPass = useCallback(() => {
+    if (!user) return;
+    const expiry = new Date();
+    expiry.setDate(expiry.getDate() + 1);
+    saveUser({
+      ...user,
+      forumPassExpiry: expiry.toISOString(),
+    });
+  }, [user, saveUser]);
 
   const isSubscribed = user?.isSubscribed || false;
   const userName = user?.name || 'User';
   const currentDay = user?.currentDay || 1;
   const completedDays = user?.completedDays || [];
   const isAuthenticated = !!user;
+  
+  const today = getTodayString();
+  const chatMessagesRemaining = user 
+    ? (user.isSubscribed ? 999 : Math.max(0, FREE_CHAT_LIMIT - (user.chatResetDate === today ? user.dailyChatCount : 0)))
+    : FREE_CHAT_LIMIT;
+  
+  const hasForumPass = user?.forumPassExpiry ? new Date(user.forumPassExpiry) > new Date() : false;
+  const forumPostsRemaining = user
+    ? (user.isSubscribed || hasForumPass ? 999 : Math.max(0, FREE_FORUM_LIMIT - (user.forumResetDate === today ? user.dailyForumPosts : 0)))
+    : FREE_FORUM_LIMIT;
 
   return (
     <AppContext.Provider value={{ 
@@ -222,6 +348,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
       logout,
       login,
       signup,
+      chatMessagesRemaining,
+      useChatMessage,
+      forumPostsRemaining,
+      useForumPost,
+      hasForumPass,
+      purchaseForumPass,
     }}>
       {children}
     </AppContext.Provider>
