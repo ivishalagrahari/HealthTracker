@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
-import { ChevronLeft, Play, Pause, Volume2, RotateCcw, Zap, Loader2 } from 'lucide-react';
+import { ChevronLeft, Play, Pause, RotateCcw, Loader2, Clock, Star, Sparkles } from 'lucide-react';
 import { useLocation } from 'wouter';
 
 interface Meditation {
@@ -10,7 +10,6 @@ interface Meditation {
   description: string;
   benefit: string;
   icon: string;
-  color: string;
   focusArea: string;
   audioUrl: string;
 }
@@ -21,10 +20,9 @@ const MEDITATIONS: Meditation[] = [
     title: 'Quick Calm', 
     duration: 180, 
     durationLabel: '3 min', 
-    description: 'A short ambient meditation session perfect for moments of high stress. Close your eyes, breathe deeply, and let the calming music restore your peace.', 
+    description: 'A short meditation perfect for moments of high stress. Close your eyes and breathe deeply.', 
     benefit: 'Reduces anxiety & increases focus', 
     icon: '🧘‍♂️', 
-    color: 'from-[#F2B43B]', 
     focusArea: 'Breathing & Grounding', 
     audioUrl: 'https://cdn.pixabay.com/audio/2024/10/08/audio_c2fcf2f5a7.mp3'
   },
@@ -33,10 +31,9 @@ const MEDITATIONS: Meditation[] = [
     title: 'Deep Relaxation', 
     duration: 600, 
     durationLabel: '10 min', 
-    description: 'A comprehensive ambient soundscape for deep relaxation. Let the gentle tones wash away tension as you practice body awareness.', 
+    description: 'Complete relaxation session with soothing sounds. Let tension melt away.', 
     benefit: 'Complete stress relief & better sleep', 
     icon: '🌙', 
-    color: 'from-[#1A66FF]', 
     focusArea: 'Full Body Relaxation', 
     audioUrl: 'https://cdn.pixabay.com/audio/2024/09/10/audio_6e5d7d1912.mp3'
   },
@@ -45,10 +42,9 @@ const MEDITATIONS: Meditation[] = [
     title: 'Focus & Energy', 
     duration: 480, 
     durationLabel: '8 min', 
-    description: 'Energizing ambient music to boost mental clarity and presence. Perfect for starting your day with intention and focus.', 
+    description: 'Energizing music to boost mental clarity. Perfect for starting your day.', 
     benefit: 'Improves concentration & confidence', 
     icon: '⚡', 
-    color: 'from-[#0E4B91]', 
     focusArea: 'Mental Clarity', 
     audioUrl: 'https://cdn.pixabay.com/audio/2024/11/14/audio_185c63dbe4.mp3'
   },
@@ -57,10 +53,9 @@ const MEDITATIONS: Meditation[] = [
     title: 'Sleep Preparation', 
     duration: 720, 
     durationLabel: '12 min', 
-    description: 'Gentle, soothing ambient music designed to prepare your mind and body for restful, restorative sleep.', 
+    description: 'Gentle sounds to prepare your mind for restful, restorative sleep.', 
     benefit: 'Improves sleep quality & duration', 
     icon: '😴', 
-    color: 'from-violet-500', 
     focusArea: 'Sleep & Rest', 
     audioUrl: 'https://cdn.pixabay.com/audio/2024/08/08/audio_ad5bd67abb.mp3'
   },
@@ -69,10 +64,9 @@ const MEDITATIONS: Meditation[] = [
     title: 'Stress Relief', 
     duration: 360, 
     durationLabel: '6 min', 
-    description: 'Calming ambient session for tension release. Let go of physical and mental stress as the peaceful sounds guide you to serenity.', 
+    description: 'Release physical and mental tension. Find your inner peace.', 
     benefit: 'Lowers stress hormones', 
     icon: '🕉️', 
-    color: 'from-emerald-500', 
     focusArea: 'Tension Release', 
     audioUrl: 'https://cdn.pixabay.com/audio/2024/07/30/audio_3c83fc0f21.mp3'
   },
@@ -81,10 +75,9 @@ const MEDITATIONS: Meditation[] = [
     title: 'Confidence Boost', 
     duration: 540, 
     durationLabel: '9 min', 
-    description: 'Uplifting ambient meditation to build self-confidence, emotional resilience and inner strength through positive energy.', 
+    description: 'Build self-confidence and inner strength through positive energy.', 
     benefit: 'Increases self-assurance', 
     icon: '💪', 
-    color: 'from-orange-500', 
     focusArea: 'Mental Strength', 
     audioUrl: 'https://cdn.pixabay.com/audio/2024/06/11/audio_4b5f3c8a47.mp3'
   },
@@ -171,88 +164,91 @@ export default function Meditation() {
 
   if (selectedMeditation) {
     return (
-      <div className="w-full min-h-screen bg-gradient-to-b from-[#0A1A2F] via-[#0D2847] to-[#0A1A2F] pb-24">
-        <div className="sticky top-0 z-20 bg-[#0A1A2F]/95 backdrop-blur-sm border-b border-[#F2B43B]/20 px-6 py-4 flex items-center gap-4">
-          <button onClick={() => setSelectedMeditation(null)} className="p-2 hover:bg-white/10 rounded-lg transition-colors">
-            <ChevronLeft size={24} className="text-white" />
+      <div className="min-h-screen bg-background pb-24">
+        <div className="sticky top-0 z-20 bg-card border-b border-border px-4 py-4 flex items-center gap-3">
+          <button onClick={() => setSelectedMeditation(null)} className="p-2 hover:bg-muted rounded-lg transition-colors">
+            <ChevronLeft size={24} className="text-foreground" />
           </button>
-          <h1 className="text-lg font-bold text-white flex-1">{selectedMeditation.title}</h1>
+          <h1 className="text-lg font-bold text-foreground">{selectedMeditation.title}</h1>
         </div>
 
-        <div className="px-6 py-8 space-y-8">
+        <div className="px-5 py-6 space-y-6">
           <div className="flex justify-center">
-            <div className={`w-32 h-32 rounded-full bg-gradient-to-br ${selectedMeditation.color} to-transparent flex items-center justify-center text-7xl shadow-2xl`}>
+            <div className="w-28 h-28 rounded-full bg-primary/10 flex items-center justify-center text-6xl">
               {selectedMeditation.icon}
             </div>
           </div>
 
-          <div className="text-center space-y-3">
-            <h2 className="text-3xl font-bold text-white">{selectedMeditation.title}</h2>
-            <p className="text-[#B0C4DE]">{selectedMeditation.description}</p>
-            <div className="flex items-center justify-center gap-2 pt-2">
-              <Zap size={16} className="text-[#F2B43B]" />
-              <p className="text-sm font-semibold text-[#F2B43B]">{selectedMeditation.benefit}</p>
+          <div className="text-center space-y-2">
+            <h2 className="text-2xl font-bold text-foreground">{selectedMeditation.title}</h2>
+            <p className="text-muted-foreground text-sm">{selectedMeditation.description}</p>
+            <div className="flex items-center justify-center gap-2 pt-1">
+              <Sparkles size={14} className="text-primary" />
+              <p className="text-sm font-medium text-primary">{selectedMeditation.benefit}</p>
             </div>
           </div>
 
-          <div className="space-y-3">
+          <div className="bg-card border border-border rounded-2xl p-6 space-y-4">
             <input
               type="range"
               min="0"
               max={playerState.duration}
               value={playerState.currentTime}
               onChange={handleSliderChange}
-              className="w-full h-2 bg-white/10 rounded-full appearance-none cursor-pointer accent-[#F2B43B]"
+              className="w-full h-2 bg-muted rounded-full appearance-none cursor-pointer accent-primary"
             />
-            <div className="flex justify-between text-sm text-[#B0C4DE]">
+            <div className="flex justify-between text-sm text-muted-foreground">
               <span>{formatTime(playerState.currentTime)}</span>
               <span>{formatTime(playerState.duration)}</span>
             </div>
-          </div>
 
-          <div className="flex items-center justify-center gap-6">
-            <button onClick={handleReset} className="p-3 hover:bg-white/10 rounded-full transition-colors">
-              <RotateCcw size={24} className="text-[#B0C4DE]" />
-            </button>
+            <div className="flex items-center justify-center gap-6 pt-2">
+              <button onClick={handleReset} className="p-3 hover:bg-muted rounded-full transition-colors">
+                <RotateCcw size={22} className="text-muted-foreground" />
+              </button>
 
-            <button 
-              onClick={togglePlay} 
-              disabled={playerState.isLoading}
-              className="w-24 h-24 rounded-full bg-gradient-to-br from-[#F2B43B] to-[#FFC857] flex items-center justify-center shadow-2xl hover:scale-105 transition-transform disabled:opacity-70 disabled:cursor-not-allowed"
-              data-testid="button-play-meditation"
-            >
-              {playerState.isLoading ? (
-                <Loader2 size={48} className="text-[#0A1A2F] animate-spin" />
-              ) : playerState.isPlaying ? (
-                <Pause size={48} className="text-[#0A1A2F]" fill="currentColor" />
-              ) : (
-                <Play size={48} className="text-[#0A1A2F] ml-2" fill="currentColor" />
-              )}
-            </button>
+              <button 
+                onClick={togglePlay} 
+                disabled={playerState.isLoading}
+                className="w-20 h-20 rounded-full bg-primary flex items-center justify-center shadow-lg hover:bg-primary/90 transition-all disabled:opacity-70"
+                data-testid="button-play-meditation"
+              >
+                {playerState.isLoading ? (
+                  <Loader2 size={36} className="text-white animate-spin" />
+                ) : playerState.isPlaying ? (
+                  <Pause size={36} className="text-white" fill="currentColor" />
+                ) : (
+                  <Play size={36} className="text-white ml-1" fill="currentColor" />
+                )}
+              </button>
 
-            <div className="p-3 hover:bg-white/10 rounded-full transition-colors cursor-pointer">
-              <Volume2 size={24} className="text-[#B0C4DE]" />
+              <div className="p-3 w-12" />
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-4 pt-4">
-            <div className="bg-gradient-to-br from-[#F2B43B]/20 to-transparent border border-[#F2B43B]/30 rounded-xl p-4">
-              <p className="text-xs text-[#B0C4DE] mb-1">Duration</p>
-              <p className="text-2xl font-bold text-white">{selectedMeditation.durationLabel}</p>
+          <div className="grid grid-cols-2 gap-3">
+            <div className="bg-card border border-border rounded-xl p-4">
+              <div className="flex items-center gap-2 mb-1">
+                <Clock size={14} className="text-primary" />
+                <p className="text-xs text-muted-foreground">Duration</p>
+              </div>
+              <p className="text-xl font-bold text-foreground">{selectedMeditation.durationLabel}</p>
             </div>
-            <div className="bg-gradient-to-br from-[#1A66FF]/20 to-transparent border border-[#1A66FF]/30 rounded-xl p-4">
-              <p className="text-xs text-[#B0C4DE] mb-1">Focus</p>
-              <p className="text-lg font-bold text-white">{selectedMeditation.focusArea}</p>
+            <div className="bg-card border border-border rounded-xl p-4">
+              <div className="flex items-center gap-2 mb-1">
+                <Star size={14} className="text-primary" />
+                <p className="text-xs text-muted-foreground">Focus</p>
+              </div>
+              <p className="text-sm font-bold text-foreground">{selectedMeditation.focusArea}</p>
             </div>
           </div>
 
-          <div className="bg-gradient-to-r from-[#1A66FF]/20 to-[#0E4B91]/20 border border-[#1A66FF]/40 rounded-xl p-4">
-            <h3 className="text-lg font-bold text-white mb-3">💡 Tips for Best Results</h3>
-            <ul className="space-y-2 text-sm text-[#B0C4DE]">
-              <li>✓ Find a quiet, comfortable space</li>
-              <li>✓ Use headphones or external speakers</li>
-              <li>✓ Practice daily for best results</li>
-              <li>✓ Avoid distractions during meditation</li>
+          <div className="bg-blue-50 border border-blue-200 rounded-xl p-4">
+            <h3 className="font-semibold text-blue-800 mb-2">Tips for Best Results</h3>
+            <ul className="space-y-1 text-sm text-blue-700">
+              <li>• Find a quiet, comfortable space</li>
+              <li>• Use headphones for best experience</li>
+              <li>• Practice daily for lasting benefits</li>
             </ul>
           </div>
         </div>
@@ -263,43 +259,40 @@ export default function Meditation() {
   }
 
   return (
-    <div className="w-full min-h-screen bg-gradient-to-b from-[#0A1A2F] via-[#0D2847] to-[#0A1A2F] pb-24">
-      <div className="pt-8 px-6 pb-6">
-        <button onClick={() => setLocation('/dashboard')} className="mb-4 p-2 hover:bg-white/10 rounded-lg transition-colors inline-flex items-center gap-2">
-          <ChevronLeft size={20} className="text-white" />
-          <span className="text-sm text-[#B0C4DE]">Back</span>
+    <div className="min-h-screen bg-background pb-24">
+      <div className="bg-card border-b border-border px-5 py-4">
+        <button onClick={() => setLocation('/dashboard')} className="flex items-center gap-1 text-sm text-muted-foreground mb-2 hover:text-foreground">
+          <ChevronLeft size={16} />
+          <span>Back to Dashboard</span>
         </button>
-        <h1 className="text-4xl font-bold text-white mb-2">🧘 Guided Meditations</h1>
-        <p className="text-[#B0C4DE]">Short, powerful meditations for stress relief & relaxation</p>
+        <h1 className="text-xl font-bold text-foreground">Guided Meditations</h1>
+        <p className="text-sm text-muted-foreground">Short, powerful sessions for stress relief & relaxation</p>
       </div>
 
-      <div className="px-6 space-y-4">
+      <div className="px-4 py-4 space-y-3">
         {MEDITATIONS.map((meditation) => (
           <button
             key={meditation.id}
             onClick={() => setSelectedMeditation(meditation)}
-            className="w-full text-left group"
+            className="w-full text-left"
             data-testid={`card-meditation-${meditation.id}`}
           >
-            <div className={`relative overflow-hidden rounded-2xl bg-gradient-to-br ${meditation.color} to-transparent border border-white/10 group-hover:border-white/30 transition-all p-6`}>
-              <div className="relative z-10 flex items-start justify-between">
-                <div className="flex-1">
-                  <div className="flex items-center gap-3 mb-2">
-                    <span className="text-4xl">{meditation.icon}</span>
-                    <div>
-                      <h3 className="text-lg font-bold text-white">{meditation.title}</h3>
-                      <p className="text-sm text-white/80">{meditation.durationLabel}</p>
-                    </div>
-                  </div>
-                  <p className="text-sm text-white/70 mb-3">{meditation.description}</p>
-                  <div className="flex flex-wrap gap-2">
-                    <span className="px-3 py-1 bg-white/20 rounded-full text-xs font-semibold text-white">{meditation.benefit}</span>
-                    <span className="px-3 py-1 bg-white/10 rounded-full text-xs text-white/70">{meditation.focusArea}</span>
-                  </div>
+            <div className="bg-card border border-border rounded-xl p-4 hover:border-primary/50 hover:shadow-sm transition-all">
+              <div className="flex items-center gap-4">
+                <div className="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center text-3xl flex-shrink-0">
+                  {meditation.icon}
                 </div>
-                <div className="flex-shrink-0 ml-4">
-                  <div className="w-12 h-12 rounded-full bg-white/20 group-hover:bg-white/30 flex items-center justify-center transition-all">
-                    <Play size={20} className="text-white ml-1" fill="currentColor" />
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center justify-between mb-1">
+                    <h3 className="font-semibold text-foreground">{meditation.title}</h3>
+                    <span className="text-xs text-muted-foreground bg-muted px-2 py-1 rounded-full">{meditation.durationLabel}</span>
+                  </div>
+                  <p className="text-sm text-muted-foreground line-clamp-1">{meditation.description}</p>
+                  <p className="text-xs text-primary mt-1">{meditation.benefit}</p>
+                </div>
+                <div className="flex-shrink-0">
+                  <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
+                    <Play size={16} className="text-primary ml-0.5" fill="currentColor" />
                   </div>
                 </div>
               </div>
@@ -308,10 +301,12 @@ export default function Meditation() {
         ))}
       </div>
 
-      <div className="px-6 mt-8 p-4 mx-6 bg-gradient-to-r from-[#F2B43B]/20 to-[#1A66FF]/20 border border-[#F2B43B]/40 rounded-xl">
-        <p className="text-sm text-[#B0C4DE] text-center">
-          💚 Practice meditation daily for 30 days to experience lasting benefits on stress, focus, and sleep quality.
-        </p>
+      <div className="px-4 mt-2">
+        <div className="bg-green-50 border border-green-200 rounded-xl p-4">
+          <p className="text-sm text-green-700 text-center">
+            Practice meditation daily for 30 days to experience lasting benefits on stress, focus, and sleep quality.
+          </p>
+        </div>
       </div>
     </div>
   );
