@@ -1,56 +1,66 @@
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { useLocation } from 'wouter';
-import { useAuth } from '@/hooks/useAuth';
-import welcomeBg from '@assets/generated_images/welcome_background.png';
-import logo from '@assets/generated_images/app_logo.png';
+import { Shield, Zap, Heart } from 'lucide-react';
 
 export default function Landing() {
   const [, setLocation] = useLocation();
-  const { isAuthenticated } = useAuth();
 
   const handleGetStarted = () => {
     setLocation('/assessment');
   };
 
   return (
-    <div className="relative h-screen w-full flex flex-col items-center justify-end pb-12 px-6 overflow-hidden">
-      <div 
-        className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: `url(${welcomeBg})` }}
-      />
-      
-      <div className="absolute inset-0 z-10 bg-gradient-to-t from-background via-background/80 to-transparent" />
-
-      <div className="relative z-20 flex flex-col items-center text-center space-y-8 w-full max-w-md">
-        <div className="flex flex-col items-center">
-          <div className="w-24 h-24 rounded-2xl bg-background/10 backdrop-blur-md border border-primary/20 flex items-center justify-center mb-6 shadow-[0_0_30px_rgba(242,180,59,0.15)]">
-             <img src={logo} alt="PrimeMen Logo" className="w-16 h-16 object-contain drop-shadow-lg" />
+    <div className="min-h-screen bg-background flex flex-col">
+      <div className="flex-1 flex flex-col items-center justify-center px-6 py-12">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          className="text-center max-w-md"
+        >
+          <div className="w-20 h-20 bg-primary rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg">
+            <Zap size={40} className="text-white" />
           </div>
           
-          <h1 className="text-4xl font-bold tracking-tight text-white mb-2">
-            PrimeMen <span className="text-primary">Health</span>
+          <h1 className="text-3xl font-bold text-foreground mb-3">
+            PrimeMen Health
           </h1>
-          <p className="text-lg text-muted-foreground font-medium">
-            Your Personalized Male Performance Booster
+          <p className="text-lg text-muted-foreground mb-8">
+            Your personalized 30-day improvement program for better performance and confidence
           </p>
 
-        <div className="w-full space-y-4">
+          <div className="space-y-4 mb-10">
+            <FeatureItem icon={Shield} text="Private & Secure" />
+            <FeatureItem icon={Zap} text="Personalized AI Plans" />
+            <FeatureItem icon={Heart} text="Science-Backed Exercises" />
+          </div>
+
           <Button 
             size="lg" 
-            className="w-full h-14 text-lg font-semibold bg-primary text-primary-foreground hover:bg-primary/90 shadow-[0_0_20px_rgba(242,180,59,0.3)] rounded-xl transition-all active:scale-95"
+            className="w-full h-14 text-lg font-bold bg-primary text-primary-foreground hover:bg-primary/90 rounded-xl shadow-lg"
             onClick={handleGetStarted}
+            data-testid="button-get-started"
           >
             Get Started
           </Button>
           
-          <p className="text-xs text-muted-foreground text-center px-8">
-            By continuing, you agree to our Terms of Service and Privacy Policy.
-            Private & Secure.
+          <p className="text-xs text-muted-foreground text-center mt-4 px-4">
+            By continuing, you agree to our Terms of Service and Privacy Policy
           </p>
-        </div>
-        </div>
+        </motion.div>
       </div>
+    </div>
+  );
+}
+
+function FeatureItem({ icon: Icon, text }: { icon: any; text: string }) {
+  return (
+    <div className="flex items-center gap-3 text-left">
+      <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">
+        <Icon size={20} className="text-primary" />
+      </div>
+      <span className="text-foreground font-medium">{text}</span>
     </div>
   );
 }

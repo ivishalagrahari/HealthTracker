@@ -1,15 +1,13 @@
 import { useApp } from '@/lib/app-context';
 import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
-import { Bell, Shield, LogOut, HelpCircle, ChevronRight, Edit, RefreshCw } from 'lucide-react';
+import { Bell, Shield, LogOut, HelpCircle, ChevronRight, RefreshCw, Crown } from 'lucide-react';
 import { Link, useLocation } from 'wouter';
 
 export default function Settings() {
   const { user, logout, isSubscribed } = useApp();
   const [, setLocation] = useLocation();
   const userName = user?.name || 'User';
-  const userBio = '';
-  const userPhoto = '';
 
   const handleLogout = () => {
     logout();
@@ -22,32 +20,32 @@ export default function Settings() {
   };
 
   return (
-    <div className="min-h-screen bg-background pb-24 pt-6 px-6">
-      <h1 className="text-2xl font-bold text-white mb-6">Settings</h1>
+    <div className="min-h-screen bg-background pb-24 pt-6 px-5">
+      <h1 className="text-2xl font-bold text-foreground mb-6">Settings</h1>
 
-      <button
-        onClick={() => setLocation('/profile')}
-        className="w-full bg-gradient-to-br from-[#1A66FF]/20 to-[#0E4B91]/10 border border-[#1A66FF]/30 rounded-3xl p-4 flex items-center gap-4 mb-8 hover:border-[#1A66FF]/60 transition-all group"
-        data-testid="button-edit-profile"
-      >
-        <div className="w-16 h-16 rounded-full flex items-center justify-center text-xl font-bold shadow-lg flex-shrink-0 overflow-hidden bg-gradient-to-br from-[#F2B43B] to-[#1A66FF]">
-          {userPhoto ? (
-            <img src={userPhoto} alt={userName} className="w-full h-full object-cover" />
-          ) : (
-            <span className="text-white">{userName.charAt(0)}</span>
-          )}
+      <div className="bg-card border border-border rounded-2xl p-4 flex items-center gap-4 mb-6">
+        <div className="w-14 h-14 rounded-full bg-primary flex items-center justify-center text-xl font-bold text-white">
+          {userName.charAt(0).toUpperCase()}
         </div>
-        <div className="flex-1 text-left">
-          <h2 className="text-lg font-bold text-white">{userName}</h2>
-          <p className={`text-xs font-medium ${isSubscribed ? 'text-[#F2B43B]' : 'text-muted-foreground'}`}>
-            {isSubscribed ? 'Premium Member' : 'Free Plan'}
-          </p>
-          {userBio && <p className="text-xs text-[#88A0BB] mt-1">{userBio}</p>}
+        <div className="flex-1">
+          <h2 className="font-bold text-foreground">{userName}</h2>
+          <div className="flex items-center gap-1">
+            <Crown size={14} className={isSubscribed ? 'text-primary' : 'text-muted-foreground'} />
+            <span className={`text-sm ${isSubscribed ? 'text-primary font-medium' : 'text-muted-foreground'}`}>
+              {isSubscribed ? 'Pro Member' : 'Free Plan'}
+            </span>
+          </div>
         </div>
-        <div className="group-hover:bg-[#1A66FF]/20 p-2 rounded-lg transition-colors">
-          <Edit className="text-[#1A66FF] group-hover:text-[#F2B43B]" size={20} />
-        </div>
-      </button>
+        {!isSubscribed && (
+          <Button 
+            size="sm" 
+            onClick={() => setLocation('/subscription')}
+            className="bg-primary text-white"
+          >
+            Upgrade
+          </Button>
+        )}
+      </div>
 
       <div className="space-y-6">
         <SettingsGroup title="Preferences">
@@ -70,11 +68,11 @@ export default function Settings() {
           </Link>
         </SettingsGroup>
 
-        <Button variant="destructive" className="w-full mt-8 gap-2" onClick={handleLogout}>
+        <Button variant="outline" className="w-full mt-6 gap-2 text-destructive border-destructive/30 hover:bg-destructive/10" onClick={handleLogout}>
           <LogOut size={16} /> Sign Out
         </Button>
         
-        <p className="text-center text-xs text-muted-foreground mt-6">
+        <p className="text-center text-xs text-muted-foreground mt-4">
           PrimeMen Health v1.0.0
         </p>
       </div>
@@ -85,8 +83,8 @@ export default function Settings() {
 function SettingsGroup({ title, children }: { title: string, children: React.ReactNode }) {
   return (
     <div>
-      <h3 className="text-sm font-bold text-muted-foreground uppercase tracking-wider mb-3 px-1">{title}</h3>
-      <div className="bg-card border border-border rounded-xl overflow-hidden divide-y divide-border/50">
+      <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2 px-1">{title}</h3>
+      <div className="bg-card border border-border rounded-xl overflow-hidden divide-y divide-border">
         {children}
       </div>
     </div>
@@ -95,12 +93,12 @@ function SettingsGroup({ title, children }: { title: string, children: React.Rea
 
 function SettingsItem({ icon: Icon, label, action }: any) {
   return (
-    <div className="p-4 flex items-center justify-between hover:bg-white/5 transition-colors cursor-pointer">
+    <div className="p-4 flex items-center justify-between hover:bg-muted/50 transition-colors cursor-pointer">
       <div className="flex items-center gap-3">
         <Icon size={18} className="text-muted-foreground" />
-        <span className="text-sm font-medium text-white">{label}</span>
+        <span className="text-sm font-medium text-foreground">{label}</span>
       </div>
-      {action ? action : <ChevronRight size={16} className="text-muted-foreground/50" />}
+      {action ? action : <ChevronRight size={16} className="text-muted-foreground" />}
     </div>
   );
 }

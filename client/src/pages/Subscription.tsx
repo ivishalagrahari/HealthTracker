@@ -1,292 +1,142 @@
 import { useApp } from '@/lib/app-context';
 import { useLocation } from 'wouter';
 import { Button } from '@/components/ui/button';
-import { Check, Shield, Lock, Zap, TrendingUp, Award, Clock, Heart } from 'lucide-react';
+import { Check, Zap, Crown } from 'lucide-react';
 import { useState } from 'react';
 
 export default function Subscription() {
-  const { updateSubscription, completeOnboarding, condition } = useApp();
+  const { completeOnboarding, condition } = useApp();
   const [, setLocation] = useLocation();
-  const [isLoading, setIsLoading] = useState(false);
-  const [selectedPlan, setSelectedPlan] = useState('pro');
+  const [selectedPlan, setSelectedPlan] = useState<'pro' | 'free'>('pro');
 
   const handleSubscribe = async () => {
-    setIsLoading(true);
-    try {
-      if (condition) {
-        completeOnboarding();
-      }
-      setLocation('/payment');
-    } catch (error) {
-      console.error('Error subscribing:', error);
-    } finally {
-      setIsLoading(false);
+    if (condition) {
+      completeOnboarding(condition);
     }
+    setLocation('/payment');
   };
 
-  const handleStartFreeTrial = async () => {
-    try {
-      if (condition) {
-        completeOnboarding();
-      }
-      setLocation('/dashboard');
-    } catch (error) {
-      console.error('Error starting free version:', error);
-      setLocation('/dashboard');
+  const handleContinueFree = async () => {
+    if (condition) {
+      completeOnboarding(condition);
     }
+    setLocation('/dashboard');
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[#0A1A2F] via-[#0D2847] to-[#0A1A2F] pb-24">
-      <div className="pt-12 px-6 pb-8 text-center">
-        <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-[#1A66FF]/10 to-[#0E4B91]/10 rounded-2xl mb-6">
-          <Award size={32} className="text-[#1A66FF]" />
+    <div className="min-h-screen bg-background pb-8">
+      <div className="pt-10 px-6 pb-6 text-center">
+        <div className="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
+          <Crown size={32} className="text-primary" />
         </div>
-        <h1 className="text-4xl font-bold text-white mb-3">Unlock Your Full Potential</h1>
-        <p className="text-lg text-[#B0C4DE] max-w-md mx-auto">
-          Join thousands achieving real results with our personalized program
+        <h1 className="text-2xl font-bold text-foreground mb-2">Choose Your Plan</h1>
+        <p className="text-muted-foreground">
+          Start your personalized improvement journey
         </p>
       </div>
 
-      <div className="px-6 mb-12">
-        <div className="grid gap-6 max-w-2xl mx-auto">
-          <div
-            className={`relative rounded-3xl p-8 border-2 transition-all cursor-pointer ${
-              selectedPlan === 'pro'
-                ? 'bg-gradient-to-br from-[#1A66FF] to-[#0E4B91] border-[#1A66FF] shadow-2xl shadow-[#1A66FF]/30'
-                : 'bg-white/5 border-white/20 hover:border-[#1A66FF]/40'
-            }`}
-            onClick={() => setSelectedPlan('pro')}
-          >
-            <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
-              <div className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider ${
-                selectedPlan === 'pro'
-                  ? 'bg-white/5 text-[#1A66FF]'
-                  : 'bg-gradient-to-r from-[#F2B43B] to-[#FFC857] text-white'
-              }`}>
-                <Zap size={12} />
-                Most Popular
+      <div className="px-6 space-y-4">
+        <div
+          className={`rounded-2xl p-5 border-2 cursor-pointer transition-all ${
+            selectedPlan === 'pro'
+              ? 'border-primary bg-primary/5'
+              : 'border-border bg-card'
+          }`}
+          onClick={() => setSelectedPlan('pro')}
+        >
+          <div className="flex items-center justify-between mb-4">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 bg-primary rounded-xl flex items-center justify-center">
+                <Zap size={20} className="text-white" />
               </div>
-            </div>
-
-            <div className={`space-y-6 ${selectedPlan === 'pro' ? 'text-white' : 'text-white'}`}>
               <div>
-                <h2 className="text-2xl font-bold mb-2">PrimeMen Pro</h2>
-                <p className={selectedPlan === 'pro' ? 'text-blue-100' : 'text-[#88A0BB]'}>Everything you need to succeed</p>
-              </div>
-
-              <div className="flex items-baseline gap-1">
-                <span className="text-5xl font-bold">₹29</span>
-                <span className={selectedPlan === 'pro' ? 'text-blue-100' : 'text-[#88A0BB]'}>/month</span>
-              </div>
-
-              <Button 
-                size="lg"
-                disabled={isLoading}
-                className={`w-full h-14 text-lg font-bold rounded-xl transition-all ${
-                  selectedPlan === 'pro'
-                    ? 'bg-white text-[#0A1A2F] hover:bg-gray-100 shadow-xl'
-                    : 'bg-gradient-to-r from-[#1A66FF] to-[#0E4B91] text-white hover:shadow-lg'
-                }`}
-                onClick={handleSubscribe}
-                data-testid="button-subscribe"
-              >
-                {isLoading ? "Processing..." : "Subscribe & Continue"}
-              </Button>
-
-              <div className="space-y-3 border-t border-current border-opacity-20 pt-6">
-                <ProFeatureItem text="✨ Personalized 30-Day Plan" white={selectedPlan === 'pro'} />
-                <ProFeatureItem text="🎬 50+ Animated Exercise Videos" white={selectedPlan === 'pro'} />
-                <ProFeatureItem text="📊 AI Analytics Dashboard" white={selectedPlan === 'pro'} />
-                <ProFeatureItem text="🧘 6 Guided Meditations" white={selectedPlan === 'pro'} />
-                <ProFeatureItem text="🍽️ Personalized Meal Plans" white={selectedPlan === 'pro'} />
-                <ProFeatureItem text="📈 Progress Tracking" white={selectedPlan === 'pro'} />
-                <ProFeatureItem text="💬 Expert Support" white={selectedPlan === 'pro'} />
-              </div>
-
-              <div className={`flex items-center justify-center gap-2 text-sm font-medium ${selectedPlan === 'pro' ? 'text-blue-100' : 'text-[#88A0BB]'}`}>
-                <Lock size={14} />
-                Secure Payment • Cancel Anytime
+                <h3 className="font-bold text-foreground">Pro Plan</h3>
+                <p className="text-sm text-muted-foreground">Ad-free experience</p>
               </div>
             </div>
+            <div className="text-right">
+              <p className="text-2xl font-bold text-foreground">₹29</p>
+              <p className="text-xs text-muted-foreground">/month</p>
+            </div>
+          </div>
+          
+          <div className="space-y-2">
+            <FeatureRow text="Full 30-Day Personalized Plan" />
+            <FeatureRow text="50+ Exercise Videos" />
+            <FeatureRow text="6 Guided Meditations" />
+            <FeatureRow text="Progress Analytics" />
+            <FeatureRow text="No Advertisements" />
           </div>
 
-          <div
-            className="relative rounded-3xl p-8 border-2 border-white/20 bg-white/5 hover:border-[#1A66FF]/40 transition-all cursor-pointer"
-            onClick={() => setSelectedPlan('free')}
-          >
-            <div className="space-y-6 text-white">
+          {selectedPlan === 'pro' && (
+            <Button 
+              className="w-full mt-4 bg-primary text-white font-bold py-3 rounded-xl"
+              onClick={handleSubscribe}
+              data-testid="button-subscribe"
+            >
+              Subscribe Now
+            </Button>
+          )}
+        </div>
+
+        <div
+          className={`rounded-2xl p-5 border-2 cursor-pointer transition-all ${
+            selectedPlan === 'free'
+              ? 'border-primary bg-primary/5'
+              : 'border-border bg-card'
+          }`}
+          onClick={() => setSelectedPlan('free')}
+        >
+          <div className="flex items-center justify-between mb-4">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 bg-muted rounded-xl flex items-center justify-center">
+                <Crown size={20} className="text-muted-foreground" />
+              </div>
               <div>
-                <h2 className="text-2xl font-bold mb-2">Free with Ads</h2>
-                <p className="text-[#88A0BB]">Access everything, ad-supported</p>
-              </div>
-
-              <div className="flex items-baseline gap-1">
-                <span className="text-5xl font-bold">Free</span>
-                <span className="text-[#88A0BB]">Forever</span>
-              </div>
-
-              <Button 
-                size="lg"
-                className="w-full h-14 text-lg font-bold rounded-xl bg-white/10 border-2 border-white/30 text-white hover:border-[#1A66FF] hover:bg-white/20"
-                onClick={handleStartFreeTrial}
-                data-testid="button-start-free-trial"
-              >
-                Continue with Ads
-              </Button>
-
-              <div className="space-y-3 border-t border-white/20 pt-6">
-                <FreeFeatureItem text="Full 30-Day Exercise Plan" />
-                <FreeFeatureItem text="All Video Access" />
-                <FreeFeatureItem text="Progress Tracking" />
-                <FreeFeatureItem text="Ads between exercises" />
-              </div>
-
-              <div className="text-sm text-[#88A0BB] font-medium text-center">
-                Upgrade to Pro for ad-free experience
+                <h3 className="font-bold text-foreground">Free Plan</h3>
+                <p className="text-sm text-muted-foreground">With advertisements</p>
               </div>
             </div>
+            <div className="text-right">
+              <p className="text-2xl font-bold text-foreground">Free</p>
+              <p className="text-xs text-muted-foreground">Forever</p>
+            </div>
           </div>
+          
+          <div className="space-y-2">
+            <FeatureRow text="Full 30-Day Plan" muted />
+            <FeatureRow text="All Exercise Videos" muted />
+            <FeatureRow text="Basic Progress Tracking" muted />
+            <FeatureRow text="Ads between exercises" muted />
+          </div>
+
+          {selectedPlan === 'free' && (
+            <Button 
+              variant="outline"
+              className="w-full mt-4 font-bold py-3 rounded-xl"
+              onClick={handleContinueFree}
+              data-testid="button-continue-free"
+            >
+              Continue with Ads
+            </Button>
+          )}
         </div>
       </div>
 
-      <div className="px-6 mb-12">
-        <div className="max-w-2xl mx-auto">
-          <h3 className="text-2xl font-bold text-white mb-8 text-center">Why Choose PrimeMen Pro?</h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <BenefitCard 
-              icon={<TrendingUp className="text-[#1A66FF]" size={28} />}
-              title="Proven Results"
-              description="90% of users see improvement in first 30 days"
-            />
-            <BenefitCard 
-              icon={<Clock className="text-[#F2B43B]" size={28} />}
-              title="Save Time"
-              description="Personalized plans adapt to your schedule"
-            />
-            <BenefitCard 
-              icon={<Heart className="text-red-500" size={28} />}
-              title="Expert Guidance"
-              description="Science-backed exercises from health experts"
-            />
-            <BenefitCard 
-              icon={<Shield className="text-green-500" size={28} />}
-              title="100% Private"
-              description="Your data is encrypted and never shared"
-            />
-          </div>
-        </div>
-      </div>
-
-      <div className="px-6 mb-12">
-        <div className="max-w-2xl mx-auto">
-          <h3 className="text-2xl font-bold text-white mb-8 text-center">Real Results</h3>
-          <div className="space-y-4">
-            <TestimonialCard 
-              rating="★★★★★"
-              text="This app changed my life. Personalized plan works better than generic exercises."
-              author="Rahul K., 32"
-            />
-            <TestimonialCard 
-              rating="★★★★★"
-              text="Best investment for my health. The guided meditations help me stay consistent."
-              author="Amit P., 28"
-            />
-            <TestimonialCard 
-              rating="★★★★★"
-              text="Finally found something that works! Results within 2 weeks."
-              author="Vikram M., 35"
-            />
-          </div>
-        </div>
-      </div>
-
-      <div className="px-6 pb-12">
-        <div className="max-w-2xl mx-auto">
-          <h3 className="text-2xl font-bold text-white mb-8 text-center">Questions?</h3>
-          <div className="space-y-4 bg-white/5 rounded-2xl p-8 border border-white/20">
-            <FAQItem 
-              question="Can I cancel my subscription?"
-              answer="Yes! Cancel anytime with no penalty. Your access continues until the end of your billing period."
-            />
-            <FAQItem 
-              question="Is there a free version?"
-              answer="Yes! The free version gives you full access to all features with occasional ads. Upgrade to Pro for an ad-free experience."
-            />
-            <FAQItem 
-              question="How personalized is my plan?"
-              answer="Your plan is 100% personalized based on 12 detailed health questions. It adapts to your condition, fitness level, and lifestyle."
-            />
-            <FAQItem 
-              question="Is my data safe?"
-              answer="Absolutely. All data is encrypted with military-grade security and never shared with third parties."
-            />
-          </div>
-        </div>
+      <div className="px-6 mt-6">
+        <p className="text-xs text-center text-muted-foreground">
+          Cancel anytime • Secure payment • 100% private
+        </p>
       </div>
     </div>
   );
 }
 
-function ProFeatureItem({ text, white }: { text: string; white?: boolean }) {
+function FeatureRow({ text, muted }: { text: string; muted?: boolean }) {
   return (
-    <div className="flex items-center gap-3">
-      <div className={`w-6 h-6 rounded-lg flex items-center justify-center shrink-0 ${
-        white ? 'bg-white/20' : 'bg-[#1A66FF]/10'
-      }`}>
-        <Check size={16} className={white ? 'text-white' : 'text-[#1A66FF]'} />
-      </div>
-      <span className={`text-sm font-medium ${white ? 'text-white' : 'text-white'}`}>{text}</span>
-    </div>
-  );
-}
-
-function FreeFeatureItem({ text }: { text: string }) {
-  return (
-    <div className="flex items-center gap-3">
-      <div className="w-6 h-6 rounded-lg bg-[#E5E7EB] flex items-center justify-center shrink-0">
-        <Check size={16} className="text-[#9CA3AF]" />
-      </div>
-      <span className="text-sm font-medium text-[#88A0BB]">{text}</span>
-    </div>
-  );
-}
-
-function BenefitCard({ icon, title, description }: { icon: React.ReactNode; title: string; description: string }) {
-  return (
-    <div className="p-6 rounded-2xl bg-white/5 border border-white/20 hover:border-[#1A66FF]/40 hover:shadow-lg transition-all">
-      <div className="mb-3">{icon}</div>
-      <h4 className="font-bold text-white mb-2">{title}</h4>
-      <p className="text-sm text-[#88A0BB]">{description}</p>
-    </div>
-  );
-}
-
-function TestimonialCard({ rating, text, author }: { rating: string; text: string; author: string }) {
-  return (
-    <div className="p-6 rounded-2xl bg-white/5 border border-white/20 hover:border-[#1A66FF]/40 transition-all">
-      <div className="text-[#F2B43B] font-bold mb-2">{rating}</div>
-      <p className="text-white font-medium mb-3">{text}</p>
-      <p className="text-sm text-[#88A0BB]">— {author}</p>
-    </div>
-  );
-}
-
-function FAQItem({ question, answer }: { question: string; answer: string }) {
-  const [open, setOpen] = useState(false);
-
-  return (
-    <div className="border-t border-white/20 pt-4 first:border-0 first:pt-0">
-      <button
-        onClick={() => setOpen(!open)}
-        className="w-full flex items-center justify-between"
-      >
-        <h5 className="font-bold text-white text-left">{question}</h5>
-        <span className={`transform transition-transform ${open ? 'rotate-180' : ''}`}>▼</span>
-      </button>
-      {open && (
-        <p className="text-[#88A0BB] mt-3">{answer}</p>
-      )}
+    <div className="flex items-center gap-2">
+      <Check size={16} className={muted ? 'text-muted-foreground' : 'text-primary'} />
+      <span className={`text-sm ${muted ? 'text-muted-foreground' : 'text-foreground'}`}>{text}</span>
     </div>
   );
 }
