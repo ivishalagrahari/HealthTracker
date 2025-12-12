@@ -1,13 +1,14 @@
 import { useState, useEffect } from 'react';
 import { useLocation } from 'wouter';
-import { ChevronLeft, Upload, Save, User, Mail, FileText, Camera } from 'lucide-react';
+import { ChevronLeft, Save, User, Mail, FileText, Camera } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
+import { useApp } from '@/lib/app-context';
 
 export default function Profile() {
   const [, setLocation] = useLocation();
-  const [loading, setLoading] = useState(true);
+  const { user } = useApp();
   const [saving, setSaving] = useState(false);
   const [photoPreview, setPhotoPreview] = useState<string>('');
   
@@ -18,33 +19,32 @@ export default function Profile() {
   });
 
   useEffect(() => {
-    const fetchUser = async () => {
-      try {
-        const res = await fetch('/api/auth/user', { credentials: 'include' });
-        if (res.ok) {
-          const user = await res.json();
+    if (user) {
+      const savedUsers = localStorage.getItem('primemen_users');
+      if (savedUsers) {
+        const users = JSON.parse(savedUsers);
+        const currentUser = users.find((u: any) => u.id === user.id);
+        if (currentUser) {
           setFormData({
-            name: user.name || '',
-            email: user.email || '',
-            bio: user.bio || '',
+            name: currentUser.name || '',
+            email: currentUser.email || '',
+            bio: currentUser.bio || '',
           });
-          if (user.profilePhoto) {
-            setPhotoPreview(user.profilePhoto);
+          if (currentUser.profilePhoto) {
+            setPhotoPreview(currentUser.profilePhoto);
           }
         }
-      } catch (error) {
-        console.error("Error fetching user:", error);
-      } finally {
-        setLoading(false);
       }
-    };
-
-    fetchUser();
-  }, []);
+    }
+  }, [user]);
 
   const handlePhotoChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
+      if (file.size > 2 * 1024 * 1024) {
+        toast.error('Image must be less than 2MB');
+        return;
+      }
       const reader = new FileReader();
       reader.onload = (event) => {
         const result = event.target?.result as string;
@@ -59,42 +59,37 @@ export default function Profile() {
     setFormData(prev => ({ ...prev, [name]: value }));
   };
 
-  const handleSave = async () => {
+  const handleSave = () => {
+    if (!user) return;
+    
     setSaving(true);
-    try {
-      const res = await fetch('/api/user/profile', {
-        method: 'PATCH',
-        credentials: 'include',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: formData.name,
-          email: formData.email,
-          bio: formData.bio,
-          profilePhoto: photoPreview,
-        })
-      });
-
-      if (res.ok) {
-        toast.success('Profile updated successfully!');
-        setTimeout(() => setLocation('/settings'), 500);
-      } else {
-        toast.error('Failed to update profile');
+    
+    setTimeout(() => {
+      const savedUsers = localStorage.getItem('primemen_users');
+      if (savedUsers) {
+        const users = JSON.parse(savedUsers);
+        const userIndex = users.findIndex((u: any) => u.id === user.id);
+        if (userIndex >= 0) {
+          users[userIndex] = {
+            ...users[userIndex],
+            name: formData.name,
+            email: formData.email,
+            bio: formData.bio,
+            profilePhoto: photoPreview,
+          };
+          localStorage.setItem('primemen_users', JSON.stringify(users));
+          
+          const currentUser = JSON.parse(localStorage.getItem('primemen_user') || '{}');
+          currentUser.name = formData.name;
+          localStorage.setItem('primemen_user', JSON.stringify(currentUser));
+        }
       }
-    } catch (error) {
-      console.error("Error:", error);
-      toast.error('Error saving profile');
-    } finally {
+      
+      toast.success('Profile updated successfully!');
       setSaving(false);
-    }
+      setTimeout(() => setLocation('/settings'), 500);
+    }, 500);
   };
-
-  if (loading) {
-    return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-        <div className="w-12 h-12 border-4 border-blue-500 border-t-transparent rounded-full animate-spin" />
-      </div>
-    );
-  }
 
   return (
     <div className="min-h-screen bg-gray-50 pb-24">
@@ -127,7 +122,7 @@ export default function Profile() {
               />
             ) : (
               <div className="w-28 h-28 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-4xl font-bold text-white shadow-lg">
-                {formData.name.charAt(0) || <User size={40} />}
+                {formData.name.charAt(0).toUpperCase() || <User size={40} />}
               </div>
             )}
             <label
@@ -146,7 +141,7 @@ export default function Profile() {
               data-testid="input-photo"
             />
           </div>
-          <p className="text-sm text-gray-500">Tap the camera icon to change photo</p>
+          <p className="text-sm text-gray-500">Tap the camera icon to add photo</p>
         </Card>
       </div>
 

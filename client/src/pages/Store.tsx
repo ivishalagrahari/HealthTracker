@@ -142,11 +142,12 @@ export default function Store() {
   }, [cart]);
 
   useEffect(() => {
-    const savedProducts = localStorage.getItem('primemen_store_products');
+    const savedProducts = localStorage.getItem('primemen_admin_products');
     if (savedProducts) {
       try {
         const parsed = JSON.parse(savedProducts);
-        setProducts(parsed.length > 0 ? parsed : DEFAULT_PRODUCTS);
+        const activeProducts = parsed.filter((p: any) => p.isActive !== false);
+        setProducts(activeProducts.length > 0 ? activeProducts : DEFAULT_PRODUCTS);
       } catch {
         setProducts(DEFAULT_PRODUCTS);
       }

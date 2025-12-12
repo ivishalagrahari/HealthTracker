@@ -70,15 +70,22 @@ export default function Signup() {
     setIsLoading(true);
     
     setTimeout(() => {
-      const success = signup(name, email, password);
-      if (success) {
-        if (isPro) {
-          setSubscribed(true);
-        }
-        setLocation('/dashboard');
-      } else {
+      const savedUsers = localStorage.getItem('primemen_users');
+      const users = savedUsers ? JSON.parse(savedUsers) : [];
+      
+      if (users.find((u: any) => u.email === email)) {
         setError('Email already exists. Try logging in.');
+        setIsLoading(false);
+        return;
       }
+      
+      localStorage.setItem('primemen_pending_signup', JSON.stringify({
+        name,
+        email,
+        password,
+      }));
+      
+      setLocation('/verify-email');
       setIsLoading(false);
     }, 800);
   };

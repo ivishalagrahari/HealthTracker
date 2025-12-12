@@ -1,7 +1,7 @@
 import { useApp } from '@/lib/app-context';
 import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
-import { Bell, Shield, LogOut, HelpCircle, ChevronRight, RefreshCw, Crown } from 'lucide-react';
+import { Bell, Shield, LogOut, HelpCircle, ChevronRight, RefreshCw, Crown, User, ShieldCheck } from 'lucide-react';
 import { Link, useLocation } from 'wouter';
 
 export default function Settings() {
@@ -53,10 +53,22 @@ export default function Settings() {
           <SettingsItem icon={Shield} label="Privacy Mode" action={<Switch />} />
         </SettingsGroup>
 
-        <SettingsGroup title="Assessment">
+        <SettingsGroup title="Account">
+          <Link href="/profile">
+            <SettingsItem icon={User} label="Edit Profile" />
+          </Link>
           <div onClick={handleRetakeAssessment}>
             <SettingsItem icon={RefreshCw} label="Retake Assessment" />
           </div>
+        </SettingsGroup>
+
+        <SettingsGroup title="Admin">
+          <Link href="/admin">
+            <SettingsItem icon={ShieldCheck} label="Manage Products" />
+          </Link>
+          <p className="text-xs text-muted-foreground px-4 py-2">
+            Product management is available to all users in demo mode
+          </p>
         </SettingsGroup>
 
         <SettingsGroup title="Support">

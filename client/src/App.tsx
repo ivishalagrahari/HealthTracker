@@ -38,6 +38,8 @@ import AIChat from "@/pages/AIChat";
 import Community from "@/pages/Community";
 import Login from "@/pages/Login";
 import Signup from "@/pages/Signup";
+import EmailVerification from "@/pages/EmailVerification";
+import Admin from "@/pages/Admin";
 
 function Router() {
   const { isAuthenticated, isLoading } = useApp();
@@ -56,6 +58,7 @@ function Router() {
         <Route path="/" component={Landing} />
         <Route path="/login" component={Login} />
         <Route path="/signup" component={Signup} />
+        <Route path="/verify-email" component={EmailVerification} />
         <Route path="/assessment" component={Assessment} />
         <Route path="/condition" component={ConditionSelection} />
         <Route path="/questionnaire" component={Questionnaire} />
@@ -177,6 +180,12 @@ function Router() {
       <Route path="/admin/products" component={() => (
         <Layout showNav={false}>
           <AdminProducts />
+        </Layout>
+      )} />
+
+      <Route path="/admin" component={() => (
+        <Layout showNav={false}>
+          <Admin />
         </Layout>
       )} />
 
