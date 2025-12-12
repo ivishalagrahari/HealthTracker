@@ -11,7 +11,8 @@ interface LayoutProps {
 export function Layout({ children, showNav = true, className = "" }: LayoutProps) {
   const [location] = useLocation();
   
-  const isOnboarding = ['/', '/condition', '/questionnaire', '/analysis', '/subscription', '/payment', '/assessment'].includes(location);
+  const onboardingPaths = ['/condition', '/questionnaire', '/analysis', '/subscription', '/payment', '/assessment', '/login', '/signup', '/landing'];
+  const isOnboarding = onboardingPaths.includes(location);
   const shouldShowNav = showNav && !isOnboarding;
 
   return (
