@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { MessageSquare, ThumbsUp, Send, Plus, ArrowLeft, Crown, Clock, Zap } from 'lucide-react';
+import { MessageSquare, ThumbsUp, Send, Plus, ArrowLeft, Crown, Clock, Zap, Lock, Eye } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useApp } from '@/lib/app-context';
 import { useLocation } from 'wouter';
+import { Card } from '@/components/ui/card';
 
 interface Comment {
   id: number;
@@ -190,22 +191,29 @@ const CATEGORIES = [
 
 export default function Community() {
   const [, setLocation] = useLocation();
-  const { user, isSubscribed, forumPostsRemaining, useForumPost, hasForumPass, purchaseForumPass } = useApp();
+  const { user, isSubscribed, hasForumPass, purchaseForumPass } = useApp();
   const [posts, setPosts] = useState<Post[]>(SAMPLE_POSTS);
   const [selectedCategory, setSelectedCategory] = useState('all');
+  const [selectedPost, setSelectedPost] = useState<Post | null>(null);
+  const [showAccessModal, setShowAccessModal] = useState(false);
+  const [showDayPassModal, setShowDayPassModal] = useState(false);
   const [showNewPost, setShowNewPost] = useState(false);
   const [newPostTitle, setNewPostTitle] = useState('');
   const [newPostContent, setNewPostContent] = useState('');
-  const [selectedPost, setSelectedPost] = useState<Post | null>(null);
   const [newComment, setNewComment] = useState('');
-  const [showLimitModal, setShowLimitModal] = useState(false);
-  const [showDayPassModal, setShowDayPassModal] = useState(false);
 
+  const canInteract = isSubscribed || hasForumPass;
   const filteredPosts = selectedCategory === 'all' 
     ? posts 
     : posts.filter(p => p.category === selectedCategory);
 
-  const handleLike = (postId: number) => {
+  const handleLike = (e: React.MouseEvent, postId: number) => {
+    e.stopPropagation();
+    if (!canInteract) {
+      setShowAccessModal(true);
+      return;
+    }
+    
     setPosts(prev => prev.map(post => {
       if (post.id === postId) {
         return {
@@ -226,20 +234,11 @@ export default function Community() {
   };
 
   const handleNewPost = () => {
+    if (!canInteract) {
+      setShowAccessModal(true);
+      return;
+    }
     if (!newPostTitle.trim() || !newPostContent.trim()) return;
-
-    if (!isSubscribed && !hasForumPass && forumPostsRemaining <= 0) {
-      setShowNewPost(false);
-      setShowLimitModal(true);
-      return;
-    }
-
-    const canPost = useForumPost();
-    if (!canPost) {
-      setShowNewPost(false);
-      setShowLimitModal(true);
-      return;
-    }
     
     const newPost: Post = {
       id: posts.length + 1,
@@ -261,6 +260,10 @@ export default function Community() {
   };
 
   const handleAddComment = () => {
+    if (!canInteract) {
+      setShowAccessModal(true);
+      return;
+    }
     if (!newComment.trim() || !selectedPost) return;
     
     const comment: Comment = {
@@ -294,12 +297,24 @@ export default function Community() {
   const handlePurchaseDayPass = () => {
     purchaseForumPass();
     setShowDayPassModal(false);
-    setShowLimitModal(false);
+    setShowAccessModal(false);
+  };
+
+  const handleOpenPost = (post: Post) => {
+    setSelectedPost(post);
+  };
+
+  const handleOpenNewPost = () => {
+    if (!canInteract) {
+      setShowAccessModal(true);
+      return;
+    }
+    setShowNewPost(true);
   };
 
   const getCategoryColor = (category: string) => {
     switch (category) {
-      case 'success': return 'bg-green-100 text-green-700';
+      case 'success': return 'bg-emerald-100 text-emerald-700';
       case 'question': return 'bg-blue-100 text-blue-700';
       case 'tip': return 'bg-amber-100 text-amber-700';
       default: return 'bg-purple-100 text-purple-700';
@@ -308,138 +323,166 @@ export default function Community() {
 
   if (selectedPost) {
     return (
-      <div className="min-h-screen bg-background pb-24">
-        <div className="bg-card border-b border-border px-4 py-3 flex items-center gap-3">
+      <div className="min-h-screen bg-gray-50 pb-24">
+        <div className="bg-white border-b border-gray-100 px-4 py-3 flex items-center gap-3 shadow-sm">
           <button 
             onClick={() => setSelectedPost(null)}
-            className="p-2 -ml-2 text-muted-foreground hover:text-foreground"
+            className="p-2 -ml-2 text-gray-500 hover:text-gray-700"
             data-testid="button-back"
           >
             <ArrowLeft size={24} />
           </button>
-          <h1 className="font-bold text-foreground">Post Details</h1>
+          <h1 className="font-bold text-gray-900">Post Details</h1>
         </div>
 
         <div className="px-4 py-4">
-          <div className="bg-card border border-border rounded-xl p-4 mb-4">
+          <Card className="bg-white rounded-2xl p-4 mb-4 shadow-sm border-0">
             <div className="flex items-center gap-2 mb-3">
-              <span className={`text-xs px-2 py-1 rounded-full font-medium ${getCategoryColor(selectedPost.category)}`}>
+              <span className={`text-xs px-2.5 py-1 rounded-full font-medium ${getCategoryColor(selectedPost.category)}`}>
                 {selectedPost.category}
               </span>
-              <span className="text-xs text-muted-foreground">{selectedPost.timeAgo}</span>
+              <span className="text-xs text-gray-400">{selectedPost.timeAgo}</span>
             </div>
             
-            <h2 className="text-lg font-bold text-foreground mb-2">{selectedPost.title}</h2>
-            <p className="text-sm text-muted-foreground mb-4">{selectedPost.content}</p>
+            <h2 className="text-lg font-bold text-gray-900 mb-2">{selectedPost.title}</h2>
+            <p className="text-sm text-gray-600 mb-4">{selectedPost.content}</p>
             
-            <div className="flex items-center justify-between pt-3 border-t border-border">
-              <span className="text-xs text-muted-foreground">{selectedPost.author}</span>
+            <div className="flex items-center justify-between pt-3 border-t border-gray-100">
+              <span className="text-xs text-gray-400">{selectedPost.author}</span>
               <div className="flex items-center gap-4">
                 <button 
-                  onClick={() => handleLike(selectedPost.id)}
-                  className={`flex items-center gap-1 text-sm ${selectedPost.isLiked ? 'text-primary' : 'text-muted-foreground'}`}
+                  onClick={(e) => handleLike(e, selectedPost.id)}
+                  className={`flex items-center gap-1 text-sm ${selectedPost.isLiked ? 'text-blue-600' : 'text-gray-400'} ${!canInteract ? 'opacity-50 cursor-not-allowed' : 'hover:text-blue-500'}`}
                   data-testid="button-like-post"
                 >
                   <ThumbsUp size={16} fill={selectedPost.isLiked ? 'currentColor' : 'none'} />
                   {selectedPost.likes}
                 </button>
-                <span className="flex items-center gap-1 text-sm text-muted-foreground">
+                <span className="flex items-center gap-1 text-sm text-gray-400">
                   <MessageSquare size={16} />
                   {selectedPost.replies}
                 </span>
               </div>
             </div>
-          </div>
+          </Card>
 
-          <h3 className="font-bold text-foreground mb-3">Comments ({selectedPost.comments.length})</h3>
+          <h3 className="font-bold text-gray-900 mb-3">Comments ({selectedPost.comments.length})</h3>
           
           <div className="space-y-3 mb-4">
             {selectedPost.comments.length === 0 ? (
-              <p className="text-sm text-muted-foreground text-center py-4">No comments yet. Be the first to comment!</p>
+              <p className="text-sm text-gray-500 text-center py-4">No comments yet. Be the first to comment!</p>
             ) : (
               selectedPost.comments.map(comment => (
-                <div key={comment.id} className="bg-card border border-border rounded-xl p-3">
+                <Card key={comment.id} className="bg-white rounded-xl p-3 shadow-sm border-0">
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-xs font-medium text-foreground">{comment.author}</span>
-                    <span className="text-xs text-muted-foreground">{comment.timeAgo}</span>
+                    <span className="text-xs font-medium text-gray-700">{comment.author}</span>
+                    <span className="text-xs text-gray-400">{comment.timeAgo}</span>
                   </div>
-                  <p className="text-sm text-muted-foreground">{comment.content}</p>
-                  <div className="flex items-center gap-1 mt-2 text-xs text-muted-foreground">
+                  <p className="text-sm text-gray-600">{comment.content}</p>
+                  <div className="flex items-center gap-1 mt-2 text-xs text-gray-400">
                     <ThumbsUp size={12} />
                     {comment.likes}
                   </div>
-                </div>
+                </Card>
               ))
             )}
           </div>
         </div>
 
-        <div className="fixed bottom-16 left-0 right-0 bg-card border-t border-border px-4 py-3">
-          <div className="flex gap-2 max-w-2xl mx-auto">
-            <input
-              type="text"
-              value={newComment}
-              onChange={(e) => setNewComment(e.target.value)}
-              onKeyPress={(e) => e.key === 'Enter' && handleAddComment()}
-              placeholder="Write a comment..."
-              className="flex-1 bg-muted rounded-xl px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary"
-              data-testid="input-comment"
-            />
-            <Button 
-              onClick={handleAddComment} 
-              className="bg-primary text-white rounded-xl px-4"
-              disabled={!newComment.trim()}
-              data-testid="button-send-comment"
+        <div className="fixed bottom-16 left-0 right-0 bg-white border-t border-gray-100 px-4 py-3 shadow-lg">
+          {canInteract ? (
+            <div className="flex gap-2 max-w-2xl mx-auto">
+              <input
+                type="text"
+                value={newComment}
+                onChange={(e) => setNewComment(e.target.value)}
+                onKeyPress={(e) => e.key === 'Enter' && handleAddComment()}
+                placeholder="Write a comment..."
+                className="flex-1 bg-gray-100 rounded-xl px-4 py-3 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                data-testid="input-comment"
+              />
+              <Button 
+                onClick={handleAddComment} 
+                className="bg-gradient-to-r from-blue-500 to-indigo-600 text-white rounded-xl px-4"
+                disabled={!newComment.trim()}
+                data-testid="button-send-comment"
+              >
+                <Send size={20} />
+              </Button>
+            </div>
+          ) : (
+            <button
+              onClick={() => setShowAccessModal(true)}
+              className="w-full bg-gradient-to-r from-amber-500 to-orange-500 text-white py-3 rounded-xl font-semibold flex items-center justify-center gap-2"
             >
-              <Send size={20} />
-            </Button>
-          </div>
+              <Lock size={18} />
+              Unlock to Comment
+            </button>
+          )}
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-background pb-24">
-      <div className="bg-card border-b border-border px-5 py-4">
+    <div className="min-h-screen bg-gray-50 pb-24">
+      {/* Header */}
+      <div className="bg-white border-b border-gray-100 px-5 py-4 shadow-sm">
         <div className="flex items-center justify-between mb-4">
           <div>
-            <h1 className="text-xl font-bold text-foreground">Community</h1>
-            <p className="text-sm text-muted-foreground">Connect with others on their journey</p>
+            <h1 className="text-xl font-bold text-gray-900">Community</h1>
+            <p className="text-sm text-gray-500">Connect with others on their journey</p>
           </div>
-          <Button 
-            onClick={() => setShowNewPost(true)}
-            className="bg-primary text-white rounded-xl"
-            data-testid="button-new-post"
-          >
-            <Plus size={18} className="mr-1" /> Post
-          </Button>
+          {canInteract ? (
+            <Button 
+              onClick={handleOpenNewPost}
+              className="bg-gradient-to-r from-blue-500 to-indigo-600 text-white rounded-xl"
+              data-testid="button-new-post"
+            >
+              <Plus size={18} className="mr-1" /> Post
+            </Button>
+          ) : (
+            <Button 
+              onClick={() => setShowAccessModal(true)}
+              variant="outline"
+              className="rounded-xl border-gray-300"
+              data-testid="button-unlock"
+            >
+              <Lock size={16} className="mr-1" /> Unlock
+            </Button>
+          )}
         </div>
 
-        {!isSubscribed && !hasForumPass && (
-          <div className="bg-blue-50 border border-blue-200 rounded-xl p-3 mb-4 flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <MessageSquare size={18} className="text-blue-600" />
-              <span className="text-sm text-blue-700">{forumPostsRemaining}/3 posts today</span>
+        {/* Access Banner */}
+        {!canInteract && (
+          <Card className="bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 rounded-xl p-3 mb-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <Eye size={18} className="text-blue-600" />
+                <span className="text-sm text-blue-700 font-medium">View-only mode</span>
+              </div>
+              <button 
+                onClick={() => setShowAccessModal(true)}
+                className="flex items-center gap-1 bg-gradient-to-r from-amber-500 to-orange-500 text-white px-3 py-1.5 rounded-lg text-xs font-semibold"
+                data-testid="button-get-access"
+              >
+                <Zap size={14} />
+                Get Access
+              </button>
             </div>
-            <button 
-              onClick={() => setShowDayPassModal(true)}
-              className="flex items-center gap-1 bg-amber-500 text-white px-3 py-1.5 rounded-lg text-xs font-medium"
-              data-testid="button-day-pass"
-            >
-              <Zap size={14} />
-              ₹9 Day Pass
-            </button>
-          </div>
+          </Card>
         )}
 
-        {hasForumPass && (
-          <div className="bg-green-50 border border-green-200 rounded-xl p-3 mb-4 flex items-center gap-2">
-            <Zap size={18} className="text-green-600" />
-            <span className="text-sm text-green-700 font-medium">Day Pass Active - Unlimited posting!</span>
-          </div>
+        {hasForumPass && !isSubscribed && (
+          <Card className="bg-emerald-50 border border-emerald-200 rounded-xl p-3 mb-4">
+            <div className="flex items-center gap-2">
+              <Zap size={18} className="text-emerald-600" />
+              <span className="text-sm text-emerald-700 font-medium">Day Pass Active - Full access for 24 hours!</span>
+            </div>
+          </Card>
         )}
         
+        {/* Category Filters */}
         <div className="flex gap-2 overflow-x-auto pb-2">
           {CATEGORIES.map(cat => (
             <button
@@ -447,8 +490,8 @@ export default function Community() {
               onClick={() => setSelectedCategory(cat.id)}
               className={`px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-colors ${
                 selectedCategory === cat.id 
-                  ? 'bg-primary text-white' 
-                  : 'bg-muted text-muted-foreground hover:bg-muted/80'
+                  ? 'bg-blue-600 text-white' 
+                  : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
               }`}
               data-testid={`button-filter-${cat.id}`}
             >
@@ -458,16 +501,53 @@ export default function Community() {
         </div>
       </div>
 
+      {/* Posts List */}
+      <div className="px-4 py-4 space-y-3">
+        {filteredPosts.map(post => (
+          <Card 
+            key={post.id}
+            className="bg-white rounded-2xl p-4 shadow-sm border-0 cursor-pointer hover:shadow-md transition-shadow"
+            onClick={() => handleOpenPost(post)}
+            data-testid={`post-${post.id}`}
+          >
+            <div className="flex items-center gap-2 mb-2">
+              <span className={`text-xs px-2.5 py-1 rounded-full font-medium ${getCategoryColor(post.category)}`}>
+                {post.category}
+              </span>
+              <span className="text-xs text-gray-400">{post.timeAgo}</span>
+            </div>
+            
+            <h3 className="font-semibold text-gray-900 mb-2 line-clamp-2">{post.title}</h3>
+            <p className="text-sm text-gray-500 mb-3 line-clamp-2">{post.content}</p>
+            
+            <div className="flex items-center justify-between pt-3 border-t border-gray-100">
+              <span className="text-xs text-gray-400">{post.author}</span>
+              <div className="flex items-center gap-4">
+                <span className={`flex items-center gap-1 text-sm ${post.isLiked ? 'text-blue-600' : 'text-gray-400'}`}>
+                  <ThumbsUp size={14} fill={post.isLiked ? 'currentColor' : 'none'} />
+                  {post.likes}
+                </span>
+                <span className="flex items-center gap-1 text-sm text-gray-400">
+                  <MessageSquare size={14} />
+                  {post.replies}
+                </span>
+              </div>
+            </div>
+          </Card>
+        ))}
+      </div>
+
+      {/* New Post Modal */}
       {showNewPost && (
         <div className="fixed inset-0 bg-black/50 z-50 flex items-end">
-          <div className="bg-card w-full rounded-t-3xl p-5 max-h-[80vh] overflow-y-auto">
-            <h2 className="text-lg font-bold text-foreground mb-4">Create Post</h2>
+          <Card className="bg-white w-full rounded-t-3xl p-5 max-h-[80vh] overflow-y-auto border-0">
+            <h2 className="text-lg font-bold text-gray-900 mb-4">Create Post</h2>
             <input
               type="text"
               value={newPostTitle}
               onChange={(e) => setNewPostTitle(e.target.value)}
               placeholder="Title"
-              className="w-full bg-muted rounded-xl px-4 py-3 text-foreground placeholder:text-muted-foreground mb-3 focus:outline-none focus:ring-2 focus:ring-primary"
+              className="w-full bg-gray-100 rounded-xl px-4 py-3 text-gray-900 placeholder:text-gray-400 mb-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
               data-testid="input-post-title"
             />
             <textarea
@@ -475,158 +555,117 @@ export default function Community() {
               onChange={(e) => setNewPostContent(e.target.value)}
               placeholder="Share your thoughts, questions, or success story..."
               rows={4}
-              className="w-full bg-muted rounded-xl px-4 py-3 text-foreground placeholder:text-muted-foreground mb-4 focus:outline-none focus:ring-2 focus:ring-primary resize-none"
+              className="w-full bg-gray-100 rounded-xl px-4 py-3 text-gray-900 placeholder:text-gray-400 mb-4 focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
               data-testid="input-post-content"
             />
             <div className="flex gap-3">
               <Button 
                 variant="outline" 
-                className="flex-1"
+                className="flex-1 h-11"
                 onClick={() => setShowNewPost(false)}
               >
                 Cancel
               </Button>
               <Button 
-                className="flex-1 bg-primary text-white"
+                className="flex-1 bg-gradient-to-r from-blue-500 to-indigo-600 text-white h-11"
                 onClick={handleNewPost}
                 data-testid="button-submit-post"
               >
                 <Send size={16} className="mr-2" /> Post
               </Button>
             </div>
-          </div>
+          </Card>
         </div>
       )}
 
-      {showLimitModal && (
+      {/* Access Required Modal */}
+      {showAccessModal && (
         <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-          <div className="bg-card rounded-2xl p-6 max-w-sm w-full text-center">
-            <div className="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4">
-              <MessageSquare size={32} className="text-amber-600" />
+          <Card className="bg-white rounded-2xl p-6 max-w-sm w-full text-center shadow-xl border-0">
+            <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+              <Lock size={32} className="text-blue-600" />
             </div>
-            <h2 className="text-xl font-bold text-foreground mb-2">Daily Limit Reached</h2>
-            <p className="text-muted-foreground mb-6">
-              You've used your 3 free posts for today. Get more access:
+            <h2 className="text-xl font-bold text-gray-900 mb-2">Unlock Community</h2>
+            <p className="text-gray-500 mb-6">
+              Free users can view posts but need access to like, comment, or create posts.
             </p>
             <div className="space-y-3">
               <button 
                 onClick={() => {
-                  setShowLimitModal(false);
+                  setShowAccessModal(false);
                   setShowDayPassModal(true);
                 }}
-                className="w-full bg-amber-500 text-white py-3 rounded-xl font-semibold flex items-center justify-center gap-2"
+                className="w-full bg-gradient-to-r from-amber-500 to-orange-500 text-white py-3 rounded-xl font-semibold flex items-center justify-center gap-2 h-12"
                 data-testid="button-buy-day-pass"
               >
                 <Zap size={18} />
-                Get Day Pass - ₹9
+                Day Pass - ₹9/day
               </button>
               <Button 
                 onClick={() => setLocation('/subscription')}
-                className="w-full bg-primary text-white"
+                className="w-full bg-gradient-to-r from-blue-500 to-indigo-600 text-white h-12"
                 data-testid="button-upgrade-pro"
               >
                 <Crown size={18} className="mr-2" />
-                Upgrade to Pro - ₹29/month
+                Pro Plan - ₹29/month
               </Button>
               <Button 
                 variant="outline"
-                onClick={() => setShowLimitModal(false)}
-                className="w-full"
+                onClick={() => setShowAccessModal(false)}
+                className="w-full h-11"
               >
-                Continue Tomorrow
+                Continue Viewing
               </Button>
             </div>
-          </div>
+          </Card>
         </div>
       )}
 
+      {/* Day Pass Modal */}
       {showDayPassModal && (
         <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-          <div className="bg-card rounded-2xl p-6 max-w-sm w-full text-center">
-            <div className="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4">
-              <Zap size={32} className="text-amber-600" />
+          <Card className="bg-white rounded-2xl p-6 max-w-sm w-full text-center shadow-xl border-0">
+            <div className="w-16 h-16 bg-gradient-to-br from-amber-400 to-orange-500 rounded-full flex items-center justify-center mx-auto mb-4">
+              <Zap size={32} className="text-white" />
             </div>
-            <h2 className="text-xl font-bold text-foreground mb-2">1-Day Forum Pass</h2>
-            <div className="text-3xl font-bold text-primary mb-2">₹9</div>
-            <p className="text-muted-foreground mb-6">
-              Get unlimited forum access for 24 hours!
+            <h2 className="text-xl font-bold text-gray-900 mb-2">Community Day Pass</h2>
+            <div className="text-4xl font-bold text-amber-600 mb-2">₹9</div>
+            <p className="text-gray-500 mb-6">
+              Get full community access for 24 hours!
             </p>
-            <div className="bg-muted rounded-xl p-4 mb-6 text-left">
-              <div className="flex items-center gap-2 text-sm text-foreground mb-2">
-                <Clock size={16} className="text-primary" />
+            <Card className="bg-gray-50 rounded-xl p-4 mb-6 text-left border-0">
+              <div className="flex items-center gap-2 text-sm text-gray-700 mb-2">
+                <Clock size={16} className="text-amber-600" />
                 Valid for 24 hours from purchase
               </div>
-              <div className="flex items-center gap-2 text-sm text-foreground mb-2">
-                <MessageSquare size={16} className="text-primary" />
+              <div className="flex items-center gap-2 text-sm text-gray-700 mb-2">
+                <MessageSquare size={16} className="text-amber-600" />
                 Unlimited posts & comments
               </div>
-              <div className="flex items-center gap-2 text-sm text-foreground">
-                <Zap size={16} className="text-primary" />
+              <div className="flex items-center gap-2 text-sm text-gray-700">
+                <Zap size={16} className="text-amber-600" />
                 Instant activation
               </div>
-            </div>
+            </Card>
             <div className="space-y-3">
               <Button 
                 onClick={handlePurchaseDayPass}
-                className="w-full bg-amber-500 hover:bg-amber-600 text-white"
+                className="w-full bg-gradient-to-r from-amber-500 to-orange-500 text-white h-12 font-semibold"
                 data-testid="button-confirm-day-pass"
               >
-                <Zap size={18} className="mr-2" />
-                Buy Now - ₹9
+                Purchase Day Pass - ₹9
               </Button>
-              <p className="text-xs text-muted-foreground">
-                Demo mode: Payment will be processed via Razorpay in production
-              </p>
               <Button 
                 variant="outline"
                 onClick={() => setShowDayPassModal(false)}
-                className="w-full"
+                className="w-full h-11"
               >
                 Cancel
               </Button>
             </div>
-          </div>
+          </Card>
         </div>
       )}
-
-      <div className="px-4 py-4 space-y-3">
-        {filteredPosts.map(post => (
-          <div 
-            key={post.id} 
-            className="bg-card border border-border rounded-xl p-4 cursor-pointer hover:border-primary/50 transition-colors"
-            onClick={() => setSelectedPost(post)}
-            data-testid={`post-${post.id}`}
-          >
-            <div className="flex items-center gap-2 mb-2">
-              <span className={`text-xs px-2 py-1 rounded-full font-medium ${getCategoryColor(post.category)}`}>
-                {post.category}
-              </span>
-              <span className="text-xs text-muted-foreground">{post.timeAgo}</span>
-            </div>
-            
-            <h3 className="font-bold text-foreground mb-2">{post.title}</h3>
-            <p className="text-sm text-muted-foreground mb-3 line-clamp-2">{post.content}</p>
-            
-            <div className="flex items-center justify-between">
-              <span className="text-xs text-muted-foreground">{post.author}</span>
-              <div className="flex items-center gap-4">
-                <button 
-                  onClick={(e) => { e.stopPropagation(); handleLike(post.id); }}
-                  className={`flex items-center gap-1 text-sm ${post.isLiked ? 'text-primary' : 'text-muted-foreground'}`}
-                  data-testid={`button-like-${post.id}`}
-                >
-                  <ThumbsUp size={16} fill={post.isLiked ? 'currentColor' : 'none'} />
-                  {post.likes}
-                </button>
-                <span className="flex items-center gap-1 text-sm text-muted-foreground">
-                  <MessageSquare size={16} />
-                  {post.replies}
-                </span>
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
     </div>
   );
 }

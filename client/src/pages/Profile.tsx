@@ -1,7 +1,9 @@
 import { useState, useEffect } from 'react';
 import { useLocation } from 'wouter';
-import { ChevronLeft, Upload, Save } from 'lucide-react';
+import { ChevronLeft, Upload, Save, User, Mail, FileText, Camera } from 'lucide-react';
 import { toast } from 'sonner';
+import { Button } from '@/components/ui/button';
+import { Card } from '@/components/ui/card';
 
 export default function Profile() {
   const [, setLocation] = useLocation();
@@ -73,7 +75,7 @@ export default function Profile() {
       });
 
       if (res.ok) {
-        toast.success('Profile updated successfully! ✓');
+        toast.success('Profile updated successfully!');
         setTimeout(() => setLocation('/settings'), 500);
       } else {
         toast.error('Failed to update profile');
@@ -88,53 +90,52 @@ export default function Profile() {
 
   if (loading) {
     return (
-      <div className="w-full bg-gradient-to-b from-[#0A1A2F] via-[#0D2847] to-[#0A1A2F] min-h-screen pb-24">
-        <div className="text-[#B0C4DE] text-center py-12">🔄 Loading...</div>
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+        <div className="w-12 h-12 border-4 border-blue-500 border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
 
   return (
-    <div className="w-full bg-gradient-to-b from-[#0A1A2F] via-[#0D2847] to-[#0A1A2F] min-h-screen pb-24">
-      {/* HEADER */}
-      <div className="sticky top-0 z-40 bg-gradient-to-b from-[#0A1A2F] to-[#0D2847]/50 backdrop-blur-sm border-b border-white/10 px-4 py-4 flex items-center gap-3">
-        <button
-          onClick={() => setLocation('/settings')}
-          className="p-2 hover:bg-white/10 rounded-lg transition-colors flex-shrink-0"
-          data-testid="button-back-profile"
-        >
-          <ChevronLeft className="w-6 h-6 text-[#F2B43B]" />
-        </button>
-        <div className="flex items-center gap-2 flex-1 min-w-0">
-          <div className="text-2xl flex-shrink-0">🍌</div>
-          <div className="flex-1 min-w-0">
-            <h1 className="text-lg font-bold text-white truncate">Profile Settings</h1>
-            <p className="text-xs text-[#F2B43B] font-semibold">Edit your details</p>
+    <div className="min-h-screen bg-gray-50 pb-24">
+      {/* Header */}
+      <div className="bg-gradient-to-br from-blue-500 via-blue-600 to-indigo-600 text-white px-5 pt-6 pb-20">
+        <div className="flex items-center gap-3 mb-4">
+          <button
+            onClick={() => setLocation('/settings')}
+            className="p-2 -ml-2 hover:bg-white/10 rounded-lg transition-colors"
+            data-testid="button-back-profile"
+          >
+            <ChevronLeft size={24} />
+          </button>
+          <div>
+            <h1 className="text-xl font-bold">Edit Profile</h1>
+            <p className="text-blue-200 text-sm">Update your personal details</p>
           </div>
         </div>
       </div>
 
-      <div className="p-4 space-y-6">
-        {/* Photo Section */}
-        <div className="bg-gradient-to-br from-[#1A66FF]/20 to-[#0E4B91]/10 rounded-3xl border border-[#1A66FF]/30 p-6 flex flex-col items-center">
-          <div className="relative">
+      {/* Profile Photo */}
+      <div className="px-4 -mt-16">
+        <Card className="bg-white rounded-2xl p-6 shadow-sm border-0 flex flex-col items-center">
+          <div className="relative mb-4">
             {photoPreview ? (
               <img
                 src={photoPreview}
                 alt="Profile"
-                className="w-32 h-32 rounded-full object-cover border-4 border-[#F2B43B]/50 shadow-lg"
+                className="w-28 h-28 rounded-full object-cover border-4 border-white shadow-lg"
               />
             ) : (
-              <div className="w-32 h-32 rounded-full bg-gradient-to-br from-[#F2B43B] to-[#1A66FF] flex items-center justify-center text-6xl font-bold text-white shadow-lg">
-                {formData.name.charAt(0) || '👤'}
+              <div className="w-28 h-28 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-4xl font-bold text-white shadow-lg">
+                {formData.name.charAt(0) || <User size={40} />}
               </div>
             )}
             <label
               htmlFor="photo-input"
-              className="absolute bottom-0 right-0 bg-[#F2B43B] hover:bg-[#E5A82A] text-[#0A1A2F] p-2 rounded-full cursor-pointer shadow-lg transition-colors"
+              className="absolute bottom-0 right-0 bg-blue-600 hover:bg-blue-700 text-white p-2.5 rounded-full cursor-pointer shadow-lg transition-colors"
               data-testid="button-upload-photo"
             >
-              <Upload size={20} />
+              <Camera size={18} />
             </label>
             <input
               id="photo-input"
@@ -145,66 +146,77 @@ export default function Profile() {
               data-testid="input-photo"
             />
           </div>
-          <p className="text-xs text-[#88A0BB] mt-3 text-center">Click the upload button to change your photo</p>
-        </div>
+          <p className="text-sm text-gray-500">Tap the camera icon to change photo</p>
+        </Card>
+      </div>
 
-        {/* Form Section */}
-        <div className="space-y-4">
-          {/* Name */}
-          <div className="bg-white/5 rounded-2xl border border-white/10 p-4">
-            <label className="text-sm font-semibold text-[#F2B43B] mb-2 block">Full Name</label>
-            <input
-              type="text"
-              name="name"
-              value={formData.name}
-              onChange={handleInputChange}
-              placeholder="Enter your name"
-              className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-white placeholder-[#88A0BB] focus:outline-none focus:border-[#1A66FF] transition-colors"
-              data-testid="input-name"
-            />
-          </div>
+      {/* Form Fields */}
+      <div className="px-4 mt-4 space-y-4">
+        {/* Name */}
+        <Card className="bg-white rounded-2xl p-4 shadow-sm border-0">
+          <label className="flex items-center gap-2 text-sm font-semibold text-gray-700 mb-3">
+            <User size={16} className="text-blue-600" />
+            Full Name
+          </label>
+          <input
+            type="text"
+            name="name"
+            value={formData.name}
+            onChange={handleInputChange}
+            placeholder="Enter your name"
+            className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+            data-testid="input-name"
+          />
+        </Card>
 
-          {/* Email */}
-          <div className="bg-white/5 rounded-2xl border border-white/10 p-4">
-            <label className="text-sm font-semibold text-[#F2B43B] mb-2 block">Email</label>
-            <input
-              type="email"
-              name="email"
-              value={formData.email}
-              onChange={handleInputChange}
-              placeholder="your.email@example.com"
-              className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-white placeholder-[#88A0BB] focus:outline-none focus:border-[#1A66FF] transition-colors"
-              data-testid="input-email"
-            />
-          </div>
+        {/* Email */}
+        <Card className="bg-white rounded-2xl p-4 shadow-sm border-0">
+          <label className="flex items-center gap-2 text-sm font-semibold text-gray-700 mb-3">
+            <Mail size={16} className="text-blue-600" />
+            Email Address
+          </label>
+          <input
+            type="email"
+            name="email"
+            value={formData.email}
+            onChange={handleInputChange}
+            placeholder="your.email@example.com"
+            className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+            data-testid="input-email"
+          />
+        </Card>
 
-          {/* Bio */}
-          <div className="bg-white/5 rounded-2xl border border-white/10 p-4">
-            <label className="text-sm font-semibold text-[#F2B43B] mb-2 block">Bio</label>
-            <textarea
-              name="bio"
-              value={formData.bio}
-              onChange={handleInputChange}
-              placeholder="Tell us about yourself..."
-              maxLength={150}
-              rows={3}
-              className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-white placeholder-[#88A0BB] focus:outline-none focus:border-[#1A66FF] transition-colors resize-none"
-              data-testid="input-bio"
-            />
-            <p className="text-xs text-[#88A0BB] mt-2">{formData.bio.length}/150 characters</p>
-          </div>
-        </div>
+        {/* Bio */}
+        <Card className="bg-white rounded-2xl p-4 shadow-sm border-0">
+          <label className="flex items-center gap-2 text-sm font-semibold text-gray-700 mb-3">
+            <FileText size={16} className="text-blue-600" />
+            Bio
+          </label>
+          <textarea
+            name="bio"
+            value={formData.bio}
+            onChange={handleInputChange}
+            placeholder="Tell us about yourself..."
+            maxLength={150}
+            rows={3}
+            className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all resize-none"
+            data-testid="input-bio"
+          />
+          <p className="text-xs text-gray-400 mt-2 text-right">{formData.bio.length}/150 characters</p>
+        </Card>
+      </div>
 
-        {/* Save Button */}
-        <button
+      {/* Save Button */}
+      <div className="px-4 mt-6">
+        <Button
           onClick={handleSave}
           disabled={saving}
-          className="w-full bg-gradient-to-r from-[#F2B43B] to-[#FFC857] hover:from-[#E5A82A] hover:to-[#FFB741] disabled:opacity-50 text-[#0A1A2F] font-bold py-3 rounded-xl transition-all flex items-center justify-center gap-2"
+          className="w-full bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white font-bold h-12 rounded-xl transition-all"
           data-testid="button-save-profile"
         >
-          <Save size={20} />
-          {saving ? 'Saving...' : 'Save Profile'}
-        </button>
+          <Save size={20} className="mr-2" />
+          {saving ? 'Saving...' : 'Save Changes'}
+        </Button>
       </div>
     </div>
   );

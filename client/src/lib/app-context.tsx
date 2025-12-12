@@ -47,8 +47,8 @@ interface AppState {
 }
 
 const STORAGE_KEY = 'primemen_user';
-const FREE_CHAT_LIMIT = 15;
-const FREE_FORUM_LIMIT = 3;
+const FREE_CHAT_LIMIT = 10;
+const FREE_FORUM_LIMIT = 0;
 
 function generateUsername(): string {
   const adjectives = ['Strong', 'Brave', 'Focused', 'Calm', 'Wise', 'Bold', 'Swift', 'Steady'];
