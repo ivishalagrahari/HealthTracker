@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'wouter';
-import { Home, MessageCircle, BookOpen, Users, Apple } from 'lucide-react';
+import { Home, MessageCircle, ShoppingBag, Users, Apple } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 export function BottomNav() {
@@ -10,7 +10,7 @@ export function BottomNav() {
     { href: '/ai-chat', icon: MessageCircle, label: 'AI Chat' },
     { href: '/meal-plan', icon: Apple, label: 'Nutrition' },
     { href: '/community', icon: Users, label: 'Community' },
-    { href: '/articles', icon: BookOpen, label: 'Learn' },
+    { href: '/store', icon: ShoppingBag, label: 'Store' },
   ];
 
   return (

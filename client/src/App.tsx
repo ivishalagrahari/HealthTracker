@@ -25,6 +25,7 @@ import MealPlan from "@/pages/MealPlan";
 import Videos from "@/pages/Videos";
 import Meditation from "@/pages/Meditation";
 import Articles from "@/pages/Articles";
+import Store from "@/pages/Store";
 import Settings from "@/pages/Settings";
 import Profile from "@/pages/Profile";
 import HelpCenter from "@/pages/HelpCenter";
@@ -162,6 +163,12 @@ function Router() {
       <Route path="/articles" component={() => (
         <Layout showNav={true}>
           <Articles />
+        </Layout>
+      )} />
+
+      <Route path="/store" component={() => (
+        <Layout showNav={true}>
+          <Store />
         </Layout>
       )} />
 

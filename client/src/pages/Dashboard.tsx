@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useLocation } from 'wouter';
-import { Play, Wind, Heart, BarChart3, Settings, ChevronRight, Flame, Target, Calendar } from 'lucide-react';
+import { Play, Wind, Heart, BarChart3, Settings, ChevronRight, Flame, Target, Calendar, BookOpen } from 'lucide-react';
 import { useApp } from '@/lib/app-context';
 import { AdBanner } from '@/components/AdBanner';
 
@@ -127,6 +127,39 @@ export default function Dashboard() {
           </div>
         </div>
 
+        <div className="mt-6">
+          <div className="flex items-center justify-between mb-3">
+            <h3 className="text-lg font-bold text-gray-900">Learn & Improve</h3>
+            <button 
+              onClick={() => setLocation('/articles')} 
+              className="text-sm text-blue-600 font-medium flex items-center gap-1"
+              data-testid="link-see-all-learn"
+            >
+              See All <ChevronRight size={14} />
+            </button>
+          </div>
+          <div className="space-y-3">
+            <LearnCard
+              title="Understanding Your Condition"
+              subtitle={condition === 'PE' ? 'Why PE happens & how to fix it' : 'Root causes of ED explained'}
+              icon="📚"
+              onClick={() => setLocation('/articles')}
+            />
+            <LearnCard
+              title="Pelvic Floor Exercises"
+              subtitle="Complete guide to kegel training"
+              icon="💪"
+              onClick={() => setLocation('/articles')}
+            />
+            <LearnCard
+              title="Diet & Nutrition Tips"
+              subtitle={condition === 'PE' ? 'Foods that help with control' : 'Foods that boost blood flow'}
+              icon="🥗"
+              onClick={() => setLocation('/meal-plan')}
+            />
+          </div>
+        </div>
+
         <div className="mt-6 bg-blue-50 border border-blue-100 rounded-xl p-4">
           <p className="text-sm text-blue-800">
             <span className="font-semibold">Daily Tip:</span> Stay consistent with your exercises. Even 10 minutes a day makes a difference in your journey.
@@ -134,6 +167,25 @@ export default function Dashboard() {
         </div>
       </div>
     </div>
+  );
+}
+
+function LearnCard({ title, subtitle, icon, onClick }: { title: string; subtitle: string; icon: string; onClick: () => void }) {
+  return (
+    <button
+      onClick={onClick}
+      className="w-full bg-gray-50 hover:bg-gray-100 rounded-xl p-4 flex items-center gap-4 transition-colors"
+      data-testid={`learn-${title.toLowerCase().replace(/\s+/g, '-')}`}
+    >
+      <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center text-2xl flex-shrink-0">
+        {icon}
+      </div>
+      <div className="flex-1 text-left">
+        <h4 className="font-semibold text-gray-900">{title}</h4>
+        <p className="text-sm text-gray-500">{subtitle}</p>
+      </div>
+      <ChevronRight size={20} className="text-gray-400" />
+    </button>
   );
 }
 
