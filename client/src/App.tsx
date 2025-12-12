@@ -27,6 +27,7 @@ import Meditation from "@/pages/Meditation";
 import Articles from "@/pages/Articles";
 import Store from "@/pages/Store";
 import AdminProducts from "@/pages/AdminProducts";
+import Cart from "@/pages/Cart";
 import Settings from "@/pages/Settings";
 import Profile from "@/pages/Profile";
 import HelpCenter from "@/pages/HelpCenter";
@@ -176,6 +177,12 @@ function Router() {
       <Route path="/admin/products" component={() => (
         <Layout showNav={false}>
           <AdminProducts />
+        </Layout>
+      )} />
+
+      <Route path="/cart" component={() => (
+        <Layout showNav={false}>
+          <Cart />
         </Layout>
       )} />
 

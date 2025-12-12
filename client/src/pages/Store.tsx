@@ -127,6 +127,21 @@ export default function Store() {
   const [products, setProducts] = useState<Product[]>([]);
 
   useEffect(() => {
+    const savedCart = localStorage.getItem('primemen_cart');
+    if (savedCart) {
+      try {
+        setCart(JSON.parse(savedCart));
+      } catch {
+        setCart([]);
+      }
+    }
+  }, []);
+
+  useEffect(() => {
+    localStorage.setItem('primemen_cart', JSON.stringify(cart));
+  }, [cart]);
+
+  useEffect(() => {
     const savedProducts = localStorage.getItem('primemen_store_products');
     if (savedProducts) {
       try {
@@ -181,7 +196,11 @@ export default function Store() {
                 <Settings size={20} className="text-blue-600" />
               </button>
             )}
-            <button className="relative p-2 bg-blue-50 rounded-full" data-testid="button-cart">
+            <button 
+              onClick={() => setLocation('/cart')}
+              className="relative p-2 bg-blue-50 rounded-full" 
+              data-testid="button-cart"
+            >
               <ShoppingCart size={22} className="text-blue-600" />
               {cart.length > 0 && (
                 <span className="absolute -top-1 -right-1 w-5 h-5 bg-blue-600 text-white text-xs rounded-full flex items-center justify-center">
@@ -267,7 +286,7 @@ export default function Store() {
               <Button 
                 size="sm" 
                 onClick={() => addToCart(product.id)}
-                className={`w-full mt-3 ${
+                className={`w-full h-9 mt-3 ${
                   cart.includes(product.id) 
                     ? 'bg-green-600 hover:bg-green-700' 
                     : 'bg-blue-600 hover:bg-blue-700'
