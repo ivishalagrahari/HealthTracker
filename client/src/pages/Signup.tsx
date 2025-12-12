@@ -85,8 +85,11 @@ export default function Signup() {
         password,
       }));
       
-      setLocation('/verify-email');
+      const otp = Math.floor(100000 + Math.random() * 900000).toString();
+      localStorage.setItem('primemen_verification_otp', otp);
+      
       setIsLoading(false);
+      window.location.href = '/verify-email';
     }, 800);
   };
 

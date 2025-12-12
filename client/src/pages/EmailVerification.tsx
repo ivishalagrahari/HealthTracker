@@ -20,9 +20,14 @@ export default function EmailVerification() {
   const email = pendingSignup.email || 'your@email.com';
 
   useEffect(() => {
-    const newOtp = Math.floor(100000 + Math.random() * 900000).toString();
-    setGeneratedOtp(newOtp);
-    localStorage.setItem('primemen_verification_otp', newOtp);
+    const existingOtp = localStorage.getItem('primemen_verification_otp');
+    if (existingOtp) {
+      setGeneratedOtp(existingOtp);
+    } else {
+      const newOtp = Math.floor(100000 + Math.random() * 900000).toString();
+      setGeneratedOtp(newOtp);
+      localStorage.setItem('primemen_verification_otp', newOtp);
+    }
   }, []);
 
   useEffect(() => {
