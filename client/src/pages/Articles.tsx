@@ -1,7 +1,6 @@
 import { useState } from 'react';
-import { Card } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
 import { ChevronLeft, Clock, BookOpen } from 'lucide-react';
+import { useLocation } from 'wouter';
 
 const ARTICLES = [
   { 
@@ -165,10 +164,7 @@ Frame this as a journey you're taking together. Ask for their input and ideas to
 Remember that your partner may have their own feelings and concerns. Create space for them to share and validate their emotions.
 
 **Building Intimacy Beyond Intercourse:**
-Use this as an opportunity to explore other forms of physical intimacy and connection. Many couples find this strengthens their overall relationship.
-
-**Getting Professional Help Together**
-Consider couples counseling if communication remains difficult. A professional can provide a safe space and effective tools for both of you.`
+Use this as an opportunity to explore other forms of physical intimacy and connection. Many couples find this strengthens their overall relationship.`
   },
   { 
     id: 5, 
@@ -212,14 +208,11 @@ Fun and social while providing excellent cardio benefits. Great for motivation a
 - Stay consistent—regular exercise beats occasional intense sessions
 
 **The 30-Minute Rule**
-Studies show that 30 minutes of cardio can improve blood vessel function for up to 24 hours afterward. Daily movement keeps this benefit constant.
-
-**Combining with Strength Training**
-Don't neglect resistance training. Muscle mass improves metabolic health and circulation. Aim for 2-3 strength sessions per week alongside cardio.`
+Studies show that 30 minutes of cardio can improve blood vessel function for up to 24 hours afterward. Daily movement keeps this benefit constant.`
   },
   { 
     id: 6, 
-    title: "Meditation & Mindfulness for Confidence", 
+    title: "Meditation for Confidence", 
     category: "Wellness", 
     readTime: "6 min",
     content: `Meditation and mindfulness practices are powerful tools for building confidence and reducing anxiety. Here's how to incorporate them into your daily routine.
@@ -260,379 +253,55 @@ Take three deep, conscious breaths before stressful situations. This activates y
 Practice fully engaging with daily activities—eating, walking, showering—instead of being on autopilot.
 
 **Building Confidence Through Practice:**
-As you develop mindfulness skills, you'll notice increased ability to stay calm under pressure and reduced negative self-talk. This translates directly to greater confidence in all areas of life.
-
-**Recommended Practice Schedule:**
-- Morning: 10-minute seated meditation
-- Midday: 2-minute breathing break
-- Evening: 5-minute body scan before bed`
-  },
-  { 
-    id: 7, 
-    title: "Hydration & Vascular Health", 
-    category: "Nutrition", 
-    readTime: "4 min",
-    content: `Proper hydration is fundamental to vascular health and optimal blood flow. Water makes up a significant portion of your blood volume and affects its viscosity.
-
-**How Dehydration Affects You:**
-Even mild dehydration (2% body weight loss) can impair blood flow and physical performance. Chronic under-hydration stresses your cardiovascular system.
-
-**The Blood Flow Connection**
-Well-hydrated blood flows more easily through vessels. Dehydrated blood becomes thicker, making your heart work harder and reducing circulation to extremities.
-
-**Daily Hydration Guidelines:**
-
-**General Rule**
-Aim for half your body weight in ounces daily. For a 180-pound person, that's about 90 ounces (2.7 liters).
-
-**Factors That Increase Needs:**
-- Exercise and sweating
-- Hot weather
-- High altitude
-- Caffeine and alcohol consumption
-- High-protein diets
-
-**Best Hydration Practices:**
-
-**1. Start Your Day with Water**
-Drink 16 oz upon waking to rehydrate after sleep and jumpstart your metabolism.
-
-**2. Consistent Intake**
-Spread water consumption throughout the day rather than chugging large amounts at once.
-
-**3. Eat Your Water**
-Water-rich foods (cucumbers, watermelon, oranges) contribute to hydration while providing nutrients.
-
-**4. Monitor Your Output**
-Pale yellow urine indicates good hydration. Dark yellow means you need more fluids.
-
-**5. Pre-Exercise Hydration**
-Drink 16-20 oz of water 2-3 hours before exercise for optimal performance.
-
-**Beyond Plain Water:**
-- Herbal teas count toward hydration
-- Coconut water provides electrolytes
-- Limit sugary drinks and excessive caffeine
-- Alcohol is dehydrating—match each drink with water
-
-**Creating a Hydration Habit:**
-Keep a water bottle visible as a constant reminder. Set phone reminders if needed until the habit becomes automatic.`
-  },
-  { 
-    id: 8, 
-    title: "Quality Sleep & Hormonal Balance", 
-    category: "Health", 
-    readTime: "5 min",
-    content: `Quality sleep is when most of your hormonal production occurs. Optimizing your sleep environment and habits can significantly impact your overall health.
-
-**The Hormonal Symphony**
-During sleep, your body orchestrates a complex dance of hormones. Growth hormone peaks during deep sleep, testosterone production occurs primarily at night, and cortisol levels reset.
-
-**Impact of Poor Sleep:**
-- Reduced testosterone production
-- Elevated cortisol (stress hormone)
-- Impaired insulin sensitivity
-- Decreased growth hormone
-- Weakened immune function
-
-**Creating the Perfect Sleep Environment:**
-
-**Temperature**
-Keep your bedroom between 65-68°F (18-20°C). Your body needs to cool down to initiate sleep.
-
-**Darkness**
-Any light exposure can disrupt melatonin production. Use blackout curtains and eliminate LED lights from devices.
-
-**Sound**
-Consistent ambient noise (white noise, fan) can improve sleep quality by masking disruptive sounds.
-
-**Air Quality**
-Good ventilation and possibly an air purifier can improve breathing and sleep quality.
-
-**Pre-Sleep Routine:**
-
-**1. Wind Down Period**
-Start relaxing activities 1-2 hours before bed. Dim lights and avoid stimulating content.
-
-**2. Consistent Timing**
-Your body's clock thrives on consistency. Aim for the same bedtime and wake time daily.
-
-**3. Limit Evening Fluids**
-Reduce liquids 2-3 hours before bed to minimize nighttime bathroom trips.
-
-**4. Relaxation Techniques**
-Progressive muscle relaxation, deep breathing, or gentle stretching can prepare your body for sleep.
-
-**Sleep Tracking**
-Consider tracking your sleep to identify patterns and areas for improvement. Many apps and devices can provide helpful insights.`
-  },
-  { 
-    id: 9, 
-    title: "Strength Training & Stamina", 
-    category: "Fitness", 
-    readTime: "7 min",
-    content: `Strength training builds not just muscle, but confidence, stamina, and hormonal health. Here's how to incorporate it effectively into your routine.
-
-**Benefits Beyond Muscle:**
-- Increased testosterone production
-- Better insulin sensitivity
-- Improved bone density
-- Enhanced metabolic rate
-- Greater physical confidence
-- Reduced anxiety and depression
-
-**Key Exercises for Men's Health:**
-
-**1. Squats**
-The king of exercises. Squats work your largest muscle groups and trigger significant hormonal response.
-
-**2. Deadlifts**
-Builds total body strength and promotes healthy testosterone levels through compound movement.
-
-**3. Hip Thrusts**
-Directly targets glutes and pelvic muscles, improving hip drive and blood flow to the pelvic region.
-
-**4. Rows and Pull-ups**
-Build a strong back, improve posture, and balance out pushing movements.
-
-**5. Core Work**
-A strong core improves stability, posture, and overall physical capability.
-
-**Training Guidelines:**
-
-**Frequency**
-Train 3-4 days per week with rest days between sessions for recovery.
-
-**Sets and Reps**
-For strength and hormonal benefit: 3-4 sets of 6-12 reps per exercise.
-
-**Progressive Overload**
-Gradually increase weight or reps to continue making progress.
-
-**Form First**
-Never sacrifice form for heavier weight. Poor form leads to injury and reduces effectiveness.
-
-**Sample Weekly Split:**
-- Day 1: Lower body (squats, hip thrusts, leg curls)
-- Day 2: Rest or light cardio
-- Day 3: Upper body (rows, presses, core)
-- Day 4: Rest
-- Day 5: Full body (deadlifts, squats, rows)
-- Days 6-7: Active recovery
-
-**The Hormonal Response**
-Compound exercises that use large muscle groups (squats, deadlifts) trigger the greatest testosterone response. Include these in every training week.`
-  },
-  { 
-    id: 10, 
-    title: "Building Intimate Connections", 
-    category: "Relationships", 
-    readTime: "6 min",
-    content: `Strong emotional intimacy forms the foundation for physical connection. Building and maintaining intimate connections requires intentional effort and presence.
-
-**The Intimacy Spectrum**
-Intimacy isn't just physical—it encompasses emotional, intellectual, and spiritual connection. Strengthening all dimensions creates a more fulfilling relationship.
-
-**Emotional Intimacy:**
-
-**Active Listening**
-Give your full attention when your partner speaks. Put away phones, make eye contact, and show genuine interest.
-
-**Vulnerability**
-Share your fears, dreams, and struggles. Vulnerability builds trust and deepens connection.
-
-**Appreciation**
-Regularly express gratitude for your partner. Specific appreciation ("I love how you..." ) is more impactful than generic thanks.
-
-**Physical Intimacy Beyond Intercourse:**
-
-**Touch Throughout the Day**
-Small touches—holding hands, a hand on the back, a hug—maintain physical connection and release oxytocin.
-
-**Massage**
-Taking turns giving massage builds physical intimacy without performance pressure.
-
-**Cuddling**
-Extended physical closeness without agenda builds security and connection.
-
-**Creating Connection Time:**
-
-**Date Nights**
-Regular dedicated time together maintains relationship priority amidst busy lives.
-
-**Shared Activities**
-Find hobbies or interests you both enjoy and do them together.
-
-**Unplugged Time**
-Spend time without phones or screens, fully present with each other.
-
-**Navigating Challenges Together:**
-When facing health or relationship challenges, frame them as "us versus the problem" rather than allowing issues to create division. You're on the same team.
-
-**Rekindling Connection:**
-If intimacy has waned, start small. Hold hands more often. Have longer conversations. Build physical touch gradually. Connection often returns incrementally.`
-  },
-  { 
-    id: 11, 
-    title: "Managing Stress & Cortisol Levels", 
-    category: "Wellness", 
-    readTime: "5 min",
-    content: `Chronic stress elevates cortisol, which negatively impacts nearly every aspect of your health, including hormonal balance and vascular function.
-
-**Understanding Cortisol**
-Cortisol is your body's primary stress hormone. In short bursts, it's helpful—providing energy and focus. Chronically elevated, it wreaks havoc on your health.
-
-**Effects of Chronic Stress:**
-- Suppressed testosterone production
-- Impaired blood vessel function
-- Increased blood pressure
-- Weight gain (especially abdominal)
-- Poor sleep quality
-- Reduced immune function
-
-**Effective Stress Management:**
-
-**1. Exercise**
-Physical activity is one of the most effective cortisol-reducers. Even a 20-minute walk can significantly lower stress hormones.
-
-**2. Deep Breathing**
-Slow, deep breathing activates your parasympathetic nervous system, countering the stress response within minutes.
-
-**3. Sleep Prioritization**
-Adequate sleep helps regulate cortisol. Poor sleep increases stress hormones and reduces your ability to cope.
-
-**4. Social Connection**
-Time with supportive friends and family triggers oxytocin release, which counters cortisol.
-
-**5. Limit Caffeine**
-While moderate caffeine is fine, excessive consumption increases cortisol production.
-
-**6. Mindfulness Practice**
-Regular meditation reduces baseline cortisol levels and improves stress resilience.
-
-**Quick Stress Relievers:**
-- 5 deep breaths (inhale 4 counts, exhale 6)
-- 2-minute walk outside
-- Progressive muscle relaxation
-- Listen to calming music
-- Pet an animal
-- Laugh (even forced laughter helps)
-
-**Building Long-term Resilience:**
-Stress management isn't about eliminating stress—that's impossible. It's about building resilience through consistent healthy habits, so stress affects you less and you recover faster.
-
-**When to Seek Help:**
-If stress feels overwhelming or persistent, consider speaking with a mental health professional. Therapy can provide tools for managing chronic stress effectively.`
-  },
-  { 
-    id: 12, 
-    title: "When to Seek Professional Help", 
-    category: "Health", 
-    readTime: "5 min",
-    content: `While many issues can be addressed through lifestyle changes, some situations benefit from or require professional medical attention. Knowing when to seek help is important.
-
-**Signs to See a Doctor:**
-
-**Persistent Symptoms**
-If issues persist despite lifestyle improvements for 2-3 months, it's time to consult a healthcare provider.
-
-**Sudden Changes**
-Any sudden, unexplained changes warrant medical evaluation to rule out underlying conditions.
-
-**Associated Symptoms**
-Symptoms accompanied by pain, numbness, or other concerning signs should be evaluated promptly.
-
-**Underlying Conditions**
-If you have diabetes, heart disease, or other chronic conditions, professional guidance is especially important.
-
-**Types of Healthcare Providers:**
-
-**Primary Care Physician**
-Your first point of contact. They can assess your situation and refer to specialists if needed.
-
-**Urologist**
-Specialists in the male reproductive and urinary systems. They have specific expertise in men's health issues.
-
-**Endocrinologist**
-Hormone specialists who can evaluate and treat hormonal imbalances.
-
-**Sex Therapist**
-Specially trained therapists who address psychological aspects of sexual health.
-
-**What to Expect:**
-
-**Initial Consultation**
-Be prepared to discuss your symptoms, medical history, lifestyle, and any medications you take.
-
-**Possible Tests**
-Blood work to check hormone levels and other markers may be ordered. Physical examination is often part of the assessment.
-
-**Treatment Options**
-Depending on findings, treatment might include lifestyle modifications, therapy, medication, or a combination.
-
-**Preparing for Your Appointment:**
-
-**Be Honest**
-Provide complete, honest information. Doctors have heard it all and are there to help, not judge.
-
-**Bring Information**
-Note your symptoms, when they started, what makes them better or worse, and any treatments you've tried.
-
-**Ask Questions**
-Write down questions beforehand so you don't forget them during the appointment.
-
-**Remember:**
-Seeking help is a sign of strength, not weakness. Healthcare providers are trained professionals who want to help you feel your best. Early intervention often leads to better outcomes.`
+As you develop mindfulness skills, you'll notice increased ability to stay calm under pressure and reduced negative self-talk. This translates directly to greater confidence in all areas of life.`
   },
 ];
 
 export default function Articles() {
-  const [activeArticle, setActiveArticle] = useState<number | null>(null);
-  const currentArticle = ARTICLES.find(a => a.id === activeArticle);
+  const [, setLocation] = useLocation();
+  const [selectedArticle, setSelectedArticle] = useState<typeof ARTICLES[0] | null>(null);
 
-  if (activeArticle && currentArticle) {
+  const getCategoryColor = (category: string) => {
+    const colors: Record<string, string> = {
+      'Nutrition': 'bg-green-100 text-green-700',
+      'Mindset': 'bg-purple-100 text-purple-700',
+      'Health': 'bg-blue-100 text-blue-700',
+      'Relationships': 'bg-pink-100 text-pink-700',
+      'Fitness': 'bg-orange-100 text-orange-700',
+      'Wellness': 'bg-teal-100 text-teal-700',
+    };
+    return colors[category] || 'bg-gray-100 text-gray-700';
+  };
+
+  if (selectedArticle) {
     return (
-      <div className="min-h-screen bg-gradient-to-b from-[#0A1A2F] via-[#0D2847] to-[#0A1A2F] pb-24">
-        <div className="sticky top-0 z-20 bg-[#0A1A2F]/95 backdrop-blur-sm border-b border-white/10">
-          <div className="p-4 flex items-center gap-4">
-            <Button 
-              variant="ghost" 
-              size="icon" 
-              onClick={() => setActiveArticle(null)}
-              className="text-white hover:bg-white/10"
-              data-testid="button-back-article"
-            >
-              <ChevronLeft />
-            </Button>
-            <span className="text-sm text-[#B0C4DE] truncate">{currentArticle.category}</span>
-          </div>
+      <div className="min-h-screen bg-white pb-24">
+        <div className="bg-white border-b border-gray-100 px-4 py-3 sticky top-0 z-10">
+          <button
+            onClick={() => setSelectedArticle(null)}
+            className="flex items-center gap-2 text-gray-600 hover:text-gray-900"
+            data-testid="button-back-articles"
+          >
+            <ChevronLeft size={20} />
+            <span className="font-medium">Back to Articles</span>
+          </button>
         </div>
-
-        <div className="px-6 py-8">
-          <div className="mb-6">
-            <span className="inline-block px-3 py-1 bg-[#1A66FF] text-white text-xs font-bold rounded-full mb-4">
-              {currentArticle.category}
-            </span>
-            
-            <h1 className="text-2xl font-bold text-white mb-4 leading-tight">{currentArticle.title}</h1>
-            
-            <div className="flex items-center gap-4 text-sm text-[#B0C4DE]">
-              <span className="flex items-center gap-1">
-                <Clock size={14} />
-                {currentArticle.readTime} read
-              </span>
-              <span className="flex items-center gap-1">
-                <BookOpen size={14} />
-                Expert Guide
-              </span>
-            </div>
+        
+        <div className="px-5 py-6">
+          <span className={`inline-block px-3 py-1 rounded-full text-xs font-medium mb-3 ${getCategoryColor(selectedArticle.category)}`}>
+            {selectedArticle.category}
+          </span>
+          <h1 className="text-2xl font-bold text-gray-900 mb-2">{selectedArticle.title}</h1>
+          <div className="flex items-center gap-2 text-gray-500 text-sm mb-6">
+            <Clock size={14} />
+            <span>{selectedArticle.readTime} read</span>
           </div>
-
-          <div className="prose prose-invert prose-sm max-w-none">
-            {currentArticle.content.split('\n\n').map((paragraph, idx) => {
+          
+          <div className="prose prose-gray max-w-none">
+            {selectedArticle.content.split('\n\n').map((paragraph, index) => {
               if (paragraph.startsWith('**') && paragraph.endsWith('**')) {
                 return (
-                  <h3 key={idx} className="text-lg font-bold text-[#F2B43B] mt-6 mb-3">
+                  <h3 key={index} className="text-lg font-semibold text-gray-900 mt-6 mb-3">
                     {paragraph.replace(/\*\*/g, '')}
                   </h3>
                 );
@@ -640,25 +309,26 @@ export default function Articles() {
               if (paragraph.startsWith('**')) {
                 const parts = paragraph.split('**');
                 return (
-                  <p key={idx} className="text-gray-300 mb-4 leading-relaxed">
+                  <p key={index} className="text-gray-700 mb-4 leading-relaxed">
                     {parts.map((part, i) => 
-                      i % 2 === 1 ? <strong key={i} className="text-white">{part}</strong> : part
+                      i % 2 === 1 ? <strong key={i} className="text-gray-900">{part}</strong> : part
                     )}
                   </p>
                 );
               }
               if (paragraph.startsWith('- ')) {
-                const items = paragraph.split('\n');
                 return (
-                  <ul key={idx} className="list-disc list-inside text-gray-300 mb-4 space-y-1">
-                    {items.map((item, i) => (
+                  <ul key={index} className="list-disc list-inside text-gray-700 mb-4 space-y-1">
+                    {paragraph.split('\n').map((item, i) => (
                       <li key={i}>{item.replace('- ', '')}</li>
                     ))}
                   </ul>
                 );
               }
               return (
-                <p key={idx} className="text-gray-300 mb-4 leading-relaxed">{paragraph}</p>
+                <p key={index} className="text-gray-700 mb-4 leading-relaxed">
+                  {paragraph}
+                </p>
               );
             })}
           </div>
@@ -668,29 +338,43 @@ export default function Articles() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[#0A1A2F] via-[#0D2847] to-[#0A1A2F] pb-24 pt-6 px-6">
-      <h1 className="text-3xl font-bold text-white mb-2">Learn</h1>
-      <p className="text-[#B0C4DE] mb-6">Expert articles to help you on your journey</p>
+    <div className="min-h-screen bg-gray-50 pb-24">
+      <div className="bg-white border-b border-gray-100 px-5 py-4">
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 bg-blue-100 rounded-xl flex items-center justify-center">
+            <BookOpen size={20} className="text-blue-600" />
+          </div>
+          <div>
+            <h1 className="text-xl font-bold text-gray-900">Learn & Improve</h1>
+            <p className="text-sm text-gray-500">Expert guides for your health journey</p>
+          </div>
+        </div>
+      </div>
 
-      <div className="space-y-4">
+      <div className="px-4 py-4 space-y-3">
         {ARTICLES.map((article) => (
-          <Card 
+          <button
             key={article.id}
-            className="overflow-hidden bg-white/5 border-white/10 hover:bg-white/10 hover:border-[#1A66FF]/30 transition-all cursor-pointer"
-            onClick={() => setActiveArticle(article.id)}
-            data-testid={`card-article-${article.id}`}
+            onClick={() => setSelectedArticle(article)}
+            className="w-full bg-white border border-gray-100 rounded-xl p-4 text-left hover:shadow-sm transition-shadow"
+            data-testid={`article-${article.id}`}
           >
-            <div className="p-4">
-              <span className="text-[10px] font-bold text-[#1A66FF] uppercase tracking-wide mb-2 block">
-                {article.category}
-              </span>
-              <h3 className="font-bold text-white text-base leading-tight mb-2">{article.title}</h3>
-              <span className="text-xs text-[#B0C4DE] flex items-center gap-1">
-                <Clock size={12} />
-                {article.readTime} read
-              </span>
+            <div className="flex items-start gap-4">
+              <div className="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center flex-shrink-0">
+                <BookOpen size={20} className="text-blue-600" />
+              </div>
+              <div className="flex-1 min-w-0">
+                <span className={`inline-block px-2.5 py-0.5 rounded-full text-xs font-medium mb-2 ${getCategoryColor(article.category)}`}>
+                  {article.category}
+                </span>
+                <h3 className="font-semibold text-gray-900 mb-1 leading-tight">{article.title}</h3>
+                <div className="flex items-center gap-1.5 text-gray-500 text-sm">
+                  <Clock size={12} />
+                  <span>{article.readTime} read</span>
+                </div>
+              </div>
             </div>
-          </Card>
+          </button>
         ))}
       </div>
     </div>

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useLocation, Link } from 'wouter';
-import { ArrowLeft, Eye, EyeOff } from 'lucide-react';
+import { ArrowLeft, Eye, EyeOff, Check, X } from 'lucide-react';
 import { useApp } from '@/lib/app-context';
 
 export default function Signup() {
@@ -12,21 +12,58 @@ export default function Signup() {
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+  const [touched, setTouched] = useState({ name: false, email: false, password: false });
   
   const selectedPlan = localStorage.getItem('primemen_selected_plan') || 'free';
   const isPro = selectedPlan === 'pro';
 
+  const validateName = (value: string) => {
+    if (!value.trim()) return 'Name is required';
+    if (value.trim().length < 2) return 'Name must be at least 2 characters';
+    if (value.trim().length > 50) return 'Name must be less than 50 characters';
+    return '';
+  };
+
+  const validateEmail = (value: string) => {
+    if (!value.trim()) return 'Email is required';
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(value)) return 'Please enter a valid email address';
+    return '';
+  };
+
+  const validatePassword = (value: string) => {
+    if (!value) return 'Password is required';
+    if (value.length < 8) return 'Password must be at least 8 characters';
+    if (!/[A-Z]/.test(value)) return 'Password must contain an uppercase letter';
+    if (!/[a-z]/.test(value)) return 'Password must contain a lowercase letter';
+    if (!/[0-9]/.test(value)) return 'Password must contain a number';
+    return '';
+  };
+
+  const nameError = touched.name ? validateName(name) : '';
+  const emailError = touched.email ? validateEmail(email) : '';
+  const passwordError = touched.password ? validatePassword(password) : '';
+
+  const passwordChecks = [
+    { label: 'At least 8 characters', valid: password.length >= 8 },
+    { label: 'One uppercase letter', valid: /[A-Z]/.test(password) },
+    { label: 'One lowercase letter', valid: /[a-z]/.test(password) },
+    { label: 'One number', valid: /[0-9]/.test(password) },
+  ];
+
+  const isFormValid = !validateName(name) && !validateEmail(email) && !validatePassword(password);
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
+    setTouched({ name: true, email: true, password: true });
     
-    if (!name.trim() || !email.trim() || !password.trim()) {
-      setError('Please fill in all fields');
-      return;
-    }
+    const nameErr = validateName(name);
+    const emailErr = validateEmail(email);
+    const passwordErr = validatePassword(password);
 
-    if (password.length < 6) {
-      setError('Password must be at least 6 characters');
+    if (nameErr || emailErr || passwordErr) {
+      setError(nameErr || emailErr || passwordErr);
       return;
     }
 
@@ -73,30 +110,42 @@ export default function Signup() {
         <form onSubmit={handleSubmit} className="space-y-5">
           <div>
             <label className="block text-sm font-medium text-gray-900 mb-2">
-              Name
+              Full Name
             </label>
             <input
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder="Your name"
-              className="w-full h-12 px-4 bg-gray-50 border border-gray-200 rounded-xl text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              onBlur={() => setTouched(t => ({ ...t, name: true }))}
+              placeholder="Enter your full name"
+              className={`w-full h-12 px-4 bg-gray-50 border rounded-xl text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+                nameError ? 'border-red-300' : 'border-gray-200'
+              }`}
               data-testid="input-name"
             />
+            {nameError && (
+              <p className="text-red-500 text-sm mt-1">{nameError}</p>
+            )}
           </div>
 
           <div>
             <label className="block text-sm font-medium text-gray-900 mb-2">
-              Email
+              Email Address
             </label>
             <input
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
+              onBlur={() => setTouched(t => ({ ...t, email: true }))}
               placeholder="your@email.com"
-              className="w-full h-12 px-4 bg-gray-50 border border-gray-200 rounded-xl text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className={`w-full h-12 px-4 bg-gray-50 border rounded-xl text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+                emailError ? 'border-red-300' : 'border-gray-200'
+              }`}
               data-testid="input-email"
             />
+            {emailError && (
+              <p className="text-red-500 text-sm mt-1">{emailError}</p>
+            )}
           </div>
 
           <div>
@@ -108,8 +157,11 @@ export default function Signup() {
                 type={showPassword ? 'text' : 'password'}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                placeholder="Min 6 characters"
-                className="w-full h-12 px-4 pr-12 bg-gray-50 border border-gray-200 rounded-xl text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                onBlur={() => setTouched(t => ({ ...t, password: true }))}
+                placeholder="Create a strong password"
+                className={`w-full h-12 px-4 pr-12 bg-gray-50 border rounded-xl text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+                  passwordError ? 'border-red-300' : 'border-gray-200'
+                }`}
                 data-testid="input-password"
               />
               <button
@@ -120,6 +172,23 @@ export default function Signup() {
                 {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
               </button>
             </div>
+            
+            {password && (
+              <div className="mt-3 space-y-1.5">
+                {passwordChecks.map((check, index) => (
+                  <div key={index} className="flex items-center gap-2 text-sm">
+                    {check.valid ? (
+                      <Check size={14} className="text-green-500" />
+                    ) : (
+                      <X size={14} className="text-gray-300" />
+                    )}
+                    <span className={check.valid ? 'text-green-600' : 'text-gray-500'}>
+                      {check.label}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
 
           {error && (
@@ -130,8 +199,8 @@ export default function Signup() {
 
           <button
             type="submit"
-            disabled={isLoading}
-            className="w-full h-12 bg-blue-600 text-white font-semibold rounded-xl disabled:opacity-50"
+            disabled={isLoading || !isFormValid}
+            className="w-full h-12 bg-blue-600 text-white font-semibold rounded-xl disabled:opacity-50 disabled:cursor-not-allowed"
             data-testid="button-signup"
           >
             {isLoading ? 'Creating Account...' : 'Create Account'}

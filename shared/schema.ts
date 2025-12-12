@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { pgTable, text, varchar, integer, timestamp, boolean, jsonb, index } from "drizzle-orm/pg-core";
+import { pgTable, text, varchar, integer, timestamp, boolean, jsonb, index, real } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
@@ -24,6 +24,7 @@ export const users = pgTable("users", {
   profilePhoto: text("profile_photo"), // base64 or URL
   condition: text("condition"), // 'ED' | 'PE' | null
   isSubscribed: boolean("is_subscribed").default(false).notNull(),
+  isAdmin: boolean("is_admin").default(false).notNull(),
   subscriptionDate: timestamp("subscription_date"), // Day 1 starts from this date
   completedDays: jsonb("completed_days").default(sql`'[]'::jsonb`).notNull(), // array of day numbers
   createdAt: timestamp("created_at").defaultNow().notNull(),
@@ -111,6 +112,23 @@ export const weeklyProgress = pgTable("weekly_progress", {
   improvement: text("improvement"), // 'high' | 'moderate' | 'low'
 });
 
+// Store Products
+export const products = pgTable("products", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  name: text("name").notNull(),
+  description: text("description").notNull(),
+  price: integer("price").notNull(), // in rupees
+  originalPrice: integer("original_price"), // strike-through price
+  imageEmoji: text("image_emoji").default('📦').notNull(),
+  category: text("category").notNull(), // 'supplement' | 'device' | 'accessory'
+  forCondition: text("for_condition").notNull(), // 'ED' | 'PE' | 'both'
+  rating: real("rating").default(4.5).notNull(), // stored as decimal e.g. 4.5 stars
+  reviews: integer("reviews").default(0).notNull(),
+  bestseller: boolean("bestseller").default(false).notNull(),
+  isActive: boolean("is_active").default(true).notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
 // Personalized 30-Day Plans
 export const personalizedPlans = pgTable("personalized_plans", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
@@ -176,6 +194,11 @@ export const insertPersonalizedPlanSchema = createInsertSchema(personalizedPlans
   generatedAt: true,
 });
 
+export const insertProductSchema = createInsertSchema(products).omit({
+  id: true,
+  createdAt: true,
+});
+
 // Select Types
 export type User = typeof users.$inferSelect;
 export type InsertUser = z.infer<typeof insertUserSchema>;
@@ -207,3 +230,6 @@ export type InsertWeeklyProgress = z.infer<typeof insertWeeklyProgressSchema>;
 
 export type PersonalizedPlan = typeof personalizedPlans.$inferSelect;
 export type InsertPersonalizedPlan = z.infer<typeof insertPersonalizedPlanSchema>;
+
+export type Product = typeof products.$inferSelect;
+export type InsertProduct = z.infer<typeof insertProductSchema>;
